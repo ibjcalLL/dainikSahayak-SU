@@ -1,0 +1,156 @@
+# Module Specification Tracker — mod_01–mod_102
+
+- Project: Dainik Sahayak Supreme Ultra
+- Work package: WP-02 — Detailed module specification system
+- Status: Tracker baseline created; module specifications not yet authored or approved
+- Source of truth: `docs/modules/01-master-service-module-catalogue.md`
+- Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
+
+## 1. Status definitions
+
+| Status | Meaning |
+|---|---|
+| Not started | No detailed specification has been drafted |
+| Drafting | Specification is being prepared |
+| In review | Draft is ready for domain/product/security review |
+| Changes requested | Review identified required revisions |
+| Approved specification | Required reviewers approved the specification; not implementation approval |
+| Implemented | Code exists and implementation evidence is linked |
+| Tested | Required tests passed and evidence is linked |
+| Released | Included in a specifically approved release and release evidence is linked |
+| Blocked | A named dependency or decision prevents progress |
+
+Do not skip status stages or infer one status from another. A specification marked Approved does not mean the module is implemented, tested or released.
+
+## 2. Master tracker
+
+The five WP-01 review groups indicate initial planning-level domain/risk coverage only. They do not mean that detailed module specifications have been written.
+
+| ID | Exact catalogue name | WP-01 initial review | Specification status | Owner | Risk tier | Shared capability mapping | Release decision |
+|---|---|---|---|---|---|---|---|
+| mod_01 | Leave Application (School / Office) | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_02 | Bank KYC Update / Mobile Number Change | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_03 | Lost Cheque / ATM Card Block Request | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_04 | House / Shop Rent Agreement Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_05 | Lost Mobile / Document Police Complaint Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_06 | Job Biodata / Resume Builder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_07 | Cash Memo / GST-Ready Retail Bill | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_08 | Customer Udhaar (Credit) Ledger & Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_09 | Staff / Worker Monthly Salary Slip | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_10 | Loan EMI & Total Interest Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_11 | Post Office RD / SIP Savings Estimator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_12 | GST Tax & Shop Profit Margin Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_13 | Gold Loan Value & Interest Estimator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_14 | Crop Fertilizer & Seed Cost Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_15 | Mandi Harvest Profit & Transport Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_16 | Kisan Credit Card (KCC) Application Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_17 | Electricity Bill / Meter Complaint Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_18 | Ration Card Member Add / Name Correction | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_19 | Birth / Death Certificate Late Registration Request | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_20 | Character / Domicile Certificate Application | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_21 | Name / Spelling Correction Affidavit Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_22 | School Transfer Certificate (TC) Request | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_23 | School / College Fee Concession Application | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_24 | Medical Leave Application | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_25 | Employer No Objection Certificate (NOC) | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_26 | Job Resignation Letter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_27 | Traditional Marriage Biodata Formatter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_28 | Money Recovery / Cheque Bounce Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_29 | Aadhaar / PAN / Voter ID Helper | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_30 | Land Unit Converter & Mutation Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_31 | Vehicle Sale NOC & RC Helper | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_32 | Old Age / Widow Pension Application | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_33 | Small Shop / Udyam MSME Helper | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_34 | Shop Offer & Festival WhatsApp Banner | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_35 | LPG Gas & Water Connection Helper | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_36 | Income & Scholarship Certificate Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_37 | Family Budget & Expense Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_38 | Medicine & Health Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_39 | Grocery & Household Shopping Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_40 | Family Calendar & Reminder Centre | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_41 | All-in-One Bill Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_42 | Government Scheme Discovery Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_43 | Document Expiry & Renewal Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_44 | Public Grievance & Complaint Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_45 | Senior Citizen Assistance | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_46 | Job Vacancy Finder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_47 | Exam & Admit Card Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_48 | Student Study Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_49 | Online Application Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_50 | Translation & Letter Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_51 | OCR Document Reader | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_52 | Voice Typing & Dictation | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_53 | Digital Safety Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_54 | Phone & Internet Troubleshooter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_55 | Crop Disease Identification Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_56 | Weather & Rainfall Alert | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_57 | Seed & Fertilizer Market Comparison | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_58 | Farm Equipment Rental Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_59 | Dairy & Livestock Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_60 | Farmer Marketplace | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_61 | Fisheries & Poultry Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_62 | Family Emergency Contact Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_63 | Family Document Vault | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_64 | Household Maintenance Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_65 | Home Inventory Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_66 | Family Task & Responsibility Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_67 | Travel & Journey Planner | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_68 | Personal Goal & Habit Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_69 | Birthday, Anniversary & Occasion Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_70 | Personal Loan & Debt Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_71 | Bank Transaction & Account Book | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_72 | Personal Income & Tax Record Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_73 | Small Business Stock & Inventory Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_74 | Supplier & Vendor Management | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_75 | Business Customer CRM | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_76 | Business Sales & Performance Dashboard | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_77 | Online Learning & Course Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_78 | Competitive Exam Preparation Centre | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_79 | Interview Preparation Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_80 | Skill Development & Career Planner | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_81 | Student Attendance & Academic Record Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_82 | Doctor Appointment & Visit Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_83 | Health Record & Medical Report Vault | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_84 | Family Health & Vaccination Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_85 | Health Insurance & Claim Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_86 | Fitness, Water & Wellness Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_87 | Farm Land & Crop Planning Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_88 | Irrigation & Water Management Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_89 | Farm Labour & Work Management | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_90 | Agricultural Insurance & Claim Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_91 | Farmer Cooperative & Group Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_92 | Government Application Status Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_93 | RTI Application Drafting Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_94 | Consumer Rights & Complaint Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_95 | Legal Notice & Reply Draft Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_96 | Public Service Directory | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_97 | Email & Message Drafting Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_98 | Image & Document Editing Studio | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_99 | QR Code & Barcode Utility | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_100 | Password & Digital Account Safety Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_101 | Digital File Converter & Compressor | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_102 | Village-Specific Products & Artisan Marketplace | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+
+## 3. Required tracker updates
+
+For every module, maintain:
+- Specification document path and version.
+- Product/domain owner and engineering owner.
+- Risk tier with rationale and specialist reviewer.
+- Shared capability IDs and API/data dependencies.
+- UX flow/screen references.
+- Data classification and permission model.
+- Offline action classification and sync contract.
+- Acceptance-test IDs and evidence links.
+- Open decisions, blockers and risk acceptances.
+- Release tier decision and approval reference.
+
+## 4. Governance rules
+
+1. IDs and exact names are copied from the canonical catalogue and must not be changed here.
+2. Owners must be assigned before a specification enters formal review.
+3. Risk tier is assessed using the WP-02 rubric; do not guess it from module title alone.
+4. Shared capability mappings remain pending until WP-03 mapping is completed.
+5. Stable Release, Advanced and Supreme Ultra placement remains open until WP-04 approval.
+6. External integrations remain unapproved until provider eligibility and legal/security checks are evidenced.
+7. Every material status change must link to review or implementation evidence.
