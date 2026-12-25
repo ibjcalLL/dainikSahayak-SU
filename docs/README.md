@@ -60,7 +60,7 @@ This index tracks the approved planning documents and the next documentation wor
 | [Stable, Advanced and Supreme Ultra Roadmap](delivery/09-stable-advanced-and-supreme-ultra-roadmap.md) | Release tier definitions and readiness criteria | Proposed; exact scope open |
 
 | [Module Specification Template](modules/module-specification-template.md) | Canonical detailed specification structure for each of the 102 modules | Draft baseline; pilot and review required |
-| [Module Specification Tracker](modules/module-specification-tracker.md) | Status, owner, risk, capability mapping and release decision tracker for mod_01–mod_102 | Created; all specifications not started |
+| [Module Specification Tracker](modules/module-specification-tracker.md) | Status, owner, risk, capability mapping and release decision tracker for mod_01–mod_102 | Eight pilot drafts tracked; remaining 94 not started |
 | [Module Specification Governance and Risk Rubric](governance/08-module-specification-governance-and-risk-rubric.md) | Risk tiers, reviewer roles, specification gates and representative pilot set | Proposed governance baseline |
 
 ## WP-02 pilot specifications
@@ -82,7 +82,7 @@ The following work is still required beyond the existing baseline documents. Exi
 |---|---|
 | Governance | Architecture consolidation review; decision-status hygiene; change and approval log |
 | Module specifications | Detailed, independently reviewable specifications and acceptance criteria for all 102 modules |
-| Shared capabilities | Capability-to-module mapping, ownership, API contracts and release dependencies for all 38 capabilities |
+| Shared capabilities | Review the initial 38-capability mapping, assign accountable owners and define versioned API contracts and release dependencies |
 | Release scope | Explicitly approved Stable Release matrix; Advanced and Supreme Ultra tier mapping |
 | Data and APIs | Physical ER diagrams, entity dictionary, migrations, versioned API schemas and error contracts |
 | AI Mitra | Technical architecture, tool permissions, speech pipeline, language evaluation and safety test plan |
