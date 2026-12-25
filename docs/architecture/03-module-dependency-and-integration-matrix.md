@@ -54,7 +54,7 @@ Dependencies below are logical requirements, not proof that an external provider
 9. Public listings require verification, moderation, reporting and abuse handling.
 10. Sensitive data must not be copied into analytics, logs or AI context without a documented lawful purpose and consent.
 
-## 4. External integration register (initial)
+## 4. External integration register (initial)\n\nThis group-level overview is supplemented by the provider-by-provider governance and evidence checklist in [External Provider Eligibility and Integration Governance Register](../platform/04-external-provider-eligibility-and-integration-register.md). The detailed register is authoritative for provider status; all providers remain unidentified until evidence is recorded.
 
 | Integration family | Candidate modules | Required controls |
 |---|---|---|
