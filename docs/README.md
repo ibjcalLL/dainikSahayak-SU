@@ -63,6 +63,17 @@ This index tracks the approved planning documents and the next documentation wor
 | [Module Specification Tracker](modules/module-specification-tracker.md) | Status, owner, risk, capability mapping and release decision tracker for mod_01–mod_102 | Created; all specifications not started |
 | [Module Specification Governance and Risk Rubric](governance/08-module-specification-governance-and-risk-rubric.md) | Risk tiers, reviewer roles, specification gates and representative pilot set | Proposed governance baseline |
 
+## WP-02 pilot specifications
+
+| [mod_10 — Loan EMI & Total Interest Calculator](modules/specifications/mod_10-loan-emi-total-interest-calculator.md) | WP-02 representative pilot specification | Draft; formal review pending |
+| [mod_37 — Family Budget & Expense Manager](modules/specifications/mod_37-family-budget-expense-manager.md) | WP-02 representative pilot specification | Draft; formal review pending |
+| [mod_38 — Medicine & Health Reminder](modules/specifications/mod_38-medicine-health-reminder.md) | WP-02 representative pilot specification | Draft; formal review pending |
+| [mod_49 — Online Application Assistant](modules/specifications/mod_49-online-application-assistant.md) | WP-02 representative pilot specification | Draft; formal review pending |
+| [mod_63 — Family Document Vault](modules/specifications/mod_63-family-document-vault.md) | WP-02 representative pilot specification | Draft; formal review pending |
+| [mod_71 — Bank Transaction & Account Book](modules/specifications/mod_71-bank-transaction-account-book.md) | WP-02 representative pilot specification | Draft; formal review pending |
+| [mod_95 — Legal Notice & Reply Draft Assistant](modules/specifications/mod_95-legal-notice-reply-draft-assistant.md) | WP-02 representative pilot specification | Draft; formal review pending |
+| [mod_102 — Village-Specific Products & Artisan Marketplace](modules/specifications/mod_102-village-specific-products-artisan-marketplace.md) | WP-02 representative pilot specification | Draft; formal review pending |
+
 ## Remaining detailed work
 
 The following work is still required beyond the existing baseline documents. Existing architecture, security, UX and delivery documents are starting points, not completed implementation specifications.
