@@ -63,6 +63,12 @@ This index tracks the approved planning documents and the next documentation wor
 | [Module Specification Tracker](modules/module-specification-tracker.md) | Status, owner, risk, capability mapping and release decision tracker for mod_01–mod_102 | Eight pilot drafts tracked; remaining 94 not started |
 | [Module Specification Governance and Risk Rubric](governance/08-module-specification-governance-and-risk-rubric.md) | Risk tiers, reviewer roles, specification gates and representative pilot set | Proposed governance baseline |
 
+## WP-03 capability traceability
+
+| [Shared Capability-to-Module Traceability Matrix](platform/02-capability-to-module-traceability-matrix.md) | Initial mapping of all 38 shared capabilities to candidate module consumers | Draft; product/architecture review pending |
+| [Shared API and Event Contract Standards](platform/03-shared-api-and-event-contract-standards.md) | Proposed versioning, ownership, permission, idempotency, event and AI tool contract rules | Draft; architecture review pending |
+| [External Provider Eligibility and Integration Register](platform/04-external-provider-eligibility-and-integration-register.md) | Provider status model, evidence requirements, integration-family gates and mod_102 rollout controls | Draft; no providers approved or connected |
+
 ## WP-02 pilot specifications
 
 | [mod_10 — Loan EMI & Total Interest Calculator](modules/specifications/mod_10-loan-emi-total-interest-calculator.md) | WP-02 representative pilot specification | Draft; formal review pending |
