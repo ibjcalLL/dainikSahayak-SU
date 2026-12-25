@@ -4,6 +4,7 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [Architecture Consolidation Review](governance/01-architecture-consolidation-review.md) | Initial cross-document consistency findings and remaining work packages | Initial review; follow-up validation pending |
 | Document | Purpose | Status |
 |---|---|---|
 | [Master System Architecture](architecture/01-master-system-architecture.md) | System boundaries, layers, quality attributes and open decisions | Approved planning baseline |
