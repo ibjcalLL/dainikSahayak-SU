@@ -17,6 +17,14 @@ This index tracks the approved planning documents and the next documentation wor
 | [Module Dependency Matrix](architecture/03-module-dependency-and-integration-matrix.md) | Domain-level shared dependencies and integration gates | Initial matrix; module-level detail pending |
 | [Module Prioritisation and Release Classification](delivery/01-module-prioritisation-and-release-classification.md) | Proposed release stages and candidate Stable 1.0 scope | Proposed; approval pending |
 
+| [Database Architecture and Entity Model](architecture/04-database-architecture-and-entity-model.md) | Logical data domains, ownership, classification and sync metadata | Proposed; physical schema pending |
+| [Backend and API Architecture](architecture/05-backend-and-api-architecture.md) | Backend boundaries, API conventions and workflow execution | Proposed |
+| [Android Application Architecture](architecture/06-android-application-architecture.md) | Android client layers, offline behaviour and native adapters | Proposed |
+| [Web Application Architecture](architecture/07-web-application-architecture.md) | Responsive web client, browser security and offline storage | Proposed |
+| [Shared Android–Web Architecture](architecture/08-shared-android-web-architecture.md) | Shared contracts and platform-specific boundaries | Proposed |
+| [Technology Stack Validation Plan](architecture/09-technology-stack-validation-plan.md) | Candidate stack and proof-of-concept exit criteria | Validation required |
+| [Deployment and Environment Architecture](architecture/10-deployment-and-environment-architecture.md) | Environments, CI/CD, deployment and recovery | Proposed; providers open |
+
 ## Planned documentation
 
 | Area | Planned documents |
