@@ -31,18 +31,15 @@ These are approved architecture-planning requirements, not claims that the featu
 
 The current recommended direction is a shared TypeScript client foundation for Android and web, a Python/FastAPI backend, PostgreSQL for server data, and platform-appropriate local storage (SQLite on Android and IndexedDB on web). Capacitor is a candidate Android delivery layer. These choices remain subject to architecture validation and a technical proof of concept before implementation.
 
-## Repository map
+## Documentation
 
-The architecture and delivery documentation will be maintained under `docs/`. The repository will progressively add:
+Start with the [documentation index](docs/README.md).
 
-- `docs/architecture/` — system boundaries, decisions and technical architecture.
-- `docs/product/` — product requirements and user journeys.
-- `docs/modules/` — catalogue, specifications and dependency matrix.
-- `docs/security/` — privacy, threat modelling and security requirements.
-- `docs/ux/` — design system, screens and accessibility.
-- `docs/quality/` — testing and acceptance strategy.
-- `docs/delivery/` — roadmap, release policy and PR workflow.
-- `apps/`, `backend/`, `packages/`, `modules/`, `platform/` — implementation areas to be introduced after the architecture baseline is reviewed.
+Key documents:
+- [Master system architecture](docs/architecture/01-master-system-architecture.md)
+- [Architecture decision register](docs/architecture/02-architecture-decision-register.md)
+- [Master service module catalogue: mod_01–mod_102](docs/modules/01-master-service-module-catalogue.md)
+- [Shared platform capability register: 38 capabilities](docs/platform/01-shared-platform-capability-register.md)
 
 ## Project status
 
