@@ -9,6 +9,7 @@ This index tracks the approved planning documents and the next documentation wor
 | [Module Catalogue Validation — Group 03](governance/04-module-catalogue-validation-group-03.md) | Initial domain, workflow, privacy, safety and offline review for mod_41–mod_60 | Initial review complete; detailed validation open |
 | [Module Catalogue Validation — Group 04](governance/05-module-catalogue-validation-group-04.md) | Initial domain, workflow, privacy, safety and offline review for mod_61–mod_80 | Initial review complete; detailed validation open |
 | [Module Catalogue Validation — Group 05](governance/06-module-catalogue-validation-group-05.md) | Initial domain, workflow, privacy, safety and offline review for mod_81–mod_102 | Initial review complete; detailed validation open |
+| [WP-01 Close-out and Cross-Module Risk Register](governance/07-wp-01-closeout-and-cross-module-risk-register.md) | Consolidated initial review coverage for all 102 modules, cross-module risks and remaining WP-01 gaps | Module-group review complete; capability review and detailed traceability remain open |
 | [Architecture Consolidation Review](governance/01-architecture-consolidation-review.md) | Initial cross-document consistency findings and remaining work packages | Initial review; follow-up validation pending |
 | Document | Purpose | Status |
 |---|---|---|
