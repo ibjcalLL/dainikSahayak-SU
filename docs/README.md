@@ -25,6 +25,15 @@ This index tracks the approved planning documents and the next documentation wor
 | [Technology Stack Validation Plan](architecture/09-technology-stack-validation-plan.md) | Candidate stack and proof-of-concept exit criteria | Validation required |
 | [Deployment and Environment Architecture](architecture/10-deployment-and-environment-architecture.md) | Environments, CI/CD, deployment and recovery | Proposed; providers open |
 
+| [Security Threat Model](security/01-security-threat-model.md) | Assets, trust boundaries, threats and abuse cases | Initial baseline; review required |
+| [Authentication, Authorisation and Roles](security/02-authentication-authorisation-and-roles.md) | Identity, sessions, permissions and family access | Proposed |
+| [Privacy, Consent and Data Governance](security/03-privacy-consent-and-data-governance.md) | Data inventory, consent, retention and user controls | Proposed; legal review required |
+| [Encryption, Secrets and Document Security](security/04-encryption-secrets-and-document-security.md) | Key management, local protection and secure file handling | Proposed |
+| [Offline-First Security and Data Policy](security/05-offline-first-security-and-data-policy.md) | Offline tiers, local data and queued actions | Proposed |
+| [Sync, Conflict Resolution and Recovery](security/06-sync-conflict-resolution-and-recovery.md) | Cross-client sync, idempotency and conflict policy | Proposed |
+| [Backup, Disaster Recovery and Continuity](security/07-backup-disaster-recovery-and-continuity.md) | Backup controls, restore procedures and recovery objectives | Proposed |
+| [AI Mitra Security, Privacy and Safety](security/08-ai-mitra-security-privacy-and-safety.md) | Tool governance, confirmations, privacy and safe status | Proposed |
+
 ## Planned documentation
 
 | Area | Planned documents |
