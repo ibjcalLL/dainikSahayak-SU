@@ -4,6 +4,7 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [Module Catalogue Validation — Baseline and Group 01](governance/02-module-catalogue-validation-baseline-and-group-01.md) | Catalogue integrity checks and first functional-risk review for mod_01–mod_20 | Integrity passed; detailed validation in progress |
 | [Architecture Consolidation Review](governance/01-architecture-consolidation-review.md) | Initial cross-document consistency findings and remaining work packages | Initial review; follow-up validation pending |
 | Document | Purpose | Status |
 |---|---|---|
