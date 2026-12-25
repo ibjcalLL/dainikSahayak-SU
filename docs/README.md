@@ -7,6 +7,7 @@ This index tracks the approved planning documents and the next documentation wor
 | [Module Catalogue Validation — Baseline and Group 01](governance/02-module-catalogue-validation-baseline-and-group-01.md) | Catalogue integrity checks and first functional-risk review for mod_01–mod_20 | Integrity passed; detailed validation in progress |
 | [Module Catalogue Validation — Group 02](governance/03-module-catalogue-validation-group-02.md) | Initial domain, workflow, privacy, safety and offline review for mod_21–mod_40 | Initial review complete; detailed validation open |
 | [Module Catalogue Validation — Group 03](governance/04-module-catalogue-validation-group-03.md) | Initial domain, workflow, privacy, safety and offline review for mod_41–mod_60 | Initial review complete; detailed validation open |
+| [Module Catalogue Validation — Group 04](governance/05-module-catalogue-validation-group-04.md) | Initial domain, workflow, privacy, safety and offline review for mod_61–mod_80 | Initial review complete; detailed validation open |
 | [Architecture Consolidation Review](governance/01-architecture-consolidation-review.md) | Initial cross-document consistency findings and remaining work packages | Initial review; follow-up validation pending |
 | Document | Purpose | Status |
 |---|---|---|
