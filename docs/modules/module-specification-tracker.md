@@ -37,7 +37,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_07 | Cash Memo / GST-Ready Retail Bill | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_08 | Customer Udhaar (Credit) Ledger & Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_09 | Staff / Worker Monthly Salary Slip | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_10 | Loan EMI & Total Interest Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_10 | Loan EMI & Total Interest Calculator | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Initial pilot mapping; WP-03 validation pending | Open |
 | mod_11 | Post Office RD / SIP Savings Estimator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_12 | GST Tax & Shop Profit Margin Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_13 | Gold Loan Value & Interest Estimator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -64,8 +64,8 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_34 | Shop Offer & Festival WhatsApp Banner | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_35 | LPG Gas & Water Connection Helper | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_36 | Income & Scholarship Certificate Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_37 | Family Budget & Expense Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_38 | Medicine & Health Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_37 | Family Budget & Expense Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Initial pilot mapping; WP-03 validation pending | Open |
+| mod_38 | Medicine & Health Reminder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Initial pilot mapping; WP-03 validation pending | Open |
 | mod_39 | Grocery & Household Shopping Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_40 | Family Calendar & Reminder Centre | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_41 | All-in-One Bill Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -76,7 +76,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_46 | Job Vacancy Finder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_47 | Exam & Admit Card Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_48 | Student Study Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_49 | Online Application Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_49 | Online Application Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Initial pilot mapping; WP-03 validation pending | Open |
 | mod_50 | Translation & Letter Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_51 | OCR Document Reader | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_52 | Voice Typing & Dictation | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -90,7 +90,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_60 | Farmer Marketplace | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_61 | Fisheries & Poultry Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_62 | Family Emergency Contact Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_63 | Family Document Vault | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_63 | Family Document Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Initial pilot mapping; WP-03 validation pending | Open |
 | mod_64 | Household Maintenance Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_65 | Home Inventory Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_66 | Family Task & Responsibility Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -98,7 +98,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_68 | Personal Goal & Habit Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_69 | Birthday, Anniversary & Occasion Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_70 | Personal Loan & Debt Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_71 | Bank Transaction & Account Book | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_71 | Bank Transaction & Account Book | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Initial pilot mapping; WP-03 validation pending | Open |
 | mod_72 | Personal Income & Tax Record Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_73 | Small Business Stock & Inventory Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_74 | Supplier & Vendor Management | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -122,14 +122,14 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_92 | Government Application Status Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_93 | RTI Application Drafting Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_94 | Consumer Rights & Complaint Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_95 | Legal Notice & Reply Draft Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_95 | Legal Notice & Reply Draft Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Initial pilot mapping; WP-03 validation pending | Open |
 | mod_96 | Public Service Directory | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_97 | Email & Message Drafting Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_98 | Image & Document Editing Studio | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_99 | QR Code & Barcode Utility | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_100 | Password & Digital Account Safety Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_101 | Digital File Converter & Compressor | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_102 | Village-Specific Products & Artisan Marketplace | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_102 | Village-Specific Products & Artisan Marketplace | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Initial pilot mapping; WP-03 validation pending | Open |
 
 ## 3. Required tracker updates
 
