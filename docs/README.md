@@ -52,18 +52,23 @@ This index tracks the approved planning documents and the next documentation wor
 | [Release Management and Versioning](delivery/08-release-management-versioning-and-deployment.md) | Release stages, versioning, rollout and rollback | Proposed |
 | [Stable, Advanced and Supreme Ultra Roadmap](delivery/09-stable-advanced-and-supreme-ultra-roadmap.md) | Release tier definitions and readiness criteria | Proposed; exact scope open |
 
-## Planned documentation
+## Remaining detailed work
 
-| Area | Planned documents |
+The following work is still required beyond the existing baseline documents. Existing architecture, security, UX and delivery documents are starting points, not completed implementation specifications.
+
+| Area | Remaining work |
 |---|---|
-| Architecture | Database architecture and ER model; API architecture; frontend, Android and web architecture; deployment topology |
-| AI and language | AI Mitra technical architecture; voice and speech; multilingual, script and transliteration requirements; safety evaluation |
-| Offline | Local data architecture; sync queue; conflict resolution; offline capability matrix |
-| Security | Threat model; privacy and consent; identity and access control; data retention, export and deletion |
-| Integrations | Payments; government and identity adapters; notifications; document/OCR; domestic and international marketplace |
-| UX | Design system; Android screen specifications; responsive web screens; accessibility; prototype and handoff |
-| Quality | Test strategy; module acceptance criteria; security and performance testing; release gates |
-| Delivery | Repository strategy; CI/CD; PR batching; roadmap; release and maintenance plan |
+| Governance | Architecture consolidation review; decision-status hygiene; change and approval log |
+| Module specifications | Detailed, independently reviewable specifications and acceptance criteria for all 102 modules |
+| Shared capabilities | Capability-to-module mapping, ownership, API contracts and release dependencies for all 38 capabilities |
+| Release scope | Explicitly approved Stable Release matrix; Advanced and Supreme Ultra tier mapping |
+| Data and APIs | Physical ER diagrams, entity dictionary, migrations, versioned API schemas and error contracts |
+| AI Mitra | Technical architecture, tool permissions, speech pipeline, language evaluation and safety test plan |
+| Offline | Per-module offline capability matrix, local schema, queue semantics and sync acceptance tests |
+| Integrations | Provider eligibility register, consent, legal review, credentials, sandbox access and fallback design |
+| UX handoff | Detailed Android/web flows, wireframes, state specifications and module-level acceptance criteria |
+| Technology validation | Reproducible proof of concept and recorded architecture decision before locking the stack |
+| Delivery implementation | Repository scaffolding, application code, automated workflows, test execution and release evidence |
 
 ## Governance
 
