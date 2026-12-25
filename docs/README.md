@@ -34,6 +34,15 @@ This index tracks the approved planning documents and the next documentation wor
 | [Backup, Disaster Recovery and Continuity](security/07-backup-disaster-recovery-and-continuity.md) | Backup controls, restore procedures and recovery objectives | Proposed |
 | [AI Mitra Security, Privacy and Safety](security/08-ai-mitra-security-privacy-and-safety.md) | Tool governance, confirmations, privacy and safe status | Proposed |
 
+| [Design System and Visual Guidelines](ux/01-design-system-and-visual-guidelines.md) | Brand tokens, typography, components and visual states | Proposed |
+| [Dashboard and Navigation Architecture](ux/02-dashboard-and-navigation-architecture.md) | Home, primary navigation, category hubs and experience modes | Proposed |
+| [Screen-by-Screen Functional Specifications](ux/03-screen-by-screen-functional-specifications.md) | Screen inventory, actions, states and acceptance contracts | Initial specification |
+| [Services Catalogue and Discovery UX](ux/04-services-catalogue-and-discovery-ux.md) | Search, catalogue, categories and service availability | Proposed |
+| [AI Mitra Conversational and Voice UX](ux/05-ai-mitra-conversational-and-voice-ux.md) | Voice/text interaction, onboarding and confirmations | Proposed |
+| [Localisation and Script Guidelines](ux/06-localisation-language-and-script-guidelines.md) | Bengali, Banglish, Hindi, Hinglish and English | Proposed |
+| [Accessibility and Senior-Citizen Experience](ux/07-accessibility-and-senior-citizen-experience.md) | Inclusive design and simplified experience | Proposed |
+| [Responsive Android and Web Standards](ux/08-responsive-android-web-interaction-standards.md) | Platform interaction, forms and responsive behaviour | Proposed |
+
 ## Planned documentation
 
 | Area | Planned documents |
