@@ -64,3 +64,25 @@ This register records decisions and proposals for Dainik Sahayak Supreme Ultra. 
 - **Decision:** Develop modules in dependency-aware, independently reviewable PRs and release batches; do not force a fixed PR count or ship all 102 modules in the first stable release.
 - **Rationale:** Reduce integration risk and preserve quality.
 - **Consequences:** Maintain a dependency matrix, acceptance criteria, automated checks and explicit release gates.
+
+
+## ADR-010 — Shared API and event contract governance
+
+- **Status:** Proposed; architecture review required
+- **Decision under evaluation:** Adopt the versioned contract inventory, owner boundaries, REST/JSON conventions, idempotent command lifecycle, at-least-once event semantics and contract approval lifecycle in `docs/platform/03-shared-api-and-event-contract-standards.md`.
+- **Rationale:** Establish consistent cross-module integration without direct database coupling or ambiguous retry/confirmation behaviour.
+- **Consequences:** Contract registry tooling, transport, authentication model, numeric SLOs and accountable owners remain open. No runtime is implied.
+
+## ADR-011 — Shared capability responsibility boundaries
+
+- **Status:** Proposed; product and architecture review required
+- **Decision under evaluation:** Separate reminder scheduling (capability 09) from channel delivery (27); separate payment experience/policy (11) from the technical UPI adapter (26); and define distinct responsibilities for AI Mitra voice interaction (01), Q&A (04), speech adapters (07) and workflow command routing (29).
+- **Rationale:** Avoid duplicate ownership, overlapping implementations and unclear module contracts.
+- **Consequences:** The proposed boundaries in the shared contract standards must be validated against capability owners and pilot specifications before approval.
+
+## ADR-012 — External provider eligibility gate
+
+- **Status:** Proposed governance requirement
+- **Decision under evaluation:** No external provider integration may enter sandbox or production use without recorded eligibility, official documentation, legal/privacy review, security approval, consent design, operational fallback and named accountable owners.
+- **Rationale:** Prevent unsupported assumptions about access to regulated, government, payment, identity, health and communication systems.
+- **Consequences:** Provider status and evidence must be maintained in `docs/platform/04-external-provider-eligibility-and-integration-register.md`. Provider names and access remain unapproved until evidence exists.
