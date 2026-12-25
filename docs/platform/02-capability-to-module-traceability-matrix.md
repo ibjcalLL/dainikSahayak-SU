@@ -1,0 +1,138 @@
+# Shared Capability-to-Module Traceability Matrix
+
+- Project: Dainik Sahayak Supreme Ultra
+- Work package: WP-03 — Shared capability mapping
+- Version: 0.1
+- Status: Initial proposed mapping; domain-owner and architecture review pending
+- Source registers: `docs/platform/01-shared-platform-capability-register.md`, `docs/modules/01-master-service-module-catalogue.md`
+- Important: Capability inclusion and mapping are planning statements, not proof of implementation, provider availability, release inclusion or approval to process data.
+
+## 1. Mapping rules
+
+1. Preserve all 38 capability IDs and exact names.
+2. A module mapping indicates a plausible consumer, not an unconditional dependency.
+3. "mod_01–mod_102" means the shared platform function is broadly available as a common service, not that every module must invoke every feature.
+4. Modules remain authoritative for their own data, business rules, permissions and external-action state.
+5. Cross-module orchestration must call authenticated, versioned module contracts; no direct database coupling.
+6. External adapters are Proposed / Not verified until provider eligibility, legal basis, contract, consent, security and sandbox evidence are approved.
+7. Mapping is to be refined when module specifications are drafted. Empty or uncertain relationships must remain explicit rather than inferred.
+
+## 2. Capability mapping register
+
+| ID | Exact approved capability | Candidate consuming modules / scope | Responsibility boundary | Proposed platform owner | Minimum contract / control | Delivery gate |
+|---|---|---|---|---|---|---|
+| 01 | Multilingual voice assistant | mod_01–mod_102 (via AI Mitra entry point) | Shared AI Mitra experience; modules own intents, validation and execution. | AI Mitra platform | Voice input/output, locale, transcript policy, confidence, handoff and confirmation contract. | All tiers; voice provider and on-device support gated. |
+| 02 | Bengali, Banglish, Hindi, Hinglish and English interface | mod_01–mod_102 | Shared locale catalogue and translation resources; modules own domain terminology and validation. | Experience platform | Locale negotiation, message keys, formatting, fallback and translation-review metadata. | Stable foundation; full language QA staged. |
+| 03 | Offline and online operating modes | mod_01–mod_102 | Shared offline policy, queue and sync framework; each module declares action-level offline class. | Client data/sync platform | Offline capability manifest, operation UUID, idempotency, conflict, retry and visible state. | Stable foundation; online-only actions never queued. |
+| 04 | AI-powered question-answering assistant | mod_01–mod_102 (permission-filtered) | AI Mitra retrieval/tool layer; module APIs enforce access and data scope. | AI Mitra platform | Scoped context, source provenance, tool schema, consent, confirmation and refusal contract. | Staged; sensitive content off by default. |
+| 05 | Document creation, editing and PDF export | mod_01, mod_04–mod_06, mod_09, mod_16–mod_28, mod_30–mod_36, mod_44, mod_50, mod_93–mod_98 | Shared document renderer/export pipeline; module owns templates and content rules. | Document platform | Template version, locale, source data, preview, export job and output metadata. | Core local export first; specialised templates staged. |
+| 06 | OCR and document scanning | mod_29, mod_43, mod_51, mod_63, mod_83, mod_98, mod_101 | Shared capture/OCR pipeline; consuming module owns field confirmation and retention. | Document intelligence platform | File validation, extraction confidence, field provenance, consent and secure deletion. | Local/online provider choice pending; never auto-commit extraction. |
+| 07 | Speech-to-text and text-to-speech | mod_01–mod_102 through AI Mitra and accessibility flows | Shared speech adapters; modules receive confirmed structured input only. | AI Mitra platform | Locale, audio permission, transcript correction, retention and speech output contract. | Basic device capability first; cloud speech gated. |
+| 08 | Family profiles and controlled sharing | mod_37–mod_40, mod_45, mod_62–mod_66, mod_84; other modules only where explicitly designed | Shared identity/relationship/grant service; each module defines its own record-level ACL. | Identity and access platform | Invitation, subject consent, role/scope, expiry, revocation and audit. | Stable foundation; relationship alone grants no access. |
+| 09 | Daily reminders and intelligent notifications | mod_01, mod_22–mod_26, mod_32, mod_38–mod_43, mod_47, mod_56, mod_62, mod_67–mod_69, mod_82, mod_84, mod_86, mod_92 | Shared scheduler/delivery; source module owns schedule and truth of event. | Notification platform | Schedule, timezone, channel permission, idempotency, delivery/acknowledgement distinction. | Local reminders first; push/SMS/email provider approval pending. |
+| 10 | Secure local database and backup | mod_01–mod_102 | Shared encrypted storage primitives; module owns schema, classification and retention. | Data platform | Account partition, encryption/key reference, schema version, backup/restore and deletion lifecycle. | Foundational; key management design gate. |
+| 11 | Verified UPI payment integration | mod_07, mod_33, mod_60, mod_102 (only after provider approval) | Payment adapter only; commerce modules own order state; payment service owns payment state. | Payments platform | Merchant onboarding, payment intent, signed callback, idempotency, refund and reconciliation. | Not available until eligibility, provider, legal and security approvals. |
+| 12 | Location-aware service discovery | mod_42, mod_46, mod_55–mod_61, mod_67, mod_87–mod_91, mod_96, mod_102 | Shared geospatial search; modules own service/product relevance and user-selected region. | Discovery platform | Coarse location, explicit permission, manual region, precision minimisation and cache freshness. | Optional; manual location alternative required. |
+| 13 | Search across all services | mod_01–mod_102 | Shared catalogue and permission-aware search; module owns indexed fields and visibility. | Search platform | Index schema, access filter, freshness, deletion propagation and safe snippets. | Catalogue search first; private-record search separately gated. |
+| 14 | One-command workflows across multiple services | mod_01–mod_102 where a reviewed workflow exists | Orchestration engine calls module APIs; no direct cross-domain database writes. | Workflow platform | Typed steps, permission re-check, preview, confirmation, idempotency, compensation and audit. | Advanced; high-impact workflows require stepwise confirmation. |
+| 15 | Plugin architecture for future expansion | Platform and eligible modules | Extension registry with sandboxed contracts; no arbitrary code execution in trusted core. | Platform architecture | Manifest, permissions, version compatibility, signing, sandbox, revocation and audit. | Advanced; plugin security review required. |
+| 16 | Accessibility support for senior citizens | mod_01–mod_102 | Shared design system and assistive patterns; modules provide accessible semantics and flows. | Experience platform | Semantic labels, keyboard/focus, text scaling, contrast, voice and simplified-mode contract. | Baseline requirement across releases. |
+| 17 | Data export, deletion and privacy controls | mod_01–mod_102 | Shared privacy request orchestration; data-domain owners execute scoped export/delete. | Privacy platform | Data inventory, subject request, re-auth, export format, deletion status and legal hold. | Foundational; per-module retention and backup rules required. |
+| 18 | Modular architecture for future expansion to 100+ services | mod_01–mod_102 | Shared module registry, contracts and versioned boundaries; each module owns domain logic. | Architecture platform | Module manifest, API/event contracts, schema ownership, dependency and lifecycle metadata. | Foundational; no shared mega-domain or unrestricted coupling. |
+| 19 | Personalised Smart Dashboard | mod_01–mod_102 (user-selected/pinned modules) | Dashboard aggregates permission-safe summaries; source modules own data and metrics. | Experience platform | Widget manifest, user preference, summary API, cache policy and permission checks. | Stable shell; module widgets staged. |
+| 20 | Intelligent Task Automation | mod_01–mod_102 only for explicitly approved actions | Automation scheduler and policy engine; module APIs validate all actions. | Workflow platform | Trigger, scope, allowed action, preview, confirmation policy, expiry, audit and kill switch. | Advanced; no autonomous high-impact execution. |
+| 21 | Universal Form Autofill Engine | mod_01–mod_02, mod_16–mod_25, mod_29–mod_36, mod_42–mod_44, mod_49, mod_92–mod_95 | Shared local field mapping; target module owns schema and applicant review. | Forms platform | Schema version, field provenance, local secure profile, preview and explicit submit boundary. | Assisted draft/autofill first; portal submission not implied. |
+| 22 | Document Authenticity & Verification Adapter | mod_02, mod_18–mod_21, mod_29–mod_32, mod_36, mod_43, mod_63, mod_83, mod_92, mod_102 | Adapter reports provider verification evidence; consuming module presents status without overstating authenticity. | Trust/integration platform | Authorised provider, evidence type, issuer, timestamp, response signature and uncertainty. | Not available until provider/legal approval; storage/OCR is not verification. |
+| 23 | Digital Signature & eSign Integration | mod_04, mod_16, mod_21, mod_30–mod_36, mod_49, mod_93–mod_95 | Signature adapter; module owns document content and recipient/transaction intent. | Trust/integration platform | Signer identity, document hash, consent, provider receipt, revocation/validation and audit. | Not available until provider eligibility and legal review. |
+| 24 | Government Integration Gateway | mod_02, mod_16–mod_20, mod_29–mod_32, mod_35–mod_36, mod_42–mod_44, mod_49, mod_92–mod_94, mod_96 | Gateway routes only authorised public-service APIs; manual official-link guidance remains fallback. | Government integration platform | Agency registry, jurisdiction, authorisation, consent, request/receipt IDs, status provenance and fallback. | Not assumed available; each agency integration separately approved. |
+| 25 | DigiLocker Integration Adapter | mod_02, mod_18–mod_20, mod_29–mod_32, mod_36, mod_43, mod_63, mod_83, mod_92 | Adapter obtains only user-authorised documents/metadata; destination module enforces retention and access. | Trust/integration platform | User consent, requested document scope, issuer/source metadata, token lifecycle and deletion policy. | Not assumed available; eligibility and API terms must be verified. |
+| 26 | UPI Payment Gateway Adapter | mod_07, mod_33, mod_60, mod_102 | Payment execution adapter separate from orders, invoices and seller ledgers. | Payments platform | Intent, merchant, amount, signed callback, idempotency, refund, settlement and reconciliation. | Not available until provider approval; never store UPI PIN. |
+| 27 | Smart Notification Delivery (push, SMS, email) | mod_01, mod_22–mod_26, mod_32, mod_38–mod_43, mod_47, mod_56, mod_62, mod_67–mod_69, mod_82, mod_84, mod_86, mod_92, mod_102 | Shared channel router; source module owns notification meaning and acknowledgement. | Notification platform | Consent, template, locale, redaction, provider receipt, retry and opt-out. | Provider gated; local notifications may operate without cloud delivery. |
+| 28 | Family Emergency Alert Engine | mod_45, mod_62, mod_84; optional user-configured emergency contact flows elsewhere | Dedicated alert workflow; module/user owns trigger and contact list. | Safety/notification platform | Trigger confirmation, recipient consent, delivery state, escalation, abuse prevention and audit. | High-risk; no guarantee of emergency response or automatic emergency-service dispatch. |
+| 29 | Voice Command Workflow Engine | mod_01–mod_102 via AI Mitra | Intent router maps to typed module actions; modules retain final validation and permission. | AI Mitra platform | Intent confidence, target action, payload preview, confirmation, cancellation and execution receipt. | Staged; consequential actions require explicit confirmation. |
+| 30 | Intelligent Recommendation Engine | mod_01–mod_102 only using permitted signals | Recommendation service; module owns domain eligibility and explanations. | Personalisation platform | Purpose-bound signals, opt-out, explanation, fairness checks and retention. | Optional; no consequential eligibility/credit/health/legal decision. |
+| 31 | User Feedback & Rating Engine | mod_01–mod_102 | Shared feedback service; module context passed as non-sensitive reference. | Trust/support platform | Consent, context ID, moderation, abuse handling, retention and response state. | Stable basic feedback; public ratings require moderation. |
+| 32 | Helpdesk & Support Engine | mod_01–mod_102 | Shared support case service; module may attach user-approved diagnostics only. | Trust/support platform | Case ID, consented attachments, redaction, access roles, escalation and closure. | Stable support intake; no routine staff access to private module content. |
+| 33 | Data Import & Export Engine | mod_07–mod_09, mod_10–mod_16, mod_27, mod_33, mod_37, mod_39, mod_51, mod_63, mod_65, mod_70–mod_76, mod_83, mod_87–mod_91, mod_97–mod_101 | Shared parser/export jobs; module defines schema, validation and provenance. | Data platform | Format allowlist, malware checks, preview, mapping, provenance, export scope and deletion. | Staged; local export first; imports always preview before commit. |
+| 34 | Low-Bandwidth Optimisation Engine | mod_01–mod_102 | Shared transport/cache/media policy; modules define minimum viable offline content. | Client/network platform | Payload budget, compression, cache TTL, resumable transfer and degraded-state UI. | Foundational; do not hide stale data. |
+| 35 | Advanced Fraud & Risk Detection | mod_02–mod_03, mod_07–mod_09, mod_28–mod_33, mod_42–mod_44, mod_53, mod_60, mod_63, mod_70–mod_76, mod_85, mod_90–mod_95, mod_102 | Risk signals for human review; source modules retain decisions, explanations and appeal. | Trust/risk platform | Signal provenance, explainability, false-positive review, appeal, access control and audit. | Advanced; never silently deny rights or autonomously accuse users. |
+| 36 | Automated Backup & Disaster Recovery | mod_01–mod_102 | Shared backup/restore orchestration; each data owner defines RPO/RTO, retention and restore validation. | Reliability platform | Encrypted snapshots, isolation, integrity, restore drill, key recovery and deletion lifecycle. | Foundational for production; targets set per data class. |
+| 37 | Service Quality & Availability Monitoring | mod_01–mod_102 | Shared telemetry; module emits privacy-safe operational metrics only. | Reliability platform | SLO, health endpoint, error taxonomy, alert, trace redaction and incident link. | Foundational; never collect private payloads in telemetry. |
+| 38 | Admin & Platform Management Console | Platform operations and approved module moderation only | Privileged control plane separated from user data plane; break-glass access audited. | Platform operations | RBAC, MFA, approval separation, session recording/metadata, break-glass and audit. | Operationally gated; no default access to user document/health/financial content. |
+
+## 3. Cross-cutting platform ownership
+
+| Platform domain | Capabilities | Accountable owner role (to assign) | Canonical responsibility |
+|---|---|---|---|
+| AI Mitra | 01, 04, 07, 29 | AI platform owner | Speech, intent, retrieval, safe tool routing and confirmation; no bypass of module APIs |
+| Experience and discovery | 02, 12, 13, 16, 19, 30 | Product experience owner | Localisation, accessibility, catalogue search, discovery and user-selected dashboard |
+| Data, privacy and sync | 03, 06, 10, 17, 33, 34, 36 | Data platform owner + privacy owner | Secure local data, sync, import/export, lifecycle, backup and low-bandwidth operation |
+| Workflow and extensibility | 14, 15, 20, 21, 18 | Architecture/workflow owner | Typed workflow contracts, plugin governance, form mapping and module boundaries |
+| Trust and integrations | 22, 23, 24, 25 | Trust/integration owner | Provider registry, authorisation, evidence provenance, consent and revocation |
+| Payments | 11, 26 | Payments owner | Payment intents, signed callbacks, reconciliation and provider-specific compliance |
+| Notifications and safety | 09, 27, 28 | Notification/safety owner | Scheduling, channel delivery, consent, redaction and emergency escalation limitations |
+| Support and operations | 31, 32, 37, 38 | Operations owner | Feedback, helpdesk, privacy-safe monitoring and privileged control plane |
+| Risk and trust signals | 35 | Risk governance owner | Explainable risk signals, human review, appeal and audit |
+
+Owners above are roles, not assigned people. No role assignment is implied.
+
+## 4. Pilot module traceability
+
+| Pilot module | Capability IDs | Rationale / implementation boundary |
+|---|---|---|
+| mod_10 Loan EMI & Total Interest Calculator | 02, 03, 13, 17, 19, 34, 37 | Local deterministic calculation; optional dashboard/search; export/deletion and privacy-safe telemetry. No lender adapter. |
+| mod_37 Family Budget & Expense Manager | 02, 03, 08, 09, 10, 13, 17, 19, 27, 33, 34, 35, 36, 37 | Scoped household access, encrypted offline ledger, reminders, import/export and backup; risk signals never make opaque decisions. |
+| mod_38 Medicine & Health Reminder | 02, 03, 07, 08, 09, 10, 16, 17, 27, 28, 34, 36, 37 | Local reminders, accessible voice, optional caregiver grant and alert; no clinical decision support. |
+| mod_49 Online Application Assistant | 02, 03, 04, 06, 17, 21, 22, 24, 25, 29, 33, 34, 37 | Assisted drafts, OCR and authorised future adapters; official submission remains manual absent provider approval. |
+| mod_63 Family Document Vault | 02, 03, 04, 06, 08, 10, 13, 15, 17, 22, 25, 33, 34, 35, 36, 37, 38 | Encrypted storage, granular access, optional OCR/verification, privacy rights and recovery; AI content access off by default. |
+| mod_71 Bank Transaction & Account Book | 02, 03, 06, 10, 13, 17, 33, 34, 35, 36, 37, 38 | User-supplied imports and reconciliation; no credential capture or unrestricted bank access. |
+| mod_95 Legal Notice & Reply Draft Assistant | 02, 03, 04, 05, 17, 21, 23, 29, 33, 34, 37 | Editable preliminary drafts, verified sources, optional signature only after approval; no legal representation or automatic service. |
+| mod_102 Village-Specific Products & Artisan Marketplace | 02, 03, 09, 11, 12, 13, 17, 18, 19, 26, 27, 31, 32, 33, 34, 35, 36, 37, 38 | Domestic-first discovery, seller verification, moderation, support and gated payments; international phases separately approved. |
+
+## 5. High-risk integration controls
+
+- **Payments (11, 26):** never store UPI PIN; verify provider eligibility and merchant onboarding; use signed callbacks, idempotency, refund and settlement reconciliation. Order confirmation and payment confirmation are separate states.
+- **Government/DigiLocker/eSign/document verification (22–25):** verify each agency/provider, permitted use, jurisdiction, user consent and token lifecycle. A saved/OCR-read document is not an authenticated document.
+- **Emergency alerts (28):** require explicit trigger policy, consented contacts, delivery status, abuse controls and visible limitation that delivery does not guarantee response.
+- **AI and automation (01, 04, 14, 20, 29, 30):** enforce module permission checks, exact-payload confirmation, opt-out, source provenance and prohibition on autonomous high-impact decisions.
+- **Family sharing (08):** relationship does not grant access. Each module defines record-level grants, data subject rights and revocation.
+- **Risk detection (35):** use explainable signals for human review; include false-positive handling and appeal. No silent denial, accusation or eligibility decision.
+- **Admin console (38):** separate operational metadata from private content; use least privilege, MFA, approval separation and audited break-glass.
+
+## 6. Module-to-capability completeness rules
+
+For each module specification, the author must record:
+- capability IDs actually consumed;
+- whether each is Required, Optional, Conditional or Not applicable;
+- data exchanged and canonical owner;
+- API/event contract and version;
+- permission/consent required;
+- online/offline behaviour and failure state;
+- provider status and release gate;
+- test evidence and accountable reviewer.
+
+A generic "uses AI" or "uses notifications" label is not sufficient. Map only the actual feature and explain why.
+
+## 7. Open decisions and work remaining
+
+1. Assign accountable people to platform owner roles.
+2. Review every capability mapping with product/domain and architecture owners.
+3. Define versioned API/event contracts and service-level objectives for each platform domain.
+4. Resolve duplicate/overlapping responsibilities between capabilities 11 and 26 (payment integration vs gateway adapter), and 09 and 27 (scheduler vs channel delivery).
+5. Define exact ownership and boundaries for capabilities 01/04/07/29 across AI Mitra.
+6. Define capability-level security/privacy assessments, data retention and telemetry controls.
+7. Add exact capability mapping to all 102 module specifications as each is drafted; pilot mapping in this document is provisional.
+8. Decide Stable/Advanced/Supreme Ultra placement only through WP-04 release-scope approval.
+
+## 8. Acceptance criteria for WP-03
+
+- [ ] All 38 exact capability IDs/names match the source register.
+- [ ] Each capability has candidate consumers, responsibility boundary, owner role, minimum contract and delivery gate.
+- [ ] Pilot module mappings reconcile with the eight pilot specifications.
+- [ ] External integrations are explicitly unverified until approved.
+- [ ] Security/privacy and offline constraints are represented.
+- [ ] Capability overlaps and API contracts have decision records.
+- [ ] Product/architecture owners review and approve mapping.
+- [ ] Tracker and documentation index updated with accurate provisional status.
+
+**Current disposition:** Initial mapping drafted for review. Not an approved implementation architecture, API specification, provider integration or release commitment.
