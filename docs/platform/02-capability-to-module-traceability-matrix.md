@@ -3,7 +3,7 @@
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-03 — Shared capability mapping
 - Version: 0.2
-- Status: Reconciled against eight WP-02 pilot drafts; provisional review pending
+- Status: Eight WP-02 pilot mappings plus WP-07 proposed module-level Batch 01 (mod_01–mod_10); full 102-module reconciliation pending
 - Source registers: `docs/platform/01-shared-platform-capability-register.md`, `docs/modules/01-master-service-module-catalogue.md`
 - Important: Capability inclusion and mapping are planning statements, not proof of implementation, provider availability, release inclusion or approval to process data.
 
@@ -130,7 +130,14 @@ A generic "uses AI" or "uses notifications" label is not sufficient. Map only th
 7. Add exact capability mapping to all 102 module specifications as each is drafted; pilot mapping in this document is provisional.
 8. Decide Stable/Advanced/Supreme Ultra placement only through WP-04 release-scope approval.
 
-## 9. Acceptance criteria for WP-03
+## 9. WP-07 module-level mapping progress
+
+- [WP-07 Module-to-Capability Traceability — Batch 01](07-module-to-capability-traceability-batch-01.md): proposed full 38-capability disposition for mod_01–mod_10.
+- Batch 01 classifies all 38 capabilities once per module as Required, Optional, Conditional or Not applicable, and records module-specific rationale and approval gates.
+- The eight original WP-03 pilot mappings remain provisional and are not silently replaced by this batch.
+- Remaining scope: mod_11–mod_102; mapping review, owners, API/event contracts, security/privacy review and test evidence remain open.
+
+## 10. Acceptance criteria for WP-03
 
 - [x] All 38 capability IDs are present; names remain copied from the source register (structural check).
 - [ ] Each capability has candidate consumers, responsibility boundary, owner role, minimum contract and delivery gate.
