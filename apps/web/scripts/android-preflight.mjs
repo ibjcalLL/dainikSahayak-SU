@@ -16,6 +16,9 @@ const candidates = [
   process.env.ANDROID_SDK_ROOT,
   join(homedir(), "Library", "Android", "sdk"),
   join(homedir(), "Android", "Sdk"),
+  "/opt/android-sdk",
+  "/usr/lib/android-sdk",
+  "/usr/local/android-sdk",
   process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Android", "Sdk") : undefined,
   process.env.ProgramFiles ? join(process.env.ProgramFiles, "Android", "Sdk") : undefined
 ].filter(Boolean);
@@ -44,8 +47,15 @@ if (!sdk) {
   else warnings.push("No Android SDK Build-Tools version found; install the version required by the generated Gradle project.");
 
   const commandLineToolsDir = join(sdk, "cmdline-tools");
-  if (existsSync(commandLineToolsDir) && readdirSync(commandLineToolsDir).length > 0) console.log("PASS Android SDK Command-line Tools directory found");
-  else warnings.push("Android SDK Command-line Tools not found; install them with Android Studio SDK Manager.");
+  const sdkManagerNames = process.platform === "win32" ? ["sdkmanager.bat", "sdkmanager.exe"] : ["sdkmanager"];
+  const sdkManagerCandidates = existsSync(commandLineToolsDir)
+    ? readdirSync(commandLineToolsDir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .flatMap((entry) => sdkManagerNames.map((name) => join(commandLineToolsDir, entry.name, "bin", name)))
+    : [];
+  const sdkManager = sdkManagerCandidates.find((candidate) => existsSync(candidate));
+  if (sdkManager) console.log(`PASS Android SDK Command-line Tools executable found: ${sdkManager}`);
+  else warnings.push("Android SDK Command-line Tools sdkmanager executable not found; install Command-line Tools (latest) with Android Studio SDK Manager.");
 }
 
 const javaHome = process.env.JAVA_HOME;
