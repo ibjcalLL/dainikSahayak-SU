@@ -6,6 +6,9 @@ const html = readFileSync("index.html", "utf8");
 const checks = [
   ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
+  ["accessible text scaling has bounded increase and decrease controls", app.includes("setTextScale") && app.includes("Math.max(0.9") && app.includes("Math.min(1.3")],
+  ["text scaling is exposed with accessible labels and live percentage", app.includes("Decrease text size") && app.includes("Increase text size") && app.includes("aria-live=\"polite\"")],
+  ["global dashboard hero and primary navigation landmarks exist", app.includes("global-hero") && app.includes("dashboard-nav")],
   ["main application exposes selected language", app.includes('<main className="app-shell" lang={languageTag[language]}>')],
   ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
   ["connection changes expose a polite live status", app.includes('role="status" aria-live="polite" aria-atomic="true"')],
