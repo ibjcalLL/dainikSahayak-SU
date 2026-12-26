@@ -19,7 +19,7 @@ This directory contains the first lightweight, synthetic-data-only prototype she
 - TypeScript 7.1.2
 - Capacitor core / CLI / Android 9.2.1
 
-Versions are pinned as a first implementation candidate, not yet proven as an integrated clean-checkout build. The lockfile must be generated and committed after dependency installation and review. The deprecated `bundledWebRuntime` option is intentionally omitted because Capacitor removed it before v9.
+Versions are pinned as a first implementation candidate, not yet proven as an integrated clean-checkout build. Bootstrap the lockfile once with `npm install` on Node.js 24.x, review and commit `package-lock.json`, then use `npm ci` for subsequent reproducible clean installs. Do not hand-author the lockfile. The deprecated `bundledWebRuntime` option is intentionally omitted because Capacitor removed it before v9.
 
 ## Local commands
 
@@ -32,9 +32,10 @@ npm run build
 npx cap add android
 npx cap sync android
 npm run android:preflight
+npm run android:verify-project
 ```
 
-Capacitor 9 requires Node.js 24+ and Android Studio 2026.1.4 or newer; its documented platform floor is Android API 26, while this project deliberately targets API 31 (Android 12) or higher. Run `npm run android:preflight` to check Node and local Android SDK prerequisites. After platform generation, verify the generated minSdk is 31 or higher, inspect the manifest and Gradle files, and build a debug APK using the generated Gradle wrapper. Do not guess or manually fabricate the wrapper/AGP/JDK/SDK tuple.
+Capacitor 9 requires Node.js 24+ and Android Studio 2026.1.4 or newer; its documented platform floor is Android API 26, while this project deliberately targets API 31 (Android 12) or higher. Run `npm run android:preflight` to check Node and local Android SDK prerequisites. After platform generation, run `npm run android:verify-project`, verify the generated minSdk is 31 or higher, inspect the manifest and Gradle files, and build a debug APK using the generated Gradle wrapper. The verifier is a structural gate only; it does not replace a Gradle build or device test. Do not guess or manually fabricate the wrapper/AGP/JDK/SDK tuple.
 
 ## Build status
 
