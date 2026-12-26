@@ -113,6 +113,21 @@ export default function App() {
         </aside>
       </section>
 
+      <section className="panel admin-panel" aria-labelledby="admin-panel-title">
+        <div className="panel-heading">
+          <div><p className="eyebrow">RESTRICTED PLATFORM AREA</p><h2 id="admin-panel-title">Admin User Control Panel</h2></div>
+          <span className="inactive-pill">Inactive</span>
+        </div>
+        <p className="admin-intro">Reserved admin profile for owner-controlled activation after explicit approval. This prototype does not provide admin sign-in or privileged access.</p>
+        <dl className="admin-details">
+          <div><dt>Admin username</dt><dd>P3@allRounder</dd></div>
+          <div><dt>OTP contact (planned)</dt><dd>pppal.ju@gmail.com</dd></div>
+          <div><dt>Profile state</dt><dd>Not activated · No privileges</dd></div>
+        </dl>
+        <button className="admin-disabled-button" type="button" disabled aria-disabled="true">Admin login unavailable in prototype</button>
+        <p className="demo-note">No password is stored in this app. OTP delivery, credential verification, account recovery, audit logging and role enforcement must be implemented and security-reviewed before activation.</p>
+      </section>
+
       <footer className="footer">
         <span>App Owner: Dr. Patitpaban Pal</span>
         <span>Developed by: Owner</span>
