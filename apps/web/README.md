@@ -82,3 +82,9 @@ The dashboard includes a visible, disabled Admin User Control Panel placeholder 
 - State: inactive; no admin privileges; no login or OTP operation is available.
 
 The supplied password and OTP email address are intentionally not stored in source code, repository files, frontend build variables or the APK. Before activation, implement server-side authentication, salted password hashing with a modern password-hashing algorithm, short-lived OTP challenges with rate limits and replay protection, recovery controls, session revocation, audit events, least-privilege RBAC and independent security review. Keep secrets in an approved secret manager; never commit credentials. Activation requires explicit App Owner approval after security/QA acceptance. This placeholder is not a functioning admin account.
+
+## Native Android and backend boundaries
+
+The generated Capacitor Android project and Gradle wrapper are tracked in `android/`. The current CI pipeline creates an unsigned debug APK and records its SHA-256 checksum; physical-device acceptance is still required.
+
+The API is maintained separately in [`apps/api/`](../api/README.md). The web prototype continues to use synthetic demo data and does not yet authenticate against the API or persist its task data in PostgreSQL. Do not treat the backend foundation as an integrated production service.
