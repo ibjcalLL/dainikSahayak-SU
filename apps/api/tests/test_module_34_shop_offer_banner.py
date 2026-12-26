@@ -3,26 +3,39 @@ from fastapi.testclient import TestClient
 from dainik_sahayak_api.main import app
 
 
-def test_offer_draft_returns_editable_copy_without_saving():
+def _valid_offer(**overrides):
+    payload = {
+        "shop_name": "Sample Store",
+        "offer_title": "Winter sale",
+        "offer_description": "Selected household items on offer",
+        "price_text": "INR 499",
+        "valid_from": "2026-12-26",
+        "valid_until": "2026-12-31",
+        "terms": "While stocks last",
+    }
+    payload.update(overrides)
+    return payload
+
+
+def test_offer_draft_returns_multiline_editable_copy_without_saving():
     with TestClient(app) as client:
         response = client.post(
             "/api/v1/modules/mod_34/draft",
-            json={
-                "shop_name": "Sample Store",
-                "offer_title": "Winter sale",
-                "offer_description": "Selected household items on offer",
-                "price_text": "INR 499",
-                "valid_from": "2026-12-26",
-                "valid_until": "2026-12-31",
-                "terms": "While stocks last",
-            },
+            json=_valid_offer(),
         )
 
     assert response.status_code == 200
     payload = response.json()
     assert payload["module_code"] == "mod_34"
-    assert "Sample Store" in payload["editable_copy"]
-    assert "INR 499" in payload["editable_copy"]
+    assert payload["editable_copy"].splitlines() == [
+        "Sample Store",
+        "Winter sale",
+        "",
+        "Selected household items on offer",
+        "Price: INR 499",
+        "Valid: 2026-12-26 to 2026-12-31",
+        "Terms: While stocks last",
+    ]
     assert payload["persistence"] == "not_saved"
     assert "No banner image is generated" in payload["notice"]
 
@@ -31,14 +44,7 @@ def test_offer_draft_rejects_end_date_before_start_date():
     with TestClient(app) as client:
         response = client.post(
             "/api/v1/modules/mod_34/draft",
-            json={
-                "shop_name": "Sample Store",
-                "offer_title": "Winter sale",
-                "offer_description": "Selected items",
-                "price_text": "INR 499",
-                "valid_from": "2026-12-31",
-                "valid_until": "2026-12-26",
-            },
+            json=_valid_offer(valid_from="2026-12-31", valid_until="2026-12-26"),
         )
 
     assert response.status_code == 422
@@ -48,15 +54,36 @@ def test_offer_draft_rejects_unapproved_language():
     with TestClient(app) as client:
         response = client.post(
             "/api/v1/modules/mod_34/draft",
-            json={
-                "shop_name": "Sample Store",
-                "offer_title": "Winter sale",
-                "offer_description": "Selected items",
-                "price_text": "INR 499",
-                "valid_from": "2026-12-26",
-                "valid_until": "2026-12-31",
-                "language": "bn",
-            },
+            json=_valid_offer(language="bn"),
         )
 
     assert response.status_code == 422
+
+
+def test_offer_draft_rejects_whitespace_only_required_fields():
+    for field in ("shop_name", "offer_title", "offer_description", "price_text"):
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/modules/mod_34/draft",
+                json=_valid_offer(**{field: "   "}),
+            )
+        assert response.status_code == 422, field
+
+
+def test_offer_draft_strips_user_text_and_optional_terms():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_34/draft",
+            json=_valid_offer(
+                shop_name="  Sample Store  ",
+                offer_title="  Winter sale  ",
+                offer_description="  Selected items  ",
+                price_text="  INR 499  ",
+                terms="  While stocks last  ",
+            ),
+        )
+
+    assert response.status_code == 200
+    assert response.json()["editable_copy"].startswith(
+        "Sample Store\nWinter sale\n\nSelected items\nPrice: INR 499\n"
+    )
