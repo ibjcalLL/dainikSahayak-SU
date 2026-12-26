@@ -4,6 +4,10 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [POC Test Environment and Synthetic Data Readiness](delivery/14-poc-test-environment-and-synthetic-data-readiness.md) | Environment tiers, synthetic fixtures, reset controls and network fault profiles | Draft; environments and data fixtures not created |
+| [POC Test Matrix, Evidence and Sign-off](architecture/13-poc-test-matrix-evidence-and-signoff.md) | Test scenarios, evidence dossier, stop conditions and execution gates | Draft; all tests not run |
+| [WP-04 POC Environment and Execution Readiness Register](governance/14-wp-04-poc-environment-and-execution-readiness-register.md) | Owners, target matrix, entry criteria and readiness status | Draft; execution approval pending |
+
 | [First Technical Vertical-Slice Blueprint](delivery/12-first-technical-vertical-slice-blueprint.md) | End-to-end synthetic task workflow, screens, API/data outline, offline sync and AI Mitra boundaries | Draft POC blueprint; implementation pending |
 | [First Vertical-Slice Engineering Checklist](architecture/12-first-vertical-slice-engineering-checklist.md) | Backend, data, client, offline, AI Mitra, security and QA implementation checklist | Draft; no implementation asserted |
 | [First Vertical-Slice Issue and PR Breakdown](delivery/13-first-vertical-slice-issue-and-pr-breakdown.md) | Proposed issues, PR batches, dependencies and mandatory review checklist | Proposed backlog; issues/PRs not created |
