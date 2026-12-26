@@ -42,13 +42,27 @@ try {
   );
 
   runFixture(
+    "nested-public-leak",
+    { "public/assets/runtime/config.js": 'const token = "ghp_abcdefghijklmnopqrstuvwxyz1234567890";\\n' },
+    1,
+    /possible GitHub personal access token/
+  );
+
+  runFixture(
     "env-leak",
-    { ".env.local": 'API_SECRET="this-is-a-deliberate-test-secret-value"\n' },
+    { ".env.local": 'API_SECRET="this-is-a-deliberate-test-secret-value"\\n' },
     1,
     /possible hard-coded credential assignment/
   );
 
-  console.log("PASS client-side secret scanner fixtures: 3/3");
+  runFixture(
+    "production-env-leak",
+    { ".env.production": 'CLIENT_SECRET="another-deliberate-test-secret-value"\\n' },
+    1,
+    /possible hard-coded credential assignment/
+  );
+
+  console.log("PASS client-side secret scanner fixtures: 5/5");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
