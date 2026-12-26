@@ -64,14 +64,14 @@ try {
 
   runFixture(
     "development-local-env-leak",
-    { ".env.development.local": 'API_SECRET="development-local-fixture-secret-value"\\n' },
+    { ".env.development.local": 'API_SECRET="development-local-fixture-secret-value"\n' },
     1,
     /possible hard-coded credential assignment/
   );
 
   runFixture(
     "test-env-leak",
-    { ".env.test": 'CLIENT_SECRET="test-env-fixture-secret-value"\\n' },
+    { ".env.test": 'CLIENT_SECRET="test-env-fixture-secret-value"\n' },
     1,
     /possible hard-coded credential assignment/
   );
