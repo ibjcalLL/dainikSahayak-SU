@@ -51,7 +51,7 @@ This does **not** mean the Stable Release is complete. The backend is a foundati
 | `apps/web/android/app/build.gradle` | Android app build configuration | Committed |
 | `apps/web/android/app/src/main/AndroidManifest.xml` | Android application manifest | Committed |
 | `docs/delivery/android-debug-apk-SHA256SUMS.txt` | APK checksum evidence | Generated and committed |
-| `.github/workflows/android-debug-apk.yml` | Generate project, build unsigned debug APK, checksum and upload | Successful APK workflow evidence available |
+| `.github/workflows/android-debug-apk.yml` | Generate project, build unsigned debug APK, checksum and upload | Successful APK workflow evidence available; checksum persistence now uses unique per-run filenames to prevent concurrent commit conflicts |
 
 **Verified Android baseline:** minSdk 31 (Android 12+), generated Gradle wrapper, Java 21 and Android SDK build environment. The debug APK is unsigned and for prototype testing only. Physical installation and acceptance on the Redmi 13C 5G remain pending.
 
@@ -122,3 +122,7 @@ The following are not complete and must not be represented as production-ready:
 ### Latest repository-wide conflict-audit evidence
 
 Web verification run `51932199125` completed successfully on the tree containing the API, SQL migration, Docker files, generated Android project and complementary documentation. The audit scanned **341 supported text/source/configuration files**, reported zero complete or unterminated merge-conflict blocks and zero byte-identical source/configuration files. All **6/6** conflict-audit regression fixtures passed, followed by TypeScript checks and production web build.
+
+## 9. Android checksum concurrency correction
+
+A later Android rerun built the APK and generated its checksum successfully, but its attempt to overwrite the single shared checksum file conflicted with a concurrent main-branch update. The workflow now writes each subsequent checksum to a unique file named `docs/delivery/android-debug-apk-<run-id>-SHA256SUMS.txt`, preventing two runs from editing the same line. The original successful baseline checksum remains at `docs/delivery/android-debug-apk-SHA256SUMS.txt`. Updated workflow rerun `51933724097` is in progress; the earlier successful APK artifact remains available.
