@@ -61,6 +61,9 @@ jobs:
           psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0001_core_foundation.sql
           psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0001_core_foundation.sql
           test "$(psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('user_accounts','user_preferences','consent_records','role_assignments','audit_events','offline_sync_receipts','schema_migrations')")" = "7"
+      - name: Build production API container image
+        run: docker build --pull -t dainik-sahayak-api:ci .
+
       - name: Smoke-test live API and PostgreSQL readiness
         env:
           DATABASE_URL: postgresql://dainik_sahayak:ci_test_only@127.0.0.1:5432/dainik_sahayak
