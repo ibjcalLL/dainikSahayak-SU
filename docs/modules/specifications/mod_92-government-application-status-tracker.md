@@ -1,86 +1,183 @@
 # Government Application Status Tracker — Detailed Module Specification
 
-- Module ID: mod_92
-- Exact catalogue name: Government Application Status Tracker
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 01; formal review not started
-- Product/domain owner: Unassigned
-- Engineering owner: Unassigned
-- Reviewers: Pending assignment
-- Risk tier: R3 — High (provisional)
-- Release tier: Open; no Stable Release decision
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
-- Last updated: 2026-12-26
+## Document control
 
-## 1. Purpose and intended users
+| Field | Value |
+|---|---|
+| Module ID | mod_92 |
+| Exact catalogue name | Government Application Status Tracker |
+| Specification version | 0.2 |
+| Status | Draft — WP-07 structural migration; government/legal review pending |
+| Product/domain owner | Unassigned |
+| Engineering owner | Unassigned |
+| Reviewers | Pending: public-service domain, legal/compliance, security/privacy, accessibility, QA |
+| Last updated | 2026-12-26 |
+| Risk tier | R3 — High (provisional) |
+| Release tier | Open; no Stable Release decision |
+| Source catalogue | docs/modules/01-master-service-module-catalogue.md |
 
-Help users track status updates they enter or obtain from an official source, and optionally retrieve status only through a verified, authorised provider integration. The app must distinguish user-entered status from verified provider status.
+## 1. Purpose and outcomes
 
-**Intended users:** Applicants, authorised representatives and support staff under explicit access grants.
+Help applicants organise and track status updates they enter or obtain from a verified, authorised source. The product must distinguish user-entered information, public information and provider-confirmed application status. It does not influence an agency decision.
 
-## 2. Primary user journey
+Intended users: applicants and explicitly authorised representatives. Outcomes: reliable personal timeline, reminders and clear official-source handoff.
 
-Create a tracking record with agency, application type, masked reference and date; add user-observed status; display provenance and timestamp; remind user to check official source; integrate only after provider/legal approval and user consent.
+## 2. Scope and exclusions
+
+### In scope
+- Create a private tracker for an application/agency/category.
+- Store minimal and masked reference information, submission date and user-entered status.
+- Record source, observation date and notes for manual updates.
+- Display provider-confirmed status only through an approved authorised integration with timestamp and provenance.
+- Remind users to check official channels and correct their own records.
+
+### Explicitly out of scope
+- Portal scraping, automated login, CAPTCHA bypass, credential or OTP collection.
+- Submitting applications, changing official records or influencing decisions.
+- Claiming approval, rejection or progress without source evidence.
+- Legal advice or guarantee of eligibility/outcome.
+
+### Boundaries with adjacent modules
+Application drafting and government service directory may provide user-controlled handoff links. This tracker is canonical owner of its private tracking timeline, not official agency data.
 
 ## 3. Functional requirements
 
-FR-001 Record: create an application tracker with minimal reference data and agency. FR-002 Manual update: user records status with source/date and optional note. FR-003 Verified update: label provider-fetched status with provider, timestamp and reference. FR-004 Reminder: schedule follow-up reminders without claiming agency action. FR-005 Correction: allow correction of user-entered status while preserving audit history.
+| Requirement ID | Actor | Trigger | Preconditions | Expected behaviour | Priority |
+|---|---|---|---|---|---|
+| MOD-92-FR-001 | Applicant | Create tracker | Authenticated owner | Store minimum agency, category, masked reference and dates | Must |
+| MOD-92-FR-002 | Applicant | Record status | Tracker exists | Label as user-entered; capture observation date/source | Must |
+| MOD-92-FR-003 | System | Fetch status | Verified provider integration and explicit consent | Show provider, retrieval time and exact returned state | Conditional |
+| MOD-92-FR-004 | Applicant | Set reminder | Valid date/time | Schedule local reminder; disclose delivery state | Should |
+| MOD-92-FR-005 | Applicant | Correct status | Own record | Preserve audit history and distinguish correction | Must |
+| MOD-92-FR-006 | Applicant | Export/delete | Ownership verified | Export or delete tracker and explain retention | Must |
+| MOD-92-FR-007 | System | Provider unavailable | Prior verified result exists | Preserve last-known result and label it stale/unavailable | Must |
 
-## 4. Data model and classification
+## 4. User journeys and workflow state machine
 
-Agency, application category, masked reference token, submitted date, user-entered status, provenance, checked timestamp, provider response metadata where authorised. Avoid storing full credentials or unnecessary identity data.
+Create tracker → enter agency/category and masked reference → save locally → add user-observed updates → view timeline and provenance → optionally follow official link → set reminder → correct/export/delete.
 
-Data retention, export, deletion, backup and audit semantics must be aligned with the platform privacy/security policies before approval. Do not place secrets or sensitive content in telemetry.
+States: draft, locally saved, sync pending, user-reported status, provider check pending, provider-confirmed status, stale provider result, provider unavailable, deleted. A local tap or reminder does not change official application status. Retries must not duplicate status events.
 
-## 5. API and integration boundary
+## 5. Inputs, validation and outputs
 
-Manual tracking baseline. Provider status adapter only after agency/API eligibility, terms, security and consent review. No portal scraping or credential sharing.
+| Field | Required? | Type/format | Validation | Sensitivity | Source |
+|---|---|---|---|---|---|
+| Agency | Yes | Controlled + free text | Jurisdiction and spelling validation | Personal context | User |
+| Application category | Yes | Text/controlled | No false official category | Personal | User |
+| Reference | Optional | Masked token | Store minimum; avoid full ID by default | Sensitive | User |
+| Submitted date | Optional | Date | Valid date | Personal | User |
+| Status | Yes for update | Controlled status + notes | Mark user-entered unless verified | Sensitive | User/provider |
+| Source | Yes for update | URL/name/source class | Validate URL scheme; no auto-open | Personal | User/provider |
+| Checked time | System | Timestamp | Server/provider timestamp distinguished | Metadata | System |
 
-Proposed API operations (names are logical, not frozen endpoints): create/update workspace; list/read workspace; validate or calculate; generate preview; export; delete/archive where applicable. Every operation must enforce authenticated ownership, schema validation, idempotency for retried mutations, safe errors and audit requirements. Final endpoint and event contracts require architecture/API review.
+Outputs: chronological timeline, source labels, stale indicator, reminders and user export. Never present an estimated timeline as official.
 
-## 6. UX and screen states
+## 6. Data classification, ownership and lifecycle
 
-Tracker list, add record, status timeline, provenance badge, reminder editor, official-source handoff and data deletion.
+| Data entity | Data subject/owner | Classification | Purpose | Local/server | Retention | Deletion/export |
+|---|---|---|---|---|---|---|
+| Tracker metadata | Applicant | Private personal data | Organisation | Local/server | User-configurable policy | Export/delete |
+| Reference token | Applicant | Sensitive identifier | Match user record | Prefer local/masked | Minimum necessary | Delete with tracker |
+| Status event | Applicant | Private personal data | Timeline | Local/server | Defined policy | Export/correct/delete |
+| Provider response metadata | Applicant/provider | Sensitive | Evidence of retrieval | Server/local cache | Bounded; source policy | Export/delete as permitted |
 
-Every screen must include loading, empty, validation, permission-denied, offline, stale-data, retry and recoverable-error states where applicable. Bengali, Banglish, Hindi, Hinglish and English require terminology review; accessibility includes keyboard, screen-reader, text scaling and contrast checks.
+Minimise identifiers, encrypt data, restrict access, provide correction/deletion, audit changes and define backup expiry. No credential, OTP, password or session-cookie collection. Retention and legal basis require jurisdiction review.
 
-## 7. Security, privacy and AI Mitra
+## 7. Roles, permissions and consent
 
-Owner-only by default; explicit delegated access. AI Mitra may summarise recorded status but cannot claim official verification unless source proves it.
+| Role | Read | Create | Update | Share/export | Delete/admin |
+|---|---|---|---|---|---|
+| Applicant/owner | Own trackers | Yes | Own records | Explicit export/share | Own records |
+| Representative | Only explicitly shared tracker | If granted | If granted | No onward share by default | No |
+| Family member | No automatic access | Own tracker | Own tracker | Own data | Own data |
+| Support/admin | No routine content access | No | No | No | Metadata-only support with audit |
 
-Apply least privilege, explicit consent, data minimisation, secure storage/transport, account isolation, user-visible provenance and auditable state transitions. AI Mitra is an assistant interface, not an authority escalation path; it inherits the same module permissions and confirmation requirements.
+Delegation must identify scope, purpose and expiry. Consent for provider lookup is separate from consent to store a manual tracker. Revocation stops future lookups where possible.
 
-## 8. Offline and sync behaviour
+## 8. Offline, sync and recovery contract
 
-Manual records and reminders offline; provider refresh requires online connection. Cached provider status displays retrieval time and may be stale.
+| Action | Offline class | Local data needed | Queue allowed? | Idempotency key | Conflict policy | User-visible state |
+|---|---|---|---|---|---|---|
+| Create/edit tracker | Fully offline | Tracker data | Yes | UUID per mutation | Preserve both versions/field merge | Saved locally/sync pending |
+| Add manual status | Fully offline | Status/source/date | Yes | Status event UUID | Append event; corrections link prior event | User-reported |
+| Reminder | Offline capable | Local schedule | Local scheduler | Reminder UUID | Latest owner edit | Scheduled/delivered/unknown |
+| Provider refresh | Online required | Consent + masked reference | No silent retry after consent expiry | Request UUID | Provider response timestamp wins | Pending/verified/failed/stale |
+| Delete tracker | Offline tombstone | Tracker ID | Yes | Delete UUID | Deletion wins | Pending/server-confirmed |
 
-Sync must use stable operation IDs, server-authoritative ownership/versioning, idempotent retries and visible conflict resolution. Never silently overwrite user data. Any offline limitation must be visible before the user relies on the action.
+Provider refresh must never auto-run after reconnection without valid consent. Sync is encrypted, idempotent and conflict-visible.
 
-## 9. Acceptance criteria
+## 9. External sources and integrations
 
-Manual vs verified states visually distinct; source/time recorded; no false success; reminder works offline; provider failures preserve last known state and disclose staleness.
+| Provider/source | Purpose | Jurisdiction | Authorisation/eligibility | Consent | Data exchanged | Failure/fallback |
+|---|---|---|---|---|---|---|
+| Official agency portal | User handoff/reference | Agency-specific | Link verification; no scraping | User chooses to open | No data by default | Manual status entry |
+| Authorised status API | Verified status | Jurisdiction/agency specific | Not verified; written eligibility and terms required | Explicit per agency/application | Minimum masked reference | Show unavailable and last checked |
+| Notification provider | Reminders | User jurisdiction | Provider not selected | Notification permission | Reminder metadata | In-app reminder |
 
-Additional cross-cutting acceptance:
-- All mutation paths enforce owner and role permissions.
-- All external facts show source and freshness where relevant.
-- All user-visible outcomes distinguish draft, locally saved, queued, provider-confirmed and completed states.
-- Error, cancellation and retry paths do not create duplicate effects.
-- Required accessibility and five-language test evidence is recorded.
+No government API or portal integration is approved or connected. Record agency, source URL, jurisdiction, checked date, terms, authentication model, sandbox and failure behaviour before any adapter is enabled.
 
-## 10. Risks, exclusions and open decisions
+## 10. Shared platform capabilities and dependencies
 
-No guarantee of application progress or approval. No automated login, OTP capture, portal scraping or unapproved government API use.
+Candidate dependencies: identity/authentication, permissions, consent, secure storage, offline sync, reminders/notifications, official service directory, external integration gateway, audit, localisation and AI Mitra. Exact capability IDs and Required/Optional/Conditional mapping remain pending WP-03 reconciliation. Adjacent application-preparation modules may hand off a reference only with user consent.
 
-Open decisions: named domain/security reviewers; exact jurisdiction/content sources; capability mapping; field-level retention; API schema; numerical performance budgets; target device/browser matrix; release classification. Risk tier is provisional and must be confirmed using the WP-02 rubric.
+## 11. AI Mitra assistance and tool contract
 
-## 11. Review and approval record
+Allowed: explain how to maintain a tracker, summarise user-entered events, identify missing source/date fields and guide users to official links. Draft/preparation: create a reminder or user-reviewed status note. Prohibited: claim an application has progressed, log in, collect credentials/OTP, scrape portals or submit/alter official applications. AI Mitra must label source and timestamp, inherit permissions and request confirmation before sharing or creating external effects.
 
-| Review | Reviewer | Outcome | Evidence/date |
-|---|---|---|---|
-| Product/domain | Unassigned | Pending | — |
-| Engineering/API | Unassigned | Pending | — |
-| Security/privacy | Unassigned | Pending | — |
-| UX/accessibility/localisation | Unassigned | Pending | — |
-| QA | Unassigned | Pending | — |
+## 12. UX, accessibility and localisation
 
-Approval of this specification, if later granted, does not itself authorise implementation, external integration or release.
+Android/web: tracker list, create form, timeline, source/provenance detail, reminder editor, official-link handoff, export/delete. Make manual and provider-confirmed status visually distinct and display “last checked” prominently. Bengali, Banglish, Hindi, Hinglish and English require public-service terminology review. Support screen readers, keyboard, text scaling, contrast, low-bandwidth and simple explanations.
+
+## 13. Safety, abuse cases and threat controls
+
+| Threat/abuse case | Impact | Preventive control | Detection/response | Residual risk owner |
+|---|---|---|---|---|
+| False official status | Missed deadline or harm | Provenance labels; no inferred confirmation | Correction/report route | Unassigned domain owner |
+| Credential harvesting | Account compromise | No credentials/OTP; no scraping | Input rejection and security monitoring | Unassigned security owner |
+| Fake agency link | Phishing | Verified link registry, safe preview, scheme allowlist | Report and disable listing | Unassigned content owner |
+| Unauthorised representative | Privacy breach | Explicit, expiring grants | Access audit and revoke | Unassigned privacy owner |
+| Stale provider response | Misleading timeline | Timestamp/freshness display | Mark stale and disable unsupported claims | Unassigned integration owner |
+
+## 14. Observability and operations
+
+Metrics: tracker creation, reminder outcomes, provider lookup availability, stale result rate and sync failures. Audit status corrections, consent, delegation, provider lookup and export/delete without logging full identifiers or private notes. Maintain agency source registry with verification date and owner. Provide incident escalation for false status or phishing links; feature-flag provider adapters and preserve manual fallback.
+
+## 15. Acceptance criteria and test traceability
+
+| Acceptance ID | Given / When / Then | Test level | Test data | Evidence |
+|---|---|---|---|---|
+| MOD-92-AC-001 | Manual status entered → timeline labels it user-reported | E2E | Synthetic tracker | Pending |
+| MOD-92-AC-002 | No authorised API → refresh attempted → no provider-confirmed claim | Integration | Stub unavailable | Pending |
+| MOD-92-AC-003 | Provider result stale → timeline shows last checked and stale state | Integration | Timestamp fixtures | Pending |
+| MOD-92-AC-004 | Offline status edit → reconnect → no duplicate event | Sync | Synthetic queue | Pending |
+| MOD-92-AC-005 | User revokes provider consent → no future refresh without renewed consent | Security/E2E | Test consent | Pending |
+| MOD-92-AC-006 | User enters credential/OTP → system rejects and does not persist/log it | Security | Synthetic secret strings | Pending |
+| MOD-92-AC-007 | Five-language core journey and accessibility review completed | Manual/E2E | Localised fixtures | Pending |
+
+## 16. Dependencies, risks and open decisions
+
+Open: target agencies and jurisdictions; verified source catalogue; authorised API eligibility; legal/terms review; masked reference policy; retention; delegation model; capability mapping; API/event schema; notification provider; language glossary; performance budgets and release classification. Critical provider claims remain blocked until written evidence and security/privacy review exist.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open. A manual tracker/reminder workflow may be evaluated independently; provider-confirmed status requires agency-by-agency approval and integration testing. No government integration is assumed. Roll out adapters behind feature flags with manual fallback and rollback. Operational owner unassigned.
+
+### Definition of Ready check
+- [ ] Purpose, users, scope and exclusions agreed.
+- [ ] Product/domain owner assigned.
+- [ ] Data, permissions, consent and risk tier assessed.
+- [ ] External dependencies and unverified assumptions identified.
+- [ ] Shared capability and adjacent-module boundaries mapped.
+- [ ] Offline action expectations recorded.
+- [ ] UX and language requirements identified.
+- [ ] Acceptance criteria are testable.
+
+### Definition of Done for the specification
+- [ ] All applicable sections completed or marked N/A with rationale.
+- [ ] Product/domain, engineering, security/privacy and relevant specialist reviews recorded.
+- [ ] Requirements trace to UX, data/API contracts and tests.
+- [ ] Risks, decisions, dependencies and owners recorded.
+- [ ] Open issues have owners and target resolution gates.
+- [ ] Specification version and approval evidence recorded.
+
+Specification completion is not code completion, test passage or release approval.
