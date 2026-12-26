@@ -63,3 +63,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for documentation, review, security and p
 
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Pull request checklist](.github/PULL_REQUEST_TEMPLATE.md)
+
+
+## Implementation workspaces
+
+- [Web prototype and Android build guide](apps/web/README.md)
+- [Generated Android native project and Gradle wrapper](apps/web/android/)
+- [Backend API foundation](apps/api/README.md)
+- [PostgreSQL schema migration](apps/api/db/migrations/0001_core_foundation.sql)
+- [Backend API contract](apps/api/openapi.yaml)
+- [Android debug APK checksum](docs/delivery/android-debug-apk-SHA256SUMS.txt)
+- [Prototype and Stable Release complementary-file register](docs/delivery/25-wp-08-prototype-and-stable-release-complementary-file-register.md)
+
+The current APK is an unsigned prototype/debug build. The API and database files are an initial engineering foundation, not a production Stable Release backend.
