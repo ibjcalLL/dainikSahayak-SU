@@ -55,7 +55,7 @@ export default function LoanEmiCalculator() {
   }
 
   return (
-    <section className="panel loan-panel" aria-labelledby="loan-title">
+    <section id="loan-calculator" className="panel loan-panel" aria-labelledby="loan-title">
       <div className="panel-heading">
         <div><p className="eyebrow">SERVICE MODULE · MOD_10</p><h2 id="loan-title">Loan EMI &amp; Total Interest Calculator</h2></div>
       </div>
