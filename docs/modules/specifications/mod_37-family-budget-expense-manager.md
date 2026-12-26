@@ -3,7 +3,7 @@
 - Module ID: `mod_37`
 - Exact catalogue name: Family Budget & Expense Manager
 - Specification version: 0.1
-- Status: Draft — pilot specification; formal review not started
+- Status: Draft — pilot specification; WP-07 R3 High Wave E first-pass semantic review complete; independent finance-domain/security/privacy/accessibility approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -132,7 +132,7 @@ Any future provider must have a named owner, permitted-use and contract review, 
 | 09 | Daily reminders and intelligent notifications | Budget review reminders only, no sensitive details. |
 | 35 | Advanced Fraud & Risk Detection | Optional abuse/anomaly signals; no opaque denial of access. |
 
-Capability names are copied from the approved 38-capability planning register; the exact service/API contract and mapping remain subject to WP-03. Other module dependencies: mod_70 debt records and mod_71 bank transaction account book remain separate domains; imports must not silently merge. mod_66 family tasks may link reminders but not gain ledger access.
+First-pass WP-07 review confirms the current mapping rationale: 08 remains Conditional for explicit household grants; 09 is Required for local budget-review reminders; 30 remains Optional for user-reviewed budget recommendations; 33 remains Conditional for a separately scoped, supported structured import/export workflow. Capabilities 11 and 26 remain Not applicable because payment initiation and UPI adapter use are excluded. Capability names are copied from the planning register; service/API contracts and classification approval remain pending. Other module dependencies: mod_70 debt records and mod_71 bank transaction account book remain separate domains; imports must not silently merge. mod_66 family tasks may link reminders but not gain ledger access.
 
 ## 11. AI Mitra assistance and tool contract
 
