@@ -1,0 +1,28 @@
+from typing import Literal
+
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=None, case_sensitive=False)
+
+    app_env: Literal["development", "test", "production"] = "development"
+    host: str = "127.0.0.1"
+    port: int = Field(default=8080, ge=1, le=65535)
+    database_url: str = (
+        "postgresql+psycopg://dainik_sahayak:local_dev_only_change_me"
+        "@127.0.0.1:5432/dainik_sahayak"
+    )
+    database_ssl: bool = False
+    allowed_hosts: list[str] = ["localhost", "127.0.0.1", "testserver"]
+    log_level: str = "INFO"
+
+    @model_validator(mode="after")
+    def reject_local_database_in_production(self):
+        if self.app_env == "production" and "local_dev_only_change_me" in self.database_url:
+            raise ValueError("A production DATABASE_URL must be supplied through the secret manager")
+        return self
+
+
+settings = Settings()
