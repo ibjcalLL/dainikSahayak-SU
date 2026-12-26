@@ -3,13 +3,13 @@
 - Module ID: mod_101
 - Exact catalogue name: Digital File Converter & Compressor
 - Specification version: 0.2
-- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
+- Status: Draft — WP-07 Wave K first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
 - Risk tier: R3 — High (provisional)
 - Release tier: Open
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
+- Shared capability mapping: WP-07 Wave K first-pass semantic review recorded; 38-ID mapping retained/refined; independent approval pending
 - Last updated: 2026-12-26
 - Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
@@ -63,8 +63,9 @@ Local conversion should work offline for supported formats. Remote conversion, i
 ## 9. External sources and integrations
 Use maintained, security-reviewed conversion libraries with compatible licences and platform support. Maintain a format/library compatibility register, vulnerability monitoring and update policy. No external conversion provider is assumed. Any provider requires security, privacy, data-location, retention, licence and contractual review.
 
-## 10. AI Mitra boundaries
-AI Mitra may explain format choices, compression trade-offs and error messages. It must not claim that a converted file is authentic, legally equivalent, fully accessible or pixel-identical without evidence. It must not upload a file to a remote service or overwrite/delete originals without explicit user approval.
+## 10. Shared platform capability mapping
+
+Supported-format conversion, compression and export require a tightly allowlisted file-processing pipeline. Capability 05 document creation/editing is Required for output preparation; capability 33 remains Conditional for structured data import/export beyond user-selected file conversion. Capability 06 OCR is Conditional only for a separately enabled extraction workflow. Capabilities 20 and 35 are Not applicable: file conversion does not justify autonomous task automation or fraud scoring. Use scoped file-picker access, immutable originals, sandboxed parsers, patched libraries, resource quotas, decompression-bomb protection, output validation, clear quality-loss warnings and software licence review. No broad background file access or cloud processing by default.
 
 ## 11. UX, accessibility and localisation
 Show source and target format, expected quality trade-off, progress, cancellation and per-file status. Use accessible progress announcements, keyboard navigation, large touch targets and Bengali, Banglish, Hindi, Hinglish and English. Explain technical failures without exposing sensitive file paths or parser internals.
@@ -106,3 +107,8 @@ Provide safe failure messages, retry guidance and a report path for corrupted ou
 Proposed release tier: Open; no Stable Release commitment. A narrow local-only format subset may be evaluated after security architecture, library/licence review, sandbox/resource-limit tests, output validation, privacy and accessibility review. Remote conversion remains disabled absent separate consent and provider approval. Feature flags must permit rapid per-format shutdown; originals must remain untouched.
 
 Specification completion is not implementation, test passage, specialist approval or release authorisation.
+
+
+## WP-07 Wave K semantic review disposition
+
+WP07-R153 (Open): Conversion/compression is a file-processing workflow, not task automation or fraud detection; capabilities 20 and 35 are Not applicable. Keep the format allowlist, sandboxing, resource quotas, immutable originals, output validation, metadata/privacy checks and licence review. Capability 33 remains Conditional for structured data exchange; it must not be conflated with ordinary file conversion.
