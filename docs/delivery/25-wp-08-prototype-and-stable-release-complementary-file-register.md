@@ -126,3 +126,17 @@ Web verification run `51932199125` completed successfully on the tree containing
 ## 9. Android checksum concurrency correction
 
 A later Android rerun built the APK and generated its checksum successfully, but its attempt to overwrite the single shared checksum file conflicted with a concurrent main-branch update. The workflow now writes each subsequent checksum to a unique file named `docs/delivery/android-debug-apk-<run-id>-SHA256SUMS.txt`, preventing two runs from editing the same line. The original successful baseline checksum remains at `docs/delivery/android-debug-apk-SHA256SUMS.txt`. Updated workflow rerun `51933724097` is in progress; the earlier successful APK artifact remains available.
+
+## 10. First Stable Release mobilisation
+
+The owner has directed progression from the successful prototype into the First Stable Release programme with all 102 service modules and 38 shared platform capabilities. The programme baseline is recorded in `docs/delivery/26-first-stable-release-program-baseline.md`.
+
+Committed mobilisation changes:
+- `apps/api/db/migrations/0003_stable_release_catalogue_seed.sql` seeds exact names from the approved source-of-truth catalogues for all 102 module IDs and all 38 capability IDs.
+- `GET /api/v1/capabilities` exposes the shared capability catalogue.
+- API bootstrap/verification workflows apply all ordered migrations twice and verify the complete named module and capability counts through SQL and HTTP smoke checks.
+- README and API documentation link the new Stable Release baseline and capability endpoint.
+
+Verification runs following this change: `51934141010` (bootstrap), `51934268998` (API verification). The latest verification is queued/pending at this record update; do not mark the new migration/endpoint green until the runs finish successfully.
+
+Important: this is programme mobilisation and catalogue/API foundation work. No module business workflow is marked implemented merely because its name is seeded. Authentication, record-level authorization, module-specific persistence and workflows, AI Mitra integration, external adapters, production operations and device/browser acceptance remain delivery work.
