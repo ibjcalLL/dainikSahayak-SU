@@ -1,0 +1,95 @@
+# WP-07 — Module-to-Capability Traceability, Batch 05
+
+- Project: Dainik Sahayak | Daily Helper — Supreme Ultra
+- Work package: WP-07 — 102 × 38 capability traceability
+- Batch: 05
+- Module scope: mod_41–mod_50
+- Source: canonical 38-capability register, current module specifications and WP-03 capability-to-module matrix
+- Status: Proposed mapping for product/domain and architecture review; not approved
+
+## 1. Classification rules
+
+Each capability is classified exactly once per module:
+- **R — Required:** needed for the specified baseline workflow or a platform-wide mandatory non-functional control.
+- **O — Optional:** user-selected enhancement that does not block the core workflow.
+- **C — Conditional:** applies only if a separately specified feature, source, provider, permission or approval gate is enabled.
+- **N — Not applicable:** no module-specific consumption is justified by the current draft.
+
+Capability 05 (document creation/export) is distinct from capability 33 (structured data import/export). Capability 09 (reminder scheduling) is distinct from capability 27 (remote notification delivery). Capabilities 21–25 are separate form, authenticity, eSign, government and DigiLocker adapters; none is enabled merely because a draft or checklist exists. Capability 11 (UPI payment experience) is distinct from capability 26 (technical UPI adapter).
+
+## 2. Compact 38-capability mapping
+
+| Module | Required (R) | Optional (O) | Conditional (C) | Not applicable (N) |
+|---|---|---|---|---|
+| mod_41 All-in-One Bill Reminder | 02, 03, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 08, 11, 12, 27, 33 | 05, 06, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
+| mod_42 Government Scheme Discovery Assistant | 02, 03, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 30, 31, 32 | 06, 12, 21, 22, 24, 25, 27, 33, 35 | 05, 08, 09, 11, 14, 15, 20, 23, 26, 28, 38 |
+| mod_43 Document Expiry & Renewal Reminder | 02, 03, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 06, 08, 21, 22, 25, 27, 33 | 05, 11, 12, 14, 15, 20, 23, 24, 26, 28, 30, 35, 38 |
+| mod_44 Public Grievance & Complaint Assistant | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 06, 09, 21, 22, 24, 25, 27, 33, 35 | 08, 11, 12, 14, 15, 20, 23, 26, 28, 30, 38 |
+| mod_45 Senior Citizen Assistance | 02, 03, 08, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 30, 31, 32 | 12, 27, 28, 35 | 05, 06, 11, 14, 15, 20, 21, 22, 23, 24, 25, 26, 33, 38 |
+| mod_46 Job Vacancy Finder | 02, 03, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 30, 31, 32, 35 | 06, 09, 12, 21, 22, 27, 33 | 05, 08, 11, 14, 15, 20, 23, 24, 25, 26, 28, 38 |
+| mod_47 Exam & Admit Card Reminder | 02, 03, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 06, 08, 21, 22, 25, 27, 33 | 05, 11, 12, 14, 15, 20, 23, 24, 26, 28, 30, 35, 38 |
+| mod_48 Student Study Assistant | 02, 03, 04, 10, 16, 17, 18, 34, 36, 37 | 01, 07, 13, 19, 20, 29, 30, 31, 32 | 06, 08, 09, 27, 33, 35 | 05, 11, 12, 14, 15, 21, 22, 23, 24, 25, 26, 28, 38 |
+| mod_49 Online Application Assistant | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 06, 08, 09, 21, 22, 23, 24, 25, 27, 33, 35 | 11, 12, 14, 15, 20, 26, 28, 30, 38 |
+| mod_50 Translation & Letter Assistant | 02, 03, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 05, 07, 13, 19, 29, 31, 32 | 06, 27, 33, 35 | 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 38 |
+
+## 3. Module-specific rationale and conditions
+
+### mod_41 — All-in-One Bill Reminder
+Local bill records and reminder schedules are core. Remote delivery, family sharing, structured import/export, location-based biller discovery and payment-adjacent UPI features are conditional and require separate consent/provider gates. No payment initiation, provider account access or paid-status assertion is implied.
+
+### mod_42 — Government Scheme Discovery Assistant
+The core is source-aware scheme discovery, jurisdiction filtering and cautious possible-relevance explanations. Location search, OCR, form mapping, authenticity checks, authorised government/DigiLocker adapters, remote notifications, structured exports and explainable risk signals are conditional. No eligibility adjudication, application submission or benefit guarantee.
+
+### mod_43 — Document Expiry & Renewal Reminder
+Metadata-first expiry tracking and local reminders are core. OCR, controlled family access, form mapping, authenticity/DigiLocker checks, remote delivery and structured export are conditional. Reminder scheduling does not authenticate a document, establish legal validity or complete renewal.
+
+### mod_44 — Public Grievance & Complaint Assistant
+User-reviewed factual drafting and document export are core. OCR, deadline reminders, form mapping, evidence verification, authorised government/DigiLocker adapters, remote delivery, structured export and explainable fraud/risk warnings are gated. No fabricated allegations, automatic filing, guaranteed resolution or unsupported legal advice.
+
+### mod_45 — Senior Citizen Assistance
+Accessible multilingual guidance and user-controlled trusted-contact/reminder workflows are core; family sharing requires explicit, revocable grants. Location discovery, remote delivery, emergency alert workflow and fraud-risk warnings are conditional, with autonomy, anti-coercion, false-positive and no-emergency-response-guarantee controls. No assumption of incapacity based on age.
+
+### mod_46 — Job Vacancy Finder
+Approved-source vacancy discovery and user-controlled filters are core. OCR of user-selected materials, reminders, location search, form preparation, authenticity checks, remote delivery, structured export and fraud-risk signals are conditional/optional. Source freshness, suspicious recruitment-fee warnings and anti-discrimination controls are required; no guarantee of legitimacy, employment or salary.
+
+### mod_47 — Exam & Admit Card Reminder
+Local exam milestones and reminders are core. OCR, guardian/family sharing, form mapping, document authenticity/DigiLocker checks, remote delivery and structured export are conditional. Distinguish user-entered expected dates from official release notices; no exam-account access or admit-card issuance.
+
+### mod_48 — Student Study Assistant
+AI-assisted explanation and practice are part of the core learning workflow, with age-appropriate safeguards and accessible multilingual interaction. OCR/material import, guardian sharing, study reminders, remote delivery, structured export and risk screening are conditional. No dishonest completion of assessed work, high-stakes assessment or unsupervised collection of minor data.
+
+### mod_49 — Online Application Assistant
+Guided checklists, user-entered information, editable drafts and document export are core. OCR, scoped family/delegate access, reminders, field autofill, authenticity/eSign/government/DigiLocker adapters, remote delivery, structured export and fraud-risk signals remain separately gated. Manual official-portal completion is the default; no credential/OTP harvesting, CAPTCHA bypass or unconfirmed submission.
+
+### mod_50 — Translation & Letter Assistant
+The core is user-controlled translation and letter drafting with preservation of source text, names, dates and meaning. Document export, OCR, remote processing/delivery, structured import/export and fraud-risk warnings are optional or conditional. Machine output is not certified translation or legal/medical interpretation; no message is sent without explicit confirmation.
+
+## 4. Platform-wide controls and interpretation
+
+Required baseline platform controls for this batch are 02 multilingual interface, 03 offline/online policy, 10 secure local data primitives, 16 accessibility, 17 privacy/export/deletion, 18 modular boundaries, 34 low-bandwidth behaviour, 36 backup/recovery and 37 privacy-safe monitoring. Capability 04 is additionally Required for mod_48 because AI-assisted explanation is part of its defining workflow. Capability 05 is Required for mod_44 and mod_49 because reviewed complaint/application documents are explicit core outputs. Capability 08 and 09 are Required for mod_45 and 09 is Required for bill, expiry and exam reminder workflows.
+
+Capability 38 is platform operations only, not a module dependency. Capabilities 21–25 remain separate gated adapters and must never be treated as a single “government integration” entitlement. A conditional classification is not approval to connect a provider or perform an external action.
+
+## 5. Review and approval gates
+
+- Product/domain owner review: Pending.
+- Architecture/platform owner review: Pending.
+- Security/privacy review: Pending according to module risk.
+- Specialist review: Pending for public schemes, document lifecycle, grievance/legal procedure, senior autonomy/emergency safeguards, employment fraud/fairness, student/minor safeguards, education content and application workflows.
+- API/event contracts and test evidence: Pending.
+- All mappings are proposals, not approved implementation dependencies.
+
+## 6. Acceptance checklist
+
+- [x] All 38 capability IDs classified once for each of the 10 modules (proposed).
+- [x] Required, Optional, Conditional and Not applicable meanings retained.
+- [x] Reminder scheduling separated from remote notification delivery.
+- [x] Document generation/export separated from structured data import/export.
+- [x] Form, authenticity, eSign, government and DigiLocker adapters remain separately gated.
+- [x] Student/minor, senior autonomy, employment fraud and grievance safety boundaries recorded.
+- [ ] Product/domain owners review each mapping.
+- [ ] Architecture owners approve capability contracts and ownership.
+- [ ] Security/privacy and specialist reviewers approve relevant data flows.
+- [ ] API/event schemas, offline tests and acceptance evidence completed.
+
+**Disposition:** Batch 05 is a complete proposed classification for mod_41–mod_50 only. It does not complete the 102 × 38 matrix, approve any capability, authorise external integrations, select Stable Release scope or establish implementation readiness.
