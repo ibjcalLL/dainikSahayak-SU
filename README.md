@@ -46,7 +46,7 @@ Key documents:
 
 ## Project status
 
-**Current phase: architecture documentation and WP-08 implementation-readiness preparation.** The repository currently contains 102 module specification drafts but no Android application source, Gradle build foundation, GitHub Actions workflow or verified APK. No production application implementation is implied by this documentation.
+**Current phase: WP-08 prototype implementation and Android build-readiness preparation.** The repository contains a small React/TypeScript web prototype under `apps/web/src/`, 102 module specification drafts, and Android bootstrap/preflight scripts. It does not yet contain a generated native `android/` project, a verified Gradle build foundation, an APK GitHub Actions workflow or a verified APK. The prototype is synthetic-data-only and does not implement the 102 planned service modules or production backend.
 
 ## Working agreements
 
