@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import LeaveApplication from "./LeaveApplication";
 import LoanEmiCalculator from "./LoanEmiCalculator";
+import SavingsEstimator from "./SavingsEstimator";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -304,6 +305,7 @@ export default function App() {
           <a className="showcase-card card-resume" href="#resume-title"><span>▤</span><strong>Job Biodata / Resume</strong><small>Create an editable resume draft</small></a>
           <a className="showcase-card card-leave" href="#leave-title"><span>✉</span><strong>Leave Application</strong><small>Prepare a multilingual leave letter</small></a>
           <a className="showcase-card card-loan" href="#loan-title"><span>▦</span><strong>Loan EMI Calculator</strong><small>Estimate EMI and interest</small></a>
+          <a className="showcase-card card-offer" href="#savings-title"><span>◷</span><strong>RD / SIP Savings Estimator</strong><small>Compare contribution scenarios</small></a>
           <a className="showcase-card card-offer" href="#offer-title"><span>✧</span><strong>Shop Offer &amp; Festival</strong><small>Prepare promotional copy</small></a>
         </div>
       </section>
@@ -317,6 +319,7 @@ export default function App() {
       <ResumeBuilder />
       <LeaveApplication language={language} />
       <LoanEmiCalculator />
+      <SavingsEstimator />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
