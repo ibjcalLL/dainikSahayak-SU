@@ -2,8 +2,8 @@
 
 - Module ID: mod_94
 - Exact catalogue name: Consumer Rights & Complaint Assistant
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 12; formal review not started
+- Specification version: 0.2
+- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
 - Owners: Unassigned; reviewers: Pending
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
@@ -62,3 +62,25 @@ Risks: false allegations, privacy leakage, phishing channels, outdated escalatio
 
 ## 14. Open decisions and readiness
 Confirm initial jurisdiction, authoritative channel sources, evidence retention and legal escalation wording. Legal, privacy and consumer-domain review required. Draft only; no implementation, testing or release approval.
+
+## 15. Observability, operations and support
+
+### Operational metrics
+Track draft completion, attachment validation failures, source freshness, correction events, export outcomes and user-reported case-state changes using minimised metadata. Do not log complaint narratives, payment references or evidence contents. Monitor official-channel links for staleness and abuse reports.
+
+### Support and incident handling
+Provide correction and takedown paths for unsafe channel listings, accidental disclosure and abusive generated wording. Preserve user originals and audit external-share confirmations. Escalate contested legal interpretation or high-value disputes to qualified consumer/legal support.
+
+## 16. Dependencies, risks and open decisions
+
+- Confirm launch jurisdictions, official grievance-channel sources, consumer-protection procedure and retention requirements.
+- Define evidence-file limits, malware scanning, redaction, access delegation and deletion/backup expiry.
+- Map document export, source directory, consent, audit, secure storage and notifications.
+- Chargebacks, payment reversals, legal representation and complaint submission are outside baseline.
+- Risks include false allegations, phishing destinations, evidence tampering and mistaken refund status.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release commitment. A factual complaint-drafting and evidence-checklist workflow may be evaluated after legal/consumer-domain review, verified channel sourcing, privacy/security testing and language/accessibility QA. Do not enable submission, chargeback or payment actions by default. Rollback must disable stale channels and preserve user-owned drafts.
+
+Specification completion is not implementation, test passage, specialist approval or release authorisation.
