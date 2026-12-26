@@ -7,6 +7,7 @@ import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
 import { readLocalTasks, writeLocalTasks } from "./taskStore";
 import PrivacyControls from "./PrivacyControls";
+import ModuleDirectory from "./ModuleDirectory";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -235,6 +236,7 @@ export default function App() {
         </aside>
       </section>
 
+      <ModuleDirectory />
       <PrivacyControls tasks={tasks} onClear={() => setTasks([])} />
       <AiMitra language={language} />
       <ResumeBuilder />
