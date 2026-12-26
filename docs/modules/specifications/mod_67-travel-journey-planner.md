@@ -1,6 +1,7 @@
 # Travel & Journey Planner — Detailed Module Specification
 
 - Module ID: mod_67
+- Exact catalogue name: Travel & Journey Planner
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 09; formal review not started
 - Product/domain owner: Unassigned
