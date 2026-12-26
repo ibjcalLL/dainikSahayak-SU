@@ -88,3 +88,5 @@ The supplied password and OTP email address are intentionally not stored in sour
 The generated Capacitor Android project and Gradle wrapper are tracked in `android/`. The current CI pipeline creates an unsigned debug APK and records its SHA-256 checksum; physical-device acceptance is still required.
 
 The API is maintained separately in [`apps/api/`](../api/README.md). The web prototype continues to use synthetic demo data and does not yet authenticate against the API or persist its task data in PostgreSQL. Do not treat the backend foundation as an integrated production service.
+
+The separate API foundation currently recognises the app locale codes `en`, `bn`, `hi`, `banglish` and `hinglish` in its initial preference schema. This does not yet mean the web prototype is connected to persistent account preferences.
