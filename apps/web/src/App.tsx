@@ -183,8 +183,8 @@ export default function App() {
     <main className="app-shell" lang={languageTag[language]}>
       <header className="topbar">
         <a className="brand" href="/" aria-label={text.homeLabel}>
-          <span className="brand-mark" aria-hidden="true">DS</span>
-          <span><strong>Dainik Sahayak</strong><small>Daily Helper · Supreme Ultra</small></span>
+          <img className="brand-mark" src="/brand/dainik-sahayak-mark.svg" alt="" aria-hidden="true" />
+          <span><strong>Dainik Sahayak</strong><small>দৈনিক সহায়ক · Daily Helper · Supreme Ultra</small></span>
         </a>
         <div className="accessibility-tools" role="group" aria-label="Text size controls">
           <button type="button" onClick={() => setTextScale(value => Math.max(0.9, Math.round((value - 0.1) * 10) / 10))} aria-label="Decrease text size" disabled={textScale <= 0.9}>A−</button>
