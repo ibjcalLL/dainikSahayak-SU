@@ -8,6 +8,7 @@ import AiMitra from "./AiMitra";
 import { readLocalTasks, writeLocalTasks } from "./taskStore";
 import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
+import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -112,6 +113,7 @@ export default function App() {
   const [storageError, setStorageError] = useState(false);
   const [draft, setDraft] = useState("");
   const [online, setOnline] = useState(navigator.onLine);
+  const [networkProfile, setNetworkProfile] = useState<NetworkProfile>(() => getNetworkProfile());
   const text = copy[language];
   const completedCount = useMemo(() => tasks.filter((task) => task.completed).length, [tasks]);
 
@@ -150,12 +152,18 @@ export default function App() {
   }, [textScale]);
 
   useEffect(() => {
-    const update = () => setOnline(navigator.onLine);
+    const update = () => {
+      setOnline(navigator.onLine);
+      setNetworkProfile(getNetworkProfile());
+    };
+    const connection = (navigator as Navigator & { connection?: EventTarget }).connection;
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
+    connection?.addEventListener("change", update);
     return () => {
       window.removeEventListener("online", update);
       window.removeEventListener("offline", update);
+      connection?.removeEventListener("change", update);
     };
   }, []);
 
@@ -233,6 +241,7 @@ export default function App() {
           <span className="summary-label">{text.platformStatus}</span>
           <strong className="status-word">{text.prototypeStatus}</strong>
           <small>{text.localDemo}</small>
+          <small className="network-hint" role="status">{networkProfile.label === "offline" ? "Offline · local features only" : networkProfile.label === "reduced-data" ? "Data saver · reduced network hints" : `Network profile · ${networkProfile.effectiveType}`}</small>
         </article>
       </section>
 
