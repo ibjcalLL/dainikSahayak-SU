@@ -306,3 +306,21 @@ Dashboard integration:
 - Web verification run `51946363357` passed on commit `e1de0de2d8c711e01ffe238866303b55fda0f56f`.
 - API verification run `51946325799` is still in progress; its test and Python compile steps passed, with PostgreSQL migration/container/readiness steps still running at the last check.
 - Android debug APK run `51946363392` is queued for commit `e1de0de2d8c711e01ffe238866303b55fda0f56f`.
+
+
+## 17. SR-03 catalogue discovery expansion and SR-08 client hardening
+
+Implemented in the latest source increment:
+- Added `GET /api/v1/search/capabilities?q=...` to search the approved 38 shared capability IDs and exact display names; the existing service-module search remains separate and backward-compatible.
+- Updated the dashboard search panel to query both catalogues and render service and shared-capability results in separate groups.
+- Added regression coverage for capability search by ID and display-name text.
+- Removed a hardcoded admin username from the prototype dashboard; the inactive profile now displays “Not configured”. No admin authentication or privileged access was enabled.
+
+Verification status at documentation time:
+- Previous source SHA `e1de0de2d8c711e01ffe238866303b55fda0f56f`: web verification `51946363357` passed; API verification `51946325799` passed; Android debug APK `51946363392` passed.
+- The latest catalogue-search source increment is at SHA `46e7c8431117bd37b33d64caac248677422d76f8`.
+- Latest-source web verification `51946910077`, Android debug APK `51946910109`, and API dependency-lock bootstrap `51946894765` were pending/in progress when recorded. Do not treat them as passed until completed.
+- Latest APK from the preceding source SHA is an unsigned debug build. It does not establish Redmi 13C 5G physical acceptance, browser-family acceptance, signing, or production readiness.
+
+Scope boundary:
+- This increment advances catalogue discovery and removes one hardcoded prototype admin identifier. It does not implement AI inference/voice, durable offline storage or synchronisation, provider integrations, or the full 102 module workflows.
