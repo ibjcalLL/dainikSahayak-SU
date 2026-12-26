@@ -1,7 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -75,6 +75,26 @@ def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
         )
         modules = [dict(row._mapping) for row in rows]
     return {"modules": modules}
+@app.get("/api/v1/search", tags=["platform"])
+def search_service_catalog(q: str = Query(min_length=2, max_length=100)) -> dict[str, list[dict[str, str | None]]]:
+    """Search the approved service catalogue by module ID or exact display-name text."""
+    needle = q.strip().casefold()
+    if len(needle) < 2:
+        return {"results": []}
+    modules = list_service_modules()["modules"]
+    matches = [
+        {
+            "module_code": module["module_code"],
+            "display_name": module["display_name"],
+            "lifecycle_status": module["lifecycle_status"],
+        }
+        for module in modules
+        if needle in module["module_code"].casefold()
+        or needle in (module["display_name"] or "").casefold()
+    ]
+    return {"results": matches}
+
+
 @app.get("/api/v1/capabilities", tags=["platform"])
 def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
     with engine.connect() as connection:
