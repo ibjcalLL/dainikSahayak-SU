@@ -17,7 +17,7 @@ button, select, input { min-height: 44px; }
 .topbar, .brand, .welcome, .panel-heading, .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .topbar { padding: 8px 0 28px; }
 .brand { justify-content: flex-start; color: inherit; text-decoration: none; }
-.brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #176b55; color: white; font-weight: 800; letter-spacing: -.06em; }
+.brand-mark { display: block; flex: 0 0 54px; width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 3px 7px rgba(8, 35, 83, .22)); }
 .brand strong, .brand small { display: block; }
 .brand small { margin-top: 3px; color: #64746e; font-size: 12px; }
 .language-picker select { border: 1px solid #d8e1dc; border-radius: 12px; padding: 0 12px; background: white; color: #203b33; }
