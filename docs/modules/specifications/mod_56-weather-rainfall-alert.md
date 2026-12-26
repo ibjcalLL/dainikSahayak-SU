@@ -1,4 +1,4 @@
-# weather-rainfall-alert — Detailed Module Specification
+# Weather & Rainfall Alert — Detailed Module Specification
 
 - Module ID: mod_56
 - Specification version: 0.1
@@ -6,25 +6,25 @@
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
-- Risk tier: Weather & Rainfall Alert
+- Risk tier: R3 — High (provisional)
 - Release tier: Open; no Stable Release decision
 - Last updated: 2026-12-26
 
 ## 1. Purpose and outcomes
 
-**Domain:** R3 — High (provisional).
+**Domain:** Location-aware weather and rainfall information.
 
-Location-aware weather and rainfall information
+Show sourced forecasts and alerts for selected locations with issue time, validity period and uncertainty; help users configure notifications.
 
 The module is a user-controlled assistance tool. It does not replace official authorities, qualified professionals, verified providers or the user's own review.
 
 ## 2. Scope and exclusions
 
 ### In scope
-Show sourced forecasts and alerts for selected locations with issue time, validity period and uncertainty; help users configure notifications.
+Selected location or approximate area, forecast horizon, alert thresholds, language and notification preferences.
 
 ### Explicitly out of scope
-Selected location or approximate area, forecast horizon, alert thresholds, language and notification preferences.
+Guaranteeing local conditions, replacing official severe-weather warnings, issuing evacuation orders or making crop/health safety determinations.
 
 ## 3. Functional requirements
 
@@ -35,8 +35,8 @@ Selected location or approximate area, forecast horizon, alert thresholds, langu
 | FR-003 | Preserve provenance: user-supplied content, model-generated output, OCR/transcription and external source data remain distinguishable. | Must |
 | FR-004 | Apply least-privilege access, explicit permission checks and secure handling to every file, audio, location or external request. | Must |
 | FR-005 | Provide clear failure, uncertainty, stale-data and recovery states; never imply an operation succeeded when it did not. | Must |
-| FR-006 | Location-aware weather and rainfall information | Must |
-| FR-007 | Show sourced forecasts and alerts for selected locations with issue time, validity period and uncertainty; help users configure notifications. | Must |
+| FR-006 | Show sourced forecasts and alerts for selected locations with issue time, validity period and uncertainty; help users configure notifications. | Must |
+| FR-007 | Selected location or approximate area, forecast horizon, alert thresholds, language and notification preferences. | Must |
 
 ## 4. User journey and workflow states
 
@@ -51,7 +51,7 @@ States: New → Permission required (if applicable) → Input selected → Proce
 
 ## 5. Inputs, validation and outputs
 
-**Candidate inputs:** Show sourced forecasts and alerts for selected locations with issue time, validity period and uncertainty; help users configure notifications.
+**Candidate inputs:** Selected location or approximate area, forecast horizon, alert thresholds, language and notification preferences.
 
 Validate file types/size, language/script, text length, location precision, device compatibility, source dates and user permissions as applicable. Preserve original source content separately from transformed output. Outputs may include translated text, OCR text, transcripts, safety checklists, troubleshooting steps, forecasts, comparisons or booking records. Show confidence, provenance, limitations and freshness wherever applicable.
 
@@ -59,7 +59,7 @@ Validate file types/size, language/script, text length, location precision, devi
 
 | Data class | Examples | Controls |
 |---|---|---|
-| User content | Show sourced forecasts and alerts for selected locations with issue time, validity period and uncertainty; help users configure notifications. | Purpose limitation, minimisation, correction and deletion |
+| User content | Selected location or approximate area, forecast horizon, alert thresholds, language and notification preferences. | Purpose limitation, minimisation, correction and deletion |
 | Sensitive content | Identity documents, voice, location, messages, farm/business records | Encryption, masking, explicit consent, bounded retention |
 | Derived content | OCR, transcript, translation, AI explanation, forecast/comparison | Label as derived; retain link to source and confidence/provenance |
 | External reference | Weather feeds, threat advisories, seller listings, device support guidance | Source, geography, publication/effective time, retrieval time and expiry |
@@ -73,13 +73,13 @@ The user controls their own content. Microphone, camera, file, location, notific
 
 ## 8. Offline, sync and recovery
 
-**Offline classification:** Location is sensitive; request only approximate/selected location by default, explain precision, retain minimal history and allow deletion.
+**Offline classification:** Cached forecast can be shown offline only with prominent age/expiry; current forecast and alerts require online refresh and authoritative source availability.
 
 Use stable opaque IDs, idempotent jobs, versioned records and account-scoped sync queues. Offline queues must not silently upload files/audio when connectivity returns if the user did not consent to that processing. Show cache age and expiry. Handle interrupted processing, duplicate retries, storage exhaustion, permission revocation, app termination and account switching. Never silently overwrite user corrections.
 
 ## 9. External sources and integrations
 
-**Dependencies:** Cached forecast can be shown offline only with prominent age/expiry; current forecast and alerts require online refresh and authoritative source availability.
+**Dependencies:** Location-aware discovery, source registry, notifications, localisation, offline cache and monitoring; weather providers/official warning feeds unapproved.
 
 No external provider, OEM, carrier, weather feed, seller feed or threat-intelligence source is approved. Each future integration requires permitted-use and legal review, explicit consent, security assessment, sandbox evidence, source-quality/freshness policy, rate/cost limits, monitoring, incident contact and fallback. Show source identity, retrieval time and geographic or device applicability. Do not present an unverified third-party claim as an official fact.
 
@@ -97,7 +97,7 @@ Provide Android and responsive web experiences with clear permission rationale, 
 
 ## 13. Safety and threat controls
 
-**Module-specific safety focus:** Location-aware discovery, source registry, notifications, localisation, offline cache and monitoring; weather providers/official warning feeds unapproved.
+**Module-specific safety focus:** Show provider, issue time, forecast period, geography and freshness; uncertainty and missing data visible; direct users to official emergency authorities for warnings.
 
 | Threat | Control |
 |---|---|
@@ -124,7 +124,7 @@ Add synthetic fixtures for multilingual/mixed-script inputs, low-quality images/
 
 ## 16. Dependencies and open decisions
 
-- **Primary risks:** Location-aware discovery, source registry, notifications, localisation, offline cache and monitoring; weather providers/official warning feeds unapproved.
+- **Primary risks:** Show provider, issue time, forecast period, geography and freshness; uncertainty and missing data visible; direct users to official emergency authorities for warnings.
 - **Shared capability mapping:** Pending module-specific WP-03 reconciliation.
 - **Open decisions:** owners/reviewers; final risk tier; supported languages/devices/file types; local versus cloud processing; provider eligibility; confidence thresholds; retention; schema/API; UX/accessibility review; test evidence; release placement.
 - **Blockers:** specialist review, privacy/security review, provider/legal checks, capability/API reconciliation and accountable owners.
