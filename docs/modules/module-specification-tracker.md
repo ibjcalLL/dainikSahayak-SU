@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Eight pilot specifications drafted; WP-03 pilot capability mappings reconciled provisionally; formal reviews pending
+- Status: Sixteen detailed module specifications drafted across two batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -28,13 +28,13 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 
 | ID | Exact catalogue name | WP-01 initial review | Specification status | Owner | Risk tier | Shared capability mapping | Release decision |
 |---|---|---|---|---|---|---|---|
-| mod_01 | Leave Application (School / Office) | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_01 | Leave Application (School / Office) | Initial review complete | Drafting | Unassigned | R1 — Standard (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_02 | Bank KYC Update / Mobile Number Change | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_03 | Lost Cheque / ATM Card Block Request | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_04 | House / Shop Rent Agreement Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_05 | Lost Mobile / Document Police Complaint Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_06 | Job Biodata / Resume Builder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_07 | Cash Memo / GST-Ready Retail Bill | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_07 | Cash Memo / GST-Ready Retail Bill | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_08 | Customer Udhaar (Credit) Ledger & Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_09 | Staff / Worker Monthly Salary Slip | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_10 | Loan EMI & Total Interest Calculator | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 10, 13, 17, 19; 05 conditional for PDF/report rendering |
@@ -45,7 +45,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_15 | Mandi Harvest Profit & Transport Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_16 | Kisan Credit Card (KCC) Application Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_17 | Electricity Bill / Meter Complaint Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_18 | Ration Card Member Add / Name Correction | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_18 | Ration Card Member Add / Name Correction | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_19 | Birth / Death Certificate Late Registration Request | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_20 | Character / Domicile Certificate Application | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_21 | Name / Spelling Correction Affidavit Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -56,7 +56,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_26 | Job Resignation Letter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_27 | Traditional Marriage Biodata Formatter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_28 | Money Recovery / Cheque Bounce Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_29 | Aadhaar / PAN / Voter ID Helper | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_29 | Aadhaar / PAN / Voter ID Helper | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_30 | Land Unit Converter & Mutation Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_31 | Vehicle Sale NOC & RC Helper | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_32 | Old Age / Widow Pension Application | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -69,7 +69,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_39 | Grocery & Household Shopping Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_40 | Family Calendar & Reminder Centre | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_41 | All-in-One Bill Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_42 | Government Scheme Discovery Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_42 | Government Scheme Discovery Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_43 | Document Expiry & Renewal Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_44 | Public Grievance & Complaint Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_45 | Senior Citizen Assistance | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -82,7 +82,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_52 | Voice Typing & Dictation | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_53 | Digital Safety Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_54 | Phone & Internet Troubleshooter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_55 | Crop Disease Identification Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_55 | Crop Disease Identification Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_56 | Weather & Rainfall Alert | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_57 | Seed & Fertilizer Market Comparison | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_58 | Farm Equipment Rental Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -110,7 +110,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_80 | Skill Development & Career Planner | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_81 | Student Attendance & Academic Record Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_82 | Doctor Appointment & Visit Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_83 | Health Record & Medical Report Vault | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_83 | Health Record & Medical Report Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_84 | Family Health & Vaccination Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_85 | Health Insurance & Claim Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_86 | Fitness, Water & Wellness Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
@@ -119,7 +119,7 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_89 | Farm Labour & Work Management | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_90 | Agricultural Insurance & Claim Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_91 | Farmer Cooperative & Group Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_92 | Government Application Status Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_92 | Government Application Status Tracker | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_93 | RTI Application Drafting Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_94 | Consumer Rights & Complaint Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_95 | Legal Notice & Reply Draft Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 04, 05, 17; 22 conditional for future evidence verification only |
