@@ -1,6 +1,7 @@
 # Traditional Marriage Biodata Formatter — Detailed Module Specification
 
 - Module ID: mod_27
+- Exact catalogue name: Traditional Marriage Biodata Formatter
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 04; formal review not started
 - Product/domain owner: Unassigned
