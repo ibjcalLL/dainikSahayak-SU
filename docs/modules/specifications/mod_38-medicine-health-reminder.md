@@ -3,7 +3,7 @@
 - Module ID: `mod_38`
 - Exact catalogue name: Medicine & Health Reminder
 - Specification version: 0.1
-- Status: Draft — pilot specification; formal review not started
+- Status: Draft — pilot specification; WP-07 R3 High Wave E first-pass semantic review complete; independent clinical-safety/security/privacy/accessibility approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -129,7 +129,7 @@ Any future provider must have a named owner, permitted-use and contract review, 
 | 17 | Data export, deletion and privacy controls | Health record controls. |
 | 07 | Speech-to-text and text-to-speech | Optional accessible entry/readout with confirmation. |
 
-Capability names are copied from the approved 38-capability planning register; the exact service/API contract and mapping remain subject to WP-03. Other module dependencies: mod_82 appointment manager may link visit reminders; mod_83 health record vault remains canonical for uploaded medical documents. No automatic clinical data inference between modules.
+First-pass WP-07 review confirms capability 06 (OCR) is Not applicable: the current workflow records user-entered or user-transcribed clinician instructions and contains no prescription-image OCR requirement. Capability 08 remains Conditional for explicitly consented caregiver grants; capability 09 is Required for local reminder scheduling; capability 27 remains Conditional only for separately approved push/SMS caregiver delivery. No clinical inference or dosage advice is added. Exact contracts and independent approval remain pending. Other module dependencies: mod_82 appointment manager may link visit reminders; mod_83 health record vault remains canonical for uploaded medical documents. No automatic clinical data inference between modules.
 
 ## 11. AI Mitra assistance and tool contract
 
