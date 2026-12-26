@@ -1,6 +1,7 @@
 # Family Task & Responsibility Manager — Detailed Module Specification
 
 - Module ID: mod_66
+- Exact catalogue name: Family Task & Responsibility Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 08; formal review not started
 - Product/domain owner: Unassigned
