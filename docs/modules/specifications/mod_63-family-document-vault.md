@@ -124,17 +124,14 @@ Any future provider must have a named owner, permitted-use and contract review, 
 
 ## 10. Shared platform capabilities and dependencies
 
-| Capability ID | Exact capability name | Use / contract |
-| --- | --- | --- |
-| 10 | Secure local database and backup | Encrypted metadata/cache and recovery. |
-| 17 | Data export, deletion and privacy controls | Vault rights and lifecycle. |
-| 06 | OCR and document scanning | Optional user-confirmed metadata extraction. |
-| 08 | Family profiles and controlled sharing | Explicit grants, not family-wide access. |
-| 18 | Modular architecture for future expansion | Vault service and APIs reusable by authorized modules. |
-| 36 | Automated Backup & Disaster Recovery | Encrypted backup and tested restoration. |
-| 04 | AI-powered question-answering assistant | Only metadata/selected document after explicit consent; off by default. |
+The following is the proposed WP-07 Batch 07 mapping for the current family-document vault scope. It supplements the capability-specific contracts above; it does not approve an implementation or external provider.
 
-Capability names are copied from the approved 38-capability planning register; the exact service/API contract and mapping remain subject to WP-03. Other module dependencies: mod_83 Health Record & Medical Report Vault is a separate health-specific domain and must not automatically inherit family-vault grants. mod_43 expiry reminders may consume selected expiry metadata through an explicit contract. mod_98 editor must work on a copy and not mutate the vault original.
+- **Required:** 02, 03, 08, 10, 13, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 19, 31, 32.
+- **Conditional:** 05, 06, 27, 33.
+- **Not applicable:** 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38.
+
+Capability 06 is conditional on user-requested OCR metadata extraction after review; capability 27 is conditional on approved expiry/reminder delivery channels and user preferences; capability 33 is conditional on explicit import/export contracts; capability 05 applies only to a separately scoped export/rendering operation and must never mutate the vault original. Capabilities 22 and 25 are not applicable because no authenticity-verification or DigiLocker retrieval workflow is specified. A stored or OCR-readable file is not thereby authentic. Health records remain in mod_83 with separate grants; mod_98 edits copies only. All vault access remains subject to per-record permissions, encryption, audit and revocation limits.
 
 ## 11. AI Mitra assistance and tool contract
 
