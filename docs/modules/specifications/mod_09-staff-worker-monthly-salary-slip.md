@@ -1,6 +1,7 @@
 # Staff Worker Monthly Salary Slip — Detailed Module Specification
 
 - Module ID: mod_09
+- Exact catalogue name: Staff / Worker Monthly Salary Slip
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 02; formal review not started
 - Product/domain owner: Unassigned
