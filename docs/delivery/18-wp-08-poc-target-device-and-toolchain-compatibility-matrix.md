@@ -42,7 +42,7 @@ Complete one record for every selected target before execution.
 
 | Field | Required value |
 |---|---|
-| Target ID | AND-01 / AND-02 / WEB-01 / WEB-02 / WEB-03 / CI-01 |
+| Target ID | AND-01 / WEB-01 / WEB-02 / WEB-03 / WEB-04 / CI-01 |
 | Device or runner | Manufacturer, model, variant or runner image |
 | OS | Exact edition, version, build and API level where applicable |
 | Hardware | CPU architecture, RAM, available storage, screen size/density |
@@ -83,14 +83,14 @@ Version numbers must be recorded only after this chain is tested. Any version ch
 | Test ID | Target(s) | Acceptance evidence | Current result |
 |---|---|---|---|
 | COMP-01 | AND-01, CI-01 | Clean debug build and APK metadata inspection | Not run |
-| COMP-02 | AND-01, AND-02 | Install, cold launch, resume and process-restart smoke test | Not run |
+| COMP-02 | AND-01 | Install, cold launch, resume and process-restart smoke test | Not run |
 | COMP-03 | AND-01 | Lower-resource performance and memory observation under agreed workload | Not run |
-| COMP-04 | AND-01, AND-02 | Offline task mutation survives process restart and is labelled local-pending | Not run |
-| COMP-05 | AND-01, AND-02, WEB-01, WEB-02, WEB-03, WEB-04 | Cross-client sync, duplicate retry and conflict resolution | Not run |
+| COMP-04 | AND-01 | Offline task mutation survives process restart and is labelled local-pending | Not run |
+| COMP-05 | AND-01, WEB-01, WEB-02, WEB-03, WEB-04 | Cross-client sync, duplicate retry and conflict resolution | Not run |
 | COMP-06 | WEB-01, WEB-02, WEB-03, WEB-04 | Browser storage, quota and offline/reconnect behaviour | Not run |
-| COMP-07 | AND-01, AND-02, WEB-01, WEB-02, WEB-03 | Bengali, Banglish, Hindi, Hinglish and English rendering; human terminology review | Not run |
-| COMP-08 | AND-01, AND-02, WEB-01, WEB-02 | Accessibility, keyboard/touch, screen reader and text scaling | Not run |
-| COMP-09 | AND-01, AND-02 | Microphone/file permission deny and revoke behaviour where those adapters are present | Not run |
+| COMP-07 | AND-01, WEB-01, WEB-02, WEB-03, WEB-04 | Bengali, Banglish, Hindi, Hinglish and English rendering; human terminology review | Not run |
+| COMP-08 | AND-01, WEB-01, WEB-02, WEB-03, WEB-04 | Accessibility, keyboard/touch, screen reader and text scaling | Not run |
+| COMP-09 | AND-01 | Microphone/file permission deny and revoke behaviour where those adapters are present | Not run |
 | COMP-10 | CI-01 | Reproducible dependency install, tests, web build and Android debug APK | Not run |
 | COMP-11 | CI-01 | Artifact commit SHA, package ID, version, variant and checksum verified | Not run |
 | COMP-12 | All selected | Evidence tied to exact source commit and environment record | Not run |
