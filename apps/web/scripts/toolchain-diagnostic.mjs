@@ -20,50 +20,68 @@ const nodeMajor = Number(node.split(".")[0]);
 add("Node.js", node, nodeMajor === 24 ? "PASS" : "BLOCKED: requires 24.x");
 
 const npm = probe("npm");
-add("npm", npm.ok ? npm.output : npm.output, npm.ok ? "FOUND" : "MISSING");
+add("npm", npm.output, npm.ok ? "FOUND" : "MISSING");
 
-const java = probe("java");
-add("Java", java.ok ? java.output : java.output, java.ok ? "FOUND: verify generated Gradle compatibility" : "MISSING");
+const java = probe("java", ["-version"]);
+add("Java/JDK", java.output, java.ok ? "FOUND: confirm compatibility with generated Gradle project" : "MISSING");
 
 const gradle = probe("gradle");
-add("System Gradle", gradle.ok ? gradle.output : gradle.output, gradle.ok ? "FOUND: wrapper remains authoritative" : "NOT INSTALLED: wrapper preferred");
+add("System Gradle", gradle.output, gradle.ok ? "FOUND: generated wrapper remains authoritative" : "NOT INSTALLED: wrapper preferred");
 
 const sdkCandidates = [
   process.env.ANDROID_HOME,
   process.env.ANDROID_SDK_ROOT,
   join(homedir(), "Library", "Android", "sdk"),
   join(homedir(), "Android", "Sdk"),
+  join(homedir(), "AppData", "Local", "Android", "Sdk"),
   process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Android", "Sdk") : undefined
 ].filter(Boolean);
 const sdk = [...new Set(sdkCandidates)].find((candidate) => existsSync(candidate));
 
 if (!sdk) {
-  add("Android SDK", "Not found in environment or standard user locations", "BLOCKED");
+  add("Android SDK", "Not found in environment or common user locations", "BLOCKED");
 } else {
   add("Android SDK", sdk, "FOUND");
   const platformsPath = join(sdk, "platforms");
   const platforms = existsSync(platformsPath)
-    ? readdirSync(platformsPath).filter((entry) => /^android-\d+$/.test(entry)).sort()
+    ? readdirSync(platformsPath).filter((entry) => /^android-\d+$/.test(entry)).map((entry) => Number(entry.slice(8))).sort((a, b) => a - b)
     : [];
-  add("Installed Android platforms", platforms.join(", ") || "None detected", platforms.some((entry) => Number(entry.slice(8)) >= 31) ? "PASS API 31+" : "BLOCKED: install API 31+");
-  add("ADB", existsSync(join(sdk, "platform-tools", process.platform === "win32" ? "adb.exe" : "adb")) ? "Found" : "Not found", existsSync(join(sdk, "platform-tools", process.platform === "win32" ? "adb.exe" : "adb")) ? "FOUND" : "MISSING");
+  add("Installed Android platforms", platforms.join(", ") || "None detected", platforms.some((api) => api >= 31) ? "PASS API 31+" : "BLOCKED: install API 31+");
+
+  const adbPath = join(sdk, "platform-tools", process.platform === "win32" ? "adb.exe" : "adb");
+  add("ADB", existsSync(adbPath) ? adbPath : "Not found", existsSync(adbPath) ? "FOUND" : "MISSING");
+
+  const buildToolsPath = join(sdk, "build-tools");
+  const buildTools = existsSync(buildToolsPath) ? readdirSync(buildToolsPath) : [];
+  add("Android Build-Tools", buildTools.join(", ") || "Not detected", buildTools.length ? "FOUND" : "MISSING");
+
+  const cmdlinePath = join(sdk, "cmdline-tools");
+  add("Android SDK Command-line Tools", existsSync(cmdlinePath) ? readdirSync(cmdlinePath).join(", ") || "Directory exists" : "Not detected", existsSync(cmdlinePath) ? "FOUND" : "UNKNOWN");
 }
 
 const studioCandidates = [
   "/Applications/Android Studio.app",
   "/opt/android-studio",
-  process.env.ProgramFiles ? join(process.env.ProgramFiles, "Android", "Android Studio") : undefined
+  join(homedir(), "android-studio"),
+  join(homedir(), "Applications", "Android Studio.app"),
+  process.env.ProgramFiles ? join(process.env.ProgramFiles, "Android", "Android Studio") : undefined,
+  process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Programs", "Android Studio") : undefined
 ].filter(Boolean);
 const studio = studioCandidates.find((candidate) => existsSync(candidate));
-add("Android Studio", studio || "Not detected in common installation locations; verify manually", studio ? "FOUND" : "UNKNOWN");
+add("Android Studio", studio || "Not detected in common locations; verify manually", studio ? "FOUND" : "UNKNOWN");
+
+add("package-lock.json", existsSync(join(process.cwd(), "package-lock.json")) ? "Present" : "Not yet generated", existsSync(join(process.cwd(), "package-lock.json")) ? "FOUND" : "PENDING");
+add("Web build output (dist)", existsSync(join(process.cwd(), "dist")) ? "Present" : "Not yet generated", existsSync(join(process.cwd(), "dist")) ? "FOUND" : "PENDING");
+add("Generated Android project", existsSync(join(process.cwd(), "android")) ? "Present" : "Not yet generated", existsSync(join(process.cwd(), "android")) ? "FOUND" : "PENDING");
 
 console.log("Dainik Sahayak toolchain diagnostic (read-only)");
 console.log("This report does not install tools, modify files, or prove a successful Android build.");
 for (const item of report) console.log(`${item.state} | ${item.name}: ${item.value}`);
 
-if (nodeMajor !== 24 || !sdk) {
-  console.log("Readiness: BLOCKED — resolve required Node.js and Android SDK prerequisites.");
+const apiReady = report.some((item) => item.name === "Installed Android platforms" && item.state === "PASS API 31+");
+if (nodeMajor !== 24 || !sdk || !apiReady) {
+  console.log("Readiness: BLOCKED — resolve Node.js 24.x and Android SDK API 31+ prerequisites.");
   process.exitCode = 1;
 } else {
-  console.log("Readiness: BASIC PREREQUISITES FOUND — still validate Android Studio, JDK, Gradle wrapper and clean build.");
+  console.log("Readiness: BASIC PREREQUISITES FOUND — next verify Android Studio, JDK, generated Gradle wrapper and a clean debug build.");
 }
