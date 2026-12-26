@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible defect in the prototype or repository.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include passwords, OTPs, API keys, private data or production user records."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Web prototype
+        - Android build
+        - CI workflow
+        - Accessibility or localization
+        - Security or privacy
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ... 2. Select ... 3. Observe ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, browser/device, Node version or workflow run
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Remove tokens, email addresses, personal data and secrets before posting.
+    validations:
+      required: false
