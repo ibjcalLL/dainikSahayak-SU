@@ -1,6 +1,7 @@
 # Exam & Admit Card Reminder — Detailed Module Specification
 
 - Module ID: mod_47
+- Exact catalogue name: Exam & Admit Card Reminder
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 06; formal review not started
 - Product/domain owner: Unassigned
