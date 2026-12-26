@@ -3,7 +3,7 @@
 - Module ID: mod_46
 - Exact catalogue name: Job Vacancy Finder
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 06; formal review not started
+- Status: Draft — WP-07 R3 High Wave F first-pass semantic review complete; independent employment/fairness/security/privacy/accessibility approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -86,7 +86,7 @@ No external provider or authority integration is approved. Official service info
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, AI Mitra where appropriate, notifications, family permissions, offline/online operation, source registry, secure storage, accessibility, audit, data export/deletion and backup. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+First-pass WP-07 mapping reconciliation: capabilities 09 (local reminder scheduling), 12 (location-aware vacancy discovery), 27 (remote notification delivery) and 33 (structured import/export) remain Conditional for separately specified user-selected workflows. Capability 35 remains Optional for human-reviewed suspicious-fee/impersonation risk signals. Capabilities 06 (OCR), 21 (form autofill) and 22 (document authenticity adapter) are Not applicable to the current vacancy-search scope: a vacancy listing is not a user document verification request, and job application filing is not in scope. Never imply a vacancy or employer is verified without attributable evidence.
 
 ## 11. AI Mitra boundaries
 
