@@ -6,6 +6,7 @@ const html = readFileSync("index.html", "utf8");
 const network = readFileSync("src/networkProfile.ts", "utf8");
 const serviceSearch = readFileSync("src/ServiceSearch.tsx", "utf8");
 const brandMark = readFileSync("public/brand/dainik-sahayak-mark.svg", "utf8");
+const brandWordmark = readFileSync("public/brand/dainik-sahayak-wordmark.svg", "utf8");
 const checks = [
   ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
@@ -14,6 +15,8 @@ const checks = [
   ["global dashboard hero and primary navigation landmarks exist", app.includes("global-hero") && app.includes("dashboard-nav")],
   ["approved lotus-and-human brand mark is used in the app header", app.includes('src="/brand/dainik-sahayak-mark.svg"') && app.includes("দৈনিক সহায়ক")],
   ["brand mark has accessible SVG title and description", brandMark.includes("<title") && brandMark.includes("<desc")],
+  ["bilingual master wordmark includes Hindi and English brand names", brandWordmark.includes("दैनिक सहायक") && brandWordmark.includes("DAINIK") && brandWordmark.includes("DAILY HELPER")],
+  ["master wordmark has accessible SVG title and description", brandWordmark.includes("<title") && brandWordmark.includes("<desc")],
   ["SVG brand favicon is declared in the HTML shell", html.includes('rel="icon" type="image/svg+xml" href="/brand/dainik-sahayak-mark.svg"')],
   ["low-bandwidth helper detects offline, save-data and slow connection hints", network.includes("navigatorLike.onLine === false") && network.includes("connection?.saveData === true") && network.includes('["slow-2g", "2g"]')],
   ["dashboard reports the current network profile", app.includes("getNetworkProfile") && app.includes("networkProfile.label") && app.includes('connection?.addEventListener("change", update)')],
