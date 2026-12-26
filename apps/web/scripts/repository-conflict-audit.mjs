@@ -26,7 +26,11 @@ let scannedFiles = 0;
 function inspectFile(path) {
   const extension = extname(path).toLowerCase();
   const name = path.split(/[\\/]/).pop();
-  if (!textExtensions.has(extension) && ![".gitignore", ".npmrc"].includes(name)) return;
+  const specialTextNames = new Set([
+    ".env", ".env.example", ".dockerignore", ".gitattributes", ".editorconfig",
+    "Dockerfile", "Makefile", "Procfile", "LICENSE", "README", "gradlew", "gradlew.bat"
+  ]);
+  if (!textExtensions.has(extension) && !specialTextNames.has(name)) return;
 
   const content = readFileSync(path, "utf8");
   scannedFiles += 1;
