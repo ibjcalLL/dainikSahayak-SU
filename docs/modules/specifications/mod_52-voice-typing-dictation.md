@@ -3,7 +3,7 @@
 - Module ID: mod_52
 - Exact catalogue name: Voice Typing & Dictation
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 07; formal review not started
+- Status: Draft — WP-07 R3 High Wave G first-pass semantic review complete; independent specialist/domain/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -87,7 +87,7 @@ No external provider, OEM, carrier, weather feed, seller feed or threat-intellig
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, AI Mitra, offline/online operation, secure storage, permissions/consent, notifications, source registry, OCR/speech adapters, location, fraud detection, accessibility, audit, export/deletion and backup. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+WP-07 R3 High Wave G first-pass semantic mapping: capability 07 remains Required for speech-to-text/text-to-speech. Capability 05 remains Conditional for separately requested document/PDF export. Capabilities 06 (OCR), 27 (remote notification delivery) and 33 (structured data import/export engine) are Not applicable to the current microphone-to-reviewed-text workflow. No always-on recording, voice identity verification or automatic send.
 
 ## 11. AI Mitra boundaries
 
