@@ -3,7 +3,7 @@
 - Module ID: mod_74
 - Exact catalogue name: Supplier & Vendor Management
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 09; formal review not started
+- Status: Draft — WP-07 R3 High Wave I first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -85,9 +85,9 @@ Use opaque IDs, versioned mutations, idempotency keys and account-scoped queues.
 
 No map, booking, bank-data, tax authority, accounting, messaging, POS, supplier or payment provider is approved. Each integration requires legal/permitted-use review, explicit consent, security assessment, sandbox evidence, data minimisation, source freshness, rate/cost limits, monitoring, incident contact and fallback. Financial data adapters must be authorised for the relevant jurisdiction and user consent. Do not store third-party credentials.
 
-## 10. Shared platform capabilities
+## 10. Shared platform capability mapping
 
-Candidate dependencies include multilingual UI, AI Mitra, offline/sync, secure storage, role-based permissions, consent, notifications, source registry, location, document import/export, audit, backup/recovery, data deletion and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation. Preserve existing pilot mappings for mod_71 pending formal review.
+Supplier profiles, quotations, purchase requests and issue histories require search and scoped business access. Purchase-order document generation (05), remote notices (27), structured data exchange (33) and human-reviewed risk indicators (35) require separate, bounded workflows and approvals. The current scope excludes supplier accreditation, credit scoring, automated payment and unverified reputation ranking; capability 35 is Not applicable. Delivery state is not proof of receipt.
 
 ## 11. AI Mitra boundaries
 
@@ -108,6 +108,10 @@ Provide Android and responsive web workflows with clear totals, units, date rang
 | Import/parser manipulation or malformed files | Isolated parsing, size/type limits, malware scanning where available and review |
 | Unauthorised external action | Exact action preview, explicit confirmation, idempotency and provider receipt |
 
+### WP-07 Wave I semantic review disposition
+
+WP07-R141 (Open): Capability 35 is not justified by supplier profile, quotation, purchase-request and issue-history workflows. No accreditation, credit score or reputation ranking is in scope. Supplier-submitted claims must remain distinct from independently verified checks; capability 05 remains Conditional for user-requested document output.
+
 ## 14. Observability and operations
 
 Use privacy-safe metrics for calculation errors, import failures, sync conflicts, source freshness, notification outcomes and provider failures. Do not log raw statements, tax documents, debt details, precise travel history, private notes, account credentials or full contact/payment details. Audit imports, exports, sharing, permission changes, financial corrections and external actions. Define support escalation, incident response, retention and rollback before production.
@@ -127,7 +131,7 @@ Use synthetic financial, travel and business records. Include locale/date/curren
 ## 16. Dependencies and open decisions
 
 - **Primary risks:** Distinguish supplier-submitted claims from verified checks; avoid discriminatory or defamatory ratings; require explicit confirmation for purchase commitments and payments.
-- **Shared capability mapping:** Pending module-specific WP-03 reconciliation; mod_71 pilot mapping retained for review.
+- **Shared capability mapping:** WP-07 Wave I first-pass semantic review recorded; proposed R/O/C/N row retains 38 unique capability IDs. Independent product/domain, architecture and specialist approval remains pending.
 - **Open decisions:** owners/reviewers; final risk tier; jurisdiction/currency/unit support; schemas and calculation rules; data retention; provider eligibility; role model; import formats; UX/accessibility review; synthetic evidence; release placement.
 - **Blockers:** domain and financial specialist review, privacy/security review, capability/API reconciliation, provider legal checks and accountable ownership.
 - **Risk acceptance:** none recorded.
