@@ -57,8 +57,8 @@ try {
   );
   runFixture(
     "duplicate-imports",
-    { "src/app.ts": "import { useState } from \\"react\\";\\nimport { useState } from \\"react\\";\\n" },
-    1,
+    { "src/app.ts": String.raw`import { useState } from "react";
+import { useState } from "react";` },
     /duplicate import declaration/
   );
   runFixture(
