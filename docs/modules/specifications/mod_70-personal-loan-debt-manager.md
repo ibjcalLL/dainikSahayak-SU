@@ -1,6 +1,7 @@
 # Personal Loan & Debt Manager — Detailed Module Specification
 
 - Module ID: mod_70
+- Exact catalogue name: Personal Loan & Debt Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 09; formal review not started
 - Product/domain owner: Unassigned
