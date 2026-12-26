@@ -306,3 +306,13 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Mapping status: Proposed; product/domain, architecture, security/privacy and specialist approval remain pending.
 - Cumulative coverage: 60/102 modules; 2,280 proposed classifications.
 - WP07-R005 remains Open. No provider integration, release inclusion, implementation or test completion is implied.
+
+
+## 18. WP-07 capability traceability — Batch 07 (mod_61–mod_70)
+
+- Evidence: `docs/platform/13-module-to-capability-traceability-batch-07.md` and the updated consolidated matrix.
+- Coverage added: 10 modules × 38 capabilities = 380 proposed classifications; each module row partitions all 38 IDs exactly once across R/O/C/N.
+- Cumulative coverage: mod_01–mod_70 (70/102 modules; 2,660 classifications across seven batches).
+- Module-specific review gates: aquaculture/poultry and animal welfare; emergency communications and consent; family document vault cryptography, key recovery and revocation; household safety; inventory provenance; family/minor safeguards; travel-source freshness and booking claims; wellbeing boundaries; occasion/contact privacy; debt calculation and financial-data security.
+- Status: Proposed; product/domain, architecture, security/privacy and specialist approval remain pending. No implementation or release inclusion is implied.
+- WP07-R005 remains Open until all 102 modules are mapped and the evidence is independently reviewed and accepted.
