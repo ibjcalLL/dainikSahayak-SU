@@ -1,6 +1,7 @@
 # School / College Fee Concession Application — Detailed Module Specification
 
 - Module ID: mod_23
+- Exact catalogue name: School / College Fee Concession Application
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 04; formal review not started
 - Product/domain owner: Unassigned
