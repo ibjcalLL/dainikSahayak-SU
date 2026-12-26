@@ -5,6 +5,7 @@ import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
+import { readLocalTasks, writeLocalTasks } from "./taskStore";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -26,7 +27,7 @@ const copy: Record<Language, Copy> = {
     chooseLanguage: "Choose language", homeLabel: "Dainik Sahayak home", prototype: "STABLE RELEASE PROTOTYPE · SYNTHETIC DEMO",
     online: "Online", offline: "Offline", dailyOverview: "Daily overview", tasksCompleted: "Tasks completed",
     platformStatus: "Platform status", prototypeStatus: "Prototype", localDemo: "Local demonstration",
-    organiser: "PERSONAL ORGANISER", demoTasks: "Demo tasks stay in memory and reset when this page reloads. No account or personal data is collected.",
+    organiser: "PERSONAL ORGANISER", demoTasks: "Tasks are saved only in this browser on this device using local storage. They are not synced or uploaded; browser data clearing can erase them. This local store is not encrypted.",
     mitraBoundary: "Prototype guidance only · No external actions are performed.", companion: "YOUR DIGITAL COMPANION",
     restrictedArea: "RESTRICTED PLATFORM AREA", adminPanel: "Admin User Control Panel", inactive: "Inactive",
     adminIntro: "Reserved admin profile for owner-controlled activation after explicit approval. This prototype does not provide admin sign-in or privileged access.",
@@ -41,7 +42,7 @@ const copy: Record<Language, Copy> = {
     chooseLanguage: "ভাষা নির্বাচন করুন", homeLabel: "দৈনিক সহায়ক হোম", prototype: "স্টেবল রিলিজ প্রোটোটাইপ · কৃত্রিম ডেমো",
     online: "অনলাইন", offline: "অফলাইন", dailyOverview: "দৈনিক সারাংশ", tasksCompleted: "সম্পন্ন কাজ",
     platformStatus: "প্ল্যাটফর্মের অবস্থা", prototypeStatus: "প্রোটোটাইপ", localDemo: "স্থানীয় প্রদর্শনী",
-    organiser: "ব্যক্তিগত সংগঠক", demoTasks: "ডেমো কাজগুলি শুধু মেমরিতে থাকে এবং পৃষ্ঠা রিলোড করলে মুছে যায়। কোনো অ্যাকাউন্ট বা ব্যক্তিগত তথ্য সংগ্রহ করা হয় না।",
+    organiser: "ব্যক্তিগত সংগঠক", demoTasks: "কাজগুলি শুধু এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। সিঙ্ক বা আপলোড হয় না; ব্রাউজারের ডেটা মুছলে হারাতে পারে। স্থানীয় ডেটা এনক্রিপ্ট করা নয়।",
     mitraBoundary: "শুধু প্রোটোটাইপ নির্দেশনা · কোনো বাহ্যিক কাজ করা হয় না।", companion: "আপনার ডিজিটাল সঙ্গী",
     restrictedArea: "সীমাবদ্ধ প্ল্যাটফর্ম এলাকা", adminPanel: "অ্যাডমিন ব্যবহারকারী নিয়ন্ত্রণ প্যানেল", inactive: "নিষ্ক্রিয়",
     adminIntro: "স্পষ্ট অনুমোদনের পরে মালিকের নিয়ন্ত্রণে সক্রিয় করার জন্য সংরক্ষিত অ্যাডমিন প্রোফাইল। এই প্রোটোটাইপে অ্যাডমিন সাইন-ইন বা বিশেষ অধিকার নেই।",
@@ -56,7 +57,7 @@ const copy: Record<Language, Copy> = {
     chooseLanguage: "Language bachhun", homeLabel: "Dainik Sahayak home", prototype: "STABLE RELEASE PROTOTYPE · SYNTHETIC DEMO",
     online: "Online", offline: "Offline", dailyOverview: "Diner overview", tasksCompleted: "Shesh hoyeche emon kaj",
     platformStatus: "Platform status", prototypeStatus: "Prototype", localDemo: "Local demo",
-    organiser: "PERSONAL ORGANISER", demoTasks: "Demo task memory-te thake, page reload korle reset hoy. Kono account ba personal data collect hoy na.",
+    organiser: "PERSONAL ORGANISER", demoTasks: "Task ei device-er browser-e save hoy. Sync ba upload hoy na; browser data clear korle muche jete pare. Local data encrypted noy.",
     mitraBoundary: "Shudhu prototype guidance · kono external action hoy na.", companion: "YOUR DIGITAL COMPANION",
     restrictedArea: "RESTRICTED PLATFORM AREA", adminPanel: "Admin User Control Panel", inactive: "Inactive",
     adminIntro: "Explicit approval-er por owner-er control-e activate korar jonno reserved admin profile. Ei prototype-e admin sign-in ba privileged access nei.",
@@ -71,7 +72,7 @@ const copy: Record<Language, Copy> = {
     chooseLanguage: "भाषा चुनें", homeLabel: "दैनिक सहायक होम", prototype: "स्टेबल रिलीज़ प्रोटोटाइप · कृत्रिम डेमो",
     online: "ऑनलाइन", offline: "ऑफ़लाइन", dailyOverview: "दैनिक सारांश", tasksCompleted: "पूरे किए गए काम",
     platformStatus: "प्लेटफ़ॉर्म की स्थिति", prototypeStatus: "प्रोटोटाइप", localDemo: "स्थानीय प्रदर्शन",
-    organiser: "व्यक्तिगत आयोजक", demoTasks: "डेमो कार्य मेमोरी में रहते हैं और पेज दोबारा लोड करने पर रीसेट हो जाते हैं। कोई खाता या निजी जानकारी एकत्र नहीं की जाती।",
+    organiser: "व्यक्तिगत आयोजक", demoTasks: "कार्य केवल इसी डिवाइस के ब्राउज़र में सहेजे जाते हैं। सिंक या अपलोड नहीं होते; ब्राउज़र डेटा मिटाने पर हट सकते हैं। स्थानीय डेटा एन्क्रिप्टेड नहीं है।",
     mitraBoundary: "केवल प्रोटोटाइप मार्गदर्शन · कोई बाहरी कार्रवाई नहीं होती।", companion: "आपका डिजिटल साथी",
     restrictedArea: "प्रतिबंधित प्लेटफ़ॉर्म क्षेत्र", adminPanel: "एडमिन उपयोगकर्ता नियंत्रण पैनल", inactive: "निष्क्रिय",
     adminIntro: "स्पष्ट स्वीकृति के बाद मालिक के नियंत्रण में सक्रिय करने के लिए आरक्षित एडमिन प्रोफ़ाइल। इस प्रोटोटाइप में एडमिन साइन-इन या विशेष पहुँच उपलब्ध नहीं है।",
@@ -86,7 +87,7 @@ const copy: Record<Language, Copy> = {
     chooseLanguage: "Language choose karein", homeLabel: "Dainik Sahayak home", prototype: "STABLE RELEASE PROTOTYPE · SYNTHETIC DEMO",
     online: "Online", offline: "Offline", dailyOverview: "Daily overview", tasksCompleted: "Complete hue tasks",
     platformStatus: "Platform status", prototypeStatus: "Prototype", localDemo: "Local demo",
-    organiser: "PERSONAL ORGANISER", demoTasks: "Demo tasks memory mein rehte hain aur page reload hone par reset ho jaate hain. Koi account ya personal data collect nahi hota.",
+    organiser: "PERSONAL ORGANISER", demoTasks: "Tasks sirf isi device ke browser mein save hote hain. Sync ya upload nahi hote; browser data clear karne par delete ho sakte hain. Local data encrypted nahi hai.",
     mitraBoundary: "Sirf prototype guidance · koi external action perform nahi hota.", companion: "YOUR DIGITAL COMPANION",
     restrictedArea: "RESTRICTED PLATFORM AREA", adminPanel: "Admin User Control Panel", inactive: "Inactive",
     adminIntro: "Explicit approval ke baad owner ke control mein activate karne ke liye reserved admin profile. Is prototype mein admin sign-in ya privileged access nahi hai.",
@@ -103,14 +104,39 @@ const languageTag: Record<Language, string> = {
 
 export default function App() {
   const [language, setLanguage] = useState<Language>("English");
-  const [tasks, setTasks] = useState<Task[]>([
-    { id: 1, title: "Explore the Dainik Sahayak prototype", completed: false },
-    { id: 2, title: "Review today's priorities", completed: true }
-  ]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasksReady, setTasksReady] = useState(false);
+  const [storageError, setStorageError] = useState(false);
   const [draft, setDraft] = useState("");
   const [online, setOnline] = useState(navigator.onLine);
   const text = copy[language];
   const completedCount = useMemo(() => tasks.filter((task) => task.completed).length, [tasks]);
+
+  useEffect(() => {
+    let active = true;
+    readLocalTasks().then((saved) => {
+      if (!active) return;
+      setTasks(saved ?? [
+        { id: 1, title: "Explore the Dainik Sahayak prototype", completed: false },
+        { id: 2, title: "Review today's priorities", completed: true }
+      ]);
+      setTasksReady(true);
+    }).catch(() => {
+      if (!active) return;
+      setStorageError(true);
+      setTasks([
+        { id: 1, title: "Explore the Dainik Sahayak prototype", completed: false },
+        { id: 2, title: "Review today's priorities", completed: true }
+      ]);
+      setTasksReady(true);
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!tasksReady) return;
+    writeLocalTasks(tasks).then(() => setStorageError(false)).catch(() => setStorageError(true));
+  }, [tasks, tasksReady]);
 
   useEffect(() => {
     document.documentElement.lang = languageTag[language];
@@ -196,6 +222,7 @@ export default function App() {
             ))}
           </ul>
           <p className="demo-note">{text.demoTasks}</p>
+          {storageError && <p className="leave-error" role="alert">Local storage is unavailable. Changes may not survive reload.</p>}
         </article>
 
         <aside className="panel mitra-panel">
