@@ -1,0 +1,65 @@
+name: Web verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - ".github/workflows/verify-web.yml"
+      - ".gitignore"
+      - ".editorconfig"
+      - ".gitattributes"
+  pull_request:
+    paths:
+      - "apps/web/**"
+      - ".github/workflows/verify-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Node 24 source checks and production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if [[ -f package-lock.json ]]; then
+            npm ci
+          else
+            echo "::warning::package-lock.json is not committed yet; using npm install temporarily. Commit a reviewed lockfile and switch to npm ci."
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Run repository source verification
+        run: npm run verify:source
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dainik-sahayak-web-dist
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 7
