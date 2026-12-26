@@ -1,6 +1,12 @@
 name: Bootstrap web dependency lockfile
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/package.json"
+      - "apps/web/.npmrc"
+      - ".github/workflows/bootstrap-web-lockfile.yml"
   workflow_dispatch:
 
 permissions:
