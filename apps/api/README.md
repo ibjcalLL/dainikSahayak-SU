@@ -25,7 +25,7 @@ Do not expose this service publicly or connect real user data until the missing 
 1. Install Python 3.12 and PostgreSQL 16+.
 2. Create a virtual environment.
 3. Install the generated, hash-pinned development requirements with `pip install --require-hashes -r requirements-dev.txt`.
-4. Apply `db/migrations/0001_core_foundation.sql` using a dedicated migration identity.
+4. Apply every `db/migrations/*.sql` file in lexical order using a dedicated migration identity (the second migration seeds `mod_01`–`mod_102`).
 5. Run `uvicorn dainik_sahayak_api.main:app --app-dir src --reload`.
 6. Run tests with `pytest`.
 
