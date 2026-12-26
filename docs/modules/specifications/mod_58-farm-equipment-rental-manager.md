@@ -1,6 +1,7 @@
 # Farm Equipment Rental Manager — Detailed Module Specification
 
 - Module ID: mod_58
+- Exact catalogue name: Farm Equipment Rental Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 07; formal review not started
 - Product/domain owner: Unassigned
