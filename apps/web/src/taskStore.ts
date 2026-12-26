@@ -158,7 +158,7 @@ export async function acknowledgeSyncOperation(idempotencyKey: string): Promise<
       const request = store.get(OUTBOX_KEY);
       request.onsuccess = () => {
         const saved: unknown = request.result ?? [];
-        if (!Array.isArray(saved) || !saved.every(isSyncOperation)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
+        if (!isValidSyncQueue(saved)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
         const remaining = saved.filter(item => item.idempotencyKey !== idempotencyKey);
         if (remaining.length === saved.length) {
           transaction.abort();
