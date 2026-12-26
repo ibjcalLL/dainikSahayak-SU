@@ -1,6 +1,7 @@
 # Job Resignation Letter — Detailed Module Specification
 
 - Module ID: mod_26
+- Exact catalogue name: Job Resignation Letter
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 04; formal review not started
 - Product/domain owner: Unassigned
