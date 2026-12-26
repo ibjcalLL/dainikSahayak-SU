@@ -144,7 +144,7 @@ WP-SR-01: complete the catalogue/API foundation and CI proof:
 - Add schema/contract tests and record CI evidence.
 Then WP-SR-02 starts identity, account lifecycle, authentication and resource-level authorisation design/implementation.
 
-## 9. SR-02 identity and session security foundation — in progress
+## 9. SR-02 identity and session security foundation — CI verified
 
 Committed:
 - Migration `0004_identity_session_security.sql` adds account email/verification metadata, password credential storage, revocable server-side sessions and hashed one-time identity challenges.
@@ -159,8 +159,17 @@ Security boundary:
 - This is identity/session infrastructure, not a claim that user sign-in or account recovery is complete.
 
 CI evidence for this increment:
-- Bootstrap run `51934835799` and API verification run `51934867935` were pending/running at the time of this record update. Treat SR-02 code as committed but not yet CI-verified until those runs pass.
+- API verification run `51935235140` passed: hash-verified dependencies, explicit pwdlib availability, Python tests/compile, migrations applied twice with 13-table assertion, production API container build, and FastAPI/PostgreSQL readiness smoke tests.
 
 ### CI follow-up — dependency lock sequencing
 
-The identity/session security verification run initially used the pre-authentication dependency lock and failed during test collection because `pwdlib` was not installed. The dependency-lock bootstrap subsequently completed successfully, regenerated the hash-pinned runtime and development locks with `pwdlib` and Argon2 dependencies, and passed its tests, migration, Docker build, and API readiness checks. A fresh verification run against the regenerated locks is required before SR-02 is marked CI-verified.
+The identity/session security verification run initially used the pre-authentication dependency lock and failed during test collection because `pwdlib` was not installed. The dependency-lock bootstrap subsequently completed successfully, regenerated the hash-pinned runtime and development locks with `pwdlib` and Argon2 dependencies, and passed its tests, migration, Docker build, and API readiness checks. The fresh verification run `51935235140` used the regenerated locks and passed all verification steps; the sequencing issue is closed.
+
+
+## 10. SR-03 multilingual dashboard shell — implementation in progress
+
+- Updated `apps/web/src/App.tsx` so the dashboard shell's navigation label, prototype/status text, task summary, task form, AI Mitra guidance, restricted admin-area explanations and footer are drawn from a typed language dictionary.
+- Added coverage for English, Bengali, Banglish, Hindi and Hinglish; the document language tag is updated with the selected language and the task input carries the selected script's language tag.
+- This is a client-shell localisation increment, not proof that all 102 modules, all service-generated content, speech recognition, or backend messages are translated.
+- The dashboard remains a synthetic prototype: task data is still in-memory and resets on reload; no account or production service has been added.
+- CI runs `51935429972` (web verification) and `51935429992` (Android debug APK) were triggered by commit `c7c7ff8f6ed09e57be0e363bfeb8343c6ffb48c8`; results must be checked before this increment is marked verified.
