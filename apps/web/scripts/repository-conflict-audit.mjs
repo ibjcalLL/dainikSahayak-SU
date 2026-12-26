@@ -52,12 +52,12 @@ function inspectFile(path) {
       inConflict = false;
     }
   }
-  if (inConflict) conflictFindings.push(`${relative(repoRoot, path)}:${startLine} unterminated merge-conflict block`);
+  if (inConflict) conflictFindings.push(`${relative(targetRoot, path)}:${startLine} unterminated merge-conflict block`);
 
   if (duplicateCheckExtensions.has(extension)) {
     const digest = createHash("sha256").update(content).digest("hex");
     const entries = duplicateCandidates.get(digest) ?? [];
-    entries.push(relative(repoRoot, path));
+    entries.push(relative(targetRoot, path));
     duplicateCandidates.set(digest, entries);
   }
 }
