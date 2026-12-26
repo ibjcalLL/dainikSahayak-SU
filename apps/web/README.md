@@ -43,7 +43,7 @@ The source scaffold is committed but has not yet been installed, type-checked, b
 
 The dashboard includes a visible, disabled Admin User Control Panel placeholder for the owner-designated admin identity:
 - Admin username: `P3@allRounder`
-- Planned OTP contact: `pppal.ju@gmail.com`
+- Planned OTP contact: owner-designated address, to be configured only in the secure backend at activation (not embedded in this client or repository)
 - State: inactive; no admin privileges; no login or OTP operation is available.
 
-The supplied password is intentionally not stored in source code, repository files, build variables or the APK. Before activation, implement server-side authentication, salted password hashing with a modern password-hashing algorithm, short-lived OTP challenges with rate limits and replay protection, recovery controls, session revocation, audit events, least-privilege RBAC and independent security review. Keep secrets in an approved secret manager; never commit credentials. Activation requires explicit App Owner approval after security/QA acceptance. This placeholder is not a functioning admin account.
+The supplied password and OTP email address are intentionally not stored in source code, repository files, frontend build variables or the APK. Before activation, implement server-side authentication, salted password hashing with a modern password-hashing algorithm, short-lived OTP challenges with rate limits and replay protection, recovery controls, session revocation, audit events, least-privilege RBAC and independent security review. Keep secrets in an approved secret manager; never commit credentials. Activation requires explicit App Owner approval after security/QA acceptance. This placeholder is not a functioning admin account.
