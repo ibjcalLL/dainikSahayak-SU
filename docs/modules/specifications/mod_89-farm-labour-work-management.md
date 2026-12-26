@@ -1,6 +1,7 @@
 # Farm Labour & Work Management — Detailed Module Specification
 
 - Module ID: mod_89
+- Exact catalogue name: Farm Labour & Work Management
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 11; formal review not started
 - Product/domain owner: Unassigned
