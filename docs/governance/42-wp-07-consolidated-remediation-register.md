@@ -20,8 +20,8 @@ Severity is inherited from the source WP-06 finding. Priority is a proposed sequ
 
 | New ID | Source finding | Severity | Affected scope | Required remediation / evidence | Initial status |
 |---|---|---|---|---|---|
-| WP07-R001 | Batch 01 F-01 | High | mod_01, mod_07, mod_18, mod_29, mod_42, mod_83, mod_92 and other legacy drafts as confirmed | Migrate every non-conforming specification to the 17-section template or approve a section-by-section equivalence map; preserve domain content; record reviewer and evidence. | Open |
-| WP07-R002 | Batch 01 F-02 | High | mod_100 and any compact drafts identified by inventory | Ensure every canonical section is present or explicitly N/A with rationale; specifically roles/permissions, observability, offline action states and release readiness. | Open |
+| WP07-R001 | Batch 01 F-01 | High | mod_01, mod_07, mod_18, mod_29, mod_42, mod_83, mod_92 and other legacy drafts as confirmed | Canonical migration and post-commit structure checks are complete for the 17 identified files; retain structural evidence and complete the separate semantic, specialist and acceptance-evidence reviews without treating heading conformance as approval. | Open |
+| WP07-R002 | Batch 01 F-02 | High | mod_100 and any compact drafts identified by inventory | Canonical structure is complete across all 102 files; substantively validate roles/permissions, observability, offline action states, user-facing Digital Account Safety Assistant scope and release readiness. | Open |
 | WP07-R003 | Batch 01 F-03 | Medium | Tracker mod_12–mod_17, mod_19–mod_20 | Preserve the correction to risk cells; add a structural validation preventing capability text from shifting into risk fields. | Open |
 | WP07-R004 | Batch 01 F-04 | Medium | Module specification tracker | Clarify status-summary terminology so WP-03 capability mapping and WP-05 specification drafting are never conflated. | Open |
 | WP07-R005 | Batch 01 F-05 | High | All 102 modules × 38 capabilities | Complete module-by-module Required/Optional/Conditional/Not applicable mapping, with owner, data, API/event, consent, offline and test evidence. | Open |
@@ -54,7 +54,7 @@ Severity is inherited from the source WP-06 finding. Priority is a proposed sequ
 | WP07-R032 | Batch 05 F-32 | Critical | Voice capture / speech features | Require visible capture state, purpose-specific consent, bounded retention, secure processing and deletion tests. | Open |
 | WP07-R033 | Batch 05 F-33 | High | Digital safety guidance | Avoid false security guarantees; explain limitations, source freshness and incident escalation. | Open |
 | WP07-R034 | Batch 05 F-34 | Medium | Phone troubleshooting | Limit to reversible, non-destructive steps; require confirmation and safe stop/rollback guidance. | Open |
-| WP07-R035 | Batch 05 F-35 | Critical | Crop disease suggestion module | Require region/crop/stage context, authoritative local sources and expert validation; no unsupported pesticide prescriptions. | Open |
+| WP07-R035 | Batch 05 F-35 | Critical | mod_55 Crop Disease Identification Assistant | Require validated model coverage and abstention thresholds by crop/region/stage/season; expert-labelled evaluation, false-negative harm analysis, image/EXIF lifecycle, adversarial field tests and independent plant-pathologist approval; no unreviewed chemical advice. | Open |
 | WP07-R036 | Batch 05 F-36 | High | Weather and alert modules | Show source, issue time, validity and freshness; do not represent forecasts as guaranteed or official emergency warnings. | Open |
 | WP07-R037 | Batch 05 F-37 | High | Agricultural input comparison | Distinguish listing/price from verified authenticity, product safety and agronomic suitability. | Open |
 | WP07-R038 | Batch 05 F-38 | High | Equipment rental and livestock records | Add counterparty verification, clear rental terms, dispute evidence, animal-welfare and biosecurity safeguards. | Open |
@@ -81,7 +81,7 @@ Severity is inherited from the source WP-06 finding. Priority is a proposed sequ
 | WP07-R059 | Batch 07 F-31 | High | mod_79–mod_80 interview/career modules | Add explainability, non-discrimination, recording consent/retention and no job/earnings guarantees. | Open |
 | WP07-R060 | Batch 07 F-32 | Critical | mod_81 Student Attendance & Academic Record Manager | Verify institutional/guardian authority; minimise child data; enforce record-level access, correction audit and retention; prohibit public ranking/profiling. | Open |
 | WP07-R061 | Batch 07 F-33 | Critical | mod_82 Doctor Appointment & Visit Manager | Distinguish requested/pending/confirmed/cancelled/failed/unknown; provider evidence for booking confirmation; emergency symptom routing; no diagnosis. | Open |
-| WP07-R062 | Batch 07 F-34 | Critical | mod_83 Health Record & Medical Report Vault | Migrate template/equivalence; encrypt health documents; enforce least privilege, sharing consent, audit, provenance, retention/deletion and recovery; non-diagnostic summaries only. | Open |
+| WP07-R062 | Batch 07 F-34 | Critical | mod_83 Health Record & Medical Report Vault | Complete accepted cryptographic/key-recovery design, recipient authentication, device-loss/offline-cache protection, deletion across derivatives/backups/replicas, recovery objectives, cross-tenant/grant-race tests, penetration testing and health-data legal/residency review; non-diagnostic only. | Open |
 | WP07-R063 | Batch 07 F-35 | Critical | mod_84 Family Health & Vaccination Tracker | Show jurisdiction, source/version/date and eligibility assumptions; clinician referral for uncertain/catch-up questions; child permissions. | Open |
 | WP07-R064 | Batch 07 F-36 | Critical | mod_85 Health Insurance & Claim Assistant | Preserve original evidence and policy context; distinguish user/OCR/insurer status; never promise coverage or claim submission. | Open |
 | WP07-R065 | Batch 07 F-37 | High | mod_86 Fitness, Water & Wellness Tracker | Avoid universal hydration/exercise prescriptions; adapt to user constraints; no shaming/streak coercion; device estimates labelled. | Open |
@@ -90,7 +90,7 @@ Severity is inherited from the source WP-06 finding. Priority is a proposed sequ
 | WP07-R068 | Batch 07 F-40 | High | mod_89 Farm Labour & Work Management | Provide worker-visible records and attributable corrections; distinguish agreed/accrued/paid/confirmed; require labour-law review and prohibit hidden surveillance. | Open |
 | WP07-R069 | Batch 07 F-41 | Critical | mod_90 Agricultural Insurance Claim Assistant | Preserve original evidence/metadata; separate observations from verified assessment; cite current deadlines and scheme/policy; no acceptance/outcome guarantee. | Open |
 | WP07-R070 | Batch 08 F-42 | High | mod_91 Farmer Cooperative & Group Manager | Define jurisdiction/configurable governance (appointments, quorum, voting, resolutions and appeals); ledger units, valuation, reconciliation and period close/reopen; member exit/retention rights; test admin self-approval, collusion, exports and offline financial conflicts. | Open |
-| WP07-R071 | Batch 08 F-43 | Critical | mod_92 Government Application Status Tracker | Distinguish manual and provider-confirmed status; prohibit credential/OTP capture and scraping; never imply official update without evidence. | Open |
+| WP07-R071 | Batch 08 F-43 | Critical | mod_92 Government Application Status Tracker | For each agency adapter require written eligibility/terms, authentication model, consent, sandbox, status semantics, timestamps, rate limits, replay/idempotency controls and incident contact; prevent reference enumeration/cross-applicant lookup; manual tracker remains separate. | Open |
 | WP07-R072 | Batch 08 F-44 | High | mod_93 RTI Application Drafting Assistant | Maintain versioned Central/State/UT source register for authority/PIO, fees, language, deadlines, exemptions, transfer and appeals with effective/checked dates, owner, cadence and stale suppression; test wrong authority and outdated procedure; no outcome/submission guarantee. | Open |
 | WP07-R073 | Batch 08 F-45 | High | mod_94 Consumer Rights & Complaint Assistant | Maintain jurisdiction-specific official channel/procedure register including eligibility, limitation periods, fees and escalation; preserve original evidence and OCR provenance; test disputed dates, partial refunds, phishing channels and defamatory requests; no liability or compensation guarantee. | Open |
 | WP07-R074 | Batch 08 F-46 | Critical | mod_95 Legal Notice & Reply Draft Assistant | Require qualified legal review, jurisdiction/date, verified sources, no invented law/facts/deadlines/citations, user review and counsel referral. | Open |
@@ -98,7 +98,7 @@ Severity is inherited from the source WP-06 finding. Priority is a proposed sequ
 | WP07-R076 | Batch 08 F-48 | High | mod_97 Email & Message Drafting Assistant | Define local/draft-create/send permission profiles with inbox access disabled by default; validate sender/recipient/CC/BCC, attachment scanning, retry idempotency and token revocation; add high-salience confirmation and tests for quoted-content prompt injection, wrong recipient, duplicate send and meaning-changing translation. | Open |
 | WP07-R077 | Batch 08 F-49 | High | mod_98 Image & Document Editing Studio | Verify final-export redaction across OCR/text, pixels, PDF layers, annotations, attachments, thumbnails, metadata and incremental-save remnants; warn when edits invalidate signatures/forms/accessibility/provenance; test parser isolation, crash recovery and residual redaction. | Open |
 | WP07-R078 | Batch 08 F-50 | High | mod_99 QR Code & Barcode Utility | Enforce URI scheme allowlists and inert handling of unknown schemes; safely display redirects, shortened URLs, confusable domains, embedded credentials and deep links; distinguish decode/syntax/reputation/merchant verification; test hostile payloads, payment-looking codes and permission revocation. | Open |
-| WP07-R079 | Batch 08 F-51 | Critical | mod_100 Password & Digital Account Safety Manager | Retain Digital Account Safety Assistant scope; do not store passwords, OTPs or recovery secrets; any vault requires separate threat model and owner approval. | Open |
+| WP07-R079 | Batch 08 F-51 | Critical | mod_100 Password & Digital Account Safety Manager | Keep user-facing label Digital Account Safety Assistant and baseline non-secret; test text/voice/OCR/clipboard/attachment/telemetry/backup/AI secret leakage; maintain verified security-source freshness; any vault requires new threat model, cryptographic design, penetration test and explicit owner approval. | Open |
 | WP07-R080 | Batch 08 F-52 | High | mod_101 Digital File Converter & Compressor | Set per-format/platform size, time, memory, pixel/page and archive expansion limits; define sandbox isolation, no network egress, path traversal/Zip Slip and symlink controls, inert macros/scripts and nested-archive policy; add fuzzing, malformed-file, disk-full, partial-batch and output-integrity tests plus SBOM/patch SLAs. | Open |
 | WP07-R081 | Batch 08 F-53 | Critical | mod_102 Village-Specific Products & Artisan Marketplace | Enforce domestic-first staged rollout; verify sellers; moderate listings; protect privacy; separate order/payment/dispatch/delivery/refund states; gate international compliance. | Open |
 
@@ -221,4 +221,19 @@ Additional Wave B actions:
 - [ ] Establish reviewed central/state/district scheme source register, criteria versioning and stale suppression for mod_42.
 - [ ] Complete module-specific capability mappings, assign accountable owners and named reviewers.
 
-**Wave B disposition:** first-pass semantic review complete; all five specifications remain drafts and all affected remediation findings remain Open.
+
+
+## 11. WP-07 migrated-specification semantic review — Wave A
+
+The first-pass review of mod_55, mod_83, mod_92 and mod_100 is recorded in [51-wp-07-migrated-specification-semantic-review-wave-a.md](51-wp-07-migrated-specification-semantic-review-wave-a.md).
+
+The review refines existing findings WP07-R035, R062, R071 and R079 with measurable model-validation, cryptographic/key-recovery, agency-adapter and non-secret-input requirements. Structural migration is complete, but **all four findings remain Open**. Critical-risk controls are not approved merely because the specifications now contain 17 sections.
+
+Additional Wave A actions:
+- [ ] Validate crop/region model coverage, abstention thresholds and expert-labelled harm evaluation for mod_55.
+- [ ] Complete accepted cryptographic design, key recovery, recipient/device controls, deletion semantics and penetration testing for mod_83.
+- [ ] Keep provider-confirmed status disabled for mod_92 until agency-specific written authorisation and security/contract tests pass.
+- [ ] Keep mod_100 strictly non-secret; use Digital Account Safety Assistant as the user-facing product label.
+- [ ] Complete module-specific capability mappings and assign accountable owners/reviewers.
+
+**Wave A disposition:** first-pass semantic review complete; all four specifications remain drafts and all affected remediation findings remain Open.
