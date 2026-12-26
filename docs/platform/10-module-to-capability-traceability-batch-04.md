@@ -35,7 +35,7 @@ Capability 05 (document creation/export) is distinct from capability 33 (structu
 ## 3. Module-specific rationale and conditions
 
 ### mod_31 — Vehicle Sale NOC & RC Helper
-Vehicle sale records and drafts are local-first. Official form mapping, authenticity checks, government/RTO gateway, DigiLocker and remote reminders are separately gated; no ownership transfer, NOC issuance or lender clearance is implied.
+Vehicle sale records, checklists and private drafts are local-first. The current workflow does not consume local reminders, form autofill, authenticity adapters, government/RTO gateway, DigiLocker, remote notification delivery or fraud scoring. No ownership transfer, NOC issuance, title verification, lender clearance or official RC update is implied.
 
 ### mod_32 — Old Age / Widow Pension Application
 Sensitive welfare application preparation needs current scheme sources and strict minimisation. OCR, reminders, form mapping, evidence verification, government gateway, DigiLocker and remote delivery are conditional; no eligibility adjudication or benefit guarantee.
