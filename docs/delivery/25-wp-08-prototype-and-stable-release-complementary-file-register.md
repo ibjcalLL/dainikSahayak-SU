@@ -105,3 +105,18 @@ These are repository governance and build-procedure files. They do not substitut
 
 - `.github/workflows/bootstrap-web-lockfile.yml` is now available as a manual Node.js 24 workflow. It generates a candidate npm lockfile with lifecycle scripts disabled, checks lockfile metadata and uploads the candidate as a short-lived Actions artifact.
 - This workflow has only been committed, not executed. The candidate must be downloaded, reviewed, tested with `npm ci`, and committed as `apps/web/package-lock.json` before the Android APK workflow can pass its prerequisite gate.
+
+## 8. Red-cross investigation and TypeScript correction — 2026-12-26
+
+GitHub Actions history was inspected rather than guessing at the red X.
+
+- The main-branch Web verification runs failed at `npm run typecheck` with `TS2882`: TypeScript 7 could not resolve the side-effect import `./styles.css` from `src/main.tsx`.
+- The conflict audit and its regression fixtures had already passed in that same run: 299 supported text/source/configuration files scanned, no conflict blocks or byte-identical source/config files, and fixture tests 5/5.
+- Added `apps/web/src/vite-env.d.ts` with the standard Vite client type reference to supply asset module declarations.
+- A fresh Web verification run was automatically queued for commit `61c42ff5` (run ID `51930369228`). At the time this record was updated, it had passed checkout, Node 24 setup and dependency installation; source verification was still running. Do not treat the red X as cleared until this run finishes successfully.
+
+The Android workflow's earlier red X was a deliberate prerequisite failure because the package lockfile was absent. The current Android workflow is manual-only and retains that gate; it is not a passing APK build.
+
+## 9. Completion boundary
+
+Repository support-file coverage is substantially populated, but “100% complete” is not an honest status for the application as a whole. The reviewed npm lockfile, generated native Android project and Gradle wrapper, verified APK, device/browser acceptance evidence, and Stable Release backend/security/operational/legal deliverables remain open until actually produced and checked.
