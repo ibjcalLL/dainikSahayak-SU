@@ -2,7 +2,6 @@
 
 - Module ID: mod_17
 - Exact catalogue name: Electricity Bill / Meter Complaint Draft
-- Exact catalogue name: Electricity Bill / Meter Complaint Draft
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
