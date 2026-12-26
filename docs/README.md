@@ -1,6 +1,8 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-06 Specification Quality Review — Batch 04](governance/37-wp-06-specification-quality-review-batch-04.md) | Detailed review of mod_31–mod_45; canonical metadata corrections and welfare, health, privacy, reminder and grievance safeguards | 15 drafts reviewed; legacy template migration, specialist review and capability mapping remain pending |
+
 | [WP-06 Specification Quality Review — Batch 03](governance/36-wp-06-specification-quality-review-batch-03.md) | Detailed review of mod_16–mod_30; canonical metadata and provisional risk-tier reconciliation | 15 drafts reviewed; legacy template migration, specialist review and capability mapping remain pending |
 
 | [WP-06 Specification Quality Review — Batch 02](governance/35-wp-06-specification-quality-review-batch-02.md) | Detailed review of mod_01–mod_15; canonical metadata corrections and domain-specific follow-up findings | 15 drafts reviewed; 2 legacy template migrations and specialist reviews pending |
