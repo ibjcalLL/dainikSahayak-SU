@@ -1,6 +1,7 @@
 # Online Learning & Course Tracker — Detailed Module Specification
 
 - Module ID: mod_77
+- Exact catalogue name: Online Learning & Course Tracker
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 10; formal review not started
 - Product/domain owner: Unassigned
