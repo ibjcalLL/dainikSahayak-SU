@@ -7,7 +7,7 @@
 | Module ID | mod_07 |
 | Exact catalogue name | Cash Memo / GST-Ready Retail Bill |
 | Specification version | 0.2 |
-| Status | Draft — WP-07 canonical migration; tax review pending |
+| Status | Draft — first-pass WP-07 R3 High semantic review complete; independent tax/accounting/security/privacy review pending |
 | Product/domain owner | Unassigned |
 | Engineering owner | Unassigned |
 | Reviewers | Pending: Indian tax/accounting, security/privacy, QA |
@@ -118,10 +118,17 @@ Offline sequence design must prevent duplicate invoice numbers across devices; i
 
 No tax portal integration is approved. Tax rules require authoritative citations, effective dates and Indian tax/accounting review. Format compatibility alone does not establish legal compliance.
 
-## 10. Shared platform capabilities and dependencies
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate dependencies: business profiles/roles, secure storage, offline database/sync, document generation/PDF export, audit, localisation, notifications and optional inventory/customer reference. Calculation engine should be deterministic and independently testable. Exact capability IDs and Required/Optional/Conditional mapping remain pending WP-03 reconciliation.
+**Proposed Required (R):** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 13, 19, 29, 31, 32
+
+**Proposed Conditional (C):** None
+
+**Proposed Not applicable (N):** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38
+
+Rationale: Billing owns invoice snapshots, deterministic tax arithmetic and local issue/export, not payment settlement or statutory filing. Capabilities 11/26 are N because payment settlement is explicitly excluded; 27 is N because no notification workflow is specified; 33 is N because invoice document export is not structured transaction import/export; 35 is N because validation/audit is not advanced fraud detection. Platform-wide privacy, accessibility, audit, offline and recovery controls remain shared platform responsibilities; this mapping does not make the module an owner of those services. All classifications remain proposals pending product/domain, architecture and specialist approval.
 ## 11. AI Mitra assistance and tool contract
 
 AI Mitra may explain fields, assist data entry and summarise calculation breakdowns from the deterministic engine. It must not invent rates, tax classifications, GSTIN or legal compliance. It cannot alter issued bills or submit statutory returns. Any draft mutation requires user review; issue/correction/export requires explicit confirmation and permission. AI must never perform arithmetic as an unverified free-form substitute for the calculation engine.
