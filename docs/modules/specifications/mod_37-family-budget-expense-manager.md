@@ -1,6 +1,7 @@
 # Family Budget & Expense Manager — Detailed Module Specification
 
 - Module ID: `mod_37`
+- Exact catalogue name: Family Budget & Expense Manager
 - Specification version: 0.1
 - Status: Draft — pilot specification; formal review not started
 - Product/domain owner: Unassigned
