@@ -21,6 +21,14 @@
 - Corrected the test's summary line from 4/4 to 5/5 because it executes five fixtures.
 - An isolated local execution of equivalent audit logic and all five fixture scenarios passed under Node.js 22.16.0. This is not a run of the checked-out repository's npm scripts, and does not satisfy the repository's Node.js 24 engine requirement.
 
+## Additional static consistency checks
+
+- Compared Git blob SHAs across all 19 tracked source/configuration files: no byte-identical source/configuration files were found.
+- Retrieved all 13 tracked JavaScript/TypeScript source files and checked relative import specifiers against the recursive repository tree: no unresolved relative imports were found.
+- Checked the command targets in `apps/web/package.json` against tracked script paths: no missing local script targets were found.
+- These are static remote-tree checks, not TypeScript compilation, bundler resolution, runtime tests, or proof that package versions can be installed together.
+- No source files were deleted or rewritten during these checks; similar-looking functionality was preserved.
+
 ## Limitations
 
 - The 286-file marker inspection was performed by fetching remote Git blobs and scanning their text content; it was not execution of the audit script against a complete local checkout.
