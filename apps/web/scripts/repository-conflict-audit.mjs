@@ -18,7 +18,7 @@ const duplicateCheckExtensions = new Set([
 const conflictStart = /^<<<<<<<(?: .*)?$/;
 const conflictSeparator = /^=======$/;
 const conflictEnd = /^>>>>>>>(?: .*)?$/;
-const conflictBase = /^\\|{7}(?: .*)?$/;
+const conflictBase = /^\|{7}(?: .*)?$/;
 const conflictFindings = [];
 const duplicateCandidates = new Map();
 let scannedFiles = 0;
