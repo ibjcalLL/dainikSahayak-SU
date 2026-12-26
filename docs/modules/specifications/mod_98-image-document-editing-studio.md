@@ -1,0 +1,64 @@
+# Image & Document Editing Studio — Detailed Module Specification
+
+- Module ID: mod_98
+- Exact catalogue name: Image & Document Editing Studio
+- Specification version: 0.1
+- Status: Draft — WP-05 Batch 12; formal review not started
+- Owners: Unassigned; reviewers: Pending
+- Risk tier: R3 — High (provisional); Release tier: Open
+- Shared capability mapping: Pending module-specific WP-03 reconciliation
+- Last updated: 2026-12-26
+
+## 1. Purpose and users
+Provide controlled tools for basic image and document preparation, including crop, rotate, resize, annotate, reorder, redact, convert supported formats and export. Intended for personal, educational and small-business document workflows.
+
+## 2. Scope and exclusions
+In scope: local editing, page arrangement, image adjustments, annotation, explicit redaction, metadata review and export.
+Out of scope: forging or altering official records to misrepresent facts, removing security marks, bypassing document protections, certifying authenticity, generating counterfeit identity/financial documents or claiming a modified file is an original.
+
+## 3. Functional requirements
+- FR-001 Import supported files with type, size and malware validation.
+- FR-002 Preserve original source as immutable unless user explicitly replaces it under a versioned workflow.
+- FR-003 Provide reversible crop, rotate, resize, page reorder and annotation operations.
+- FR-004 Redaction must remove underlying content from exported output, not merely cover it visually; verify by text/image extraction tests.
+- FR-005 Show preview, dimensions, page count, output format and estimated size before export.
+- FR-006 Preserve metadata only when appropriate; offer explicit metadata removal and explain consequences.
+- FR-007 Export to supported formats with a clear edited-copy label and error recovery.
+
+## 4. Workflow and states
+Import → inspect → edit working copy → preview → validate/redaction check → export copy. States: original, working copy, validation required, export ready, exported, failed. A failed export must not replace the original.
+
+## 5. Inputs, validation and outputs
+Validate MIME/signature, dimensions, page count, embedded content, encryption and resource limits. Outputs include edited copies, operation history and export metadata. Unsupported or encrypted files receive a safe explanation rather than a misleading partial result.
+
+## 6. Data classification and lifecycle
+Documents may contain highly sensitive identity, financial, health or legal data. Prefer on-device processing; encrypt temporary files; isolate processing; clear temporary artefacts; provide retention/export/deletion controls. Never send files to a remote processor without explicit disclosure and consent.
+
+## 7. Roles, permissions and consent
+File owner controls access. Sharing or cloud processing requires explicit purpose-bound consent. Redaction and export are user initiated. No background scanning or sharing.
+
+## 8. Offline and sync
+Core local editing should work offline where supported. Cloud conversion is optional and requires explicit opt-in. Sync uses versioned files and conflict copies; never silently overwrite originals.
+
+## 9. Integrations
+Potential local codecs, OCR and secure storage adapters require licence, security and compatibility review. Remote conversion providers are not assumed. Export formats and accessibility quality require validation.
+
+## 10. AI Mitra boundaries
+AI Mitra may explain editing tools and suggest layout improvements. It must not alter material facts, fabricate official stamps/signatures, conceal edits or claim authenticity. Any AI-generated alteration must be disclosed and previewed.
+
+## 11. UX and accessibility
+Provide non-destructive undo/redo, keyboard alternatives, zoom, contrast controls, accessible page thumbnails and clear before/after previews. Warn when compression may reduce legibility.
+
+## 12. Risks and controls
+Risks: residual redacted content, data leakage, malicious files, lossy conversion and document fraud. Controls: sandboxed parsing, local-first processing, tested redaction, immutable originals, output labelling and security review.
+
+## 13. Acceptance criteria
+- Original files remain recoverable after editing/export failure.
+- Redaction tests confirm hidden content cannot be extracted from output.
+- Unsupported formats are rejected safely.
+- Export clearly identifies edited copies and applied transformations.
+- Cloud processing never occurs without explicit consent.
+- Temporary sensitive files are removed according to documented lifecycle.
+
+## 14. Open decisions and readiness
+Confirm supported formats, platform codec/licence policy, maximum file limits, redaction test suite and local processing feasibility. Security, accessibility and document-integrity review required. Draft only; no implementation, testing or release approval.
