@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: api-lockfiles-${{ github.ref }}
+  group: repository-write-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -106,7 +106,14 @@ jobs:
             echo "FastAPI requirement lockfiles are already current."
           else
             git commit -m "build(api): generate hash-pinned FastAPI requirements"
-            git fetch origin main
-            git rebase origin/main
-            git push
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push; then
+                exit 0
+              fi
+              sleep $((attempt * 2))
+            done
+            echo "::error::Could not publish generated lockfile after five branch-update retries."
+            exit 1
           fi
