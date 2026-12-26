@@ -3,7 +3,7 @@
 - Module ID: mod_13
 - Exact catalogue name: Gold Loan Value & Interest Estimator
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 03; formal review not started
+- Status: Draft — first-pass WP-07 R3 High Wave C semantic review complete; independent financial-domain/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -86,10 +86,17 @@ Use stable IDs, versioned mutations, idempotency keys and account/device-scoped 
 
 Source/provider status is Unidentified / Not approved unless separately evidenced in the provider register. External data must show provider, retrieval time, effective date, geography, units and stale/unavailable state. Any future integration requires permitted-use/legal review, consent, security assessment, sandbox evidence, rate/cost limits, monitoring, incident contact and tested fallback.
 
-## 10. Shared platform capabilities
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate capability areas include identity/access control, multilingual interface, offline/online modes, search, document generation/export, notifications where appropriate, audit/privacy, data export/deletion and secure backup. Exact capability IDs and required/conditional status must be reconciled against the 38-capability register. No new shared capability is created here.
+**Proposed Required (R):** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 13, 19, 29, 31, 32
+
+**Proposed Conditional (C):** None
+
+**Proposed Not applicable (N):** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38
+
+Rationale: The module is a hypothetical scenario estimator using user-entered weight, purity, valuation and lender assumptions. Exporting an estimate is not structured data exchange; no lender application, authentication, gold verification or loan transaction is in scope. Platform-wide privacy, accessibility, audit, offline and recovery controls remain shared platform responsibilities; this mapping does not make the module an owner of those services. All classifications remain proposals pending product/domain, architecture and specialist approval.
 ## 11. AI Mitra boundaries
 
 AI Mitra may explain the workflow, navigate, translate user-provided content and prepare drafts from explicit instructions. It must not invent facts, professional determinations, official requirements or provider outcomes; access hidden records; or bypass module permissions. Consequential write actions require authenticated module APIs, exact-payload preview and explicit user confirmation. Offline help is deterministic and local where available.
