@@ -1,6 +1,7 @@
 # Employer No Objection Certificate (NOC) — Detailed Module Specification
 
 - Module ID: mod_25
+- Exact catalogue name: Employer No Objection Certificate (NOC)
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 04; formal review not started
 - Product/domain owner: Unassigned
