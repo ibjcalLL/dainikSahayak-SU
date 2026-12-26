@@ -1,6 +1,7 @@
 # Household Maintenance Manager — Detailed Module Specification
 
 - Module ID: mod_64
+- Exact catalogue name: Household Maintenance Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 08; formal review not started
 - Product/domain owner: Unassigned
