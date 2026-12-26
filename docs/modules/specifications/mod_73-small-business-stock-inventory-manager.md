@@ -1,6 +1,7 @@
 # Small Business Stock & Inventory Manager — Detailed Module Specification
 
 - Module ID: mod_73
+- Exact catalogue name: Small Business Stock & Inventory Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 09; formal review not started
 - Product/domain owner: Unassigned
