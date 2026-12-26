@@ -30,6 +30,8 @@ This index tracks the approved planning documents and the next documentation wor
 | [Web Application Architecture](architecture/07-web-application-architecture.md) | Responsive web client, browser security and offline storage | Proposed |
 | [Shared Android–Web Architecture](architecture/08-shared-android-web-architecture.md) | Shared contracts and platform-specific boundaries | Proposed |
 | [Technology Stack Validation Plan](architecture/09-technology-stack-validation-plan.md) | Candidate stack and proof-of-concept exit criteria | Validation required |
+| [Stable Release Technical Proof-of-Concept Plan](architecture/11-stable-release-technical-proof-of-concept-plan.md) | Cross-client technical experiments, measurable acceptance criteria, security and decision gates | Draft; execution pending |
+| [WP-04 Technical POC Governance and Readiness](governance/13-wp-04-technical-poc-governance-and-readiness.md) | POC ownership prerequisites, stop conditions, evidence discipline and ADR decision outcomes | Draft; approval and owners pending |
 | [Deployment and Environment Architecture](architecture/10-deployment-and-environment-architecture.md) | Environments, CI/CD, deployment and recovery | Proposed; providers open |
 
 | [Security Threat Model](security/01-security-threat-model.md) | Assets, trust boundaries, threats and abuse cases | Initial baseline; review required |
