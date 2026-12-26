@@ -215,7 +215,7 @@ export default function App() {
         </div>
         <p className="admin-intro">{text.adminIntro}</p>
         <dl className="admin-details">
-          <div><dt>{text.adminUsername}</dt><dd>P3@allRounder</dd></div>
+          <div><dt>{text.adminUsername}</dt><dd>Not configured</dd></div>
           <div><dt>{text.otpContact}</dt><dd>Configured securely on the backend only when activated</dd></div>
           <div><dt>{text.profileState}</dt><dd>{text.notActivated}</dd></div>
         </dl>
