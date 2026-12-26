@@ -1,17 +1,16 @@
-FROM node:24-bookworm-slim AS build
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY tsconfig.json ./
-COPY src ./src
-RUN npm run build
+FROM python:3.12-slim AS runtime
 
-FROM node:24-bookworm-slim AS runtime
-ENV NODE_ENV=production
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
-COPY --from=build --chown=node:node /app/dist ./dist
-USER node
+COPY requirements.txt ./
+RUN pip install --no-cache-dir --require-hashes -r requirements.txt \
+    && useradd --create-home --uid 10001 appuser
+
+COPY --chown=appuser:appuser src ./src
+USER appuser
+
 EXPOSE 8080
-CMD ["node", "dist/server.js"]
+CMD ["uvicorn", "dainik_sahayak_api.main:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "8080"]
