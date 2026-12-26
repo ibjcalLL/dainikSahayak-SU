@@ -1,12 +1,14 @@
 from math import isfinite
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_14", tags=["mod_14-crop-input-cost-calculator"])
 
 
 class CropInputCostRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
     land_area_acres: float = Field(gt=0, le=10_000)
     seed_rate_kg_per_acre: float = Field(gt=0, le=10_000)
     seed_price_per_kg: float = Field(gt=0, le=1_000_000)
