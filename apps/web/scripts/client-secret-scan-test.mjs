@@ -63,6 +63,20 @@ try {
   );
 
   runFixture(
+    "development-local-env-leak",
+    { ".env.development.local": 'API_SECRET="development-local-fixture-secret-value"\\n' },
+    1,
+    /possible hard-coded credential assignment/
+  );
+
+  runFixture(
+    "test-env-leak",
+    { ".env.test": 'CLIENT_SECRET="test-env-fixture-secret-value"\\n' },
+    1,
+    /possible hard-coded credential assignment/
+  );
+
+  runFixture(
     "private-key-leak",
     { "src/key.ts": "-----BEGIN PRIVATE KEY-----\nfixture-material\n" },
     1,
@@ -97,7 +111,7 @@ try {
     /possible Slack token/
   );
 
-  console.log("PASS client-side secret scanner fixtures: 10/10");
+  console.log("PASS client-side secret scanner fixtures: 12/12");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
