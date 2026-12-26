@@ -2,7 +2,6 @@
 
 - Module ID: mod_06
 - Exact catalogue name: Job Biodata / Resume Builder
-- Exact catalogue name: Job Biodata / Resume Builder
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 02; formal review not started
 - Product/domain owner: Unassigned
