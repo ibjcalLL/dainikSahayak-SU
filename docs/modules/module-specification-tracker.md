@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Eighty-six detailed module specifications drafted across ten batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: Ninety-three detailed module specifications drafted across eleven batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -111,13 +111,13 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_81 | Student Attendance & Academic Record Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_82 | Doctor Appointment & Visit Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_83 | Health Record & Medical Report Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_84 | Family Health & Vaccination Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_85 | Health Insurance & Claim Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_86 | Fitness, Water & Wellness Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_87 | Farm Land & Crop Planning Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_88 | Irrigation & Water Management Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_89 | Farm Labour & Work Management | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_90 | Agricultural Insurance & Claim Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_84 | Family Health & Vaccination Tracker | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_85 | Health Insurance & Claim Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_86 | Fitness, Water & Wellness Tracker | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_87 | Farm Land & Crop Planning Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_88 | Irrigation & Water Management Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_89 | Farm Labour & Work Management | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_90 | Agricultural Insurance & Claim Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_91 | Farmer Cooperative & Group Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_92 | Government Application Status Tracker | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_93 | RTI Application Drafting Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
