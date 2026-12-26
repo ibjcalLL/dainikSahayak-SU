@@ -3,7 +3,7 @@
 - Module ID: mod_33
 - Exact catalogue name: Small Shop / Udyam MSME Helper
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 05; formal review not started
+- Status: Draft — WP-07 R3 High Wave F first-pass semantic review complete; independent MSME/public-policy/tax/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -86,7 +86,7 @@ No provider or government integration is approved. Any official rule, conversion
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, identity/access control, consent, offline/online operation, document/image generation where relevant, source registry, notifications, secure storage, audit, data export/deletion and backup. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+First-pass WP-07 mapping reconciliation: capabilities 06 (OCR), 21 (form autofill), 22 (document authenticity), 24 (government gateway), 25 (DigiLocker) and 35 (fraud/risk detection) are Not applicable to the current user-provided business details, source-linked checklist and preparation guidance. Capability 33 is also Not applicable: the current draft does not specify a structured import/export workflow. Udyam registration, eligibility adjudication, certification and portal integration remain outside scope.
 
 ## 11. AI Mitra boundaries
 
