@@ -3,7 +3,7 @@
 - Module ID: mod_57
 - Exact catalogue name: Seed & Fertilizer Market Comparison
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 07; formal review not started
+- Status: Draft — WP-07 R3 High Wave G first-pass semantic review complete; independent specialist/domain/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -87,7 +87,7 @@ No external provider, OEM, carrier, weather feed, seller feed or threat-intellig
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, AI Mitra, offline/online operation, secure storage, permissions/consent, notifications, source registry, OCR/speech adapters, location, fraud detection, accessibility, audit, export/deletion and backup. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+WP-07 R3 High Wave G first-pass semantic mapping: capability 12 remains Required for location-aware product and seller comparison. Capability 35 remains Conditional only for explainable seller/listing risk signals with human review. Capabilities 06 (OCR), 09 (reminder scheduling), 27 (remote notification delivery) and 33 (structured data import/export) are Not applicable to the current sourced listing and price-comparison workflow. Distinguish seller claims from verified facts; no authenticity or agronomic suitability guarantee.
 
 ## 11. AI Mitra boundaries
 
