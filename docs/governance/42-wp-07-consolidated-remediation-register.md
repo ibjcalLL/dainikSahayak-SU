@@ -24,7 +24,7 @@ Severity is inherited from the source WP-06 finding. Priority is a proposed sequ
 | WP07-R002 | Batch 01 F-02 | High | mod_100 and any compact drafts identified by inventory | Canonical structure is complete across all 102 files; substantively validate roles/permissions, observability, offline action states, user-facing Digital Account Safety Assistant scope and release readiness. | Open |
 | WP07-R003 | Batch 01 F-03 | Medium | Tracker mod_12–mod_17, mod_19–mod_20 | Preserve the correction to risk cells; add a structural validation preventing capability text from shifting into risk fields. | Open |
 | WP07-R004 | Batch 01 F-04 | Medium | Module specification tracker | Clarify status-summary terminology so WP-03 capability mapping and WP-05 specification drafting are never conflated. | Open |
-| WP07-R005 | Batch 01 F-05 | High | All 102 modules × 38 capabilities | Complete module-by-module Required/Optional/Conditional/Not applicable mapping, with rationale, owner, data, API/event, consent, offline and test evidence. Proposed classification for mod_01–mod_10 is recorded in platform Batch 01; review/approval and mod_11–mod_102 remain open. | Open |
+| WP07-R005 | Batch 01 F-05 | High | All 102 modules × 38 capabilities | Complete module-by-module Required/Optional/Conditional/Not applicable mapping, with rationale, owner, data, API/event, consent, offline and test evidence. Proposed classifications for mod_01–mod_20 are recorded in platform Batches 01–02; review/approval and mod_21–mod_102 remain open. | Open |
 | WP07-R006 | Batch 01 F-06 | High | All governance, tracker and release artefacts | Keep planning approval, specification approval, implementation, testing and release as separate states; add automated/document checks where feasible. | Open |
 | WP07-R007 | Batch 01 F-07 | Critical | Banking/KYC, health, family vault, legal, marketplace and other high-impact domains | Assign named domain, security/privacy, legal/compliance and accessibility reviewers; record signed review evidence before approval. | Open |
 | WP07-R008 | Batch 02 F-08 | High | mod_01, mod_07 | Canonical migration is structurally complete; substantively verify configurable leave calendars/date-count rules, guardian authority, tax-mode separation, offline invoice numbering, immutable corrections, roles, observability and release gates. Add date-boundary and privacy tests. | Open |
@@ -246,4 +246,17 @@ The proposed 38-capability classification for mod_01–mod_10 is recorded in [07
 - [ ] Security/privacy and specialist reviews completed.
 - [ ] Proposed classifications completed for mod_11–mod_102.
 
-**Disposition:** This is a proposed mapping baseline only. WP07-R005 remains Open; no capability dependency, provider, implementation or release scope is approved by this batch.
+**Disposition:** These are proposed mapping baselines only. WP07-R005 remains Open; no capability dependency, provider, implementation or release scope is approved by these batches.
+
+
+## 13. WP-07 module-to-capability traceability — Batch 02
+
+The proposed 38-capability classification for mod_11–mod_20 is recorded in [08-module-to-capability-traceability-batch-02.md](../platform/08-module-to-capability-traceability-batch-02.md). The batch is structurally checked: 10 module rows, 38 unique capability IDs classified once per module.
+
+- [x] Proposed complete classification recorded for mod_11–mod_20 (10/102 modules).
+- [ ] Product/domain and architecture review accepted.
+- [ ] Module-specific API/event, permission, data ownership and offline contracts approved.
+- [ ] Security/privacy and specialist reviews completed.
+- [ ] Proposed classifications completed for mod_21–mod_102.
+
+**Disposition:** WP07-R005 remains Open. This batch is not an approved implementation architecture or release commitment.
