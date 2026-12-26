@@ -62,7 +62,42 @@ try {
     /possible hard-coded credential assignment/
   );
 
-  console.log("PASS client-side secret scanner fixtures: 5/5");
+  runFixture(
+    "private-key-leak",
+    { "src/key.txt": "-----BEGIN PRIVATE KEY-----\nfixture-material\n" },
+    1,
+    /possible private key material/
+  );
+
+  runFixture(
+    "aws-key-leak",
+    { "src/cloud.ts": 'const accessKey = "AKIA1234567890ABCDEF";\n' },
+    1,
+    /possible AWS access key identifier/
+  );
+
+  runFixture(
+    "jwt-leak",
+    { "src/session.ts": 'const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signaturevalue123456";\n' },
+    1,
+    /possible embedded JWT-like token/
+  );
+
+  runFixture(
+    "bearer-leak",
+    { "src/api.ts": 'const authorization = "Bearer abcdefghijklmnopQRSTUV";\n' },
+    1,
+    /possible hard-coded bearer token/
+  );
+
+  runFixture(
+    "slack-token-leak",
+    { "public/integration.js": 'const token = "xoxb-1234567890-abcdefghijkl";\n' },
+    1,
+    /possible Slack token/
+  );
+
+  console.log("PASS client-side secret scanner fixtures: 10/10");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
