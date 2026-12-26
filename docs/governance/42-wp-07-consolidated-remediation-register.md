@@ -550,3 +550,14 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R153 (Open): mod_101 capabilities 20 and 35 Not applicable; secure allowlisted conversion and sandboxing required.
 - Four specifications, tracker rows, mapping batches 10/11 and capability consumer matrix updated. All four rows retain 38 unique classifications.
 - All 54 R3 High modules have now received first-pass semantic review across Waves A–K. This does not constitute independent approval. WP07-R005 remains Open.
+
+
+## 38. WP-08 readiness audit findings
+
+- Evidence: `docs/governance/67-wp-08-consolidated-readiness-audit-01.md`.
+- WP08-R001 (Open, High): WP07-R005 remains Open; complete independent semantic acceptance and module-level evidence for all 102 × 38 classifications before claiming mapping governance closure.
+- WP08-R002 (Open, High): Stable Release scope, decision authority, product owner and accountable engineering/domain/security owners remain unassigned.
+- WP08-R003 (Open, High): Candidate technology stack remains unvalidated; complete bounded POC and authorised ADR disposition before treating the stack as final.
+- WP08-R004 (Open, High): No Android application source/build foundation was found in the audited repository tree; create a scoped Android vertical slice and verify a reproducible baseline build.
+- WP08-R005 (Open, High): No GitHub Actions workflow or verified APK build was found; create the workflow only after a buildable Android project and toolchain are established.
+- These findings record blockers and required evidence; they do not authorise release scope, external providers, credentials, signing or implementation exceptions.
