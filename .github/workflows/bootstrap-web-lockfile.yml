@@ -1,0 +1,49 @@
+name: Bootstrap web dependency lockfile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bootstrap-web-lockfile
+  cancel-in-progress: false
+
+jobs:
+  generate-lockfile:
+    name: Generate candidate package lock with Node 24
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Verify runtime engine
+        run: |
+          node --version
+          npm --version
+          node -e "if (Number(process.versions.node.split('.')[0]) !== 24) process.exit(1)"
+
+      - name: Generate lockfile without installing lifecycle scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Validate lockfile metadata
+        run: |
+          test -s package-lock.json
+          node -e "const p=require('./package-lock.json'); if (p.lockfileVersion !== 3) throw new Error('Expected npm lockfileVersion 3'); if (p.packages?.['']?.engines?.node !== '>=24 <25') throw new Error('Root engine metadata mismatch'); console.log('Lockfile metadata checks passed')"
+
+      - name: Upload candidate lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: dainik-sahayak-candidate-package-lock
+          path: apps/web/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
