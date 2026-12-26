@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const app = readFileSync("src/App.tsx", "utf8");
 const html = readFileSync("index.html", "utf8");
 const network = readFileSync("src/networkProfile.ts", "utf8");
+const serviceSearch = readFileSync("src/ServiceSearch.tsx", "utf8");
 const checks = [
   ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
@@ -12,6 +13,9 @@ const checks = [
   ["global dashboard hero and primary navigation landmarks exist", app.includes("global-hero") && app.includes("dashboard-nav")],
   ["low-bandwidth helper detects offline, save-data and slow connection hints", network.includes("navigatorLike.onLine === false") && network.includes("connection?.saveData === true") && network.includes('["slow-2g", "2g"]')],
   ["dashboard reports the current network profile", app.includes("getNetworkProfile") && app.includes("networkProfile.label") && app.includes('connection?.addEventListener("change", update)')],
+  ["catalogue search receives live network profile", app.includes("<ServiceSearch networkProfile={networkProfile} />")],
+  ["offline catalogue search is blocked with a clear message", serviceSearch.includes('networkProfile.label === "offline"') && serviceSearch.includes("Reconnect to search the live service catalogue")],
+  ["reduced-data catalogue requests run sequentially", serviceSearch.includes("if (networkProfile.constrained)") && serviceSearch.includes("serviceResponse = await fetch") && serviceSearch.includes("capabilityResponse = await fetch")],
   ["main application exposes selected language", app.includes('<main className="app-shell" lang={languageTag[language]}>')],
   ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
   ["connection changes expose a polite live status", app.includes('role="status" aria-live="polite" aria-atomic="true"')],
