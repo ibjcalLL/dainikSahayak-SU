@@ -7,7 +7,7 @@
 | Module ID | mod_42 |
 | Exact catalogue name | Government Scheme Discovery Assistant |
 | Specification version | 0.2 |
-| Status | Draft — WP-07 canonical migration; public-service/legal review pending |
+| Status | Draft — WP-07 R3 High Wave E first-pass semantic review complete; independent public-policy/legal/privacy/accessibility approval pending |
 | Product/domain owner | Unassigned |
 | Engineering owner | Unassigned |
 | Reviewers | Pending: public policy/domain, legal/compliance, privacy, accessibility, QA |
@@ -118,6 +118,8 @@ Never treat stale offline catalogue as current. If source freshness exceeds poli
 No government API or database access is assumed. Each listing needs exact official source, geography, effective dates, checked date, evidence, content owner and review cadence. Third-party summaries cannot be sole authority for eligibility rules.
 
 ## 10. Shared platform capabilities and dependencies
+
+First-pass WP-07 mapping reconciliation: capability 12 remains Conditional for jurisdiction/location-aware discovery. Capabilities 06 (OCR), 21 (form autofill), 22 (document authenticity), 24 (government gateway), 25 (DigiLocker), 27 (remote notification delivery), 33 (structured data import/export) and 35 (fraud/risk detection) are Not applicable to the current source-linked discovery, comparison and checklist scope. A public source link is not a government gateway; a checklist is not autofill or a verified document.
 
 Candidate dependencies: search, multilingual content, source registry/freshness, location/jurisdiction, secure saved lists, consent, offline cache, notifications for user-selected reminders, AI Mitra and audit. Application-preparation modules consume scheme references through a documented handoff. Capability IDs and Required/Optional/Conditional status remain pending WP-03 reconciliation.
 
