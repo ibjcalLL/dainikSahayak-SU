@@ -3,12 +3,18 @@ import { extname, join } from "node:path";
 
 const roots = [
   "src",
+  "public",
   "index.html",
   "vite.config.ts",
   "capacitor.config.ts",
   "package.json",
   "package-lock.json",
-  ".npmrc"
+  ".npmrc",
+  ".env",
+  ".env.local",
+  ".env.development",
+  ".env.production",
+  ".env.example"
 ];
 const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".html", ".json", ".css"]);
 const findings = [];
