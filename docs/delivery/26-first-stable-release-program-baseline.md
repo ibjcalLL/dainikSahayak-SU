@@ -1,0 +1,145 @@
+# First Stable Release Program Baseline — Dainik Sahayak Supreme Ultra
+
+- Decision: Owner-directed progression from successful prototype to First Stable Release engineering.
+- Scope baseline: 102 service modules (mod_01–mod_102) and 38 shared platform capabilities.
+- Status: Engineering mobilisation started; this is not a release-completion declaration.
+- Product surfaces: Android and Web, sharing one authenticated API and data platform.
+- Primary language scope: Bengali, Banglish, Hindi, Hinglish and English.
+- Android floor: Android 12 / API 31+; physical acceptance target: Redmi 13C 5G.
+- Browser acceptance targets: Chrome, Firefox, Edge and Safari (record OS and browser versions separately).
+
+## 1. Owner-directed product scope
+
+The First Stable Release programme must deliver the complete approved catalogue:
+- All 102 service modules, retaining exact IDs and names in `docs/modules/01-master-service-module-catalogue.md`.
+- All 38 shared platform capabilities in `docs/platform/01-shared-platform-capability-register.md`.
+- One account and shared profile/preferences/consent model across Android and Web.
+- Dainik Sahayak AI Mitra for multilingual voice/text assistance, navigation, onboarding, workflow guidance and contextual help.
+- Offline-first essential workflows, durable sync and explicit online-only state where external services are required.
+- Domestic-first village artisan marketplace (mod_102); international payments, shipping and export features remain staged behind country/provider/legal gates.
+
+All catalogue items remain in the First Stable Release programme scope. Delivery is phased by dependency and risk; a module is not declared Stable until its own implementation, domain review, security/privacy approval, tests and acceptance evidence pass. High-risk banking, identity, government, legal, health, payment and marketplace actions remain safely constrained until authorised providers and specialist approvals exist.
+
+## 2. Architecture baseline
+
+- Web client: React, TypeScript, Vite and Capacitor Android packaging.
+- Backend: FastAPI / Python 3.12, versioned REST contracts.
+- Primary database: PostgreSQL with ordered, repeatable migrations.
+- Local/offline storage: encrypted platform-appropriate storage; local schema versioning and durable sync queue.
+- Shared service catalogue and capability registry are database-backed and exposed read-only until governed admin workflows are implemented.
+- Provider adapters are isolated, consent-aware and replaceable. No external provider availability or access is assumed.
+- AI Mitra must call authenticated, authorised module contracts; it cannot bypass permissions, validation, consent or high-impact human confirmation.
+
+Architecture decisions that change these baselines require a recorded decision and compatibility/security review.
+
+## 3. Current engineering starting point
+
+Already present and verified in the repository:
+- Reproducible web package lock and successful web source/build CI.
+- Capacitor Android project and Gradle wrapper generated and committed by CI; unsigned debug APK build evidence exists.
+- FastAPI service scaffold, PostgreSQL core schema, module registry, production configuration guards, Docker build and API readiness checks.
+- Hash-pinned Python runtime/development requirements.
+- Conflict-audit and Indic-language smoke tests.
+
+New mobilisation work in this commit:
+- Migration `0003_stable_release_catalogue_seed.sql` seeds exact approved names for all 102 modules and all 38 shared capabilities.
+- `GET /api/v1/capabilities` exposes the database-backed capability catalogue.
+- API CI applies all migrations twice and verifies 102 named modules and 38 capabilities through SQL and HTTP smoke checks.
+
+These foundations are not evidence that module business workflows, authentication, sync, AI, external integrations or production operations are complete.
+
+## 4. Delivery waves (all 102 modules remain in scope)
+
+### Wave 0 — Release control and product governance
+- Confirm product owner, domain owners, security/privacy reviewers and release authority.
+- Convert all catalogue specifications into reviewed, testable contracts.
+- Resolve module overlap, risk tier, data classification, retention, consent, offline class and dependencies.
+- Baseline supported device/browser/locale matrix and performance/accessibility thresholds.
+
+### Wave 1 — Shared platform core
+- Identity, account lifecycle, recovery, session management and resource-level authorisation.
+- Consent, purpose limitation, audit, data export/deletion and retention.
+- Database migration controls, API contracts, service/capability catalogue and observability.
+- Client shell, design system, localisation, accessibility and secure local persistence.
+- Offline queue, idempotency, conflict resolution, sync state and recovery.
+
+### Wave 2 — Core service domains
+- Personal/family/household, documents and reminders.
+- Education/employment and document drafting.
+- Finance/business calculators and ledgers, with clear non-advisory boundaries.
+- Agriculture/rural service workflows.
+Each module is delivered as a vertical slice: client journey → API → persistence → permissions/consent → offline behaviour → tests → support/audit.
+
+### Wave 3 — Specialist and regulated domains
+- Identity/government, banking, payments, health, legal, insurance, public grievance and marketplace workflows.
+- Require specialist review, provider verification, explicit consent, threat modelling, legal/jurisdiction checks and human confirmation for consequential actions.
+- mod_71 starts with user-provided statement imports and explicitly authorised integrations only.
+- mod_100 must be implemented as a digital account safety assistant unless a separate security design approves a password vault.
+- Health/legal assistance must not replace qualified professionals.
+
+### Wave 4 — AI Mitra and cross-module automation
+- Multilingual text/voice, speech adapters, onboarding and guided workflows.
+- Tool access through authenticated module APIs, with policy checks and user confirmation.
+- Recommendations, form autofill and cross-module workflows only where source data, consent and action boundaries are clear.
+
+### Wave 5 — Marketplace and external adapters
+- mod_102 domestic artisan marketplace first, with seller verification, moderation, reporting, dispute and fulfilment processes.
+- UPI, eSign, DigiLocker, government, SMS/email/push and other integrations only after provider access, security, compliance and end-to-end sandbox tests.
+- International storefront, payment, shipping, customs and export features follow country-by-country launch approval.
+
+### Wave 6 — Release hardening and acceptance
+- Functional, integration, contract, migration, security, privacy, accessibility, localisation, performance, resilience and recovery tests.
+- Physical Redmi 13C 5G testing and named Chrome/Firefox/Edge/Safari target tests.
+- Signed release build, SBOM/provenance, backup/restore drill, incident/support readiness and release decision dossier.
+
+## 5. Definition of Done — every module
+
+A module may be marked implemented only when its reviewed specification is linked to:
+1. Module owner and bounded context.
+2. User journeys, functional/non-functional acceptance criteria and exclusions.
+3. Request/response schemas, validation, error semantics and API version.
+4. Authentication, record-level authorisation, consent and audit events.
+5. Data classification, encryption, retention, export/deletion and migration policy.
+6. Offline action manifest, sync/idempotency/conflict policy, or explicit online-only rationale.
+7. Provider dependencies and safe failure/timeout/retry behaviour.
+8. Localised, accessible client experience and AI Mitra permission boundaries.
+9. Unit, integration, contract, security and regression test evidence.
+10. Domain, privacy/security and release acceptance sign-offs appropriate to its risk tier.
+
+Catalogue presence, a seeded database row or a generic CRUD endpoint does not satisfy this definition.
+
+## 6. Release gates
+
+| Gate | Required evidence |
+|---|---|
+| G0 Scope and governance | Approved complete catalogue, owners, risk and decision rights |
+| G1 Platform foundation | Auth, authorisation, consent, audit, migrations, API and client shell tests |
+| G2 Module completion | Per-module DoD evidence for all 102 IDs |
+| G3 Shared capability completion | Per-capability DoD evidence for all 38 IDs |
+| G4 Cross-platform acceptance | Android device and all required browser-family execution evidence |
+| G5 Security/privacy/domain | No unresolved release-blocking findings; specialist approvals |
+| G6 Operations | Production deployment controls, monitoring, backups, restore and incident runbooks |
+| G7 Release approval | Signed artifact, SBOM/provenance, checksums and explicit release authority decision |
+
+No gate is passed by documentation alone. Production credentials, real user data, public distribution and release signing are not inferred from this progression decision.
+
+## 7. Progress reporting rules
+
+Report separately:
+- Catalogue/specification coverage.
+- Code implementation coverage.
+- Automated test coverage and CI status.
+- Physical/browser acceptance.
+- Security/privacy/domain approvals.
+- Release readiness.
+
+Do not collapse these into one percentage. Do not call a planned, scaffolded or database-seeded module implemented.
+
+## 8. Immediate next work package
+
+WP-SR-01: complete the catalogue/API foundation and CI proof:
+- Verify migration 0003 is idempotent.
+- Verify all 102 exact module names and all 38 capability names match the source-of-truth files.
+- Verify module and capability API responses.
+- Add schema/contract tests and record CI evidence.
+Then WP-SR-02 starts identity, account lifecycle, authentication and resource-level authorisation design/implementation.
