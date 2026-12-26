@@ -34,10 +34,17 @@ const sdkCandidates = [
   join(homedir(), "Library", "Android", "sdk"),
   join(homedir(), "Android", "Sdk"),
   join(homedir(), "AppData", "Local", "Android", "Sdk"),
+  "/opt/android-sdk",
+  "/usr/lib/android-sdk",
+  "/usr/local/android-sdk",
   process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Android", "Sdk") : undefined,
   process.env.ProgramFiles ? join(process.env.ProgramFiles, "Android", "Sdk") : undefined
 ].filter(Boolean);
-const sdk = [...new Set(sdkCandidates)].find((candidate) => existsSync(candidate));
+const uniqueSdkCandidates = [...new Set(sdkCandidates)];
+const sdkMarkers = ["platforms", "platform-tools", "cmdline-tools", "build-tools"];
+const sdk = uniqueSdkCandidates.find((candidate) =>
+  existsSync(candidate) && sdkMarkers.some((marker) => existsSync(join(candidate, marker)))
+) ?? uniqueSdkCandidates.find((candidate) => existsSync(candidate));
 
 if (!sdk) {
   add("Android SDK", "Not found in environment or common user locations", "BLOCKED");
@@ -57,7 +64,14 @@ if (!sdk) {
   add("Android Build-Tools", buildTools.join(", ") || "Not detected", buildTools.length ? "FOUND" : "MISSING");
 
   const cmdlinePath = join(sdk, "cmdline-tools");
-  add("Android SDK Command-line Tools", existsSync(cmdlinePath) ? readdirSync(cmdlinePath).join(", ") || "Directory exists" : "Not detected", existsSync(cmdlinePath) && readdirSync(cmdlinePath).length ? "FOUND" : "MISSING");
+  const sdkManagerNames = process.platform === "win32" ? ["sdkmanager.bat", "sdkmanager.exe"] : ["sdkmanager"];
+  const sdkManagerCandidates = existsSync(cmdlinePath)
+    ? readdirSync(cmdlinePath, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .flatMap((entry) => sdkManagerNames.map((name) => join(cmdlinePath, entry.name, "bin", name)))
+    : [];
+  const sdkManager = sdkManagerCandidates.find((candidate) => existsSync(candidate));
+  add("Android SDK Command-line Tools", sdkManager || "sdkmanager executable not found", sdkManager ? "FOUND" : "MISSING");
 }
 
 const studioCandidates = [
