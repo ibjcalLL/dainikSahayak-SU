@@ -2,6 +2,7 @@
 
 - Module ID: mod_04
 - Exact catalogue name: House / Shop Rent Agreement Draft
+- Exact catalogue name: House / Shop Rent Agreement Draft
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 02; formal review not started
 - Product/domain owner: Unassigned
