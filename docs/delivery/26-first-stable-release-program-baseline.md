@@ -249,3 +249,28 @@ API CORS hardening:
 - Production configuration rejects wildcard CORS origins; operators must explicitly set approved web origins.
 - Added preflight and production wildcard-rejection tests.
 - Latest API verification run `51936238360` queued against commit `06a2e5e8533a21092c531b4af3288ec06d87fe67`. The earlier mod_01 API verification `51936047873` passed before CORS hardening; the new CORS changes must pass fresh CI before being treated as verified.
+
+
+## 17. Verification checkpoint and next module vertical slice
+
+API security verification:
+- Run `51936238360` passed for commit `06a2e5e8533a21092c531b4af3288ec06d87fe67`.
+- All API tests and Python compile checks passed.
+- Hash-verified dependencies installed successfully.
+- Database migrations applied twice and schema checks passed.
+- Production API container image built and FastAPI/PostgreSQL readiness smoke test passed.
+- Configured-origin CORS preflight and production wildcard-origin rejection tests passed.
+
+Android dashboard APK:
+- Run `51936179360` passed for commit `2bba7c62eebc126ff3b1e951c75916b4b255323b`.
+- Includes the mod_01 web dashboard form.
+- APK is unsigned debug output; no physical Redmi 13C 5G test has been recorded.
+
+Next module vertical slice — mod_10:
+- Exact catalogue name: Loan EMI & Total Interest Calculator.
+- Added `POST /api/v1/modules/mod_10/calculate`.
+- Supports reducing-balance EMI calculation, zero-interest case, INR display, principal, total payment and total interest.
+- Bounds principal, annual interest rate and tenure; result is not persisted.
+- Includes illustrative-calculation disclaimer; this is a calculator, not a lender quote or recommendation.
+- Added tests for a standard 12-month example, zero-interest case and invalid principal.
+- API verification for this module is pending; no module completion claim until CI and acceptance evidence pass.
