@@ -95,3 +95,11 @@ h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spa
 .copy-draft { min-height: 38px; font-size: 12px; }
 .leave-result pre { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; color: #30463e; font: inherit; font-size: 13px; line-height: 1.65; }
 @media (max-width: 520px) { .leave-date-grid { grid-template-columns: 1fr; } }
+
+
+.loan-panel { margin-top: 18px; }
+.loan-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.loan-summary div { min-width: 0; padding: 12px; border: 1px solid #dce8e1; border-radius: 10px; background: #fff; }
+.loan-summary dt { color: #64766d; font-size: 11px; font-weight: 700; }
+.loan-summary dd { margin: 7px 0 0; color: #203b33; font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .loan-summary { grid-template-columns: 1fr; } }
