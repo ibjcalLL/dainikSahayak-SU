@@ -83,7 +83,14 @@ No external provider is approved or connected by this specification. Every integ
 
 ## 10. Shared platform capability dependencies
 
-Candidate shared capabilities include identity and roles, multilingual interface, AI Mitra, offline/sync, secure storage, consent, notifications, search, audit, backup/recovery, accessibility, localisation, import/export and privacy controls. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+WP-07 Batch 09 records the following proposed mapping for the appointment and visit-management scope:
+
+- **Required:** 02, 03, 09, 10, 13, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 12, 19, 31, 32.
+- **Conditional:** 08, 27, 33.
+- **Not applicable:** 05, 06, 11, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38.
+
+Capability 08 is conditional on an explicitly authorised family/delegate workflow; 27 is conditional on approved notification delivery and discreet user preferences; 33 is conditional on user-requested export/import of visit notes. Capability 35 is not applicable because no fraud/risk-detection workflow is specified. Booking adapters remain optional future integrations and are not approved; a booking is confirmed only with provider evidence. The module does not diagnose, triage or replace emergency services.
 
 ## 11. AI Mitra boundaries
 
@@ -126,7 +133,7 @@ Use synthetic records only. Include role escalation, minor/guardian boundary, ma
 ## 16. Dependencies and open decisions
 
 - **Primary domain risks:** Minimise health details in notifications; confirm provider and appointment status; distinguish requested, pending and confirmed bookings; emergency symptoms must direct users to local emergency services, not wait for app.
-- **Shared capability mapping:** Pending module-specific WP-03 reconciliation.
+- **Shared capability mapping:** WP-07 Batch 09 proposed R/O/C/N mapping recorded; first-pass semantic review refinements documented in WP-07 R4 Critical Wave C. Independent approval remains pending.
 - **Open decisions:** owners/reviewers; final risk tier; jurisdiction and role model; data retention; provider eligibility; source/content licensing; record schemas; UX and accessibility review; synthetic evidence; release placement.
 - **Blockers:** accountable ownership, specialist review, privacy/security approval, API/data contract reconciliation and any provider legal checks.
 - **Risk acceptance:** none recorded.
