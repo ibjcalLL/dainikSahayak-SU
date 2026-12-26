@@ -124,3 +124,10 @@ h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spa
 .ai-mitra-reply { margin: 0 0 16px; padding: 14px; border-radius: 12px; background: #f0f6f2; color: #30463e; font-size: 14px; line-height: 1.65; }
 .ai-mitra-panel .task-form { margin-bottom: 10px; }
 .ai-mitra-panel .count-pill { white-space: nowrap; }
+
+
+.privacy-panel { margin-top: 18px; }
+.privacy-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.privacy-actions button { min-height: 42px; border: 0; border-radius: 10px; padding: 0 15px; background: #176b55; color: #fff; font-weight: 700; cursor: pointer; }
+.privacy-actions .privacy-delete { background: #8b3d36; }
+.privacy-actions button:disabled { opacity: .45; cursor: not-allowed; }
