@@ -1,0 +1,82 @@
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+def test_gold_loan_estimator_returns_purity_adjusted_value_and_interest():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_13/estimate",
+            json={
+                "gold_weight_grams": 20,
+                "purity_karat": 22,
+                "market_price_per_gram": 6000,
+                "loan_to_value_percent": 75,
+                "annual_interest_rate_percent": 12,
+                "tenure_months": 12,
+            },
+        )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["module_code"] == "mod_13"
+    assert payload["purity_adjusted_gold_value"] == 110000
+    assert payload["estimated_loan_amount"] == 82500
+    assert payload["estimated_simple_interest"] == 9900
+    assert payload["estimated_total_repayment"] == 92400
+    assert payload["interest_method"] == "simple_interest_estimate"
+    assert payload["persistence"] == "not_saved"
+
+
+def test_gold_loan_estimator_handles_zero_interest():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_13/estimate",
+            json={
+                "gold_weight_grams": 10,
+                "purity_karat": 24,
+                "market_price_per_gram": 5000,
+                "loan_to_value_percent": 60,
+                "annual_interest_rate_percent": 0,
+                "tenure_months": 6,
+            },
+        )
+
+    assert response.status_code == 200
+    assert response.json()["estimated_loan_amount"] == 30000
+    assert response.json()["estimated_simple_interest"] == 0
+    assert response.json()["estimated_total_repayment"] == 30000
+
+
+def test_gold_loan_estimator_rejects_out_of_range_inputs():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_13/estimate",
+            json={
+                "gold_weight_grams": 10,
+                "purity_karat": 25,
+                "market_price_per_gram": 5000,
+                "loan_to_value_percent": 60,
+                "annual_interest_rate_percent": 12,
+                "tenure_months": 6,
+            },
+        )
+
+    assert response.status_code == 422
+
+
+def test_gold_loan_estimator_rejects_zero_weight():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_13/estimate",
+            json={
+                "gold_weight_grams": 0,
+                "purity_karat": 22,
+                "market_price_per_gram": 5000,
+                "loan_to_value_percent": 60,
+                "annual_interest_rate_percent": 12,
+                "tenure_months": 6,
+            },
+        )
+
+    assert response.status_code == 422
