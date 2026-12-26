@@ -62,12 +62,19 @@ import { useState } from "react";` },
     /duplicate import declaration/
   );
   runFixture(
+    "duplicate-routes",
+    { "src/api.py": String.raw`@app.get("/health")
+@app.get("/health")` },
+    1,
+    /duplicate route registration/
+  );
+  runFixture(
     "duplicate-files",
     { "src/one.ts": "export const shared = true;\n", "src/two.ts": "export const shared = true;\n" },
     0,
     /byte-identical source\/configuration files/
   );
-  console.log("PASS repository conflict audit fixtures: 7/7");
+  console.log("PASS repository conflict audit fixtures: 8/8");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
