@@ -3,7 +3,7 @@
 - Module ID: mod_94
 - Exact catalogue name: Consumer Rights & Complaint Assistant
 - Specification version: 0.2
-- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
+- Status: Draft — first-pass WP-07 R3 High semantic review complete; independent consumer/legal/security/privacy review pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -47,9 +47,17 @@ Allow offline drafting and evidence indexing. Display pending sync. Conflicting 
 ## 9. Integrations
 Potentially link official consumer grievance channels, seller support and payment-provider instructions only through verified sources. No scraping, payment reversal, chargeback or complaint submission is assumed available. Any provider integration requires eligibility, terms, security and user-consent review.
 
-## 10. AI Mitra boundaries
-AI Mitra may organise user-provided facts, improve clarity and explain process steps. It must not invent evidence, accuse without user basis, threaten, promise outcomes, decide legal liability or submit/send without final confirmation.
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
+**Proposed Required (R):** 02, 03, 05, 10, 13, 16, 17, 18, 34, 36, 37
+
+**Proposed Optional (O):** 01, 04, 07, 19, 31, 32
+
+**Proposed Conditional (C):** 09, 27
+
+**Proposed Not applicable (N):** 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 33, 35, 38
+
+Rationale: editable complaint drafts, evidence organisation, source search, secure private records and privacy lifecycle are core. Local reminders and remote delivery are conditional on explicit user choice and approved delivery channels. Capability 06 is N because file attachment/evidence preservation is not OCR. Capability 11 is N because payment instructions and refund tracking do not initiate UPI payments. Capabilities 22/24/25 are N because source-linked channel guidance is not authenticity verification, an agency gateway or DigiLocker retrieval. Capability 33 is N because PDF/document export is distinct from structured data import/export. Capability 35 is N because a complaint narrative or payment-secret prohibition does not create a fraud-scoring workflow. No chargeback, adjudication or unapproved submission is implied. All classifications remain proposals pending consumer/legal, security and privacy review.
 ## 11. UX and localisation
 Provide neutral wording, accessible evidence checklist, voice input with confirmation, multilingual output and clear distinction between complaint draft and official case. Preserve original receipts and text unchanged.
 
