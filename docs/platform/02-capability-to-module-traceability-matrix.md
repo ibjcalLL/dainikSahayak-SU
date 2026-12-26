@@ -185,3 +185,12 @@ A generic "uses AI" or "uses notifications" label is not sufficient. Map only th
 | 05 | mod_41–mod_50 | 380 (10 × 38) | Complete proposed mapping; review pending |
 
 Batch 05 adds ten module rows to the compact 38-capability classification set. See `docs/platform/11-module-to-capability-traceability-batch-05.md` for the full R/O/C/N partitions and module-specific rationale. Coverage after this batch: 50/102 modules (1,900 proposed classifications). The mapping remains provisional; WP07-R005 stays Open until all 102 rows and required reviews are complete.
+
+
+## 6. WP-07 proposed module-level traceability — Batch 06
+
+| Batch | Module coverage | Proposed classifications | Status |
+|---|---|---:|---|
+| 06 | mod_51–mod_60 | 380 (10 × 38) | Complete proposed mapping; review pending |
+
+See `docs/platform/12-module-to-capability-traceability-batch-06.md` for the full R/O/C/N partitions and module-specific rationale. Cumulative coverage after this batch: 60/102 modules (2,280 proposed classifications). WP07-R005 remains Open pending all module mappings and reviews.
