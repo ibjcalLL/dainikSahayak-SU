@@ -30,7 +30,7 @@ The canonical capability register remains authoritative for exact names and plat
 | mod_17 Electricity Bill / Meter Complaint Draft | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 21, 24 | 06, 08, 09, 11, 12, 14, 15, 20, 22, 23, 25, 26, 27, 28, 30, 33, 35, 38 |
 | mod_18 Ration Card Member Add / Name Correction | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38 |
 | mod_19 Birth / Death Certificate Late Registration Request | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 21 | 06, 08, 09, 11, 12, 14, 15, 20, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38 |
-| mod_20 Character / Domicile Certificate Application | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 21, 22, 24, 25 | 06, 08, 09, 11, 12, 14, 15, 20, 23, 26, 27, 28, 30, 33, 35, 38 |
+| mod_20 Character / Domicile Certificate Application | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38 |
 
 ## 3. Module-specific rationale and conditions
 
