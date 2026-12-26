@@ -20,7 +20,7 @@ The existing app-level `apps/web/.gitignore` and `apps/web/.npmrc` were inspecte
 
 | File or artifact | Purpose | Current state / action |
 |---|---|---|
-| `apps/web/package.json` | App manifest, pinned direct dependencies and scripts | Exists; compatibility not yet proven |
+| `apps/web/package.json` | App manifest, pinned direct dependencies and scripts | Exists; `esbuild` explicitly declared for Vite 8 transpilation; lockfile still pending |
 | `apps/web/package-lock.json` | Reproducible dependency graph for `npm ci` | Missing; generate with Node.js 24 using `npm install`, review and commit; never hand-author |
 | `apps/web/tsconfig.json` | Strict TypeScript configuration | Exists |
 | `apps/web/vite.config.ts` | Web build configuration | Exists |
@@ -29,8 +29,8 @@ The existing app-level `apps/web/.gitignore` and `apps/web/.npmrc` were inspecte
 | `apps/web/src/main.tsx`, `App.tsx`, `styles.css` | Prototype client entry, UI and styles | Exists; runtime/build verification pending |
 | `apps/web/scripts/*` | Source, security, Android preflight and project structural checks | Exists; run under supported Node.js 24 |
 | `apps/web/android/` and Gradle wrapper | Generated native Android project and pinned wrapper | Not generated; create with Capacitor only after web build passes; inspect generated Gradle/JDK/AGP compatibility |
-| `.github/workflows/verify-web.yml` | Reproducible CI source verification | Defer until a reviewed lockfile exists; then use Node 24, `npm ci`, source checks and production build |
-| `.github/workflows/android-debug-apk.yml` | Debug-only Android build artifact | Gated on successful local clean-checkout debug APK build and checksum evidence |
+| `.github/workflows/verify-web.yml` | CI source verification and web production build | Exists and has executed; currently uses temporary `npm install` fallback until reviewed lockfile is committed, then must switch to `npm ci` |
+| `.github/workflows/android-debug-apk.yml` | Debug-only Android build artifact | Exists, manual-only and fail-fast gated on lockfile plus generated native project; no APK built |
 
 ## 3. Stable Release foundations — required before production
 
@@ -106,14 +106,15 @@ These are repository governance and build-procedure files. They do not substitut
 - `.github/workflows/bootstrap-web-lockfile.yml` is now available as a manual Node.js 24 workflow. It generates a candidate npm lockfile with lifecycle scripts disabled, checks lockfile metadata and uploads the candidate as a short-lived Actions artifact.
 - This workflow has only been committed, not executed. The candidate must be downloaded, reviewed, tested with `npm ci`, and committed as `apps/web/package-lock.json` before the Android APK workflow can pass its prerequisite gate.
 
-## 8. Red-cross investigation and TypeScript correction — 2026-12-26
+## 8. Red-cross investigation and build corrections — 2026-12-26
 
 GitHub Actions history was inspected rather than guessing at the red X.
 
 - The main-branch Web verification runs failed at `npm run typecheck` with `TS2882`: TypeScript 7 could not resolve the side-effect import `./styles.css` from `src/main.tsx`.
 - The conflict audit and its regression fixtures had already passed in that same run: 299 supported text/source/configuration files scanned, no conflict blocks or byte-identical source/config files, and fixture tests 5/5.
-- Added `apps/web/src/vite-env.d.ts` with the standard Vite client type reference to supply asset module declarations.
-- A fresh Web verification run was automatically queued for commit `61c42ff5` (run ID `51930369228`). At the time this record was updated, it had passed checkout, Node 24 setup and dependency installation; source verification was still running. Do not treat the red X as cleared until this run finishes successfully.
+- Added `apps/web/src/vite-env.d.ts` with the standard Vite client type reference. The subsequent run passed all source checks and typecheck.
+- The same run then exposed a Vite 8 build error: the bundler's transpilation path required `esbuild`, which was not a declared dependency. Removed the explicit deprecated `minify: esbuild` override and added `esbuild` (`^0.27.0`) to `apps/web/package.json`.
+- The next main-branch verification runs were cancelled by newer commits/concurrency and the latest observed run was queued. The final green result is not yet verified.
 
 The Android workflow's earlier red X was a deliberate prerequisite failure because the package lockfile was absent. The current Android workflow is manual-only and retains that gate; it is not a passing APK build.
 
@@ -123,4 +124,4 @@ Repository support-file coverage is substantially populated, but “100% complet
 
 ### Follow-up: Vite 8 production build correction
 
-The new run `51930369228` confirmed the TypeScript declaration fix: repository verification passed, including typecheck, conflict audit, 14/14 Indic fixture checks, 13/13 prototype integrity checks and 12/12 client-secret scanner fixtures. It then exposed a second build blocker: `vite.config.ts` explicitly selected the deprecated `esbuild` minifier although `esbuild` was not a dependency in this Vite 8 / Rolldown setup. Removed the explicit `minify: "esbuild"` override so Vite 8 uses its default Oxc minifier. Commit: `535acfb92eee51da1422327b76fd5a9773311f0e`. A fresh web workflow run is expected from this source change; final status must be confirmed from its result.
+The new run `51930369228` confirmed the TypeScript declaration fix: repository verification passed, including typecheck, conflict audit, 14/14 Indic fixture checks, 13/13 prototype integrity checks and 12/12 client-secret scanner fixtures. It then exposed a Vite 8 build blocker. Removing the explicit `minify: "esbuild"` override alone did not resolve it, because Vite's transpilation path still required the package. Added `esbuild` (`^0.27.0`) to `apps/web/package.json` in commit `1eac061e85647a34d359ab03d3da8056e1edefd5`. The latest observed workflow run after that change is still queued; a successful production build and green status have not yet been confirmed.
