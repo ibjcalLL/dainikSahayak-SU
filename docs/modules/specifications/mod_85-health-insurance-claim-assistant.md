@@ -84,7 +84,14 @@ No healthcare provider, insurer, government scheme, weather service, sensor vend
 
 ## 10. Shared platform capability dependencies
 
-Candidate capabilities include multilingual UI, AI Mitra, offline/sync, secure storage, family permissions, consent, notifications, OCR/document import, source registry, location, audit, backup/recovery, export/deletion, low-bandwidth optimisation and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+WP-07 Batch 09 records the following proposed mapping for the health-insurance claim-preparation scope:
+
+- **Required:** 02, 03, 10, 13, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 19, 31, 32.
+- **Conditional:** 05, 06, 09, 27, 33.
+- **Not applicable:** 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38.
+
+Capabilities 22 (authenticity verification), 24 (government gateway), 25 (DigiLocker) and 35 (fraud/risk detection) are not applicable in the current user-preparation scope; no such workflows or approved adapters are specified. Capability 06 is conditional on user-selected OCR with review; 05/33 on claim-document export/import; 09/27 on user-enabled reminders and approved discreet notification delivery. No insurer/TPA integration or automatic claim submission is approved. Preserve original evidence and distinguish policy wording from insurer-confirmed coverage.
 
 ## 11. AI Mitra boundaries
 
@@ -127,7 +134,7 @@ Use synthetic data only. Include child/guardian permission tests, health-record 
 ## 16. Dependencies and open decisions
 
 - **Primary domain risks:** Treat policy wording as contract-specific and versioned; distinguish user-entered from insurer-confirmed status; redact unrelated medical information; never alter evidence or promise reimbursement.
-- **Shared capability mapping:** Pending module-specific WP-03 reconciliation.
+- **Shared capability mapping:** WP-07 Batch 09 proposed R/O/C/N mapping recorded; first-pass semantic review refinements documented in WP-07 R4 Critical Wave C. Independent approval remains pending.
 - **Open decisions:** accountable owners/reviewers; final risk tier; jurisdiction; role and consent model; retention; clinical/insurance/agronomy/labour review; provider eligibility; source quality; record schema; UX and accessibility; synthetic test evidence; release placement.
 - **Blockers:** specialist review, privacy/security approval, API/data contract reconciliation, provider legal checks and documented risk acceptance.
 - **Risk acceptance:** none recorded.
