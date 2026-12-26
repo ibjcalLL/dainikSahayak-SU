@@ -3,7 +3,7 @@
 - Module ID: mod_44
 - Exact catalogue name: Public Grievance & Complaint Assistant
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 06; formal review not started
+- Status: Draft — WP-07 R3 High Wave E first-pass semantic review complete; independent public-service/legal/security/privacy/accessibility approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -85,6 +85,8 @@ Use stable opaque IDs, versioned mutations, idempotency keys and account/device-
 No external provider or authority integration is approved. Official service information, vacancy listings, exam notices and learning resources must show source, geography/applicability, publication/effective date and retrieval date. Future integration requires permitted-use/legal review, consent, security assessment, sandbox evidence, freshness/expiry policy, monitoring, rate/cost limits, incident contact and fallback. Unverified community-submitted content must be labelled and moderated.
 
 ## 10. Shared platform capabilities
+
+First-pass WP-07 mapping reconciliation: capability 09 remains Conditional for user-configured local deadline/reminder scheduling. Capabilities 06 (OCR), 21 (form autofill), 22 (document authenticity), 24 (government gateway), 25 (DigiLocker), 27 (remote notification delivery), 33 (structured data import/export) and 35 (fraud/risk detection) are Not applicable to the current factual complaint-drafting, evidence-checklist and official-channel guidance scope. A user-supplied attachment is not an authenticity check; official-link guidance is not a portal integration.
 
 Candidate dependencies include multilingual UI, AI Mitra where appropriate, notifications, family permissions, offline/online operation, source registry, secure storage, accessibility, audit, data export/deletion and backup. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
 
