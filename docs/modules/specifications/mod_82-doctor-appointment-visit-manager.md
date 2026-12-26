@@ -1,6 +1,7 @@
 # Doctor Appointment & Visit Manager — Detailed Module Specification
 
 - Module ID: mod_82
+- Exact catalogue name: Doctor Appointment & Visit Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 10; formal review not started
 - Product/domain owner: Unassigned
