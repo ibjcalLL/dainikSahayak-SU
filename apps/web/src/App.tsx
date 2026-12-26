@@ -106,6 +106,7 @@ const languageTag: Record<Language, string> = {
 
 export default function App() {
   const [language, setLanguage] = useState<Language>("English");
+  const [textScale, setTextScale] = useState(1);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [tasksReady, setTasksReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
@@ -145,6 +146,10 @@ export default function App() {
   }, [language]);
 
   useEffect(() => {
+    document.documentElement.style.setProperty("--user-text-scale", String(textScale));
+  }, [textScale]);
+
+  useEffect(() => {
     const update = () => setOnline(navigator.onLine);
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
@@ -173,6 +178,11 @@ export default function App() {
           <span className="brand-mark" aria-hidden="true">DS</span>
           <span><strong>Dainik Sahayak</strong><small>Daily Helper · Supreme Ultra</small></span>
         </a>
+        <div className="accessibility-tools" role="group" aria-label="Text size controls">
+          <button type="button" onClick={() => setTextScale(value => Math.max(0.9, Math.round((value - 0.1) * 10) / 10))} aria-label="Decrease text size" disabled={textScale <= 0.9}>A−</button>
+          <span aria-live="polite" aria-label={`Text size ${Math.round(textScale * 100)} percent`}>{Math.round(textScale * 100)}%</span>
+          <button type="button" onClick={() => setTextScale(value => Math.min(1.3, Math.round((value + 0.1) * 10) / 10))} aria-label="Increase text size" disabled={textScale >= 1.3}>A+</button>
+        </div>
         <label className="language-picker">
           <span className="sr-only">{text.chooseLanguage}</span>
           <select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
