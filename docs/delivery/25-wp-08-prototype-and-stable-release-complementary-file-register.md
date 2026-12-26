@@ -20,7 +20,7 @@ The existing app-level `apps/web/.gitignore` and `apps/web/.npmrc` were inspecte
 
 | File or artifact | Purpose | Current state / action |
 |---|---|---|
-| `apps/web/package.json` | App manifest, pinned direct dependencies and scripts | Exists; `esbuild` explicitly declared for Vite 8 transpilation; lockfile still pending |
+| `apps/web/package.json` | App manifest, pinned direct dependencies and scripts | Exists; `esbuild` explicitly declared for Vite 8 transpilation |
 | `apps/web/package-lock.json` | Reproducible dependency graph for `npm ci` | Generated with Node.js 24/npm 11, metadata-validated, clean-installed with `npm ci`, committed to main; latest bootstrap workflow also runs source checks and production build |
 | `apps/web/tsconfig.json` | Strict TypeScript configuration | Exists |
 | `apps/web/vite.config.ts` | Web build configuration | Exists |
@@ -28,9 +28,9 @@ The existing app-level `apps/web/.gitignore` and `apps/web/.npmrc` were inspecte
 | `apps/web/index.html` | Web entry document | Exists |
 | `apps/web/src/main.tsx`, `App.tsx`, `styles.css` | Prototype client entry, UI and styles | Exists; runtime/build verification pending |
 | `apps/web/scripts/*` | Source, security, Android preflight and project structural checks | Exists; run under supported Node.js 24 |
-| `apps/web/android/` and Gradle wrapper | Generated native Android project and pinned wrapper | Generated ephemerally by the Android CI workflow from the lockfile; not yet validated by a completed APK workflow or committed as source |
+| `apps/web/android/` and Gradle wrapper | Generated native Android project and pinned wrapper | Successfully generated and built in CI run `51931041423`; follow-up workflow now persists generated source and wrapper to main |
 | `.github/workflows/verify-web.yml` | CI source verification and web production build | Exists and has executed; currently uses temporary `npm install` fallback until reviewed lockfile is committed, then must switch to `npm ci` |
-| `.github/workflows/android-debug-apk.yml` | Debug-only Android build artifact | Updated to generate/sync the Capacitor project in CI and build an unsigned debug APK; run currently executing; no APK yet verified |
+| `.github/workflows/android-debug-apk.yml` | Debug-only Android build artifact | Successfully built and uploaded unsigned debug APK in run `51931041423`; follow-up adds native-project and checksum persistence |
 
 ## 3. Stable Release foundations — required before production
 
