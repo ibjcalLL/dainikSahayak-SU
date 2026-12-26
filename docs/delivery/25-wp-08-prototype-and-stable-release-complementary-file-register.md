@@ -100,3 +100,8 @@ Created and committed:
 - `apps/web/ANDROID_BUILD.md` — exact gated local Android bootstrap, debug build and CI activation procedure.
 
 These are repository governance and build-procedure files. They do not substitute for the generated package lockfile, Capacitor Android project, Gradle wrapper, native build or test evidence.
+
+### Lockfile bootstrap automation
+
+- `.github/workflows/bootstrap-web-lockfile.yml` is now available as a manual Node.js 24 workflow. It generates a candidate npm lockfile with lifecycle scripts disabled, checks lockfile metadata and uploads the candidate as a short-lived Actions artifact.
+- This workflow has only been committed, not executed. The candidate must be downloaded, reviewed, tested with `npm ci`, and committed as `apps/web/package-lock.json` before the Android APK workflow can pass its prerequisite gate.
