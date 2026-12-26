@@ -1,6 +1,7 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-07 Module-to-Capability Traceability — Batch 03](platform/09-module-to-capability-traceability-batch-03.md) | Proposed Required/Optional/Conditional/Not applicable classification of all 38 shared capabilities for mod_21–mod_30 | 30/102 module mappings drafted; owner, architecture and specialist approval pending |
 | [WP-07 Module-to-Capability Traceability — Batch 02](platform/08-module-to-capability-traceability-batch-02.md) | Proposed Required/Optional/Conditional/Not applicable classification of all 38 shared capabilities for mod_11–mod_20 | 20/102 module mappings drafted; owner, architecture and specialist approval pending |
 | [WP-07 Module-to-Capability Traceability — Batch 01](platform/07-module-to-capability-traceability-batch-01.md) | Proposed Required/Optional/Conditional/Not applicable classification of all 38 shared capabilities for mod_01–mod_10 | 10/102 module mappings drafted; owner, architecture and specialist approval pending |
 | [WP-07 Migrated Specification Semantic Review — Wave A](governance/51-wp-07-migrated-specification-semantic-review-wave-a.md) | First-pass substantive review of mod_55, mod_83, mod_92 and mod_100; records critical security, health-data, agency and agronomy evidence gates | Four reviews complete; critical/high remediation and specialist approval remain open |
