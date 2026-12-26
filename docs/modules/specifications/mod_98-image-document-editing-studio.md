@@ -2,8 +2,8 @@
 
 - Module ID: mod_98
 - Exact catalogue name: Image & Document Editing Studio
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 12; formal review not started
+- Specification version: 0.2
+- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
 - Owners: Unassigned; reviewers: Pending
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
@@ -62,3 +62,25 @@ Risks: residual redacted content, data leakage, malicious files, lossy conversio
 
 ## 14. Open decisions and readiness
 Confirm supported formats, platform codec/licence policy, maximum file limits, redaction test suite and local processing feasibility. Security, accessibility and document-integrity review required. Draft only; no implementation, testing or release approval.
+
+## 15. Observability, operations and support
+
+### Operational metrics
+Record supported-format usage, parser failures, processing duration, cancellation, output-validation failures and temporary-file cleanup outcomes without logging file contents or sensitive paths. Monitor library vulnerabilities and licence changes; maintain a tested redaction regression suite.
+
+### Support and incident handling
+Provide recovery for failed exports and a report path for suspected residual redaction, altered evidence or data leakage. Preserve originals and operation metadata for user troubleshooting without retaining document content. Disable affected codecs or editing operations when a security defect is identified.
+
+## 16. Dependencies, risks and open decisions
+
+- Define platform-specific format allowlists, parser sandboxing, resource quotas, library licences and update ownership.
+- Specify redaction threat model and extraction-based verification for text, images, metadata and embedded objects.
+- Map file picker, secure local storage, OCR (optional), export, audit and accessibility capabilities.
+- Remote processing, authenticity certification and official-document alteration remain excluded absent separate review.
+- Risks include parser exploits, residual redaction, metadata disclosure, evidence integrity loss and malicious files.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release commitment. A constrained local-only editing subset may be evaluated after parser hardening, file-format/licence review, redaction verification, accessibility testing and privacy assessment. Do not enable remote processing by default. Feature flags must allow individual codecs and risky operations to be disabled without affecting original files.
+
+Specification completion is not implementation, test passage, specialist approval or release authorisation.
