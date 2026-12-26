@@ -10,7 +10,7 @@
 - Risk tier: R2 — Elevated (provisional)
 - Release tier: Open; no Stable Release decision
 - Last updated: 2026-12-26
-- Canonical catalogue: `docs/modules/01-master-service-module-catalogue.md`
+- Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: `docs/governance/08-module-specification-governance-and-risk-rubric.md`
 
 ## 1. Purpose and outcomes
