@@ -3,7 +3,7 @@
 - Module ID: mod_78
 - Exact catalogue name: Competitive Exam Preparation Centre
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 10; formal review not started
+- Status: Draft — WP-07 R3 High Wave I first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -81,9 +81,9 @@ Use opaque IDs, versioned mutations, idempotency keys and account-scoped queues.
 
 No external provider is approved or connected by this specification. Every integration requires provider identity and eligibility checks, permitted-use/legal review, explicit consent, security assessment, sandbox evidence, data minimisation, source freshness, rate/cost limits, monitoring, incident contact and fallback. Do not store third-party passwords or bypass provider access controls.
 
-## 10. Shared platform capability dependencies
+## 10. Shared platform capability mapping
 
-Candidate shared capabilities include identity and roles, multilingual interface, AI Mitra, offline/sync, secure storage, consent, notifications, search, audit, backup/recovery, accessibility, localisation, import/export and privacy controls. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+Study plans, syllabus versions, practice records and exam deadlines require search and local reminders. AI question answering, speech and recommendations are optional; study-plan exports (05), remote notifications (27), task recommendations (30) and data exchange (33) are conditional on explicit user choice, source/content rights and approved delivery. Capability 29 voice-command workflows remain Optional for accessible navigation. Syllabus and exam dates need dated official sources; prohibit leaked papers, cheating, impersonation and guaranteed outcomes.
 
 ## 11. AI Mitra boundaries
 
@@ -104,6 +104,10 @@ Provide Android and responsive web experiences with clear status labels, readabl
 | Misuse of AI-generated output | Human review, limitations, source/version labels and no automatic consequential decision |
 | External action misrepresentation | Exact action preview, explicit confirmation and provider receipt/status |
 | Abuse, profiling or excessive collection | Data minimisation, opt-out, purpose limitation and retention controls |
+
+### WP-07 Wave I semantic review disposition
+
+WP07-R144 (Open): The existing capability row is retained, but exam content provenance, syllabus/date freshness, licensing, academic integrity and minor/guardian safeguards require explicit acceptance evidence. Do not host leaked papers, facilitate impersonation or present generated practice material as official examination content.
 
 ## 14. Observability and operations
 
