@@ -1,6 +1,7 @@
 # Public Grievance & Complaint Assistant — Detailed Module Specification
 
 - Module ID: mod_44
+- Exact catalogue name: Public Grievance & Complaint Assistant
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 06; formal review not started
 - Product/domain owner: Unassigned
