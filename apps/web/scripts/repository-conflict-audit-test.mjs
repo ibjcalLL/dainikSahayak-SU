@@ -55,7 +55,7 @@ try {
     0,
     /byte-identical source\/configuration files/
   );
-  console.log("PASS repository conflict audit fixtures: 4/4");
+  console.log("PASS repository conflict audit fixtures: 5/5");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
