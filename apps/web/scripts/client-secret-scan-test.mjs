@@ -64,7 +64,7 @@ try {
 
   runFixture(
     "private-key-leak",
-    { "src/key.txt": "-----BEGIN PRIVATE KEY-----\nfixture-material\n" },
+    { "src/key.ts": "-----BEGIN PRIVATE KEY-----\nfixture-material\n" },
     1,
     /possible private key material/
   );
