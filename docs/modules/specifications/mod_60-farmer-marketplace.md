@@ -1,6 +1,7 @@
 # Farmer Marketplace — Detailed Module Specification
 
 - Module ID: mod_60
+- Exact catalogue name: Farmer Marketplace
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 08; formal review not started
 - Product/domain owner: Unassigned
