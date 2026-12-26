@@ -89,17 +89,17 @@ Severity is inherited from the source WP-06 finding. Priority is a proposed sequ
 | WP07-R067 | Batch 07 F-39 | High | mod_88 Irrigation & Water Management Assistant | Label units, assumptions, sensor timestamps/freshness; stale sensors not live; prohibit hazardous electrical/pump/well repair instructions. | Open |
 | WP07-R068 | Batch 07 F-40 | High | mod_89 Farm Labour & Work Management | Provide worker-visible records and attributable corrections; distinguish agreed/accrued/paid/confirmed; require labour-law review and prohibit hidden surveillance. | Open |
 | WP07-R069 | Batch 07 F-41 | Critical | mod_90 Agricultural Insurance Claim Assistant | Preserve original evidence/metadata; separate observations from verified assessment; cite current deadlines and scheme/policy; no acceptance/outcome guarantee. | Open |
-| WP07-R070 | Batch 08 F-42 | High | mod_91 Farmer Cooperative & Group Manager | Define authority, membership, member rights, transparent ledgers, corrections, role scope and privacy. | Open |
+| WP07-R070 | Batch 08 F-42 | High | mod_91 Farmer Cooperative & Group Manager | Define jurisdiction/configurable governance (appointments, quorum, voting, resolutions and appeals); ledger units, valuation, reconciliation and period close/reopen; member exit/retention rights; test admin self-approval, collusion, exports and offline financial conflicts. | Open |
 | WP07-R071 | Batch 08 F-43 | Critical | mod_92 Government Application Status Tracker | Distinguish manual and provider-confirmed status; prohibit credential/OTP capture and scraping; never imply official update without evidence. | Open |
-| WP07-R072 | Batch 08 F-44 | High | mod_93 RTI Application Drafting Assistant | Verify authority, jurisdiction, fee, language, timelines, exemptions and appeal route with dated official sources; no outcome/submission guarantee. | Open |
-| WP07-R073 | Batch 08 F-45 | High | mod_94 Consumer Rights & Complaint Assistant | Separate user facts/evidence/provider statements; no invented allegations or compensation guarantees; current jurisdiction-specific channels. | Open |
+| WP07-R072 | Batch 08 F-44 | High | mod_93 RTI Application Drafting Assistant | Maintain versioned Central/State/UT source register for authority/PIO, fees, language, deadlines, exemptions, transfer and appeals with effective/checked dates, owner, cadence and stale suppression; test wrong authority and outdated procedure; no outcome/submission guarantee. | Open |
+| WP07-R073 | Batch 08 F-45 | High | mod_94 Consumer Rights & Complaint Assistant | Maintain jurisdiction-specific official channel/procedure register including eligibility, limitation periods, fees and escalation; preserve original evidence and OCR provenance; test disputed dates, partial refunds, phishing channels and defamatory requests; no liability or compensation guarantee. | Open |
 | WP07-R074 | Batch 08 F-46 | Critical | mod_95 Legal Notice & Reply Draft Assistant | Require qualified legal review, jurisdiction/date, verified sources, no invented law/facts/deadlines/citations, user review and counsel referral. | Open |
-| WP07-R075 | Batch 08 F-47 | High | mod_96 Public Service Directory | Add listing source, verification state, last-checked date, location/jurisdiction and correction route; higher verification for emergency listings. | Open |
-| WP07-R076 | Batch 08 F-48 | High | mod_97 Email & Message Drafting Assistant | Keep recipient/content/attachments under user control; distinguish draft/queued/accepted/delivered/read; confirm consequential or bulk sends. | Open |
-| WP07-R077 | Batch 08 F-49 | High | mod_98 Image & Document Editing Studio | Preserve originals and edit history; implement irreversible verified redaction; label edited copies and prohibit deceptive evidence alteration. | Open |
-| WP07-R078 | Batch 08 F-50 | High | mod_99 QR Code & Barcode Utility | Treat decoded content as untrusted; preview destinations; block auto-launch of payment/login actions; warn on suspicious schemes; no payment/identity proof claims. | Open |
+| WP07-R075 | Batch 08 F-47 | High | mod_96 Public Service Directory | Define source trust tiers, category-specific freshness thresholds, named re-verification owners, automatic expiry/suppression and takedown/restore SLAs; stricter checks for emergency/health contacts; test stale caches, spoofed listings, location leakage and moderation abuse. | Open |
+| WP07-R076 | Batch 08 F-48 | High | mod_97 Email & Message Drafting Assistant | Define local/draft-create/send permission profiles with inbox access disabled by default; validate sender/recipient/CC/BCC, attachment scanning, retry idempotency and token revocation; add high-salience confirmation and tests for quoted-content prompt injection, wrong recipient, duplicate send and meaning-changing translation. | Open |
+| WP07-R077 | Batch 08 F-49 | High | mod_98 Image & Document Editing Studio | Verify final-export redaction across OCR/text, pixels, PDF layers, annotations, attachments, thumbnails, metadata and incremental-save remnants; warn when edits invalidate signatures/forms/accessibility/provenance; test parser isolation, crash recovery and residual redaction. | Open |
+| WP07-R078 | Batch 08 F-50 | High | mod_99 QR Code & Barcode Utility | Enforce URI scheme allowlists and inert handling of unknown schemes; safely display redirects, shortened URLs, confusable domains, embedded credentials and deep links; distinguish decode/syntax/reputation/merchant verification; test hostile payloads, payment-looking codes and permission revocation. | Open |
 | WP07-R079 | Batch 08 F-51 | Critical | mod_100 Password & Digital Account Safety Manager | Retain Digital Account Safety Assistant scope; do not store passwords, OTPs or recovery secrets; any vault requires separate threat model and owner approval. | Open |
-| WP07-R080 | Batch 08 F-52 | High | mod_101 Digital File Converter & Compressor | Allowlist formats; sandbox and patch parsers; bound size/time/memory/expansion; validate outputs, clean temporary files and disclose remote processing/quality loss. | Open |
+| WP07-R080 | Batch 08 F-52 | High | mod_101 Digital File Converter & Compressor | Set per-format/platform size, time, memory, pixel/page and archive expansion limits; define sandbox isolation, no network egress, path traversal/Zip Slip and symlink controls, inert macros/scripts and nested-archive policy; add fuzzing, malformed-file, disk-full, partial-batch and output-integrity tests plus SBOM/patch SLAs. | Open |
 | WP07-R081 | Batch 08 F-53 | Critical | mod_102 Village-Specific Products & Artisan Marketplace | Enforce domestic-first staged rollout; verify sellers; moderate listings; protect privacy; separate order/payment/dispatch/delivery/refund states; gate international compliance. | Open |
 
 ## 3. Immediate priority sequence
@@ -190,4 +190,19 @@ No person, reviewer, provider or approval is assigned by this register. Ownershi
 - [ ] Critical/high remediations evidenced and independently accepted.
 - [ ] Stable Release scope and engineering execution authority reconfirmed.
 
-**Current disposition:** WP-07 consolidated register established. All 81 findings are initially Open. No remediation is marked complete without evidence and review. All specifications remain drafts; implementation and release readiness are not authorised by this document.
+
+
+## 9. WP-07 migrated-specification semantic review — Wave C
+
+The first-pass semantic review of mod_91, mod_93, mod_94, mod_96, mod_97, mod_98, mod_99 and mod_101 is recorded in [49-wp-07-migrated-specification-semantic-review-wave-c.md](49-wp-07-migrated-specification-semantic-review-wave-c.md).
+
+The review found meaningful module-specific content in all eight specifications, while identifying additional testable acceptance evidence and operational detail. The following existing findings were refined rather than duplicated: WP07-R070, WP07-R072, WP07-R073, WP07-R075, WP07-R076, WP07-R077, WP07-R078 and WP07-R080. **All remain Open.** This review does not close them, approve the specifications or authorise implementation.
+
+Additional Wave C cross-cutting actions:
+- [ ] Complete each of the eight modules' WP-03 shared-capability mappings with rationale, ownership, API/event, permission, offline and test evidence.
+- [ ] Assign accountable product/domain and engineering owners and named specialist reviewers.
+- [ ] Create source freshness registers for RTI, consumer channels and public-service listings.
+- [ ] Add executable permission, abuse, offline conflict, retention/deletion, failure-recovery and security tests.
+- [ ] Obtain independent specialist review before changing any status.
+
+**Wave C disposition:** first-pass semantic review complete; all eight specifications remain drafts and all affected remediation findings remain Open.
