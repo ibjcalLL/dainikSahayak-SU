@@ -1,6 +1,7 @@
 # Birth / Death Certificate Late Registration Request — Detailed Module Specification
 
 - Module ID: mod_19
+- Exact catalogue name: Birth / Death Certificate Late Registration Request
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
