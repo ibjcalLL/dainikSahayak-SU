@@ -3,7 +3,7 @@
 - Module ID: mod_28
 - Exact catalogue name: Money Recovery / Cheque Bounce Reminder
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 04; formal review not started
+- Status: Draft — WP-05 Batch 04; WP-07 first-pass semantic review completed; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
