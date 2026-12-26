@@ -4,6 +4,10 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [First Technical Vertical-Slice Blueprint](delivery/12-first-technical-vertical-slice-blueprint.md) | End-to-end synthetic task workflow, screens, API/data outline, offline sync and AI Mitra boundaries | Draft POC blueprint; implementation pending |
+| [First Vertical-Slice Engineering Checklist](architecture/12-first-vertical-slice-engineering-checklist.md) | Backend, data, client, offline, AI Mitra, security and QA implementation checklist | Draft; no implementation asserted |
+| [First Vertical-Slice Issue and PR Breakdown](delivery/13-first-vertical-slice-issue-and-pr-breakdown.md) | Proposed issues, PR batches, dependencies and mandatory review checklist | Proposed backlog; issues/PRs not created |
+
 | [Module Catalogue Validation — Baseline and Group 01](governance/02-module-catalogue-validation-baseline-and-group-01.md) | Catalogue integrity checks and first functional-risk review for mod_01–mod_20 | Integrity passed; detailed validation in progress |
 | [Module Catalogue Validation — Group 02](governance/03-module-catalogue-validation-group-02.md) | Initial domain, workflow, privacy, safety and offline review for mod_21–mod_40 | Initial review complete; detailed validation open |
 | [Module Catalogue Validation — Group 03](governance/04-module-catalogue-validation-group-03.md) | Initial domain, workflow, privacy, safety and offline review for mod_41–mod_60 | Initial review complete; detailed validation open |
