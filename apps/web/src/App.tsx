@@ -6,6 +6,7 @@ import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
 import { readLocalTasks, writeLocalTasks } from "./taskStore";
+import PrivacyControls from "./PrivacyControls";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -234,6 +235,7 @@ export default function App() {
         </aside>
       </section>
 
+      <PrivacyControls tasks={tasks} onClear={() => setTasks([])} />
       <AiMitra language={language} />
       <ResumeBuilder />
       <LeaveApplication language={language} />
