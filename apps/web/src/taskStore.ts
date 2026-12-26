@@ -84,6 +84,17 @@ export async function readPendingSyncOperations(): Promise<SyncOperation[]> {
   } finally { database.close(); }
 }
 
+export async function readDueSyncOperations(now = Date.now(), limit = 100): Promise<SyncOperation[]> {
+  if (!Number.isFinite(now) || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) {
+    throw new Error("Invalid offline sync replay window.");
+  }
+  const pending = await readPendingSyncOperations();
+  return pending
+    .filter(operation => operation.nextAttemptAt <= now)
+    .sort((left, right) => left.createdAt - right.createdAt)
+    .slice(0, limit);
+}
+
 export async function recordSyncFailure(idempotencyKey: string, message: string): Promise<void> {
   const database = await openTaskDatabase();
   try {
