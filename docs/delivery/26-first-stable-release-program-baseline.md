@@ -295,3 +295,14 @@ Dashboard integration:
 - Latest web verification run `51945865176` passed for the combined dashboard source at commit `cee16394ee65e733851d2a9c0d973c0333306679`.
 - Android debug APK run `51945865196` remains pending for that same commit; no APK success claim is made yet.
 - The earlier web run `51945838605` was cancelled during rapid commits and is not treated as evidence.
+
+
+## 19. Shared capability 13 — service catalogue search (implementation in verification)
+
+- Added `GET /api/v1/search?q=<term>` for searches of approved service module IDs and display names.
+- Added `ServiceSearch.tsx` to the dashboard, with minimum-two-character input, result list, loading/error states and explicit scope notice.
+- Search is limited to the 102-entry service catalogue. It does not search user records, execute services or imply that a listed module is implemented.
+- Added backend regression coverage for matching by module name and module ID.
+- Web verification run `51946363357` passed on commit `e1de0de2d8c711e01ffe238866303b55fda0f56f`.
+- API verification run `51946325799` is still in progress; its test and Python compile steps passed, with PostgreSQL migration/container/readiness steps still running at the last check.
+- Android debug APK run `51946363392` is queued for commit `e1de0de2d8c711e01ffe238866303b55fda0f56f`.
