@@ -4,6 +4,10 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [WP-04 Final POC Handoff Review](governance/19-wp-04-final-poc-handoff-review.md) | Consolidated assessment of Batches 01–08, handoff boundary and remaining blockers | Documentation prepared; formal approval pending |
+| [Core POC Backlog-to-Acceptance Traceability](delivery/17-core-poc-backlog-acceptance-traceability.md) | Maps ten proposed issues to acceptance evidence, tests, dependencies and end-to-end quality threads | Proposed; issue creation and execution not authorised |
+| [POC Preflight and Go/No-Go Register](governance/20-poc-preflight-go-no-go-register.md) | Fourteen mandatory gates and formal start decision record | NO-GO / NOT AUTHORISED |
+
 | [WP-04 POC Decision Disposition Register](governance/18-wp-04-poc-decision-disposition-register.md) | Recommended dispositions for all 30 architecture decisions, with authority boundaries | All decisions pending authorised review |
 | [Core POC Task, Sync and Conflict Contract](architecture/15-core-poc-task-sync-conflict-contract.md) | Review draft for task lifecycle, idempotency, cursor and explicit conflict semantics | Proposed; API/security approval pending |
 | [POC Engineering Estimation Worksheet](delivery/15-wp-04-poc-engineering-estimation-worksheet.md) | Work packages, role coverage, capacity and estimation template | No estimates or owners assigned |
