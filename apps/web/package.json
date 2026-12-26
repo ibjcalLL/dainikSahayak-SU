@@ -13,7 +13,8 @@
     "android:open": "cap open android",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "android:preflight": "node scripts/android-preflight.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
