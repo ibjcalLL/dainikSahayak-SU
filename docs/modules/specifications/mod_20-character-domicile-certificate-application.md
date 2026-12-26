@@ -3,7 +3,7 @@
 - Module ID: mod_20
 - Exact catalogue name: Character / Domicile Certificate Application
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 03; formal review not started
+- Status: Draft — first-pass WP-07 R3 High Wave D semantic review complete; independent public-service/legal/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -86,10 +86,17 @@ Use stable IDs, versioned mutations, idempotency keys and account/device-scoped 
 
 Source/provider status is Unidentified / Not approved unless separately evidenced in the provider register. External data must show provider, retrieval time, effective date, geography, units and stale/unavailable state. Any future integration requires permitted-use/legal review, consent, security assessment, sandbox evidence, rate/cost limits, monitoring, incident contact and tested fallback.
 
-## 10. Shared platform capabilities
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate capability areas include identity/access control, multilingual interface, offline/online modes, search, document generation/export, notifications where appropriate, audit/privacy, data export/deletion and secure backup. Exact capability IDs and required/conditional status must be reconciled against the 38-capability register. No new shared capability is created here.
+**Proposed Required (R):** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 13, 19, 29, 31, 32
+
+**Proposed Conditional (C):** None
+
+**Proposed Not applicable (N):** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38
+
+Rationale: The defined workflow is checklist, factual application draft, applicant-provided notes and user-initiated official-channel guidance. It does not implement universal form autofill, document authenticity verification, an authorised government API gateway or DigiLocker retrieval. No provider integration or automatic submission is specified. Privacy, accessibility, audit, offline and recovery remain platform-wide controls; these are not a grant of module-level authority to perform external actions. All classifications remain proposals pending specialist and architecture approval.
 ## 11. AI Mitra boundaries
 
 AI Mitra may explain the workflow, navigate, translate user-provided content and prepare drafts from explicit instructions. It must not invent facts, professional determinations, official requirements or provider outcomes; access hidden records; or bypass module permissions. Consequential write actions require authenticated module APIs, exact-payload preview and explicit user confirmation. Offline help is deterministic and local where available.
