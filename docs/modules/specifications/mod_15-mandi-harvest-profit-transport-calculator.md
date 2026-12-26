@@ -1,6 +1,7 @@
 # Mandi Harvest Profit & Transport Calculator — Detailed Module Specification
 
 - Module ID: mod_15
+- Exact catalogue name: Mandi Harvest Profit & Transport Calculator
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
