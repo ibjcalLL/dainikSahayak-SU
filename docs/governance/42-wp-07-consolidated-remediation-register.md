@@ -617,3 +617,11 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Adds a POC-specific synthetic data inventory, trust-boundary/data-flow sequence, 16 abuse cases, control requirements for identity, local offline queues, secrets/logging, AI Mitra, environment isolation and cleanup, plus 14 security test specifications.
 - All threats remain Open and all tests Not run. Independent security/privacy review, risk disposition, environment/retention approval and P-05 approval remain pending.
 - This is a reviewer handoff package only; it does not authorise source implementation or close any POC entry gate.
+
+
+## 46. WP-08 POC QA acceptance baseline and evidence controls
+
+- Evidence: `docs/delivery/21-wp-08-poc-qa-acceptance-baseline-and-evidence-controls.md`.
+- Defines 20 proposed measurable QA criteria, test coverage/sample rules, evidence dossier manifest, proposed retention/access matrix, critical stop conditions and P-06 closure checklist.
+- Performance targets, WCAG 2.2 AA review target, sample sizes and retention periods are proposals requiring approval before execution; they are not approved SLAs or test results.
+- P-06 remains Open pending named QA/security reviewers, target selection, threshold approval and evidence policy decision. All tests remain Not run; no implementation authorisation is implied.
