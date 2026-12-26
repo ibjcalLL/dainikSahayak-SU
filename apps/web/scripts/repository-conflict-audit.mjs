@@ -9,15 +9,15 @@ const ignoredDirectories = new Set([".git", "node_modules", "dist", "coverage", 
 const textExtensions = new Set([
   ".md", ".txt", ".json", ".jsonc", ".yml", ".yaml", ".toml", ".ini", ".properties",
   ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".scss", ".html", ".xml",
-  ".gradle", ".kts", ".sh", ".bat", ".ps1", ".gitignore", ".npmrc"
+  ".gradle", ".kts", ".sh", ".bat", ".ps1", ".sql", ".conf", ".cfg", ".gitignore", ".npmrc"
 ]);
 const duplicateCheckExtensions = new Set([
   ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json", ".yml", ".yaml",
   ".toml", ".gradle", ".kts", ".sh", ".ps1"
 ]);
-const conflictStart = /^<<<<<<< .+$/;
+const conflictStart = /^<<<<<<<(?: .*)?$/;
 const conflictSeparator = /^=======$/;
-const conflictEnd = /^>>>>>>> .+$/;
+const conflictEnd = /^>>>>>>>(?: .*)?$/;
 const conflictBase = /^\|\|\|\|\|\|\| .+$/;
 const conflictFindings = [];
 const duplicateCandidates = new Map();
