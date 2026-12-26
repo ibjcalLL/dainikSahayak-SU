@@ -3,7 +3,7 @@
 - Module ID: mod_76
 - Exact catalogue name: Business Sales & Performance Dashboard
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 10; formal review not started
+- Status: Draft — WP-07 R3 High Wave I first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -81,9 +81,9 @@ Use opaque IDs, versioned mutations, idempotency keys and account-scoped queues.
 
 No external provider is approved or connected by this specification. Every integration requires provider identity and eligibility checks, permitted-use/legal review, explicit consent, security assessment, sandbox evidence, data minimisation, source freshness, rate/cost limits, monitoring, incident contact and fallback. Do not store third-party passwords or bypass provider access controls.
 
-## 10. Shared platform capability dependencies
+## 10. Shared platform capability mapping
 
-Candidate shared capabilities include identity and roles, multilingual interface, AI Mitra, offline/sync, secure storage, consent, notifications, search, audit, backup/recovery, accessibility, localisation, import/export and privacy controls. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+Sales summaries and performance indicators require searchable, attributable business data. Dashboard presentation and AI explanation are optional; capability 20 task automation and capability 35 advanced fraud/risk detection are Not applicable in the current reporting scope. Remote alerts (27) and structured import/export (33) remain Conditional. Calculations need documented definitions, currency/tax treatment, date windows and reconciliation; dashboard metrics are not certified accounts or proof of payment.
 
 ## 11. AI Mitra boundaries
 
@@ -104,6 +104,10 @@ Provide Android and responsive web experiences with clear status labels, readabl
 | Misuse of AI-generated output | Human review, limitations, source/version labels and no automatic consequential decision |
 | External action misrepresentation | Exact action preview, explicit confirmation and provider receipt/status |
 | Abuse, profiling or excessive collection | Data minimisation, opt-out, purpose limitation and retention controls |
+
+### WP-07 Wave I semantic review disposition
+
+WP07-R143 (Open): Capabilities 20 and 35 are not justified by a read-oriented sales/performance dashboard. A metric threshold or unusual value is not, by itself, a task-automation workflow or validated fraud signal. Preserve metric definitions, source provenance, reconciliation and human interpretation.
 
 ## 14. Observability and operations
 
