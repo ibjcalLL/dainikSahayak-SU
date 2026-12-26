@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Thirty-two detailed module specifications drafted across four batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: Forty detailed module specifications drafted across five batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -48,14 +48,14 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_18 | Ration Card Member Add / Name Correction | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_19 | Birth / Death Certificate Late Registration Request | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
 | mod_20 | Character / Domicile Certificate Application | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
-| mod_21 | Name / Spelling Correction Affidavit Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_22 | School Transfer Certificate (TC) Request | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_23 | School / College Fee Concession Application | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_24 | Medical Leave Application | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_25 | Employer No Objection Certificate (NOC) | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_26 | Job Resignation Letter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_27 | Traditional Marriage Biodata Formatter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_28 | Money Recovery / Cheque Bounce Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_21 | Name / Spelling Correction Affidavit Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_22 | School Transfer Certificate (TC) Request | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_23 | School / College Fee Concession Application | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_24 | Medical Leave Application | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_25 | Employer No Objection Certificate (NOC) | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_26 | Job Resignation Letter | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_27 | Traditional Marriage Biodata Formatter | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_28 | Money Recovery / Cheque Bounce Reminder | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_29 | Aadhaar / PAN / Voter ID Helper | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_30 | Land Unit Converter & Mutation Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_31 | Vehicle Sale NOC & RC Helper | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
