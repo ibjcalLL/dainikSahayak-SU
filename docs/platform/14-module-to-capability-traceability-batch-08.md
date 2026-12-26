@@ -25,8 +25,8 @@ Capability 05 document/PDF generation is distinct from capability 33 structured 
 | mod_73 Small Business Stock & Inventory Manager | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 31, 32 | 09, 20, 27, 33, 35 | 05, 06, 07, 08, 11, 12, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
 | mod_74 Supplier & Vendor Management | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 27, 33, 35 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
 | mod_75 Business Customer CRM | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 29, 31, 32 | 27, 33, 35 | 05, 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 38 |
-| mod_76 Business Sales Performance Dashboard | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 30, 31, 32 | 20, 27, 33, 35 | 05, 06, 07, 08, 09, 11, 12, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 38 |
-| mod_77 Online Learning Course Tracker | 02, 03, 09, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 30, 31, 32 | 05, 27, 33 | 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 35, 38 |
+| mod_76 Business Sales & Performance Dashboard | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 30, 31, 32 | 20, 27, 33, 35 | 05, 06, 07, 08, 09, 11, 12, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 38 |
+| mod_77 Online Learning & Course Tracker | 02, 03, 09, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 30, 31, 32 | 05, 27, 33 | 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 35, 38 |
 | mod_78 Competitive Exam Preparation Centre | 02, 03, 09, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 29, 31, 32 | 05, 27, 30, 33 | 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 35, 38 |
 | mod_79 Interview Preparation Assistant | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 29, 31, 32 | 07, 27, 33 | 05, 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
 | mod_80 Skill Development & Career Planner | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 20, 29, 30, 31, 32 | 09, 12, 27, 33, 35 | 05, 06, 08, 11, 14, 15, 21, 22, 23, 24, 25, 26, 28, 38 |
@@ -48,10 +48,10 @@ Supplier profiles, quotations, purchase requests and issue histories require sea
 ### mod_75 — Business Customer CRM
 Customer profiles and interaction history require search, privacy, role-scoped access and correction/audit trails. Remote messaging/notifications, structured import/export and risk flags require separate consent and verified integrations. No unsolicited messaging, family access inheritance, automated profiling or unsupported customer identity verification.
 
-### mod_76 — Business Sales Performance Dashboard
+### mod_76 — Business Sales & Performance Dashboard
 Sales summaries and performance indicators require searchable, attributable business data. Dashboard presentation and AI explanation are optional; task automation, remote alerts, data import/export and fraud signals are conditional. Calculations need documented definitions, currency/tax treatment, date windows and reconciliation; dashboard metrics are not certified accounts or proof of payment.
 
-### mod_77 — Online Learning Course Tracker
+### mod_77 — Online Learning & Course Tracker
 Course enrolment references, provider/course metadata and learner progress need secure records, search and local deadline reminders. Exportable progress reports, remote reminders and structured data exchange are conditional. Provider enrolment/certificate status requires source verification; learning history and any minor data require strict learner/guardian authority and purpose limitation.
 
 ### mod_78 — Competitive Exam Preparation Centre
