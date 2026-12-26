@@ -79,3 +79,11 @@ Every capability must have a named accountable role-holder and deputy, contract 
 7. Reconcile roles with the final organisation and delivery structure.
 
 **Disposition:** Proposed ownership model only. All role-holders remain unassigned; formal architecture, security/privacy and product review pending.
+
+
+## 4. App ownership and development attribution
+
+- **App Owner:** Dr. Patitpaban Pal
+- **Developed by:** Owner
+
+These are the project-level ownership and attribution labels supplied by the app owner. “Developed by: Owner” is retained verbatim as the requested attribution; it does not imply that separate engineering staff have been appointed. The named app owner is not automatically the independent security/privacy approver, QA lead, engineering lead or architecture reviewer. Those role assignments and acceptance records remain separately required under WP-08 gates P-02 and P-07.
