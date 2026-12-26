@@ -24,7 +24,7 @@ Capability 05 document/PDF creation is distinct from capability 33 structured da
 | mod_82 Doctor Appointment & Visit Manager | 02, 03, 09, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 12, 19, 31, 32 | 08, 27, 33, 35 | 05, 06, 11, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
 | mod_83 Health Record & Medical Report Vault | 02, 03, 08, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 06, 22, 25, 27, 33 | 09, 11, 12, 14, 15, 20, 21, 23, 24, 26, 28, 29, 30, 35, 38 |
 | mod_84 Family Health & Vaccination Tracker | 02, 03, 08, 09, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 06, 22, 25, 27, 33, 35 | 11, 12, 14, 15, 20, 21, 23, 24, 26, 28, 29, 30, 38 |
-| mod_85 Health Insurance Claim Assistant | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 06, 09, 22, 24, 25, 27, 33, 35 | 08, 11, 12, 14, 15, 20, 21, 23, 26, 28, 29, 30, 38 |
+| mod_85 Health Insurance & Claim Assistant | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 06, 09, 22, 24, 25, 27, 33, 35 | 08, 11, 12, 14, 15, 20, 21, 23, 26, 28, 29, 30, 38 |
 | mod_86 Fitness, Water & Wellness Tracker | 02, 03, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 20, 29, 30, 31, 32 | 08, 27, 33, 35 | 05, 06, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26, 28, 38 |
 | mod_87 Farm Land & Crop Planning Manager | 02, 03, 10, 12, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 30, 31, 32 | 09, 20, 27, 33, 35 | 05, 06, 08, 11, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 38 |
 | mod_88 Irrigation & Water Management Assistant | 02, 03, 10, 12, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 20, 30, 31, 32 | 09, 27, 33, 35 | 05, 06, 08, 11, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 38 |
@@ -45,7 +45,7 @@ Secure encrypted document storage, privacy lifecycle, authorised search, offline
 ### mod_84 — Family Health & Vaccination Tracker
 Family-controlled health records and local reminder scheduling are core; secure offline storage and privacy are mandatory. OCR/document handling and remote notifications are optional/gated; provider schedule, official vaccine guidance and record confirmation require current jurisdiction-specific sources. A reminder never proves a dose was administered; no schedule determination without validated authoritative rules.
 
-### mod_85 — Health Insurance Claim Assistant
+### mod_85 — Health Insurance & Claim Assistant
 Searchable private policy/claim records and secure evidence handling are core. Document preparation, OCR, local deadline reminders, authenticity adapters, government/insurer gateways, remote notices and import/export are conditional and require eligibility, jurisdiction, provider and consent gates. No coverage guarantee, claim adjudication, automatic filing or fabricated evidence.
 
 ### mod_86 — Fitness, Water & Wellness Tracker
