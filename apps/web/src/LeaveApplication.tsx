@@ -1,0 +1,96 @@
+import { useState, type FormEvent } from "react";
+
+type DraftLanguage = "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn";
+
+const languageCodes: Record<string, DraftLanguage> = {
+  English: "en",
+  "বাংলা": "bn",
+  Banglish: "bn-Latn",
+  "हिन्दी": "hi",
+  Hinglish: "hi-Latn"
+};
+
+type DraftResponse = {
+  module_code: string;
+  module_name: string;
+  draft_language: DraftLanguage;
+  draft: string;
+  persistence: "not_saved";
+  notice: string;
+};
+
+export default function LeaveApplication({ language }: { language: string }) {
+  const [applicantName, setApplicantName] = useState("");
+  const [recipientName, setRecipientName] = useState("");
+  const [institutionName, setInstitutionName] = useState("");
+  const [reason, setReason] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [additionalDetails, setAdditionalDetails] = useState("");
+  const [result, setResult] = useState<DraftResponse | null>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function createDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setResult(null);
+    setLoading(true);
+    try {
+      const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+      const response = await fetch(`${baseUrl}/api/v1/modules/mod_01/draft`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          applicant_name: applicantName,
+          recipient_name: recipientName,
+          institution_name: institutionName,
+          reason,
+          start_date: startDate,
+          end_date: endDate,
+          draft_language: languageCodes[language] ?? "en",
+          additional_details: additionalDetails || null
+        })
+      });
+      const payload = await response.json();
+      if (!response.ok) {
+        const detail = Array.isArray(payload.detail)
+          ? payload.detail.map((item: { msg?: string }) => item.msg ?? "Invalid input").join("; ")
+          : typeof payload.detail === "string" ? payload.detail : "Unable to create the draft.";
+        throw new Error(detail);
+      }
+      setResult(payload as DraftResponse);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Network error. Check the API connection and try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="panel leave-panel" aria-labelledby="leave-title">
+      <div className="panel-heading">
+        <div><p className="eyebrow">SERVICE MODULE · MOD_01</p><h2 id="leave-title">Leave Application (School / Office)</h2></div>
+      </div>
+      <p className="leave-description">Create an editable leave-letter draft in your selected dashboard language. The draft is not saved or submitted.</p>
+      <form className="leave-form" onSubmit={createDraft}>
+        <label>Applicant name<input required maxLength={120} value={applicantName} onChange={(event) => setApplicantName(event.target.value)} /></label>
+        <label>Recipient name<input required maxLength={120} value={recipientName} onChange={(event) => setRecipientName(event.target.value)} /></label>
+        <label>School / office name<input required maxLength={180} value={institutionName} onChange={(event) => setInstitutionName(event.target.value)} /></label>
+        <label>Reason for leave<textarea required minLength={3} maxLength={1000} rows={3} value={reason} onChange={(event) => setReason(event.target.value)} /></label>
+        <div className="leave-date-grid">
+          <label>Start date<input required type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} /></label>
+          <label>End date<input required type="date" min={startDate || undefined} value={endDate} onChange={(event) => setEndDate(event.target.value)} /></label>
+        </div>
+        <label>Additional details (optional)<textarea maxLength={1000} rows={2} value={additionalDetails} onChange={(event) => setAdditionalDetails(event.target.value)} /></label>
+        <button type="submit" disabled={loading}>{loading ? "Creating draft…" : "Generate leave application"}</button>
+      </form>
+      {error && <p className="leave-error" role="alert">{error}</p>}
+      {result && <section className="leave-result" aria-live="polite">
+        <div className="panel-heading"><h3>Editable draft</h3><button type="button" className="copy-draft" onClick={() => void navigator.clipboard?.writeText(result.draft)}>Copy draft</button></div>
+        <pre>{result.draft}</pre>
+        <p className="demo-note">{result.notice} This draft has not been saved or sent.</p>
+      </section>}
+    </section>
+  );
+}
