@@ -338,6 +338,7 @@ export default function App() {
       <PrivacyControls tasks={tasks} onClear={async () => {
         const results = await Promise.allSettled(tasks.map((task) => enqueueTaskSync("task-delete", task.id, null)));
         setSyncQueueError(results.some((result) => result.status === "rejected"));
+        await refreshPendingSyncCount();
         setTasks([]);
       }} />
       <AiMitra language={language} />
