@@ -21,7 +21,7 @@ The classifications distinguish local file processing from OCR, structured impor
 | Module | Required (R) | Optional (O) | Conditional (C) | Not applicable (N) |
 |---|---|---|---|---|
 | mod_101 Digital File Converter & Compressor | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 06, 09, 27, 33, 35 | 08, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
-| mod_102 Village-Specific Products & Artisan Marketplace | 02, 03, 10, 13, 16, 17, 18, 34, 35, 36, 37 | 01, 04, 07, 19, 30, 31, 32 | 05, 06, 09, 11, 12, 14, 20, 21, 22, 23, 25, 26, 27, 33, 38 | 08, 15, 24, 28, 29 |
+| mod_102 Village-Specific Products & Artisan Marketplace | 02, 03, 10, 13, 16, 17, 18, 34, 35, 36, 37 | 01, 04, 07, 19, 30, 31, 32 | 05, 06, 09, 11, 12, 14, 20, 22, 26, 27, 33, 38 | 08, 15, 21, 23, 24, 25, 28, 29 |
 
 ## 3. Module-specific rationale and conditions
 
