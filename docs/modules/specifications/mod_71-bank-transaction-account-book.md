@@ -3,7 +3,7 @@
 - Module ID: `mod_71`
 - Exact catalogue name: Bank Transaction & Account Book
 - Specification version: 0.1
-- Status: Draft — pilot specification; formal review not started
+- Status: Draft — WP-07 R3 High Wave J first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -121,18 +121,9 @@ Baseline is manual entry and user-selected file import. No direct bank access or
 
 Any future provider must have a named owner, permitted-use and contract review, consent, security assessment, sandbox evidence, rate-limit/cost model, monitoring, incident contact, source freshness and tested fallback. Until then the provider status is **Proposed / Not verified**.
 
-## 10. Shared platform capabilities and dependencies
+## 10. Shared platform capability mapping
 
-| Capability ID | Exact capability name | Use / contract |
-| --- | --- | --- |
-| 06 | OCR and document scanning | Optional PDF statement extraction; user review required. |
-| 03 | Offline and online operating modes | Local ledger and sync. |
-| 10 | Secure local database and backup | Protect financial records. |
-| 17 | Data export, deletion and privacy controls | Financial record control. |
-| 13 | Search across all services | Find transactions subject to permissions. |
-| 35 | Advanced Fraud & Risk Detection | Optional import anomaly detection with explainable review, not automatic accusations. |
-
-Capability names are copied from the approved 38-capability planning register; the exact service/API contract and mapping remain subject to WP-03. Other module dependencies: mod_37 family budget and mod_72 tax record manager may receive user-selected summaries/export only; no automatic shared financial dataset. mod_76 business dashboard may consume authorised aggregates.
+The module is user-controlled recordkeeping based on manual entry and user-selected statement imports. Secure storage, scoped permissions, audit and recovery are foundational; capability 33 remains Conditional for explicitly requested structured import/export, 06 Conditional only for supported OCR-assisted extraction with user correction, and 35 Optional only for explainable, non-blocking anomaly flags subject to false-positive review. No direct bank access, credential/OTP collection, account aggregation, payment execution, credit decision or guaranteed fraud detection.
 
 ## 11. AI Mitra assistance and tool contract
 
@@ -222,3 +213,8 @@ Acceptance criteria are proposed and must be refined by assigned domain, enginee
 - [ ] Acceptance criteria approved and implementation tests linked.
 
 **Current disposition:** Draft for review; not approved, implemented, tested or released.
+
+
+## WP-07 Wave J semantic review disposition
+
+WP07-R146 (Open): Keep the approved conservative boundary: manual entry and user-supplied statement imports only; no direct bank access or credential/OTP capture. OCR and import/export are conditional on format validation, preview and provenance. Capability 35 remains Optional only for explainable user-reviewed anomaly hints, never a fraud verdict or guarantee.
