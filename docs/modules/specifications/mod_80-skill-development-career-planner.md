@@ -1,6 +1,7 @@
 # Skill Development & Career Planner — Detailed Module Specification
 
 - Module ID: mod_80
+- Exact catalogue name: Skill Development & Career Planner
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 10; formal review not started
 - Product/domain owner: Unassigned
