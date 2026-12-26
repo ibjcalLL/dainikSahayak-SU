@@ -9,6 +9,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .config import settings
 from .database import check_database_connection, engine
+from .modules.leave_application import router as leave_application_router
 
 logger = logging.getLogger("dainik_sahayak.api")
 
@@ -84,3 +85,5 @@ def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
         ]
     return {"capabilities": capabilities}
 
+
+app.include_router(leave_application_router)
