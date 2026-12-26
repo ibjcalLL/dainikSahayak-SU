@@ -8,21 +8,20 @@ permissions:
 
 concurrency:
   group: android-debug-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   debug-apk:
-    name: Build unsigned debug APK
+    name: Generate native project and build unsigned debug APK
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v7
 
-      - name: Require reproducible Android build inputs
+      - name: Require reproducible npm lockfile
         shell: bash
         run: |
-          test -f apps/web/package-lock.json || { echo "::error::apps/web/package-lock.json is required. Generate and commit it with Node.js 24."; exit 1; }
-          test -f apps/web/android/gradlew || { echo "::error::Generated apps/web/android project and Gradle wrapper are required. Generate, inspect and commit them after a successful local debug build."; exit 1; }
+          test -s apps/web/package-lock.json || { echo "::error::apps/web/package-lock.json is required. Run the lockfile bootstrap workflow first."; exit 1; }
 
       - name: Set up Node.js 24
         uses: actions/setup-node@v7
@@ -32,15 +31,19 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
 
       - name: Install Java 21
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
-          cache: gradle
-          cache-dependency-path: apps/web/android/**/*.gradle*
 
       - name: Install Android SDK
         uses: android-actions/setup-android@v4
+
+      - name: Install Android platform and build tools
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install JavaScript dependencies
         working-directory: apps/web
@@ -52,11 +55,26 @@ jobs:
           npm run verify:source
           npm run build
 
-      - name: Synchronize Capacitor Android project
+      - name: Generate or synchronize Capacitor Android project
         working-directory: apps/web
-        run: npx cap sync android
+        shell: bash
+        run: |
+          if [[ ! -d android ]]; then
+            npx cap add android
+          else
+            npx cap sync android
+          fi
 
-      - name: Verify Android project structure
+      - name: Enforce Android 12+ minimum SDK
+        working-directory: apps/web
+        shell: bash
+        run: |
+          test -f android/variables.gradle || { echo "::error::Capacitor Android variables.gradle not found; inspect the generated template."; exit 1; }
+          grep -qE 'minSdkVersion[[:space:]]*=[[:space:]]*[0-9]+' android/variables.gradle || { echo "::error::Could not identify generated minSdkVersion declaration."; exit 1; }
+          sed -i -E 's/minSdkVersion[[:space:]]*=[[:space:]]*[0-9]+/minSdkVersion = 31/' android/variables.gradle
+          grep -qE 'minSdkVersion[[:space:]]*=[[:space:]]*31([[:space:]]|$)' android/variables.gradle
+
+      - name: Verify generated Android project structure and SDK policy
         working-directory: apps/web
         run: npm run android:verify-project
 
@@ -69,11 +87,11 @@ jobs:
         shell: bash
         run: |
           APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
-          test -f "$APK_PATH"
+          test -s "$APK_PATH"
           sha256sum "$APK_PATH" | tee android/app/build/outputs/apk/debug/SHA256SUMS.txt
 
       - name: Upload unsigned debug APK and checksum
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: dainik-sahayak-android-debug
           path: |
