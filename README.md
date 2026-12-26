@@ -2,6 +2,9 @@
 
 **Dainik Sahayak | Daily Helper** is a planned, multilingual, Android-first digital assistance platform with a web-compatible architecture.
 
+- **App Owner:** Dr. Patitpaban Pal
+- **Developed by:** Owner
+
 Its product direction is: **one app, one account, one intelligent assistant, many independent services.**
 
 ## Approved planning baseline
