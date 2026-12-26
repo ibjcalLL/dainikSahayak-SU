@@ -8,6 +8,7 @@
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
 - Last updated: 2026-12-26
+- Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
 ## 1. Purpose and users
 Provide searchable, locality-aware listings of public services and public-facing facilities, such as offices, health facilities, schools, emergency services and utility offices. Users include residents, visitors and authorised directory editors.
