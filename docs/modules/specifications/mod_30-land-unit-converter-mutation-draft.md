@@ -1,6 +1,7 @@
 # Land Unit Converter & Mutation Draft — Detailed Module Specification
 
 - Module ID: mod_30
+- Exact catalogue name: Land Unit Converter & Mutation Draft
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 05; formal review not started
 - Product/domain owner: Unassigned
