@@ -376,3 +376,23 @@ mod_34 initial vertical slice:
 - Android debug APK workflow for the latest frontend source is queued behind an earlier APK build; no artifact for `26601f6` is confirmed yet.
 - This is an initial vertical slice, not full module acceptance. PDF export, templates, multilingual resume generation, durable user storage, privacy review and physical-device acceptance remain out of scope or pending.
 
+
+
+## 6.3 SR-05 / SR-06 initial implementation increments
+
+### SR-05 — Dainik Sahayak AI Mitra (initial deterministic guide)
+
+- Added `apps/web/src/AiMitra.tsx` and mounted it on the dashboard.
+- UI copy follows the selected app language: Bengali, Banglish, Hindi, Hinglish or English.
+- Searches the approved module catalogue through `GET /api/v1/search` and presents matching module IDs and exact catalogue names.
+- Provides a deterministic help response and explicit boundaries: no LLM inference, voice capture, external action, account access, application submission or payment.
+- This is a safe navigation/search prototype, not the complete AI Mitra. Speech-to-text, text-to-speech, model/provider integration, contextual module tools, authenticated permission checks, conversation privacy controls and end-to-end multilingual quality evaluation remain pending.
+
+### SR-06 — Offline-first capability (initial local persistence increment)
+
+- Added `apps/web/src/taskStore.ts` using IndexedDB for durable browser-local dashboard task storage.
+- Dashboard hydrates tasks from IndexedDB and writes task changes locally; it no longer depends only on in-memory React state.
+- UI disclosure states that task data stays in the current browser/device, is not uploaded or synced, and is not encrypted. Browser data clearing may remove it.
+- This is local persistence only. It is not encrypted storage, a cross-device sync engine, a durable server queue, conflict resolution, idempotent replay, backup or recovery. Those remain pending and are required before SR-06 acceptance.
+- Automated web verification for this increment is pending at the time of this record.
+
