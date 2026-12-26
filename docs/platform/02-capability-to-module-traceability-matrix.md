@@ -292,3 +292,8 @@ This is a structural and naming reconciliation, not a semantic approval of each 
 ## 12. WP-07 R4 Critical semantic review — Wave A
 
 First-pass semantic review covered mod_02, mod_03, mod_16, mod_19 and mod_28. Proposed classification refinements were made where optional/conditional capabilities were not justified by current module scope: capability 35 is Not applicable for mod_02, mod_03 and mod_28; capabilities 23 and 24 are Not applicable for mod_16; capabilities 22, 24 and 25 are Not applicable for mod_19. Updated source rows remain complete 38-ID partitions. See `docs/governance/53-wp-07-r4-critical-semantic-review-wave-a.md`. Independent domain, security/privacy and specialist approval remains pending; WP07-R005 and new findings WP07-R082–R084 remain Open.
+
+
+## 13. WP-07 R4 Critical semantic review — Wave B
+
+First-pass semantic review covered mod_29, mod_32, mod_36, mod_55 and mod_63. Unsupported current-scope assignments were refined: mod_29 — 21/22/24/25/35 N; mod_32 — 06/21/22/24/25/35 N; mod_36 — 06/21/22/24/25/35 N; mod_55 — 06/27/35 N; mod_63 — 22/25 N. Conditional capabilities remain only where the module has a bounded workflow and explicit gate. All five rows retain 38 unique IDs. See `docs/governance/54-wp-07-r4-critical-semantic-review-wave-b.md`. Independent domain, security/privacy and specialist approval remains pending; WP07-R005 and WP07-R085–R089 remain Open.
