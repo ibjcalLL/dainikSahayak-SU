@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "android:diagnose": "node scripts/toolchain-diagnostic.mjs",
     "android:preflight": "node scripts/android-preflight.mjs",
     "android:verify-project": "node scripts/android-project-verify.mjs",
     "security:client-scan": "node scripts/client-secret-scan.mjs",
