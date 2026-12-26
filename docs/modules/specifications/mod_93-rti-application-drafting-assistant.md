@@ -2,8 +2,8 @@
 
 - Module ID: mod_93
 - Exact catalogue name: RTI Application Drafting Assistant
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 12; formal review not started
+- Specification version: 0.2
+- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
 - Owners: Unassigned; reviewers: Pending
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
@@ -62,3 +62,25 @@ Risks include misdirected requests, outdated fees/procedure, accidental disclosu
 
 ## 14. Open decisions and readiness
 Confirm initial jurisdictions/languages, source-maintenance ownership, retention policy and whether a submission adapter is ever justified. Legal-domain, privacy and accessibility review required. Draft only; no implementation, testing or release approval.
+
+## 15. Observability, operations and support
+
+### Operational metrics
+Measure draft completion, validation errors, source freshness, export outcomes, user-reported corrections and sync failures without logging request text, applicant identity or attachments. Monitor stale authority/procedure sources and disable unsupported guidance when verification expires.
+
+### Support and incident handling
+Provide a way to report incorrect authority matches, outdated procedure and accidental disclosure. Preserve source snapshots/checked dates used for guidance where permitted; support correction and withdrawal of drafts. Escalate legal-procedure disputes to a qualified reviewer rather than presenting automated conclusions.
+
+## 16. Dependencies, risks and open decisions
+
+- Select initial jurisdictions and authoritative RTI sources; record source owner, review cadence, fee/deadline provenance and archival policy.
+- Define applicant/delegate access, attachment retention, deletion propagation and export semantics.
+- Map document generation, multilingual assistance, source directory, audit and consent capabilities.
+- Any submission adapter requires separate legal authority, provider eligibility, security assessment and explicit owner approval.
+- Risks include misdirected applications, stale statutory guidance and disclosure of applicant/request data.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release commitment. A draft-only workflow may be considered after jurisdiction-specific legal review, source freshness controls, privacy assessment, language QA and accessibility testing. Export must remain distinct from filing; no automated submission or fee payment is authorised by this specification. Use a feature flag and source-disable mechanism for rollback.
+
+Specification completion is not implementation, test passage, specialist approval or release authorisation.
