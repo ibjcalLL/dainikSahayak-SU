@@ -10,6 +10,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .config import settings
 from .database import check_database_connection, engine
+from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.gst_profit_calculator import router as gst_profit_calculator_router
 from .modules.leave_application import router as leave_application_router
 from .modules.loan_emi_calculator import router as loan_emi_calculator_router
@@ -147,6 +148,7 @@ def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
     return {"capabilities": capabilities}
 
 
+app.include_router(gold_loan_estimator_router)
 app.include_router(gst_profit_calculator_router)
 app.include_router(leave_application_router)
 app.include_router(loan_emi_calculator_router)
