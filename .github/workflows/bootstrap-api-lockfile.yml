@@ -7,6 +7,11 @@ on:
       - "apps/api/requirements.in"
       - "apps/api/requirements-dev.in"
       - "apps/api/pyproject.toml"
+      - "apps/api/src/**"
+      - "apps/api/tests/**"
+      - "apps/api/db/migrations/**"
+      - "apps/api/Dockerfile"
+      - "apps/api/openapi.yaml"
       - ".github/workflows/bootstrap-api-lockfile.yml"
   workflow_dispatch:
 
