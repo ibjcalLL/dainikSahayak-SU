@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: All 102 detailed module specifications drafted across thirteen batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: All 102 detailed module specifications drafted across thirteen batches; eight pilot capability mappings reconciled provisionally; remaining module-specific mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
