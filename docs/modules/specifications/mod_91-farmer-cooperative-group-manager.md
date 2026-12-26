@@ -3,7 +3,7 @@
 - Module ID: mod_91
 - Exact catalogue name: Farmer Cooperative & Group Manager
 - Specification version: 0.2
-- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
+- Status: Draft — first-pass WP-07 R3 High semantic review complete; independent cooperative-governance/security/privacy review pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -47,9 +47,17 @@ Allow offline draft minutes and activity entries. Queue writes with stable IDs, 
 ## 9. Integrations and shared capabilities
 Potential dependencies: identity/access, consent, audit, family/group sharing, notifications, export, backup, offline sync and fraud/risk controls. Payment or government integrations are excluded from baseline and require separate provider, legal, security and consent approval.
 
-## 10. AI Mitra boundaries
-AI Mitra may explain features, help draft meeting agendas/minutes from user-approved notes and summarise permitted records. It must not decide membership, alter ledgers, cast votes, certify accounts or send invitations/notifications without user review and confirmation.
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
+**Proposed Required (R):** 02, 03, 10, 12, 13, 16, 17, 18, 34, 36, 37
+
+**Proposed Optional (O):** 01, 04, 07, 19, 20, 31, 32
+
+**Proposed Conditional (C):** 08, 09, 27, 33
+
+**Proposed Not applicable (N):** 05, 06, 11, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38
+
+Rationale: group membership, role-scoped sharing, records, search and locality context support the stated cooperative workflow. Local reminders and structured exchange remain conditional on explicit member-approved use. Capability 11 is N because autonomous money collection/distribution and payment processing are expressly excluded. Capability 35 is N because anomaly/audit monitoring does not establish a module-level advanced fraud-detection workflow. Payment and statutory filing adapters remain excluded from baseline. All classifications remain proposals pending cooperative-governance, security and privacy approval.
 ## 11. UX, accessibility and localisation
 Provide Bengali, Banglish, Hindi, Hinglish and English labels; plain-language role explanations; accessible tables and printable summaries; low-bandwidth workflows; clear distinction between personal and group context.
 
