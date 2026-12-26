@@ -3,7 +3,7 @@
 - Module ID: mod_23
 - Exact catalogue name: School / College Fee Concession Application
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 04; formal review not started
+- Status: Draft — first-pass WP-07 R3 High Wave D semantic review complete; independent education-domain/child-safety/privacy/security approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -82,10 +82,17 @@ Draft creation and local preview should work offline where supported. Use stable
 
 No provider or institution integration is approved. Institution-specific requirements, deadlines, fees or legal rules must display authoritative source, geography and effective/retrieval date. Future integration requires permitted-use/legal review, consent, security assessment, sandbox evidence, monitoring, rate/cost limits, incident contact and fallback.
 
-## 10. Shared platform capabilities
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate dependencies: multilingual interface, document generation/export, identity and access control, consent, offline/online operation, audit, data export/deletion, secure backup and notifications where applicable. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+**Proposed Required (R):** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 13, 19, 29, 31, 32
+
+**Proposed Conditional (C):** None
+
+**Proposed Not applicable (N):** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38
+
+Rationale: The workflow is a user-reviewed concession draft and supporting-document checklist. No reminder-delivery workflow, form-autofill contract or notification dispatch is specified; document export is covered by capability 05, not structured data exchange. Student/minor and household financial data remain tightly minimised and guardian-authority gated. Privacy, accessibility, audit, offline and recovery remain platform-wide controls; these are not a grant of module-level authority to perform external actions. All classifications remain proposals pending specialist and architecture approval.
 ## 11. AI Mitra boundaries
 
 AI Mitra may explain the workflow, translate user-provided content and draft text from explicit user instructions. It must not invent facts, signatures, seals, medical certificates, approvals or legal conclusions; expose hidden records; or bypass permissions. Before export/share, show the exact final content and obtain user confirmation. Offline guidance is deterministic and local where available.
