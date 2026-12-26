@@ -1,6 +1,7 @@
 # Post Office RD / SIP Savings Estimator — Detailed Module Specification
 
 - Module ID: mod_11
+- Exact catalogue name: Post Office RD / SIP Savings Estimator
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 02; formal review not started
 - Product/domain owner: Unassigned
