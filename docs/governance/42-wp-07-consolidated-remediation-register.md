@@ -601,3 +601,11 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Evidence: `docs/governance/71-wp-08-poc-gate-closure-evidence-worksheet.md`.
 - Adds a single evidence index and structured closure fields for P-01–P-07, named role acceptance, exact target inventory, toolchain evidence, threat review, QA thresholds and final authorisation.
 - All gates remain Open; this is a blank worksheet and does not record or imply approval.
+
+
+## 44. WP-08 evidence-based candidate toolchain comparison
+
+- Evidence: `docs/delivery/20-wp-08-evidence-based-candidate-toolchain-baseline-and-compatibility-decision.md`.
+- Current official requirements were reconciled into a candidate compatibility envelope: Node 24 / Capacitor 9 / Android Studio 2026.1.4 / AGP 9.4.0 / Gradle 9.6.0 / JDK 17, with Vite 8 and Python >=3.11 as candidate web/backend constraints.
+- Candidate A is preferred for a disposable compatibility spike only; the complete Capacitor/native-plugin/AGP integration has not been tested. Exact package pins, local persistence versions and CI runner remain unselected.
+- P-04 remains Open pending actual compatibility experiments and architecture disposition. P-01–P-03 and P-05–P-07 remain Open; no source implementation, workflow YAML or APK is authorised/claimed.
