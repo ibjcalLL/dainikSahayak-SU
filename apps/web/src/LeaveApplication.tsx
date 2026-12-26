@@ -68,7 +68,7 @@ export default function LeaveApplication({ language }: { language: string }) {
   }
 
   return (
-    <section className="panel leave-panel" aria-labelledby="leave-title">
+    <section id="leave-application" className="panel leave-panel" aria-labelledby="leave-title">
       <div className="panel-heading">
         <div><p className="eyebrow">SERVICE MODULE · MOD_01</p><h2 id="leave-title">Leave Application (School / Office)</h2></div>
       </div>
