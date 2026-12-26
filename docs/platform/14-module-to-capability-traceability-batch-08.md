@@ -22,10 +22,10 @@ Capability 05 document/PDF generation is distinct from capability 33 structured 
 |---|---|---|---|---|
 | mod_71 Bank Transaction & Account Book | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 06, 27, 33, 35 | 05, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
 | mod_72 Personal Income & Tax Record Manager | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 27, 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38 |
-| mod_73 Small Business Stock & Inventory Manager | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 31, 32 | 09, 20, 27, 33, 35 | 05, 06, 07, 08, 11, 12, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
-| mod_74 Supplier & Vendor Management | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 27, 33, 35 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
-| mod_75 Business Customer CRM | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 29, 31, 32 | 27, 33, 35 | 05, 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 38 |
-| mod_76 Business Sales & Performance Dashboard | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 30, 31, 32 | 20, 27, 33, 35 | 05, 06, 07, 08, 09, 11, 12, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 38 |
+| mod_73 Small Business Stock & Inventory Manager | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 31, 32 | 09, 27, 33 | 05, 06, 07, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38 |
+| mod_74 Supplier & Vendor Management | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 27, 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38 |
+| mod_75 Business Customer CRM | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 29, 31, 32 | 27, 33 | 05, 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
+| mod_76 Business Sales & Performance Dashboard | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 30, 31, 32 | 27, 33 | 05, 06, 07, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 35, 38 |
 | mod_77 Online Learning & Course Tracker | 02, 03, 09, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 30, 31, 32 | 05, 27, 33 | 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 35, 38 |
 | mod_78 Competitive Exam Preparation Centre | 02, 03, 09, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 29, 31, 32 | 05, 27, 30, 33 | 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 35, 38 |
 | mod_79 Interview Preparation Assistant | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 19, 29, 31, 32 | 07, 27, 33 | 05, 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
@@ -40,22 +40,22 @@ Capabilities 02/03/10/16/17/18/34/36/37 are mandatory platform controls for priv
 Private income/tax-year records require secure offline-capable storage, privacy controls, accessible multilingual workflows and recovery. Search is core to organising records. Document export, form autofill and structured import/export are conditional preparation aids only; no tax filing, authority representation, guaranteed liability calculation or official government integration is implied. Jurisdiction and tax-year rules require dated specialist validation.
 
 ### mod_73 — Small Business Stock & Inventory Manager
-Stock/SKU and movement records require searchable, secure local records. Reorder reminders, task automation and remote delivery are conditional because they depend on business policy and user opt-in. Imports/exports and fraud signals are gated. Stock movements remain user-confirmed; no automatic sale/payment inference, certified stock audit or guaranteed valuation.
+Stock/SKU and movement records require searchable, secure local records. Reorder reminders, remote delivery and structured import/export remain conditional on user opt-in; task automation and advanced fraud/risk detection are not justified. Stock movements remain user-confirmed; no automatic sale/payment inference, certified stock audit or guaranteed valuation.
 
 ### mod_74 — Supplier & Vendor Management
-Supplier profiles, quotations, purchase requests and issue histories require search and scoped business access. Purchase-order document generation, remote notices, data exchange and risk indicators are conditional. Supplier accreditation, credit scoring, automated payment and unverified reputation ranking are excluded; delivery state is not proof of receipt.
+Supplier profiles, quotations, purchase requests and issue histories require search and scoped business access. Purchase-order document generation, remote notices and data exchange are conditional. Advanced fraud/risk detection is not justified by the current workflow; supplier accreditation, credit scoring, automated payment and unverified reputation ranking remain excluded. Delivery state is not proof of receipt.
 
 ### mod_75 — Business Customer CRM
-Customer profiles and interaction history require search, privacy, role-scoped access and correction/audit trails. Remote messaging/notifications, structured import/export and risk flags require separate consent and verified integrations. No unsolicited messaging, family access inheritance, automated profiling or unsupported customer identity verification.
+Customer profiles and interaction history require search, privacy, role-scoped access and correction/audit trails. Remote messaging/notifications and structured import/export require separate consent and verified integrations. Advanced fraud/risk detection is not justified; no unsolicited messaging, family access inheritance, automated profiling or unsupported customer identity verification.
 
 ### mod_76 — Business Sales & Performance Dashboard
-Sales summaries and performance indicators require searchable, attributable business data. Dashboard presentation and AI explanation are optional; task automation, remote alerts, data import/export and fraud signals are conditional. Calculations need documented definitions, currency/tax treatment, date windows and reconciliation; dashboard metrics are not certified accounts or proof of payment.
+Sales summaries and performance indicators require searchable, attributable business data. Dashboard presentation and AI explanation are optional; remote alerts and data import/export are conditional. Task automation and advanced fraud/risk detection are not justified by a read-oriented dashboard. Calculations need documented definitions, currency/tax treatment, date windows and reconciliation; dashboard metrics are not certified accounts or proof of payment.
 
 ### mod_77 — Online Learning & Course Tracker
 Course enrolment references, provider/course metadata and learner progress need secure records, search and local deadline reminders. Exportable progress reports, remote reminders and structured data exchange are conditional. Provider enrolment/certificate status requires source verification; learning history and any minor data require strict learner/guardian authority and purpose limitation.
 
 ### mod_78 — Competitive Exam Preparation Centre
-Study plans, syllabus versions, practice records and exam deadlines require search and local reminders. AI question answering, speech and recommendations are optional; study-plan exports, remote notifications and data exchange are conditional. Syllabus and exam dates need dated official sources; prohibit leaked papers, cheating, impersonation and guaranteed outcomes.
+Study plans, syllabus versions, practice records and exam deadlines require search and local reminders. AI question answering, speech and recommendations are optional; study-plan exports, remote notifications and data exchange are conditional. Voice-command navigation remains optional for accessibility. Syllabus and exam dates need dated official sources; prohibit leaked papers, cheating, impersonation and guaranteed outcomes.
 
 ### mod_79 — Interview Preparation Assistant
 Practice prompts, user-supplied experience and feedback records require privacy controls and search. AI guidance and voice workflow are optional; speech processing, remote notifications and data exchange are conditional on explicit consent. No fabricated credentials, discriminatory scoring, covert recording or guaranteed job offers.
