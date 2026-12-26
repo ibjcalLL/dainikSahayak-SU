@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Forty-eight detailed module specifications drafted across six batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: Fifty-six detailed module specifications drafted across seven batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -67,15 +67,15 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_37 | Family Budget & Expense Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 08, 09, 10, 17; 33 conditional for supported import/export; 35 optional |
 | mod_38 | Medicine & Health Reminder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 07, 08 optional, 09, 10, 16, 17; 27 conditional for approved remote channel delivery |
 | mod_39 | Grocery & Household Shopping Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_40 | Family Calendar & Reminder Centre | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_41 | All-in-One Bill Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_40 | Family Calendar & Reminder Centre | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_41 | All-in-One Bill Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_42 | Government Scheme Discovery Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_43 | Document Expiry & Renewal Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_44 | Public Grievance & Complaint Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_45 | Senior Citizen Assistance | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_46 | Job Vacancy Finder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_47 | Exam & Admit Card Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_48 | Student Study Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_43 | Document Expiry & Renewal Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_44 | Public Grievance & Complaint Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_45 | Senior Citizen Assistance | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_46 | Job Vacancy Finder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_47 | Exam & Admit Card Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_48 | Student Study Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_49 | Online Application Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 04, 06, 17, 21; 22 and 24 conditional on authorised provider/agency approval |
 | mod_50 | Translation & Letter Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_51 | OCR Document Reader | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
