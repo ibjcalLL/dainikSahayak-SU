@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const targetRoot = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
 const ignoredDirectories = new Set([".git", "node_modules", "dist", "coverage", ".gradle", "build"]);
 const textExtensions = new Set([
   ".md", ".txt", ".json", ".jsonc", ".yml", ".yaml", ".toml", ".ini", ".properties",
@@ -47,7 +48,7 @@ function inspectFile(path) {
       continue;
     }
     if (inConflict && conflictEnd.test(line)) {
-      if (hasSeparator) conflictFindings.push(`${relative(repoRoot, path)}:${startLine}-${index + 1} unresolved merge-conflict block`);
+      if (hasSeparator) conflictFindings.push(`${relative(targetRoot, path)}:${startLine}-${index + 1} unresolved merge-conflict block`);
       inConflict = false;
     }
   }
@@ -74,7 +75,7 @@ function walk(directory) {
 }
 
 console.log("Dainik Sahayak repository conflict audit");
-walk(repoRoot);
+walk(targetRoot);
 console.log(`Scanned ${scannedFiles} supported text/source/configuration files.`);
 
 if (conflictFindings.length) {
