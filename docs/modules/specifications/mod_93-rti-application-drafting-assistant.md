@@ -3,13 +3,13 @@
 - Module ID: mod_93
 - Exact catalogue name: RTI Application Drafting Assistant
 - Specification version: 0.2
-- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
+- Status: Draft — WP-07 Wave K first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
 - Risk tier: R3 — High (provisional)
 - Release tier: Open
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
+- Shared capability mapping: WP-07 Wave K first-pass semantic review recorded; 38-ID mapping retained/refined; independent approval pending
 - Last updated: 2026-12-26
 - Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
@@ -47,8 +47,9 @@ Drafting and local export may work offline. Authority directory and procedural g
 ## 9. External sources and integrations
 Use authoritative government/authority sources for jurisdiction-specific procedures, fees, addresses and deadlines. No portal scraping or credential collection. Submission/payment integration remains disabled until provider eligibility, legal authority, security and consent are documented.
 
-## 10. AI Mitra boundaries
-AI Mitra may explain the drafting process, simplify wording and identify ambiguous questions. It must not invent facts, assert legal entitlement, guarantee disclosure, choose an authority with false certainty, submit requests or pay fees without explicit verified workflow approval.
+## 10. Shared platform capability mapping
+
+The module prepares editable information requests, supporting checklists and jurisdiction-labelled instructions. Capability 21 form autofill is Required for structured request preparation; capability 24 Government Integration Gateway remains Conditional and must not imply agency access or submission. Capabilities 20 and 35 are Not applicable: no autonomous task execution or fraud/risk scoring workflow is defined. Capabilities 06, 09, 22, 25 and 27 remain Conditional only for separately authorised document, reminder, verification, DigiLocker or remote-notification workflows. Keep legal/procedural guidance sourced, dated and non-adjudicative; applicant reviews destination and final content.
 
 ## 11. UX and accessibility
 Use plain-language prompts, short question examples, voice dictation with review, Bengali/Banglish/Hindi/Hinglish/English support, screen-reader labels and printable layouts. Preserve original-language content alongside translations.
@@ -88,3 +89,8 @@ Provide a way to report incorrect authority matches, outdated procedure and acci
 Proposed release tier: Open; no Stable Release commitment. A draft-only workflow may be considered after jurisdiction-specific legal review, source freshness controls, privacy assessment, language QA and accessibility testing. Export must remain distinct from filing; no automated submission or fee payment is authorised by this specification. Use a feature flag and source-disable mechanism for rollback.
 
 Specification completion is not implementation, test passage, specialist approval or release authorisation.
+
+
+## WP-07 Wave K semantic review disposition
+
+WP07-R150 (Open): RTI drafting does not justify task automation or advanced fraud/risk detection; capabilities 20 and 35 are Not applicable. Capability 21 is Required for structured request preparation; Government Gateway 24 remains Conditional and cannot imply access, submission or statutory eligibility. Source, jurisdiction, date and applicant confirmation are mandatory.
