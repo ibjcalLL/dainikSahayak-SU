@@ -1,28 +1,39 @@
-# WP-08 — Source and Configuration Conflict Scan Record
+# WP-08 — Repository-Wide Conflict Scan Record
 
 **Project:** Dainik Sahayak | Daily Helper — Supreme Ultra  
-**Scope:** Read-only GitHub default-branch inspection  
+**Scope:** Read-only remote inspection of the GitHub default branch  
 **Date:** 2026-12-26
 
-## Results
+## Repository coverage
 
-- Refreshed the recursive Git tree: 285 tracked files; the tree response was not truncated.
-- Retrieved and inspected all 19 tracked implementation/configuration files with these extensions: `.gitignore`, `.npmrc`, `.ts`, `.tsx`, `.html`, `.json`, `.mjs`, and `.css`.
-- No complete or unterminated Git merge-conflict blocks were found in those 19 files.
-- GitHub code-search queries for common conflict marker strings returned no results; this is supplementary only and is not treated as a complete repository scan.
-- The repository tree contains no `.github/workflows/` files and no generated Android project/Gradle wrapper files.
-- No root or app `package-lock.json` is present in the inspected tree.
+- Refreshed the recursive Git tree; response was not truncated.
+- Current tree contains 286 tracked blobs: 267 Markdown documents and 19 implementation/configuration files.
+- All 267 Markdown files were retrieved by blob SHA in batches and inspected for Git merge-conflict marker lines.
+- All 19 implementation/configuration files were inspected in the earlier targeted source/configuration pass.
+- No complete or unterminated Git merge-conflict marker blocks were detected in the 286 inspected files.
+- Five additional key documents were checked during the earlier focused review; these overlap the repository scan and are not added to the 286-file count.
+
+## Audit tooling
+
+- Repository audit script: `apps/web/scripts/repository-conflict-audit.mjs`.
+- Regression test file: `apps/web/scripts/repository-conflict-audit-test.mjs`.
+- The fixture suite contains five cases: clean fixture, standard conflict, malformed complete conflict without separator, unterminated conflict, and byte-identical duplicate files.
+- Corrected the test's summary line from 4/4 to 5/5 because it executes five fixtures.
+- An isolated local execution of equivalent audit logic and all five fixture scenarios passed under Node.js 22.16.0. This is not a run of the checked-out repository's npm scripts, and does not satisfy the repository's Node.js 24 engine requirement.
 
 ## Limitations
 
-This was a targeted remote source/configuration inspection, not execution of `repository-conflict-audit.mjs` against a full local checkout. The 266 Markdown files were not individually scanned for conflict markers in this pass. Byte-identical files and semantically duplicated implementations were not exhaustively reviewed. No source verification, npm clean install, Vite build, Capacitor generation, Gradle build, or APK build was performed.
+- The 286-file marker inspection was performed by fetching remote Git blobs and scanning their text content; it was not execution of the audit script against a complete local checkout.
+- Exact duplicate-file and semantic duplicate implementation review across the full repository remain pending. The audit's duplicate detection is limited to selected source/configuration extensions and requires a local run.
+- No Node 24 clean install, lockfile generation, source verification, Vite build, Capacitor generation, Gradle build, or APK build was performed.
+- The repository currently has no `.github/workflows/` files, no generated Android project/Gradle wrapper, and no `package-lock.json`.
 
 ## Next gates
 
-1. Obtain a complete clean checkout and run `npm run audit:repository-conflicts` from `apps/web`.
-2. Review any duplicate-file warnings manually; do not auto-delete.
-3. Use Node.js 24.x to generate and review the lockfile, then prove `npm ci`, `npm run verify:source`, and `npm run build`.
+1. Run `npm run audit:repository-conflicts` and `npm run test:repository-conflict-audit` from a complete clean checkout using Node.js 24.x.
+2. Review any duplicate-file warnings manually; do not automatically delete files or shared functionality.
+3. Generate and review the lockfile with Node.js 24.x, then prove `npm ci`, `npm run verify:source`, and `npm run build`.
 4. Generate and inspect the native Android project, then build and validate a local debug APK.
 5. Create the debug-only GitHub Actions APK workflow only after the local debug build and checksum evidence pass.
 
-**Decision:** Targeted source/configuration conflict scan passed (19/19); repository-wide conflict-free status and APK workflow gate remain unverified.
+**Decision:** Remote merge-conflict marker inspection passed for all 286 tracked files. Local audit execution, duplicate/semantic review, clean installation, Android build, and APK workflow gates remain unverified.
