@@ -8,7 +8,7 @@ const nodeMajor = Number(process.versions.node.split(".")[0]);
 
 console.log("Dainik Sahayak Android build preflight");
 console.log(`Node.js: ${process.versions.node}`);
-if (nodeMajor < 24) failures.push("Node.js 24 or newer is required by Capacitor 9.");
+if (nodeMajor !== 24) failures.push("Node.js 24.x is required by this repository pinned engine policy and Capacitor 9 baseline.");
 else console.log("PASS Node.js major version");
 
 const candidates = [
