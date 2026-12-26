@@ -525,3 +525,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R144 (Open): mod_78 classifications are retained; official source freshness, content licensing, academic integrity and minor safeguards require evidence.
 - Five specifications and tracker rows updated; Batch 08 and capability 35 consumer list reconciled. Each reviewed row retains 38 unique classifications.
 - WP07-R005 remains Open. No independent approval, implementation or release is implied.
+
+
+## 36. WP-07 R3 High semantic review — Wave J
+
+- Evidence: `docs/governance/65-wp-07-r3-high-semantic-review-wave-j.md`.
+- Scope: mod_49, mod_71, mod_86, mod_88 and mod_89.
+- WP07-R145 (Open): mod_49 capability 21 is Required; capability 35 is Not applicable; 06, 22–25 remain Conditional for authorised workflows.
+- WP07-R146 (Open): mod_71 capability 35 remains Optional for explainable human-reviewed anomaly hints; statement imports remain user-supplied and gated.
+- WP07-R147 (Open): mod_86 capabilities 20 and 35 are Not applicable; 09 Required; 08, 27 and 33 Conditional.
+- WP07-R148 (Open): mod_88 capabilities 20 and 35 are Not applicable; 12 Required and 09 Conditional.
+- WP07-R149 (Open): mod_89 capabilities 20 and 35 are Not applicable; sharing, reminders, remote notices and export remain conditional and purpose-limited.
+- Five specifications and tracker rows updated; mapping batches 05/08/09 and capability 35 consumer list reconciled. Each reviewed row retains 38 unique classifications.
+- WP07-R005 remains Open. No independent approval, implementation or release is implied.
