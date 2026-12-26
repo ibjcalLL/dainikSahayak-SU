@@ -2,13 +2,97 @@ import { type FormEvent, useEffect, useMemo, useState } from "react";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
+type Copy = {
+  greeting: string; subtitle: string; tasks: string; placeholder: string; add: string;
+  mitra: string; helper: string; chooseLanguage: string; homeLabel: string;
+  prototype: string; online: string; offline: string; dailyOverview: string;
+  tasksCompleted: string; platformStatus: string; prototypeStatus: string;
+  localDemo: string; organiser: string; demoTasks: string; mitraBoundary: string;
+  companion: string; restrictedArea: string; adminPanel: string; inactive: string;
+  adminIntro: string; adminUsername: string; otpContact: string; profileState: string;
+  notActivated: string; adminUnavailable: string; adminSecurityNote: string;
+  owner: string; developer: string;
+};
+const copy: Record<Language, Copy> = {
+  English: {
+    greeting: "Good day", subtitle: "Your everyday services, in one simple place.", tasks: "My tasks",
+    placeholder: "Add a task", add: "Add task", mitra: "AI Mitra", helper: "I can guide you through services, one step at a time.",
+    chooseLanguage: "Choose language", homeLabel: "Dainik Sahayak home", prototype: "STABLE RELEASE PROTOTYPE · SYNTHETIC DEMO",
+    online: "Online", offline: "Offline", dailyOverview: "Daily overview", tasksCompleted: "Tasks completed",
+    platformStatus: "Platform status", prototypeStatus: "Prototype", localDemo: "Local demonstration",
+    organiser: "PERSONAL ORGANISER", demoTasks: "Demo tasks stay in memory and reset when this page reloads. No account or personal data is collected.",
+    mitraBoundary: "Prototype guidance only · No external actions are performed.", companion: "YOUR DIGITAL COMPANION",
+    restrictedArea: "RESTRICTED PLATFORM AREA", adminPanel: "Admin User Control Panel", inactive: "Inactive",
+    adminIntro: "Reserved admin profile for owner-controlled activation after explicit approval. This prototype does not provide admin sign-in or privileged access.",
+    adminUsername: "Admin username", otpContact: "OTP contact", profileState: "Profile state",
+    notActivated: "Not activated · No privileges", adminUnavailable: "Admin login unavailable in prototype",
+    adminSecurityNote: "No password is stored in this app. OTP delivery, credential verification, account recovery, audit logging and role enforcement must be implemented on a secure backend and security-reviewed before activation. No OTP address or credential is embedded in this client.",
+    owner: "App Owner: Dr. Patitpaban Pal", developer: "Developed by: Owner"
+  },
+  "বাংলা": {
+    greeting: "শুভ দিন", subtitle: "আপনার দৈনন্দিন পরিষেবা, এক সহজ জায়গায়।", tasks: "আমার কাজ",
+    placeholder: "একটি কাজ যোগ করুন", add: "যোগ করুন", mitra: "এআই মিত্র", helper: "আমি ধাপে ধাপে আপনাকে পরিষেবা ব্যবহারে সাহায্য করতে পারি।",
+    chooseLanguage: "ভাষা নির্বাচন করুন", homeLabel: "দৈনিক সহায়ক হোম", prototype: "স্টেবল রিলিজ প্রোটোটাইপ · কৃত্রিম ডেমো",
+    online: "অনলাইন", offline: "অফলাইন", dailyOverview: "দৈনিক সারাংশ", tasksCompleted: "সম্পন্ন কাজ",
+    platformStatus: "প্ল্যাটফর্মের অবস্থা", prototypeStatus: "প্রোটোটাইপ", localDemo: "স্থানীয় প্রদর্শনী",
+    organiser: "ব্যক্তিগত সংগঠক", demoTasks: "ডেমো কাজগুলি শুধু মেমরিতে থাকে এবং পৃষ্ঠা রিলোড করলে মুছে যায়। কোনো অ্যাকাউন্ট বা ব্যক্তিগত তথ্য সংগ্রহ করা হয় না।",
+    mitraBoundary: "শুধু প্রোটোটাইপ নির্দেশনা · কোনো বাহ্যিক কাজ করা হয় না।", companion: "আপনার ডিজিটাল সঙ্গী",
+    restrictedArea: "সীমাবদ্ধ প্ল্যাটফর্ম এলাকা", adminPanel: "অ্যাডমিন ব্যবহারকারী নিয়ন্ত্রণ প্যানেল", inactive: "নিষ্ক্রিয়",
+    adminIntro: "স্পষ্ট অনুমোদনের পরে মালিকের নিয়ন্ত্রণে সক্রিয় করার জন্য সংরক্ষিত অ্যাডমিন প্রোফাইল। এই প্রোটোটাইপে অ্যাডমিন সাইন-ইন বা বিশেষ অধিকার নেই।",
+    adminUsername: "অ্যাডমিন ব্যবহারকারীর নাম", otpContact: "ওটিপি যোগাযোগ", profileState: "প্রোফাইলের অবস্থা",
+    notActivated: "সক্রিয় নয় · কোনো বিশেষ অধিকার নেই", adminUnavailable: "প্রোটোটাইপে অ্যাডমিন লগইন উপলভ্য নয়",
+    adminSecurityNote: "এই অ্যাপে কোনো পাসওয়ার্ড সংরক্ষিত হয় না। সক্রিয় করার আগে নিরাপদ ব্যাকএন্ডে ওটিপি পাঠানো, পরিচয় যাচাই, অ্যাকাউন্ট পুনরুদ্ধার, অডিট লগ এবং ভূমিকা নিয়ন্ত্রণ বাস্তবায়ন ও নিরাপত্তা পর্যালোচনা করতে হবে। এই ক্লায়েন্টে কোনো ওটিপি ঠিকানা বা পরিচয়পত্র রাখা হয়নি।",
+    owner: "অ্যাপের মালিক: ডাঃ পতিতপাবন পাল", developer: "নির্মাতা: মালিক"
+  },
+  Banglish: {
+    greeting: "Bhalo din", subtitle: "Daily service ek jaygay, sohoje.", tasks: "Amar kaj",
+    placeholder: "Ekta kaj likhun", add: "Jog korun", mitra: "AI Mitra", helper: "Ami apnake step by step service use korte guide korte pari.",
+    chooseLanguage: "Language bachhun", homeLabel: "Dainik Sahayak home", prototype: "STABLE RELEASE PROTOTYPE · SYNTHETIC DEMO",
+    online: "Online", offline: "Offline", dailyOverview: "Diner overview", tasksCompleted: "Shesh hoyeche emon kaj",
+    platformStatus: "Platform status", prototypeStatus: "Prototype", localDemo: "Local demo",
+    organiser: "PERSONAL ORGANISER", demoTasks: "Demo task memory-te thake, page reload korle reset hoy. Kono account ba personal data collect hoy na.",
+    mitraBoundary: "Shudhu prototype guidance · kono external action hoy na.", companion: "YOUR DIGITAL COMPANION",
+    restrictedArea: "RESTRICTED PLATFORM AREA", adminPanel: "Admin User Control Panel", inactive: "Inactive",
+    adminIntro: "Explicit approval-er por owner-er control-e activate korar jonno reserved admin profile. Ei prototype-e admin sign-in ba privileged access nei.",
+    adminUsername: "Admin username", otpContact: "OTP contact", profileState: "Profile status",
+    notActivated: "Activate hoyni · kono privilege nei", adminUnavailable: "Prototype-e admin login available noy",
+    adminSecurityNote: "Ei app-e password store hoy na. Activate korar age secure backend-e OTP delivery, credential verification, account recovery, audit log ebong role enforcement implement o security review korte hobe. Ei client-e kono OTP address ba credential nei.",
+    owner: "App Owner: Dr. Patitpaban Pal", developer: "Developed by: Owner"
+  },
+  "हिन्दी": {
+    greeting: "नमस्कार", subtitle: "आपकी रोज़मर्रा की सेवाएँ, एक ही जगह।", tasks: "मेरे काम",
+    placeholder: "एक काम जोड़ें", add: "जोड़ें", mitra: "एआई मित्र", helper: "मैं सेवाओं के उपयोग में चरण-दर-चरण मदद कर सकता हूँ।",
+    chooseLanguage: "भाषा चुनें", homeLabel: "दैनिक सहायक होम", prototype: "स्टेबल रिलीज़ प्रोटोटाइप · कृत्रिम डेमो",
+    online: "ऑनलाइन", offline: "ऑफ़लाइन", dailyOverview: "दैनिक सारांश", tasksCompleted: "पूरे किए गए काम",
+    platformStatus: "प्लेटफ़ॉर्म की स्थिति", prototypeStatus: "प्रोटोटाइप", localDemo: "स्थानीय प्रदर्शन",
+    organiser: "व्यक्तिगत आयोजक", demoTasks: "डेमो कार्य मेमोरी में रहते हैं और पेज दोबारा लोड करने पर रीसेट हो जाते हैं। कोई खाता या निजी जानकारी एकत्र नहीं की जाती।",
+    mitraBoundary: "केवल प्रोटोटाइप मार्गदर्शन · कोई बाहरी कार्रवाई नहीं होती।", companion: "आपका डिजिटल साथी",
+    restrictedArea: "प्रतिबंधित प्लेटफ़ॉर्म क्षेत्र", adminPanel: "एडमिन उपयोगकर्ता नियंत्रण पैनल", inactive: "निष्क्रिय",
+    adminIntro: "स्पष्ट स्वीकृति के बाद मालिक के नियंत्रण में सक्रिय करने के लिए आरक्षित एडमिन प्रोफ़ाइल। इस प्रोटोटाइप में एडमिन साइन-इन या विशेष पहुँच उपलब्ध नहीं है।",
+    adminUsername: "एडमिन उपयोगकर्ता नाम", otpContact: "ओटीपी संपर्क", profileState: "प्रोफ़ाइल स्थिति",
+    notActivated: "सक्रिय नहीं · कोई विशेष अधिकार नहीं", adminUnavailable: "प्रोटोटाइप में एडमिन लॉगिन उपलब्ध नहीं है",
+    adminSecurityNote: "इस ऐप में कोई पासवर्ड संग्रहीत नहीं है। सक्रिय करने से पहले सुरक्षित बैकएंड पर ओटीपी वितरण, पहचान सत्यापन, खाता पुनर्प्राप्ति, ऑडिट लॉग और भूमिका नियंत्रण लागू करके सुरक्षा समीक्षा करनी होगी। इस क्लाइंट में कोई ओटीपी पता या प्रमाण-पत्र शामिल नहीं है।",
+    owner: "ऐप के स्वामी: डॉ. पतितपाबन पाल", developer: "निर्माता: स्वामी"
+  },
+  Hinglish: {
+    greeting: "Namaste", subtitle: "Aapki daily services, ek simple jagah par.", tasks: "Mere tasks",
+    placeholder: "Task add karein", add: "Add karein", mitra: "AI Mitra", helper: "Main aapko services use karne mein step by step guide kar sakta hoon.",
+    chooseLanguage: "Language choose karein", homeLabel: "Dainik Sahayak home", prototype: "STABLE RELEASE PROTOTYPE · SYNTHETIC DEMO",
+    online: "Online", offline: "Offline", dailyOverview: "Daily overview", tasksCompleted: "Complete hue tasks",
+    platformStatus: "Platform status", prototypeStatus: "Prototype", localDemo: "Local demo",
+    organiser: "PERSONAL ORGANISER", demoTasks: "Demo tasks memory mein rehte hain aur page reload hone par reset ho jaate hain. Koi account ya personal data collect nahi hota.",
+    mitraBoundary: "Sirf prototype guidance · koi external action perform nahi hota.", companion: "YOUR DIGITAL COMPANION",
+    restrictedArea: "RESTRICTED PLATFORM AREA", adminPanel: "Admin User Control Panel", inactive: "Inactive",
+    adminIntro: "Explicit approval ke baad owner ke control mein activate karne ke liye reserved admin profile. Is prototype mein admin sign-in ya privileged access nahi hai.",
+    adminUsername: "Admin username", otpContact: "OTP contact", profileState: "Profile status",
+    notActivated: "Activate nahi hua · koi privileges nahi", adminUnavailable: "Prototype mein admin login available nahi hai",
+    adminSecurityNote: "Is app mein password store nahi hota. Activate karne se pehle secure backend par OTP delivery, credential verification, account recovery, audit logging aur role enforcement implement karke security review karna hoga. Is client mein koi OTP address ya credential embedded nahi hai.",
+    owner: "App Owner: Dr. Patitpaban Pal", developer: "Developed by: Owner"
+  }
+};
 
-const copy: Record<Language, { greeting: string; subtitle: string; tasks: string; placeholder: string; add: string; mitra: string; helper: string }> = {
-  English: { greeting: "Good day", subtitle: "Your everyday services, in one simple place.", tasks: "My tasks", placeholder: "Add a task", add: "Add task", mitra: "AI Mitra", helper: "I can guide you through services, one step at a time." },
-  "বাংলা": { greeting: "শুভ দিন", subtitle: "আপনার দৈনন্দিন পরিষেবা, এক সহজ জায়গায়।", tasks: "আমার কাজ", placeholder: "একটি কাজ যোগ করুন", add: "যোগ করুন", mitra: "এআই মিত্র", helper: "আমি ধাপে ধাপে আপনাকে পরিষেবা ব্যবহারে সাহায্য করতে পারি।" },
-  Banglish: { greeting: "Bhalo din", subtitle: "Daily service ek jaygay, sohoje.", tasks: "Amar kaj", placeholder: "Ekta kaj likhun", add: "Jog korun", mitra: "AI Mitra", helper: "Ami apnake step by step guide korte pari." },
-  "हिन्दी": { greeting: "नमस्कार", subtitle: "आपकी रोज़मर्रा की सेवाएँ, एक ही जगह।", tasks: "मेरे काम", placeholder: "एक काम जोड़ें", add: "जोड़ें", mitra: "एआई मित्र", helper: "मैं सेवाओं के उपयोग में चरण-दर-चरण मदद कर सकता हूँ।" },
-  Hinglish: { greeting: "Namaste", subtitle: "Aapki daily services, ek simple jagah par.", tasks: "Mere tasks", placeholder: "Task add karein", add: "Add karein", mitra: "AI Mitra", helper: "Main aapko step by step guide kar sakta hoon." }
+const languageTag: Record<Language, string> = {
+  English: "en", "বাংলা": "bn", Banglish: "bn-Latn", "हिन्दी": "hi", Hinglish: "hi-Latn"
 };
 
 export default function App() {
@@ -20,13 +104,6 @@ export default function App() {
   const [draft, setDraft] = useState("");
   const [online, setOnline] = useState(navigator.onLine);
   const text = copy[language];
-  const languageTag: Record<Language, string> = {
-    English: "en",
-    "বাংলা": "bn",
-    Banglish: "bn-Latn",
-    "हिन्दी": "hi",
-    Hinglish: "hi-Latn"
-  };
   const completedCount = useMemo(() => tasks.filter((task) => task.completed).length, [tasks]);
 
   useEffect(() => {
@@ -58,12 +135,12 @@ export default function App() {
   return (
     <main className="app-shell" lang={languageTag[language]}>
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Dainik Sahayak home">
+        <a className="brand" href="/" aria-label={text.homeLabel}>
           <span className="brand-mark" aria-hidden="true">DS</span>
           <span><strong>Dainik Sahayak</strong><small>Daily Helper · Supreme Ultra</small></span>
         </a>
         <label className="language-picker">
-          <span className="sr-only">Choose language</span>
+          <span className="sr-only">{text.chooseLanguage}</span>
           <select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
             {Object.keys(copy).map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
@@ -72,29 +149,29 @@ export default function App() {
 
       <section className="welcome">
         <div>
-          <p className="eyebrow">STABLE VERSION PROTOTYPE · SYNTHETIC DEMO</p>
+          <p className="eyebrow">{text.prototype}</p>
           <h1>{text.greeting}</h1>
           <p className="subtitle">{text.subtitle}</p>
         </div>
-        <span role="status" aria-live="polite" aria-atomic="true" className={online ? "connection online" : "connection offline"}>{online ? "Online" : "Offline"}</span>
+        <span role="status" aria-live="polite" aria-atomic="true" className={online ? "connection online" : "connection offline"}>{online ? text.online : text.offline}</span>
       </section>
 
-      <section className="summary-grid" aria-label="Daily overview">
+      <section className="summary-grid" aria-label={text.dailyOverview}>
         <article className="summary-card">
-          <span className="summary-label">Tasks completed</span>
+          <span className="summary-label">{text.tasksCompleted}</span>
           <strong aria-live="polite" aria-atomic="true">{completedCount}<small> / {tasks.length}</small></strong>
         </article>
         <article className="summary-card">
-          <span className="summary-label">Platform status</span>
-          <strong className="status-word">Prototype</strong>
-          <small>Local demonstration</small>
+          <span className="summary-label">{text.platformStatus}</span>
+          <strong className="status-word">{text.prototypeStatus}</strong>
+          <small>{text.localDemo}</small>
         </article>
       </section>
 
       <section className="content-grid">
         <article className="panel tasks-panel">
           <div className="panel-heading">
-            <div><p className="eyebrow">PERSONAL ORGANISER</p><h2>{text.tasks}</h2></div>
+            <div><p className="eyebrow">{text.organiser}</p><h2>{text.tasks}</h2></div>
             <span className="count-pill">{tasks.length}</span>
           </div>
           <form className="task-form" onSubmit={addTask}>
@@ -112,36 +189,36 @@ export default function App() {
               </li>
             ))}
           </ul>
-          <p className="demo-note">Demo tasks stay in memory and reset when this page reloads. No account or personal data is collected.</p>
+          <p className="demo-note">{text.demoTasks}</p>
         </article>
 
         <aside className="panel mitra-panel">
           <div className="mitra-icon" aria-hidden="true">✦</div>
-          <p className="eyebrow">YOUR DIGITAL COMPANION</p>
+          <p className="eyebrow">{text.companion}</p>
           <h2>{text.mitra}</h2>
           <p>{text.helper}</p>
-          <div className="mitra-boundary">Prototype guidance only · No external actions are performed.</div>
+          <div className="mitra-boundary">{text.mitraBoundary}</div>
         </aside>
       </section>
 
       <section className="panel admin-panel" aria-labelledby="admin-panel-title">
         <div className="panel-heading">
-          <div><p className="eyebrow">RESTRICTED PLATFORM AREA</p><h2 id="admin-panel-title">Admin User Control Panel</h2></div>
-          <span className="inactive-pill">Inactive</span>
+          <div><p className="eyebrow">{text.restrictedArea}</p><h2 id="admin-panel-title">{text.adminPanel}</h2></div>
+          <span className="inactive-pill">{text.inactive}</span>
         </div>
-        <p className="admin-intro">Reserved admin profile for owner-controlled activation after explicit approval. This prototype does not provide admin sign-in or privileged access.</p>
+        <p className="admin-intro">{text.adminIntro}</p>
         <dl className="admin-details">
-          <div><dt>Admin username</dt><dd>P3@allRounder</dd></div>
-          <div><dt>OTP contact</dt><dd>Configured securely on the backend only when activated</dd></div>
-          <div><dt>Profile state</dt><dd>Not activated · No privileges</dd></div>
+          <div><dt>{text.adminUsername}</dt><dd>P3@allRounder</dd></div>
+          <div><dt>{text.otpContact}</dt><dd>Configured securely on the backend only when activated</dd></div>
+          <div><dt>{text.profileState}</dt><dd>{text.notActivated}</dd></div>
         </dl>
-        <button className="admin-disabled-button" type="button" disabled aria-disabled="true">Admin login unavailable in prototype</button>
-        <p className="demo-note">No password is stored in this app. OTP delivery, credential verification, account recovery, audit logging and role enforcement must be implemented on a secure backend and security-reviewed before activation. No OTP address or credential is embedded in this client.</p>
+        <button className="admin-disabled-button" type="button" disabled aria-disabled="true">{text.adminUnavailable}</button>
+        <p className="demo-note">{text.adminSecurityNote}</p>
       </section>
 
       <footer className="footer">
-        <span>App Owner: Dr. Patitpaban Pal</span>
-        <span>Developed by: Owner</span>
+        <span>{text.owner}</span>
+        <span>{text.developer}</span>
       </footer>
     </main>
   );
