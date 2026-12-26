@@ -94,6 +94,8 @@ jobs:
             echo "Generated Android project is already current."
           else
             git commit -m "build(android): add generated Capacitor project and Gradle wrapper"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
 
@@ -123,6 +125,8 @@ jobs:
             echo "APK checksum record is unchanged."
           else
             git commit -m "build(android): record debug APK SHA-256 checksum"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
 
