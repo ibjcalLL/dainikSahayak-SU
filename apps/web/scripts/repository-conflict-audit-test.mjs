@@ -97,7 +97,14 @@ import { useEffect } from "react";` },
     0,
     /PASS no exact duplicate import declarations detected/
   );
-  console.log("PASS repository conflict audit fixtures: 11/11");
+  runFixture(
+    "duplicate-router-inclusion",
+    { "src/api.py": String.raw`api_router.include_router(users.router)
+api_router.include_router(users.router)` },
+    1,
+    /duplicate route registration/
+  );
+  console.log("PASS repository conflict audit fixtures: 12/12");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
