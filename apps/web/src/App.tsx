@@ -20,7 +20,18 @@ export default function App() {
   const [draft, setDraft] = useState("");
   const [online, setOnline] = useState(navigator.onLine);
   const text = copy[language];
+  const languageTag: Record<Language, string> = {
+    English: "en",
+    "বাংলা": "bn",
+    Banglish: "bn-Latn",
+    "हिन्दी": "hi",
+    Hinglish: "hi-Latn"
+  };
   const completedCount = useMemo(() => tasks.filter((task) => task.completed).length, [tasks]);
+
+  useEffect(() => {
+    document.documentElement.lang = languageTag[language];
+  }, [language]);
 
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
@@ -45,7 +56,7 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell">
+    <main className="app-shell" lang={languageTag[language]}>
       <header className="topbar">
         <a className="brand" href="/" aria-label="Dainik Sahayak home">
           <span className="brand-mark" aria-hidden="true">DS</span>
@@ -88,7 +99,7 @@ export default function App() {
           </div>
           <form className="task-form" onSubmit={addTask}>
             <label className="sr-only" htmlFor="task-entry">{text.placeholder}</label>
-            <input id="task-entry" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={text.placeholder} maxLength={120} />
+            <input id="task-entry" lang={languageTag[language]} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={text.placeholder} maxLength={120} />
             <button type="submit" disabled={!draft.trim()}>{text.add}</button>
           </form>
           <ul className="task-list">
