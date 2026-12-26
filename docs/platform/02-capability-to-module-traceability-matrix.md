@@ -287,3 +287,8 @@ See `docs/platform/17-module-to-capability-traceability-batch-11.md` for full R/
 The final structural audit checked all eleven batch documents against the canonical module catalogue and 38-capability register. It verified 102 unique module IDs with no missing or duplicate rows; each row contains exactly 38 distinct capability IDs, with no overlap or omission across Required, Optional, Conditional and Not applicable. Six module labels that differed from the canonical catalogue were corrected in their source batch documents. The module specification tracker now records the proposed mapping batch for every module.
 
 This is a structural and naming reconciliation, not a semantic approval of each classification. Capability contracts, module dependencies, source evidence, owners, specialist review, security/privacy review, acceptance tests and release decisions remain subject to their respective gates. WP07-R005 remains Open until independent review and evidence acceptance.
+
+
+## 12. WP-07 R4 Critical semantic review — Wave A
+
+First-pass semantic review covered mod_02, mod_03, mod_16, mod_19 and mod_28. Proposed classification refinements were made where optional/conditional capabilities were not justified by current module scope: capability 35 is Not applicable for mod_02, mod_03 and mod_28; capabilities 23 and 24 are Not applicable for mod_16; capabilities 22, 24 and 25 are Not applicable for mod_19. Updated source rows remain complete 38-ID partitions. See `docs/governance/53-wp-07-r4-critical-semantic-review-wave-a.md`. Independent domain, security/privacy and specialist approval remains pending; WP07-R005 and new findings WP07-R082–R084 remain Open.
