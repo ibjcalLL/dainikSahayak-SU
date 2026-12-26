@@ -76,13 +76,13 @@ export default function App() {
           <h1>{text.greeting}</h1>
           <p className="subtitle">{text.subtitle}</p>
         </div>
-        <span className={online ? "connection online" : "connection offline"}>{online ? "Online" : "Offline"}</span>
+        <span role="status" aria-live="polite" aria-atomic="true" className={online ? "connection online" : "connection offline"}>{online ? "Online" : "Offline"}</span>
       </section>
 
       <section className="summary-grid" aria-label="Daily overview">
         <article className="summary-card">
           <span className="summary-label">Tasks completed</span>
-          <strong>{completedCount}<small> / {tasks.length}</small></strong>
+          <strong aria-live="polite" aria-atomic="true">{completedCount}<small> / {tasks.length}</small></strong>
         </article>
         <article className="summary-card">
           <span className="summary-label">Platform status</span>
