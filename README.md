@@ -71,6 +71,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for documentation, review, security and p
 - [Generated Android native project and Gradle wrapper](apps/web/android/)
 - [Backend API foundation](apps/api/README.md)
 - [102-module API/data-policy catalogue requirements](apps/api/MODULE_CATALOG.md)
+- [First Stable Release programme baseline — all 102 modules and 38 shared capabilities](docs/delivery/26-first-stable-release-program-baseline.md)
 - [PostgreSQL schema migration](apps/api/db/migrations/0001_core_foundation.sql)
 - [Backend API contract](apps/api/openapi.yaml)
 - [Android debug APK checksum](docs/delivery/android-debug-apk-SHA256SUMS.txt)
