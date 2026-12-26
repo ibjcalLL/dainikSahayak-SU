@@ -77,3 +77,16 @@ def test_production_configuration_rejects_wildcard_cors_origin():
             allowed_hosts=["api.example.invalid"],
             cors_origins=["*"],
         )
+
+
+def test_api_responses_include_baseline_security_headers():
+    with TestClient(app) as client:
+        response = client.get("/health/live")
+    assert response.status_code == 200
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
+    assert response.headers["permissions-policy"] == "camera=(self), microphone=(self), geolocation=(self)"
+    assert response.headers["content-security-policy"] == "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+    assert response.headers["cross-origin-resource-policy"] == "same-site"
+    assert response.headers["x-permitted-cross-domain-policies"] == "none"
