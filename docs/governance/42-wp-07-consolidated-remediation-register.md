@@ -390,3 +390,21 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R089 (Open): mod_63 storage/OCR does not establish authenticity and no DigiLocker workflow exists; proposed N for 22 and 25; independent security/key/recovery review remains mandatory.
 - Five module specifications, mapping rows and tracker review states updated. All mappings remain proposed; formal owner/security/privacy/specialist approval pending.
 - WP07-R005 remains Open. No implementation, provider or release approval is implied.
+
+
+## 26. WP-07 R4 Critical semantic review — Wave C
+
+- Evidence: `docs/governance/55-wp-07-r4-critical-semantic-review-wave-c.md`.
+- Scope: mod_70, mod_72, mod_81, mod_82, mod_83, mod_84, mod_85, mod_90, mod_100 and mod_102.
+- WP07-R090 (Open): mod_70 payment capabilities 11/26 and fraud capability 35 not justified; proposed N.
+- WP07-R091 (Open): mod_72 autofill 21 and fraud 35 not justified; proposed N.
+- WP07-R092 (Open): mod_81 guardian/family permission capability 08 elevated C → R; fraud capability 35 N.
+- WP07-R093 (Open): mod_82 fraud capability 35 N; booking adapter remains unapproved.
+- WP07-R094 (Open): mod_83 authenticity verification 22 and DigiLocker 25 N; independent cryptographic/key/recovery review mandatory.
+- WP07-R095 (Open): mod_84 authenticity 22, DigiLocker 25 and fraud 35 N.
+- WP07-R096 (Open): mod_85 authenticity 22, government gateway 24, DigiLocker 25 and fraud 35 N.
+- WP07-R097 (Open): mod_90 authenticity 22, government gateway 24, DigiLocker 25 and fraud 35 N.
+- WP07-R098 (Open): mod_100 OCR 06, import/export 33 and fraud 35 N; maintain non-secret assistant scope, not a password vault.
+- WP07-R099 (Open): mod_102 autofill 21, eSign 23, government gateway 24 and DigiLocker 25 N; domestic-first provider/phase gates retained.
+- Ten mapping rows, ten specification sections and tracker review states updated; all mappings remain proposed.
+- WP07-R005 remains Open. No implementation, provider or release approval is implied.
