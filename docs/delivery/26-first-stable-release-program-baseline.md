@@ -292,5 +292,6 @@ Dashboard integration:
 - Added `apps/web/src/LoanEmiCalculator.tsx` and mounted it in the dashboard.
 - Added INR summary display for monthly EMI, total interest and total payment.
 - The web form calls the mod_10 API and displays errors; result remains unsaved.
-- Latest web verification run `51945865176` and Android debug APK run `51945865196` are queued for the combined dashboard source at commit `cee16394ee65e733851d2a9c0d973c0333306679`.
+- Latest web verification run `51945865176` passed for the combined dashboard source at commit `cee16394ee65e733851d2a9c0d973c0333306679`.
+- Android debug APK run `51945865196` remains pending for that same commit; no APK success claim is made yet.
 - The earlier web run `51945838605` was cancelled during rapid commits and is not treated as evidence.
