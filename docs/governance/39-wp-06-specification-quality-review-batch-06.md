@@ -14,15 +14,16 @@ Reviewed all 15 specifications from mod_61 through mod_75 against canonical iden
 
 Results:
 - All 15 IDs and exact catalogue names checked against the master catalogue.
-- Added the explicit “Exact catalogue name” document-control field to 13 specifications; mod_63 and mod_71 already had it.
+- Added the explicit “Exact catalogue name” document-control field to all 15 specifications. A post-commit verification found that the two pilot specifications mod_63 and mod_71 had a canonical catalogue reference but not the explicit exact-name field; both were corrected after the initial pass.
 - All 15 use the current 17-section structure.
 - Existing tracker risk tiers were populated for all 15; no speculative risk-tier changes were made.
 - All specifications remain Drafting; this review does not grant formal approval or release selection.
 
 ## 2. Corrections applied
 
-Added exact catalogue-name metadata to:
+Added exact catalogue-name metadata to all 15 modules:
 - mod_61 — Fisheries & Poultry Manager
+- mod_63 — Family Document Vault
 - mod_62 — Family Emergency Contact Manager
 - mod_64 — Household Maintenance Manager
 - mod_65 — Home Inventory Manager
@@ -31,12 +32,11 @@ Added exact catalogue-name metadata to:
 - mod_68 — Personal Goal & Habit Tracker
 - mod_69 — Birthday, Anniversary & Occasion Manager
 - mod_70 — Personal Loan & Debt Manager
+- mod_71 — Bank Transaction & Account Book
 - mod_72 — Personal Income & Tax Record Manager
 - mod_73 — Small Business Stock & Inventory Manager
 - mod_74 — Supplier & Vendor Management
 - mod_75 — Business Customer CRM
-
-mod_63 — Family Document Vault and mod_71 — Bank Transaction & Account Book already contained the exact-name field.
 
 ## 3. Findings and required follow-up
 
@@ -138,7 +138,7 @@ Preserve these distinctions:
 
 - [x] Verify canonical IDs and exact names for mod_61–mod_75.
 - [x] Review all 15 drafts against scope, data, permissions, offline, integrations, AI Mitra and acceptance criteria.
-- [x] Add exact catalogue-name metadata to 13 specifications.
+- [x] Add exact catalogue-name metadata to all 15 specifications.
 - [x] Confirm tracker risk fields are populated; no speculative changes made.
 - [x] Record domain-specific findings and acceptance-evidence requirements.
 - [ ] Complete specialist and independent security/privacy/accessibility reviews.
