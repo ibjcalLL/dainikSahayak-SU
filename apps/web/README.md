@@ -92,3 +92,5 @@ The API is maintained separately in [`apps/api/`](../api/README.md). The web pro
 The separate API foundation currently recognises the app locale codes `en`, `bn`, `hi`, `banglish` and `hinglish` in its initial preference schema. This does not yet mean the web prototype is connected to persistent account preferences.
 
 The separate server-side API follows the approved FastAPI + PostgreSQL architecture (Python 3.12), with a database-backed read-only registry for `mod_01`–`mod_102`. Business routes and persistent user-data integration are not yet implemented in the web prototype.
+
+The backend scaffold now has hash-pinned Python requirements, production configuration guards, PostgreSQL migrations for core account/privacy foundations and the 102-ID module registry, plus CI migration/API smoke checks. These foundations are not a substitute for the still-pending module business APIs, authentication and production privacy/security controls.
