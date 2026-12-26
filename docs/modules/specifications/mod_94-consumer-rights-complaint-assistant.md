@@ -1,0 +1,64 @@
+# Consumer Rights & Complaint Assistant — Detailed Module Specification
+
+- Module ID: mod_94
+- Exact catalogue name: Consumer Rights & Complaint Assistant
+- Specification version: 0.1
+- Status: Draft — WP-05 Batch 12; formal review not started
+- Owners: Unassigned; reviewers: Pending
+- Risk tier: R3 — High (provisional); Release tier: Open
+- Shared capability mapping: Pending module-specific WP-03 reconciliation
+- Last updated: 2026-12-26
+
+## 1. Purpose and intended users
+Help consumers organise purchase/service facts, prepare factual complaint drafts, identify potentially relevant official grievance channels and track user-reported outcomes. Intended for consumers and authorised representatives.
+
+## 2. Scope and exclusions
+In scope: chronology, seller/service-provider details, invoice/order references, issue description, requested remedy, evidence checklist, editable complaint drafts and source-linked escalation guidance.
+Out of scope: legal representation, adjudicating liability, guaranteeing refund/replacement/compensation, threatening or defamatory content, initiating chargebacks, or submitting a complaint without explicit authorised workflow and confirmation.
+
+## 3. Functional requirements
+- FR-001 Capture product/service, transaction date, amount, seller, order/reference and issue.
+- FR-002 Attach user-provided evidence with file validation and malware checks.
+- FR-003 Build a factual chronology distinguishing observed facts, user belief and unresolved claims.
+- FR-004 Generate neutral editable complaint and follow-up drafts.
+- FR-005 Suggest an official channel only when supported by current jurisdiction-specific source data.
+- FR-006 Track dates, reference numbers and status with provenance labels.
+- FR-007 Export, correct and delete records under retention policy.
+
+## 4. Workflow and states
+Intake → evidence review → chronology → draft → user review → export or separately authorised submission → track response → close/reopen. Case states: draft, ready, user-reported submitted, provider-verified submitted, response received, resolved by user, disputed, closed. A refund is complete only when the user or verified payment/provider evidence confirms it.
+
+## 5. Inputs, validation and outputs
+Validate amount/currency, dates, contact formats, required fields and attachment types. Do not infer seller wrongdoing from a complaint alone. Output a factual summary, editable letter, evidence checklist and channel guidance with source/date.
+
+## 6. Data classification and lifecycle
+Order identifiers, contact details, payment references and attachments are restricted. Mask payment data; never request full card number, CVV, PIN, OTP or account password. Encrypt records, restrict access, audit exports/shares and provide retention/deletion controls.
+
+## 7. Roles, permissions and consent
+Consumer owns the case. A delegate receives purpose- and time-limited access. External sharing requires a preview of recipient, message and attachments plus explicit confirmation. No auto-contacting sellers, regulators or payment providers.
+
+## 8. Offline and sync
+Allow offline drafting and evidence indexing. Display pending sync. Conflicting chronology or remedy changes must preserve both versions and require resolution. Channel directories and legal guidance display freshness.
+
+## 9. Integrations
+Potentially link official consumer grievance channels, seller support and payment-provider instructions only through verified sources. No scraping, payment reversal, chargeback or complaint submission is assumed available. Any provider integration requires eligibility, terms, security and user-consent review.
+
+## 10. AI Mitra boundaries
+AI Mitra may organise user-provided facts, improve clarity and explain process steps. It must not invent evidence, accuse without user basis, threaten, promise outcomes, decide legal liability or submit/send without final confirmation.
+
+## 11. UX and localisation
+Provide neutral wording, accessible evidence checklist, voice input with confirmation, multilingual output and clear distinction between complaint draft and official case. Preserve original receipts and text unchanged.
+
+## 12. Risks and controls
+Risks: false allegations, privacy leakage, phishing channels, outdated escalation guidance and refund-status confusion. Controls: fact/source labels, verified official links, payment-secret prohibitions, destination confirmation and correction/audit history.
+
+## 13. Acceptance criteria
+- Drafts distinguish facts from opinions and unresolved allegations.
+- No guarantee of refund, replacement or compensation is made.
+- Sensitive payment credentials are never collected.
+- Official channel guidance includes source and checked date.
+- Export/submission states are not conflated.
+- Every correction and external share is auditable.
+
+## 14. Open decisions and readiness
+Confirm initial jurisdiction, authoritative channel sources, evidence retention and legal escalation wording. Legal, privacy and consumer-domain review required. Draft only; no implementation, testing or release approval.
