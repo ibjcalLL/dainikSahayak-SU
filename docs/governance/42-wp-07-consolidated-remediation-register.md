@@ -499,3 +499,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R134 (Open): mod_57 capabilities 06, 09, 27 and 33 are not consumed by listing comparison; 12 remains required and 35 conditional for human-reviewed seller/listing signals.
 - Five specifications, tracker rows and mapping batch 06 updated; matrix consumer lists reconciled for capabilities 05 and 33. Each row retains 38 unique classifications.
 - WP07-R005 remains Open. No independent approval, implementation or release is implied.
+
+
+## 34. WP-07 R3 High semantic review — Wave H
+
+- Evidence: `docs/governance/63-wp-07-r3-high-semantic-review-wave-h.md`.
+- Scope: mod_59, mod_60, mod_61, mod_62 and mod_67.
+- WP07-R135 (Open): mod_59 capabilities 06, 28 and 35 are not consumed by current livestock recordkeeping; 27 and 33 remain conditional, 09 required.
+- WP07-R136 (Open): mod_60 payment adapters 11 and 26 remain separate and gated; no payment settlement, product-quality, delivery or export-compliance guarantee.
+- WP07-R137 (Open): mod_61 capability 12 is Optional; 06 and 35 are Not applicable; 27 and 33 remain conditional, 09 required.
+- WP07-R138 (Open): mod_62 capability 35 is Not applicable; 27 and 33 remain conditional; 08, 09 and 28 required.
+- WP07-R139 (Open): mod_67 capabilities 20 and 35 are Not applicable; 09, 27 and 33 remain conditional; 12 and 13 required.
+- Five specifications and tracker rows updated; mapping batches 06/07 and matrix consumers reconciled for capabilities 09, 12, 27 and 33.
+- WP07-R005 remains Open. No independent approval, implementation or release is implied.
