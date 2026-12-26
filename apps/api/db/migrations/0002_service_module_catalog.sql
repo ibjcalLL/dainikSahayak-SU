@@ -40,7 +40,7 @@ CREATE INDEX IF NOT EXISTS module_data_policies_module_status_idx
   ON module_data_policies(module_code, approval_status);
 
 INSERT INTO service_module_catalog(module_code)
-SELECT 'mod_' || lpad(module_number::text, 2, '0')
+SELECT 'mod_' || CASE WHEN module_number < 10 THEN '0' || module_number::text ELSE module_number::text END
 FROM generate_series(1, 102) AS module_numbers(module_number)
 ON CONFLICT (module_code) DO NOTHING;
 
