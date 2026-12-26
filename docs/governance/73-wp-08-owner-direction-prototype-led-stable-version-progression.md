@@ -3,7 +3,7 @@
 - Project: Dainik Sahayak | Daily Helper — Supreme Ultra
 - Work package: WP-08 — Implementation readiness and delivery transition
 - Date: 2026-12-26
-- Status: Owner direction recorded; formal gate approvals and execution evidence remain outstanding
+- Status: Owner direction and bounded prototype-bootstrap authorisation recorded; independent gate approvals and execution evidence remain outstanding
 - App Owner: Dr. Patitpaban Pal
 - Developed by: Owner
 
@@ -41,16 +41,16 @@ See `docs/delivery/18-wp-08-poc-target-device-and-toolchain-compatibility-matrix
 - Do not choose a Stable candidate module without the required scope decision.
 - Keep payment, banking, government, DigiLocker, eSign, health and other external integrations out of the prototype unless separately authorised, technically verified and safely testable.
 - Do not use real personal or financial data in the synthetic POC.
-- Do not create GitHub Actions YAML before a clean-checkout local Android debug build succeeds.
+- Do not create GitHub Actions YAML before a clean-checkout local Android debug build succeeds. Android minSdk must be at least API 31 for the owner-selected Android 12+ support floor.
 - Keep prototype, Stable Version development, production release and public launch as separate decisions.
 
 ## 5. Gate impact and current disposition
 
 | Gate / item | Updated disposition |
 |---|---|
-| P-01 scope | Owner's progression direction recorded; exact representative Stable candidate workflow, exclusions and stop conditions still require formal scope approval |
+| P-01 scope | Owner-approved Android 12+ lightweight/security-first direction recorded; exact representative workflow, exclusions and stop conditions still require formal scope approval |
 | P-02 owners | Open; named accountable roles and independent reviewers required |
-| P-03 targets | Redmi 13C 5G and four browser families selected; exact OS/build/version inventory pending |
+| P-03 targets | Redmi 13C 5G, Android 12/API 31+ floor and four browser families selected; exact OS/build/version inventory pending |
 | P-04 stack | Open; compatibility experiment and architecture decision pending |
 | P-05 security/privacy | Open; independent review and implemented-control evidence pending |
 | P-06 QA | Open; thresholds, test methods and evidence policy require approval |
@@ -59,7 +59,7 @@ See `docs/delivery/18-wp-08-poc-target-device-and-toolchain-compatibility-matrix
 | Android build / APK | Not created / not built |
 | GitHub Actions | No workflow YAML created or run |
 
-## 6. Decision record
+## 5A. Additional owner direction — Android 12+, lightweight and smooth UX\n\nThe App Owner has confirmed permission to proceed with prototype implementation/build preparation. The primary Android support floor is Android 12 / API 31+. Redmi 13C 5G remains the selected physical device; Chrome, Safari, Firefox and Edge remain required browser families. The prototype must prioritise lightweight installation, low unnecessary memory/CPU/network/battery use, fast startup, responsive navigation, accessibility, simple user journeys and reliable offline behaviour. Optimisation must not weaken security, encryption, authentication, integrity or privacy controls. See `docs/governance/74-wp-08-owner-authorization-android12-lightweight-prototype-bootstrap.md`.\n\n## 6. Decision record
 
 This document records the project owner's direction for the delivery approach. It does not forge or substitute for independent engineering, QA, security/privacy or architecture approvals. All gate states must be changed only against actual decision and evidence records.
 
