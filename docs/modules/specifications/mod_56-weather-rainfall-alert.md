@@ -1,6 +1,7 @@
 # Weather & Rainfall Alert — Detailed Module Specification
 
 - Module ID: mod_56
+- Exact catalogue name: Weather & Rainfall Alert
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 07; formal review not started
 - Product/domain owner: Unassigned
