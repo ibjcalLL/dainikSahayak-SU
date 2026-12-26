@@ -77,3 +77,21 @@ h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spa
 .admin-disabled-button { min-height: 44px; border: 1px solid #dce5e0; border-radius: 12px; padding: 0 15px; background: #edf1ee; color: #78857e; font-weight: 700; cursor: not-allowed; }
 .admin-disabled-button:disabled { opacity: 1; }
 @media (max-width: 680px) { .admin-details { grid-template-columns: 1fr; } }
+
+
+.leave-panel { margin-top: 18px; }
+.leave-description { margin: -6px 0 18px; color: #64766d; font-size: 13px; line-height: 1.6; }
+.leave-form { display: grid; gap: 13px; }
+.leave-form label { display: grid; gap: 6px; color: #52665d; font-size: 12px; font-weight: 700; }
+.leave-form input, .leave-form textarea { width: 100%; min-width: 0; border: 1px solid #dce5e0; border-radius: 10px; padding: 10px 12px; background: #fff; color: #203b33; font: inherit; font-weight: 400; }
+.leave-form textarea { resize: vertical; line-height: 1.5; }
+.leave-date-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.leave-form button, .copy-draft { justify-self: start; border: 0; border-radius: 11px; padding: 0 16px; background: #176b55; color: #fff; font-weight: 700; cursor: pointer; }
+.leave-form button:disabled { opacity: .55; cursor: wait; }
+.leave-error { padding: 11px 13px; border-radius: 10px; background: #fff0ee; color: #9b3028; font-size: 13px; }
+.leave-result { margin-top: 20px; padding: 16px; border: 1px solid #dce8e1; border-radius: 14px; background: #f8fbf9; }
+.leave-result .panel-heading { margin-bottom: 12px; }
+.leave-result h3 { margin: 0; font-size: 16px; }
+.copy-draft { min-height: 38px; font-size: 12px; }
+.leave-result pre { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; color: #30463e; font: inherit; font-size: 13px; line-height: 1.65; }
+@media (max-width: 520px) { .leave-date-grid { grid-template-columns: 1fr; } }
