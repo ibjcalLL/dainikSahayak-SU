@@ -120,3 +120,7 @@ The Android workflow's earlier red X was a deliberate prerequisite failure becau
 ## 9. Completion boundary
 
 Repository support-file coverage is substantially populated, but “100% complete” is not an honest status for the application as a whole. The reviewed npm lockfile, generated native Android project and Gradle wrapper, verified APK, device/browser acceptance evidence, and Stable Release backend/security/operational/legal deliverables remain open until actually produced and checked.
+
+### Follow-up: Vite 8 production build correction
+
+The new run `51930369228` confirmed the TypeScript declaration fix: repository verification passed, including typecheck, conflict audit, 14/14 Indic fixture checks, 13/13 prototype integrity checks and 12/12 client-secret scanner fixtures. It then exposed a second build blocker: `vite.config.ts` explicitly selected the deprecated `esbuild` minifier although `esbuild` was not a dependency in this Vite 8 / Rolldown setup. Removed the explicit `minify: "esbuild"` override so Vite 8 uses its default Oxc minifier. Commit: `535acfb92eee51da1422327b76fd5a9773311f0e`. A fresh web workflow run is expected from this source change; final status must be confirmed from its result.
