@@ -41,7 +41,7 @@ Vehicle sale records, checklists and private drafts are local-first. The current
 Sensitive welfare application preparation needs current scheme sources and strict minimisation. OCR, reminders, form mapping, evidence verification, government gateway, DigiLocker and remote delivery are conditional; no eligibility adjudication or benefit guarantee.
 
 ### mod_33 — Small Shop / Udyam MSME Helper
-Registration guidance and business-record preparation remain user-reviewed. OCR and official form/evidence/government/DigiLocker adapters are gated; no enterprise registration, tax filing or MSME certification is claimed.
+Registration guidance, source-linked checklists and business-record preparation remain user-reviewed. The current scope does not consume OCR, form autofill, authenticity, government gateway, DigiLocker, structured import/export or fraud scoring; no enterprise registration, tax filing, statutory eligibility decision or MSME certification is claimed.
 
 ### mod_34 — Shop Offer & Festival WhatsApp Banner
 The core output is a locally prepared promotional banner. Structured product/catalogue import-export is conditional; voice/AI/search/dashboard/feedback are optional enhancements. WhatsApp delivery is not assumed; no message is sent without a separately approved channel and confirmation.
