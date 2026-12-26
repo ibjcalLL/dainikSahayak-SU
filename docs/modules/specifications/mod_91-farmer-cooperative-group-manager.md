@@ -8,6 +8,7 @@
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
 - Last updated: 2026-12-26
+- Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
 ## 1. Purpose and intended users
 Support farmer groups, cooperatives and producer collectives with member registers, meeting records, shared activity plans and transparent contribution or distribution ledgers. Intended users are authorised group administrators, elected office-bearers, members and approved support workers.
