@@ -21,12 +21,12 @@ The canonical capability register remains authoritative for exact names and plat
 
 | Module | Required (R) | Optional (O) | Conditional (C) | Not applicable (N) |
 |---|---|---|---|---|
-| mod_11 Post Office RD & SIP Savings Estimator | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 35, 38 |
+| mod_11 Post Office RD / SIP Savings Estimator | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 35, 38 |
 | mod_12 GST Tax & Shop Profit Margin Calculator | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 35, 38 |
 | mod_13 Gold Loan Value & Interest Estimator | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 35, 38 |
 | mod_14 Crop Fertilizer & Seed Cost Calculator | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 35, 38 |
 | mod_15 Mandi Harvest Profit & Transport Calculator | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 35, 38 |
-| mod_16 Kisan Credit Card Application Draft | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 21, 23, 24, 33 | 06, 08, 09, 11, 12, 14, 15, 20, 22, 25, 26, 27, 28, 30, 35, 38 |
+| mod_16 Kisan Credit Card (KCC) Application Draft | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 21, 23, 24, 33 | 06, 08, 09, 11, 12, 14, 15, 20, 22, 25, 26, 27, 28, 30, 35, 38 |
 | mod_17 Electricity Bill / Meter Complaint Draft | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 21, 24 | 06, 08, 09, 11, 12, 14, 15, 20, 22, 23, 25, 26, 27, 28, 30, 33, 35, 38 |
 | mod_18 Ration Card Member Add / Name Correction | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 21, 22, 24, 25 | 06, 08, 09, 11, 12, 14, 15, 20, 23, 26, 27, 28, 30, 33, 35, 38 |
 | mod_19 Birth / Death Certificate Late Registration Request | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 21, 22, 24, 25 | 06, 08, 09, 11, 12, 14, 15, 20, 23, 26, 27, 28, 30, 33, 35, 38 |
@@ -34,7 +34,7 @@ The canonical capability register remains authoritative for exact names and plat
 
 ## 3. Module-specific rationale and conditions
 
-### mod_11 — Post Office RD & SIP Savings Estimator
+### mod_11 — Post Office RD / SIP Savings Estimator
 - R05 supports estimate/report export; calculation remains deterministic and user-assumption driven.
 - C33 is limited to optional structured scenario import/export if later defined; it is not an investment account connection.
 - O01/O04/O07/O29 provide optional AI Mitra explanation/voice access; no recommendation or transaction.
@@ -60,7 +60,7 @@ The canonical capability register remains authoritative for exact names and plat
 - User-entered mandi prices, transport quotes and harvest assumptions remain distinct from verified live market data.
 - No marketplace order, logistics booking, payment or live location tracking is implied.
 
-### mod_16 — Kisan Credit Card Application Draft
+### mod_16 — Kisan Credit Card (KCC) Application Draft
 - R05 supports editable application drafts/checklists; C21 may assist with user-reviewed form field mapping only.
 - C23 eSign and C24 government gateway are future, agency/provider-specific adapters requiring written eligibility, legal, security and consent approval; no submission is implied.
 - C33 applies only to selected user-owned application data import/export with preview and field provenance.
