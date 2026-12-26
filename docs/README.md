@@ -216,6 +216,8 @@ The following work is still required beyond the existing baseline documents. Exi
 
 ## Governance
 
+- [WP-08 POC QA acceptance baseline and evidence controls](delivery/21-wp-08-poc-qa-acceptance-baseline-and-evidence-controls.md) — proposes 20 measurable functional, offline, security, localisation, accessibility, performance and reproducibility criteria, with evidence and retention controls; QA approval and execution remain pending.
+
 - [WP-08 synthetic POC security, privacy and data-flow review package](security/09-wp-08-synthetic-poc-security-privacy-and-data-flow-review.md) — POC-specific data inventory, trust boundaries, 16 abuse cases, minimum controls and 14 security tests; independent review and all test results remain pending.
 
 - [WP-08 evidence-based candidate toolchain baseline and compatibility decision](delivery/20-wp-08-evidence-based-candidate-toolchain-baseline-and-compatibility-decision.md) — compares current official Capacitor, Vite, Android Gradle, Gradle/JDK and FastAPI requirements; recommends a candidate compatibility spike without claiming an approved or tested stack.
