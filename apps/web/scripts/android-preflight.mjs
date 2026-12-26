@@ -16,7 +16,8 @@ const candidates = [
   process.env.ANDROID_SDK_ROOT,
   join(homedir(), "Library", "Android", "sdk"),
   join(homedir(), "Android", "Sdk"),
-  process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Android", "Sdk") : undefined
+  process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Android", "Sdk") : undefined,
+  process.env.ProgramFiles ? join(process.env.ProgramFiles, "Android", "Sdk") : undefined
 ].filter(Boolean);
 const sdk = [...new Set(candidates)].find((path) => existsSync(path));
 
@@ -41,6 +42,10 @@ if (!sdk) {
   const buildToolsDir = join(sdk, "build-tools");
   if (existsSync(buildToolsDir) && readdirSync(buildToolsDir).length > 0) console.log("PASS Android SDK Build-Tools directory found");
   else warnings.push("No Android SDK Build-Tools version found; install the version required by the generated Gradle project.");
+
+  const commandLineToolsDir = join(sdk, "cmdline-tools");
+  if (existsSync(commandLineToolsDir) && readdirSync(commandLineToolsDir).length > 0) console.log("PASS Android SDK Command-line Tools directory found");
+  else warnings.push("Android SDK Command-line Tools not found; install them with Android Studio SDK Manager.");
 }
 
 const javaHome = process.env.JAVA_HOME;
