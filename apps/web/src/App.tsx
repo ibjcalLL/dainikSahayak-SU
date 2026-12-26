@@ -121,11 +121,11 @@ export default function App() {
         <p className="admin-intro">Reserved admin profile for owner-controlled activation after explicit approval. This prototype does not provide admin sign-in or privileged access.</p>
         <dl className="admin-details">
           <div><dt>Admin username</dt><dd>P3@allRounder</dd></div>
-          <div><dt>OTP contact (planned)</dt><dd>pppal.ju@gmail.com</dd></div>
+          <div><dt>OTP contact</dt><dd>Configured securely on the backend only when activated</dd></div>
           <div><dt>Profile state</dt><dd>Not activated · No privileges</dd></div>
         </dl>
         <button className="admin-disabled-button" type="button" disabled aria-disabled="true">Admin login unavailable in prototype</button>
-        <p className="demo-note">No password is stored in this app. OTP delivery, credential verification, account recovery, audit logging and role enforcement must be implemented and security-reviewed before activation.</p>
+        <p className="demo-note">No password is stored in this app. OTP delivery, credential verification, account recovery, audit logging and role enforcement must be implemented on a secure backend and security-reviewed before activation. No OTP address or credential is embedded in this client.</p>
       </section>
 
       <footer className="footer">
