@@ -3,7 +3,7 @@
 - Module ID: mod_86
 - Exact catalogue name: Fitness, Water & Wellness Tracker
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 11; formal review not started
+- Status: Draft — WP-07 R3 High Wave J first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -82,9 +82,9 @@ Use opaque IDs, versioned mutations, idempotency keys and account-scoped queues.
 
 No healthcare provider, insurer, government scheme, weather service, sensor vendor or agricultural data provider is approved or connected. Each integration requires identity/eligibility checks, jurisdiction and permitted-use review, explicit consent, security assessment, sandbox evidence, data minimisation, source freshness, rate/cost limits, monitoring, incident contact and fallback. Never store third-party credentials or bypass provider access controls.
 
-## 10. Shared platform capability dependencies
+## 10. Shared platform capability mapping
 
-Candidate capabilities include multilingual UI, AI Mitra, offline/sync, secure storage, family permissions, consent, notifications, OCR/document import, source registry, location, audit, backup/recovery, export/deletion, low-bandwidth optimisation and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+Voluntary activity, hydration and routine records need local reminders (09) and secure storage. Capability 20 task automation and 35 advanced fraud/risk detection are Not applicable; a wellness tracker does not automate consequential actions or score fraud. Capabilities 08, 27 and 33 remain Conditional for explicitly configured family sharing, remote delivery and structured export. Device integrations remain optional and consent-based. No diagnosis, clinical target, emergency monitoring or health/insurance/employment scoring.
 
 ## 11. AI Mitra boundaries
 
@@ -154,3 +154,8 @@ Use synthetic data only. Include child/guardian permission tests, health-record 
 - [ ] Implementation, tests and release evidence linked.
 
 **Current disposition:** Draft for review; not approved, implemented, tested or released.
+
+
+## WP-07 Wave J semantic review disposition
+
+WP07-R147 (Open): The current wellness scope is voluntary, non-clinical tracking. Capabilities 20 and 35 are not consumed and should be Not applicable. Capability 09 is Required for user-configured local reminders; 08, 27 and 33 remain Conditional. Do not infer diagnosis, adherence, dehydration or clinical risk from self-reported/device summaries.
