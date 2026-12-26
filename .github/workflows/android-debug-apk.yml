@@ -73,7 +73,7 @@ jobs:
           sha256sum "$APK_PATH" | tee android/app/build/outputs/apk/debug/SHA256SUMS.txt
 
       - name: Upload unsigned debug APK and checksum
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dainik-sahayak-android-debug
           path: |
