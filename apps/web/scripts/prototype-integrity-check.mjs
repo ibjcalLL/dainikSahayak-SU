@@ -1,0 +1,31 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const app = readFileSync("src/App.tsx", "utf8");
+const html = readFileSync("index.html", "utf8");
+const checks = [
+  ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
+  ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
+  ["main application exposes selected language", app.includes('<main className="app-shell" lang={languageTag[language]}>')],
+  ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
+  ["admin profile remains inactive", app.includes("Not activated · No privileges") && app.includes('disabled aria-disabled="true"')],
+  ["admin login is explicitly unavailable", app.includes("Admin login unavailable in prototype")],
+  ["prototype uses synthetic demonstration label", app.includes("SYNTHETIC DEMO")],
+  ["owner attribution is present", app.includes("App Owner: Dr. Patitpaban Pal") && app.includes("Developed by: Owner")],
+  ["HTML declares UTF-8", html.includes('charset="UTF-8"')],
+  ["HTML includes responsive viewport", html.includes('name="viewport"')],
+  ["application root exists", html.includes('id="root"')]
+];
+
+let failures = 0;
+for (const [name, passed] of checks) {
+  if (passed) console.log(`PASS ${name}`);
+  else {
+    failures += 1;
+    console.error(`FAIL ${name}`);
+  }
+}
+
+assert.equal(failures, 0, `${failures} prototype integrity check(s) failed`);
+console.log(`Result: ${checks.length}/${checks.length} prototype integrity checks passed.`);
+console.log("NOTE: Static source checks only; they do not replace browser, security, accessibility, or Android runtime testing.");
