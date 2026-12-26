@@ -22,12 +22,19 @@ export type SyncOperation = {
 function isSyncOperation(value: unknown): value is SyncOperation {
   if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
-  return typeof item.idempotencyKey === "string" && item.idempotencyKey.length >= 16
-    && (item.kind === "task-upsert" || item.kind === "task-delete")
-    && Number.isSafeInteger(item.taskId) && Number.isFinite(item.createdAt)
-    && Number.isSafeInteger(item.attempts) && Number.isFinite(item.nextAttemptAt)
-    && (item.payload === null || isLocalTask(item.payload))
-    && (item.lastError === null || typeof item.lastError === "string");
+  const validKey = typeof item.idempotencyKey === "string"
+    && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.idempotencyKey);
+  const validKind = item.kind === "task-upsert" || item.kind === "task-delete";
+  const validPayload = item.kind === "task-upsert"
+    ? isLocalTask(item.payload) && item.payload.id === item.taskId
+    : item.kind === "task-delete" && item.payload === null;
+  return validKey && validKind
+    && Number.isSafeInteger(item.taskId) && Number(item.taskId) >= 0
+    && Number.isFinite(item.createdAt) && Number(item.createdAt) >= 0
+    && Number.isSafeInteger(item.attempts) && Number(item.attempts) >= 0 && Number(item.attempts) <= 30
+    && Number.isFinite(item.nextAttemptAt) && Number(item.nextAttemptAt) >= 0
+    && validPayload
+    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240));
 }
 
 export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: number, payload: LocalTask | null): Promise<SyncOperation> {
@@ -55,7 +62,10 @@ export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: numbe
           return;
         }
         operation = { idempotencyKey: crypto.randomUUID(), kind, taskId, payload, createdAt: Date.now(), attempts: 0, nextAttemptAt: 0, lastError: null };
-        store.put([...existing, operation], OUTBOX_KEY);
+        // Keep only the newest desired state per task. A delete supersedes an older
+        // upsert, and a later upsert supersedes an older delete.
+        const compacted = existing.filter(item => item.taskId !== taskId);
+        store.put([...compacted, operation], OUTBOX_KEY);
       };
       request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue."));
       transaction.oncomplete = () => resolve(operation);
@@ -91,11 +101,15 @@ export async function readDueSyncOperations(now = Date.now(), limit = 100): Prom
   const pending = await readPendingSyncOperations();
   return pending
     .filter(operation => operation.nextAttemptAt <= now)
-    .sort((left, right) => left.createdAt - right.createdAt)
+    .sort((left, right) => left.createdAt - right.createdAt
+      || left.idempotencyKey.localeCompare(right.idempotencyKey))
     .slice(0, limit);
 }
 
 export async function recordSyncFailure(idempotencyKey: string, message: string): Promise<void> {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)
+    || typeof message !== "string") throw new Error("Invalid sync failure details.");
+  const safeMessage = message.replace(/[\\u0000-\\u001f\\u007f]/g, " ").replace(/\\s+/g, " ").trim().slice(0, 240) || "Sync attempt failed.";
   const database = await openTaskDatabase();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -105,7 +119,14 @@ export async function recordSyncFailure(idempotencyKey: string, message: string)
       request.onsuccess = () => {
         const saved: unknown = request.result ?? [];
         if (!Array.isArray(saved) || !saved.every(isSyncOperation)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
-        const updated = saved.map(item => item.idempotencyKey === idempotencyKey ? { ...item, attempts: item.attempts + 1, nextAttemptAt: Date.now() + Math.min(3600000, 1000 * (2 ** Math.min(item.attempts, 12))), lastError: message.slice(0, 240) } : item);
+        const exists = saved.some(item => item.idempotencyKey === idempotencyKey);
+        if (!exists) { transaction.abort(); reject(new Error("Sync operation was not found in the pending queue.")); return; }
+        const updated = saved.map(item => {
+          if (item.idempotencyKey !== idempotencyKey) return item;
+          const attempts = Math.min(30, item.attempts + 1);
+          const delay = Math.min(3600000, 1000 * (2 ** Math.min(attempts - 1, 12)));
+          return { ...item, attempts, nextAttemptAt: Date.now() + delay, lastError: safeMessage };
+        });
         store.put(updated, OUTBOX_KEY);
       };
       request.onerror = () => reject(request.error ?? new Error("Unable to update sync retry state."));
@@ -117,6 +138,9 @@ export async function recordSyncFailure(idempotencyKey: string, message: string)
 }
 
 export async function acknowledgeSyncOperation(idempotencyKey: string): Promise<void> {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)) {
+    throw new Error("Invalid sync acknowledgement key.");
+  }
   const database = await openTaskDatabase();
   try {
     await new Promise<void>((resolve, reject) => {
