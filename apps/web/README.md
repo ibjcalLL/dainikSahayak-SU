@@ -68,7 +68,7 @@ npm run test:client-secret-scan
 npm run security:client-scan
 ```
 
-The isolated fixture suite exercises clean input plus representative private-key, GitHub, AWS, credential-assignment, JWT-like, bearer-token and Slack-token patterns, including nested `public/` assets and common root `.env*` files. The scanner inspects supported source/configuration extensions under `src/` and `public/`, plus selected root configuration and environment files. It does not inspect every repository path, binary files, Git history, dependencies, generated bundles or remote secret stores; patterns can also miss unknown credential formats or produce false positives. Treat it as a narrow pre-commit guard only, not a complete secret scanner. Keep repository-level secret scanning enabled and require independent security review.
+The isolated fixture suite exercises clean input plus representative private-key, GitHub, AWS, credential-assignment, JWT-like, bearer-token and Slack-token patterns, including nested `public/` assets and all root-level `.env*` files, including mode-specific variants such as `.env.production.local` and `.env.test`. The scanner inspects supported source/configuration extensions under `src/` and `public/`, plus selected root configuration and environment files. It does not inspect every repository path, binary files, Git history, dependencies, generated bundles or remote secret stores; patterns can also miss unknown credential formats or produce false positives. Treat it as a narrow pre-commit guard only, not a complete secret scanner. Keep repository-level secret scanning enabled and require independent security review.
 
 ## Build status
 
