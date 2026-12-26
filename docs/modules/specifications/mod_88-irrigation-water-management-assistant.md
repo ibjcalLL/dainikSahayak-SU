@@ -1,6 +1,7 @@
 # Irrigation & Water Management Assistant — Detailed Module Specification
 
 - Module ID: mod_88
+- Exact catalogue name: Irrigation & Water Management Assistant
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 11; formal review not started
 - Product/domain owner: Unassigned
