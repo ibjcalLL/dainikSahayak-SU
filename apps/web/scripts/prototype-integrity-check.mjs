@@ -8,6 +8,8 @@ const checks = [
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
   ["main application exposes selected language", app.includes('<main className="app-shell" lang={languageTag[language]}>')],
   ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
+  ["connection changes expose a polite live status", app.includes('role="status" aria-live="polite" aria-atomic="true"')],
+  ["task completion summary exposes polite live updates", app.includes('<strong aria-live="polite" aria-atomic="true">{completedCount}')],
   ["admin profile remains inactive", app.includes("Not activated · No privileges") && app.includes('disabled aria-disabled="true"')],
   ["admin login is explicitly unavailable", app.includes("Admin login unavailable in prototype")],
   ["prototype uses synthetic demonstration label", app.includes("SYNTHETIC DEMO")],
