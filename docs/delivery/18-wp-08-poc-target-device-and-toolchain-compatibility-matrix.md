@@ -4,7 +4,7 @@
 - Work package: WP-08 — Implementation readiness and delivery transition
 - Revision: 01
 - Date: 2026-12-26
-- Status: Primary physical Android device and required browser families selected by project owner; exact OS/build and browser versions plus compatibility evidence pending
+- Status: Owner-selected Redmi 13C 5G and four browser families; Android 12/API 31+ is the primary support floor; exact installed OS/build and browser versions plus compatibility evidence pending
 - Scope: Synthetic-data technical POC only; not a Stable Release support commitment
 
 ## 1. Purpose
@@ -15,11 +15,11 @@ No device, OS, browser, SDK, JDK, Gradle, Node, Capacitor or plugin version is d
 
 ## 2. Selected POC target coverage
 
-The project owner has selected **Redmi 13C 5G** as the physical Android test device and the following required browser families: **Google Chrome, Safari, Mozilla Firefox and Microsoft Edge**. These are target selections, not tested compatibility claims. Capture the exact device variant, Android version/build, browser versions and host OS before execution. Safari testing must identify whether the target is macOS Safari, iOS Safari or both; do not silently treat Safari as a Chromium browser. Browser coverage should include Chromium (Chrome and Edge), Gecko (Firefox) and WebKit (Safari) engines.
+The project owner has selected **Android 12 / API level 31 as the minimum supported Android OS** and **Redmi 13C 5G** as the physical Android test device and the following required browser families: **Google Chrome, Safari, Mozilla Firefox and Microsoft Edge**. These are target selections, not tested compatibility claims. Capture the exact device variant, Android version/build, browser versions and host OS before execution. Safari testing must identify whether the target is macOS Safari, iOS Safari or both; do not silently treat Safari as a Chromium browser. Browser coverage should include Chromium (Chrome and Edge), Gecko (Firefox) and WebKit (Safari) engines.
 
 | Target ID | Selected target | Required capture before testing | Status |
 |---|---|---|---|
-| AND-01 | Redmi 13C 5G physical handset | RAM/storage variant, Android version/build/API level, chipset/ABI, available storage, display and security patch | Device selected; environment capture pending |
+| AND-01 | Redmi 13C 5G physical handset; supported OS floor Android 12 / API 31+ | RAM/storage variant, installed Android version/build/API level (must be 31+ for supported testing), chipset/ABI, available storage, display and security patch | Device and OS floor selected; exact handset environment capture pending |
 | WEB-01 | Google Chrome | Exact version, channel, OS/version and device class | Browser selected; version/OS pending |
 | WEB-02 | Mozilla Firefox | Exact version, channel, OS/version and device class | Browser selected; version/OS pending |
 | WEB-03 | Microsoft Edge | Exact version, channel, OS/version and device class | Browser selected; version/OS pending |
@@ -36,7 +36,7 @@ Chrome and Edge provide Chromium-family coverage; Firefox provides Gecko-family 
 
 The selected target IDs in section 2 supersede the earlier generic AND-01/AND-02 and WEB-01/WEB-02/WEB-03 planning slots. There is one required physical Android handset (AND-01), four independently tested browser targets (WEB-01 through WEB-04), and one CI runner (CI-01). A second physical Android handset may be added if test evidence or risk review justifies it; it is not a baseline prerequisite.
 
-## 3. Exact environment record — required fields
+## 2C. Android support and product-quality direction\n\nAndroid 12 / API 31 is the minimum supported OS for the primary prototype target. Set the eventual Android minSdk to 31 or higher; do not confuse minSdk with targetSdk or compileSdk, which must be selected from current platform policy and the validated toolchain. The Redmi 13C 5G must be tested on its actual installed Android build and must meet the API 31+ floor.\n\nThe App Owner prioritises a lightweight install and smooth, user-friendly operation. Measure APK size, cold/warm startup, memory, CPU, battery, network use, screen responsiveness, local-save latency and sync performance on the physical handset. Engineering/QA must approve numeric budgets before declaring a pass. Remove unnecessary dependencies, assets, plugins and background work, but never weaken security controls to reduce size.\n\n## 3. Exact environment record — required fields
 
 Complete one record for every selected target before execution.
 
