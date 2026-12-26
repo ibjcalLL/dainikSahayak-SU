@@ -20,9 +20,10 @@
     "security:client-scan": "node scripts/client-secret-scan.mjs",
     "test:indic-smoke": "node scripts/indic-text-smoke-test.mjs",
     "test:prototype-integrity": "node scripts/prototype-integrity-check.mjs",
-    "verify:source": "npm run audit:repository-conflicts && npm run typecheck && npm run test:indic-smoke && npm run test:prototype-integrity && npm run test:client-secret-scan && npm run security:client-scan",
+    "verify:source": "npm run audit:repository-conflicts && npm run test:repository-conflict-audit && npm run typecheck && npm run test:indic-smoke && npm run test:prototype-integrity && npm run test:client-secret-scan && npm run security:client-scan",
     "test:client-secret-scan": "node scripts/client-secret-scan-test.mjs",
-    "audit:repository-conflicts": "node scripts/repository-conflict-audit.mjs"
+    "audit:repository-conflicts": "node scripts/repository-conflict-audit.mjs",
+    "test:repository-conflict-audit": "node scripts/repository-conflict-audit-test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
