@@ -2,8 +2,8 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-03 — Shared capability mapping
-- Version: 0.1
-- Status: Initial proposed mapping; domain-owner and architecture review pending
+- Version: 0.2
+- Status: Reconciled against eight WP-02 pilot drafts; provisional review pending
 - Source registers: `docs/platform/01-shared-platform-capability-register.md`, `docs/modules/01-master-service-module-catalogue.md`
 - Important: Capability inclusion and mapping are planning statements, not proof of implementation, provider availability, release inclusion or approval to process data.
 
@@ -80,14 +80,20 @@ Owners above are roles, not assigned people. No role assignment is implied.
 
 | Pilot module | Capability IDs | Rationale / implementation boundary |
 |---|---|---|
-| mod_10 Loan EMI & Total Interest Calculator | 02, 03, 13, 17, 19, 34, 37 | Local deterministic calculation; optional dashboard/search; export/deletion and privacy-safe telemetry. No lender adapter. |
-| mod_37 Family Budget & Expense Manager | 02, 03, 08, 09, 10, 13, 17, 19, 27, 33, 34, 35, 36, 37 | Scoped household access, encrypted offline ledger, reminders, import/export and backup; risk signals never make opaque decisions. |
-| mod_38 Medicine & Health Reminder | 02, 03, 07, 08, 09, 10, 16, 17, 27, 28, 34, 36, 37 | Local reminders, accessible voice, optional caregiver grant and alert; no clinical decision support. |
-| mod_49 Online Application Assistant | 02, 03, 04, 06, 17, 21, 22, 24, 25, 29, 33, 34, 37 | Assisted drafts, OCR and authorised future adapters; official submission remains manual absent provider approval. |
-| mod_63 Family Document Vault | 02, 03, 04, 06, 08, 10, 13, 15, 17, 22, 25, 33, 34, 35, 36, 37, 38 | Encrypted storage, granular access, optional OCR/verification, privacy rights and recovery; AI content access off by default. |
-| mod_71 Bank Transaction & Account Book | 02, 03, 06, 10, 13, 17, 33, 34, 35, 36, 37, 38 | User-supplied imports and reconciliation; no credential capture or unrestricted bank access. |
-| mod_95 Legal Notice & Reply Draft Assistant | 02, 03, 04, 05, 17, 21, 23, 29, 33, 34, 37 | Editable preliminary drafts, verified sources, optional signature only after approval; no legal representation or automatic service. |
-| mod_102 Village-Specific Products & Artisan Marketplace | 02, 03, 09, 11, 12, 13, 17, 18, 19, 26, 27, 31, 32, 33, 34, 35, 36, 37, 38 | Domestic-first discovery, seller verification, moderation, support and gated payments; international phases separately approved. |
+| mod_10 Loan EMI & Total Interest Calculator | 02, 03, 10, 13, 17, 19; 05 conditional for PDF/report rendering | Local deterministic calculation and encrypted local scenario handling; catalogue search and optional pinned dashboard; export/deletion. No lender adapter. Capability 34 and universal monitoring 37 are platform-wide NFRs, not pilot-specific dependencies. |
+| mod_37 Family Budget & Expense Manager | 02, 03, 08, 09, 10, 17; 33 conditional for supported import/export; 35 optional | Scoped household access, encrypted offline ledger, local reminders and user rights. Import/export jobs require preview and provenance. Fraud signals, if enabled, are explainable review aids only. No payment or bank-feed dependency. |
+| mod_38 Medicine & Health Reminder | 02, 03, 07, 08 optional, 09, 10, 16, 17; 27 conditional for approved remote channel delivery | Local reminders and accessible speech; caregiver access only by explicit grant. Capability 27 is conditional on remote push/SMS/email delivery. Capability 28 is excluded: the draft does not define an emergency-alert workflow. No clinical decision support. |
+| mod_49 Online Application Assistant | 02, 03, 04, 06, 17, 21; 22 and 24 conditional on authorised provider/agency approval | Offline-assisted checklists and drafts, user-confirmed OCR and field mapping. Verification and government gateway functions are future gated adapters only. No DigiLocker, eSign, credential/OTP capture or automated submission dependency is approved by this pilot draft. |
+| mod_63 Family Document Vault | 02, 03, 04 conditional, 06 conditional, 08, 10, 13, 17, 18, 36 | Encrypted vault, granular grants, metadata search and recovery. AI access and OCR require per-document consent; capability 18 supplies modular boundaries, not a separate user-facing dependency. No verification or DigiLocker integration is approved. |
+| mod_71 Bank Transaction & Account Book | 02, 03, 06 conditional, 10, 13, 17, 33, 35 optional | Manual records and user-selected statement import with preview/reconciliation; optional OCR and explainable anomaly review. No bank aggregation, credentials, OTP, payment execution or admin-console dependency. |
+| mod_95 Legal Notice & Reply Draft Assistant | 02, 03, 04, 05, 17; 22 conditional for future evidence verification only | Offline fact intake and editable drafts; document export and bounded AI help. Capability 22 must never certify legal validity and remains future/provider-gated. No form-autofill, eSign, voice-workflow or filing/service dependency is approved. |
+| mod_102 Village-Specific Products & Artisan Marketplace | 02, 03, 12, 13, 17, 27, 31, 32, 35, 36, 38; 11 and 26 conditional | Domestic-first catalogue, cached discovery, seller moderation, support and operational controls. Capabilities 11 (payment policy/experience) and 26 (technical UPI adapter) are distinct and both gated. International phases remain separately disabled pending approvals. |
+
+## 5. Pilot reconciliation notes
+
+- Pilot mappings list only capabilities directly supported by the draft or clearly conditional workflows. Accessibility, localisation, secure telemetry, low-bandwidth behaviour, backup policy and other cross-cutting NFRs may apply without being module-specific integrations.
+- Capability 09 owns reminder scheduling and reminder semantics; capability 27 owns remote channel delivery. Capability 11 owns payment experience/policy; capability 26 owns the technical UPI adapter. Neither pair is interchangeable.
+- Capabilities 22–25 are authorised evidence/integration adapters, not blanket assurances of authenticity or government access. A future adapter reference does not make it available.
 
 ## 5. High-risk integration controls
 
@@ -128,11 +134,11 @@ A generic "uses AI" or "uses notifications" label is not sufficient. Map only th
 
 - [ ] All 38 exact capability IDs/names match the source register.
 - [ ] Each capability has candidate consumers, responsibility boundary, owner role, minimum contract and delivery gate.
-- [ ] Pilot module mappings reconcile with the eight pilot specifications.
+- [x] Eight pilot mapping rows reconciled against draft specifications; product/architecture approval remains pending.
 - [ ] External integrations are explicitly unverified until approved.
 - [ ] Security/privacy and offline constraints are represented.
 - [ ] Capability overlaps and API contracts have decision records.
 - [ ] Product/architecture owners review and approve mapping.
 - [ ] Tracker and documentation index updated with accurate provisional status.
 
-**Current disposition:** Initial mapping drafted for review. Not an approved implementation architecture, API specification, provider integration or release commitment.
+**Current disposition:** Pilot mappings reconciled at draft level. All 38 capability rows remain planning-level; the eight pilot mappings are provisional and await product/domain, architecture, security/privacy and specialist review. Not an approved implementation architecture, API specification, provider integration or release commitment.
