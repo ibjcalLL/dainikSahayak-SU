@@ -16,7 +16,8 @@
     "preview": "vite preview",
     "android:preflight": "node scripts/android-preflight.mjs",
     "android:verify-project": "node scripts/android-project-verify.mjs",
-    "security:client-scan": "node scripts/client-secret-scan.mjs"
+    "security:client-scan": "node scripts/client-secret-scan.mjs",
+    "test:indic-smoke": "node scripts/indic-text-smoke-test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
