@@ -84,7 +84,7 @@ No provider or institution integration is approved. Institution-specific require
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies: multilingual interface, document generation/export, identity and access control, consent, offline/online operation, audit, data export/deletion, secure backup and notifications where applicable. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+WP-07 Batch 03 records a proposed R/O/C/N mapping; semantic review recommends capability 35 be Not applicable until a concrete fraud-detection workflow is scoped. Capability contracts remain unapproved.
 
 ## 11. AI Mitra boundaries
 
@@ -123,7 +123,7 @@ Use synthetic fixtures only. Add specialist-reviewed content examples, boundary 
 ## 16. Dependencies and open decisions
 
 - **Primary risks:** No threats, public shaming or repeated harassment; no invented evidence; no legal deadline assertion without verified counsel/source.
-- **Shared capability mapping:** Pending module-specific WP-03 reconciliation.
+- **Shared capability mapping:** WP-07 Batch 03 proposed mapping recorded; semantic review recommends capability 35 be Not applicable for the current draft scope. Contracts remain unapproved.
 - **Open decisions:** owners/reviewers; final risk tier; schema/API; retention/legal basis; template and jurisdiction review; language UX; test vectors; release tier.
 - **Blockers:** specialist review, security/privacy review, capability/API reconciliation and accountable owners.
 - **Risk acceptance:** none recorded.
