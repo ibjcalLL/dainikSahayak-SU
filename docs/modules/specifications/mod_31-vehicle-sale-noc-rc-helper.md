@@ -3,7 +3,7 @@
 - Module ID: mod_31
 - Exact catalogue name: Vehicle Sale NOC & RC Helper
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 05; formal review not started
+- Status: Draft — WP-07 R3 High Wave F first-pass semantic review complete; independent vehicle/RTO/legal/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -86,7 +86,7 @@ No provider or government integration is approved. Any official rule, conversion
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, identity/access control, consent, offline/online operation, document/image generation where relevant, source registry, notifications, secure storage, audit, data export/deletion and backup. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+First-pass WP-07 mapping reconciliation: capabilities 09 (reminder scheduling), 21 (form autofill), 22 (document authenticity), 24 (government gateway), 25 (DigiLocker), 27 (remote notification delivery) and 35 (fraud/risk detection) are Not applicable to the current user-entered vehicle sale details, checklist and private draft scope. The draft explicitly excludes official RTO submission, ownership transfer, lender clearance and title verification. Capability 05 remains Required for user-reviewed document output.
 
 ## 11. AI Mitra boundaries
 
