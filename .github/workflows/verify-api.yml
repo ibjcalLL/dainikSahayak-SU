@@ -68,7 +68,7 @@ jobs:
           for migration in db/migrations/*.sql; do
             psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f "$migration"
           done
-          test "$(psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('user_accounts','user_preferences','consent_records','role_assignments','audit_events','offline_sync_receipts','schema_migrations','service_module_catalog','module_data_policies')")" = "9"
+          test "$(psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('user_accounts','user_preferences','consent_records','role_assignments','audit_events','offline_sync_receipts','schema_migrations','service_module_catalog','module_data_policies','shared_capability_catalog')")" = "10"
       - name: Build production API container image
         run: docker build --pull -t dainik-sahayak-api:ci .
       - name: Smoke-test FastAPI and PostgreSQL readiness
