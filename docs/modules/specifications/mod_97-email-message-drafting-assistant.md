@@ -2,8 +2,8 @@
 
 - Module ID: mod_97
 - Exact catalogue name: Email & Message Drafting Assistant
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 12; formal review not started
+- Specification version: 0.2
+- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
 - Owners: Unassigned; reviewers: Pending
 - Risk tier: R2 — Elevated (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
@@ -63,3 +63,25 @@ Risks: accidental disclosure, wrong recipient, fabricated commitments, phishing 
 
 ## 14. Open decisions and readiness
 Confirm provider strategy, local retention, attachment scanning, translation QA and accessibility testing. Privacy/security and language review required. Draft only; no implementation, testing or release approval.
+
+## 15. Observability, operations and support
+
+### Operational metrics
+Track draft generation failures, user edits, translation corrections, local save/export outcomes and optional provider-draft failures without collecting message bodies or contact lists. Audit connected-provider permission grants, revocations and any separately authorised send confirmation metadata.
+
+### Support and incident handling
+Provide recovery for lost/conflicted drafts, wrong-recipient near misses and provider permission concerns. Support immediate connector revocation and token invalidation where supported. Investigate reports of fabricated commitments or meaning-changing translations without retaining private correspondence unnecessarily.
+
+## 16. Dependencies, risks and open decisions
+
+- Decide local-only baseline versus optional provider draft adapters; no provider is currently approved.
+- Define secure draft storage, versioning, attachment scanning, retention and connected-account revocation.
+- Map AI Mitra, localisation, document export, secure storage, consent, audit and optional notification capabilities.
+- Sending, inbox reading, bulk messaging and contact harvesting remain outside baseline unless separately approved.
+- Risks include wrong-recipient disclosure, fabricated commitments, phishing and overbroad OAuth scopes.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release commitment. Local draft composition, editing and copy/export may be evaluated after privacy, localisation and accessibility testing. Connected-provider saving or sending requires separate provider/security review and explicit user approval; sending must remain disabled by default. Rollback must preserve local drafts and revoke optional connector access.
+
+Specification completion is not implementation, test passage, specialist approval or release authorisation.
