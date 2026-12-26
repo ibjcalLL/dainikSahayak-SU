@@ -578,3 +578,11 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Target classes AND-01/02, WEB-01/02/03 and CI-01, environment capture fields, compatibility dependency order, test IDs COMP-01–COMP-12, artifact identity and pinning procedure are documented.
 - Actual device/browser/runner selections, numerical thresholds, exact toolchain versions, owners and execution results remain Pending/Not run.
 - The document is a validation method, not evidence of a tested or approved stack and not POC execution authorisation.
+
+
+## 41. WP-08 Android bootstrap and first debug-build checklist
+
+- Evidence: `docs/delivery/19-wp-08-android-project-bootstrap-and-debug-build-checklist.md`.
+- Defines the gated minimal POC Android host, logical repository layout, app identity/configuration controls, Capacitor integration sequence, Gradle wrapper controls, first local debug-build procedure and acceptance IDs AND-B01–AND-B12.
+- No exact versions, commands, task names or output paths are invented before the selected project/toolchain exists.
+- All acceptance items remain blocked, pending or not run; no Android project or APK has been created.
