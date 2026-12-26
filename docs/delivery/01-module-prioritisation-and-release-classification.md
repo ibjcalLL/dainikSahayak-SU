@@ -137,3 +137,8 @@ A module can enter a release only when:
 ## 10. Approval required
 
 The proposed Stable Release candidate list and stage allocation are recommendations for review. They do not change the approved 102-module planning catalogue. Record any final release decision in the decision register after explicit approval.
+
+
+## Candidate evaluation follow-up
+
+The preliminary 20-module candidate set is evaluated in [Stable Release Candidate Evaluation Matrix](10-stable-release-candidate-evaluation-matrix.md), with the decision process recorded in [WP-04 Stable Release Scope Decision Pack](../governance/10-wp-04-stable-release-scope-decision-pack.md). These documents refine evaluation only; the candidate list remains unapproved until explicit product and release governance decisions are recorded.
