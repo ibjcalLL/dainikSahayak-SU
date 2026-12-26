@@ -9,7 +9,9 @@ class FakeResult:
         self._rows = rows
 
     def __iter__(self):
-        return iter(self._rows)
+        return iter(
+            [SimpleNamespace(_mapping=row, **row) if isinstance(row, dict) else row for row in self._rows]
+        )
 
 
 class FakeConnection:
