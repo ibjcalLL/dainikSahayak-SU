@@ -1,0 +1,78 @@
+# WP-08 — Prototype and Stable Release Complementary File Register
+
+**Project:** Dainik Sahayak | Daily Helper — Supreme Ultra  
+**Date:** 2026-12-26  
+**Purpose:** Track repository support files required for a maintainable prototype and the additional files required before a production Stable Release.
+
+## 1. Added in this work package
+
+| File | Purpose | Status |
+|---|---|---|
+| `.gitignore` | Repository-wide exclusions for dependencies, builds, local Android state, environments, secrets and temporary files | Added |
+| `.editorconfig` | Consistent text encoding, line endings, indentation and whitespace | Added |
+| `.gitattributes` | Text line-ending normalization and binary asset handling | Added |
+| `SECURITY.md` | Private vulnerability reporting guidance and current security boundaries | Added |
+| `SUPPORT.md` | Bug/build/documentation issue guidance and prototype limitations | Added |
+
+The existing app-level `apps/web/.gitignore` and `apps/web/.npmrc` were inspected and retained. The npm configuration already enables strict engine checks, lockfile generation, exact saves, audit and disables funding output.
+
+## 2. Prototype build foundation — remaining
+
+| File or artifact | Purpose | Current state / action |
+|---|---|---|
+| `apps/web/package.json` | App manifest, pinned direct dependencies and scripts | Exists; compatibility not yet proven |
+| `apps/web/package-lock.json` | Reproducible dependency graph for `npm ci` | Missing; generate with Node.js 24 using `npm install`, review and commit; never hand-author |
+| `apps/web/tsconfig.json` | Strict TypeScript configuration | Exists |
+| `apps/web/vite.config.ts` | Web build configuration | Exists |
+| `apps/web/capacitor.config.ts` | Native wrapper app identity and web output directory | Exists |
+| `apps/web/index.html` | Web entry document | Exists |
+| `apps/web/src/main.tsx`, `App.tsx`, `styles.css` | Prototype client entry, UI and styles | Exists; runtime/build verification pending |
+| `apps/web/scripts/*` | Source, security, Android preflight and project structural checks | Exists; run under supported Node.js 24 |
+| `apps/web/android/` and Gradle wrapper | Generated native Android project and pinned wrapper | Not generated; create with Capacitor only after web build passes; inspect generated Gradle/JDK/AGP compatibility |
+| `.github/workflows/verify-web.yml` | Reproducible CI source verification | Defer until a reviewed lockfile exists; then use Node 24, `npm ci`, source checks and production build |
+| `.github/workflows/android-debug-apk.yml` | Debug-only Android build artifact | Gated on successful local clean-checkout debug APK build and checksum evidence |
+
+## 3. Stable Release foundations — required before production
+
+These are not safe to fabricate before the architecture and providers are selected. Each requires an approved design, implementation and tests.
+
+| Required artifact | Purpose | Gate |
+|---|---|---|
+| Backend service manifest and lockfile | Reproducible server dependencies | Backend stack decision and clean install |
+| Backend configuration example | Document non-secret runtime settings | API/configuration contract approved; no credentials |
+| API schemas / OpenAPI document | Versioned request, response and error contracts | API ownership, auth, validation and compatibility rules approved |
+| Database schema and migrations | Durable data model, constraints and migration history | Data classification, ownership, retention and backup reviewed |
+| Authentication/session and RBAC implementation | Account security, role enforcement and revocation | Threat model, identity provider/credential design and independent security review |
+| Consent, privacy and retention artefacts | Lawful, transparent collection and lifecycle controls | Jurisdictional legal/privacy review |
+| Secret-manager configuration | Runtime secret injection and rotation | Hosting/provider selected; no secrets in repository |
+| Offline storage and sync implementation | Encrypted local persistence, queues, idempotency and conflict recovery | Per-module offline contracts and security review |
+| Observability and audit configuration | Redacted logs, metrics, alerts and privileged-action audit | Data minimisation and operations policy approved |
+| Backup/restore and disaster-recovery runbooks | Recovery and continuity | RPO/RTO, provider and restore tests approved |
+| CI security and supply-chain workflows | Dependency, secret, static and artifact checks | Lockfiles, toolchain and policy baselines established |
+| Android release configuration | App signing, target SDK, permissions, privacy declarations and release variants | Release identity, key custody, privacy review and owner approval |
+| Browser compatibility test configuration | Chrome, Safari, Firefox and Edge test coverage | Supported versions and test environment selected |
+| Device QA evidence | Redmi 13C 5G Android 12+ and representative Android versions | Physical-device test execution |
+| Release notes, versioning and rollback plan | Controlled deployment and recovery | Release manager and deployment model approved |
+| Legal notices, terms and privacy policy | User-facing legal disclosures | Qualified legal review and operating jurisdiction confirmed |
+
+## 4. Deliberately not created
+
+- **Package lockfile:** cannot be truthfully generated without a supported Node.js 24 dependency-resolution run.
+- **Gradle wrapper / native Android files:** must be generated by the selected Capacitor toolchain and verified; hand-authored wrapper files would be unsafe.
+- **APK workflow:** blocked until local debug build evidence passes.
+- **Release signing keys, keystores, passwords, OTP contact or production credentials:** must never be committed; configure only through approved secure systems.
+- **Backend, database, auth, provider and legal files:** no production provider or final deployment architecture is yet approved.
+- **LICENSE:** no licence choice or copyright grant has been supplied; do not invent one.
+- **PWA manifest/service worker:** not required for the current Capacitor Android prototype; add only if a separately scoped installable web/PWA target is approved.
+
+## 5. Acceptance sequence
+
+1. Install/use Node.js 24.x and record toolchain evidence.
+2. Run `npm install` once to generate `apps/web/package-lock.json`; review and commit it.
+3. Prove clean-checkout `npm ci`, audit tests, `npm run verify:source` and `npm run build`.
+4. Generate Android using Capacitor; verify manifest, minSdk 31+, Gradle wrapper, AGP/JDK compatibility and SDK requirements.
+5. Build and inspect a local debug APK; test on Redmi 13C 5G and selected browsers.
+6. Add CI workflows using the committed lockfile; add the debug APK workflow only after local build evidence.
+7. Complete backend, data, security, privacy, accessibility, domain and legal implementation/reviews before production Stable Release approval.
+
+**Decision:** Five repository-level support files were added. The lockfile, generated Android project and workflows remain gated by actual toolchain evidence. Stable Release implementation artefacts remain explicitly planned, not falsely represented as complete.
