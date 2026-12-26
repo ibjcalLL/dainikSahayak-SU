@@ -51,7 +51,7 @@ try {
   );
   runFixture(
     "bare-conflict-markers",
-    { "src/app.ts": "<<<<<<<\\nconst value = 1;\\n>>>>>>>\\n" },
+    { "src/app.ts": "<<<<<<<\nconst value = 1;\n>>>>>>>\n" },
     1,
     /unresolved merge-conflict block/
   );
