@@ -42,7 +42,7 @@ export default function AiMitra({ language }: { language: Language }) {
     } finally { setBusy(false); }
   }
 
-  return <section className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title">
+  return <section id="ai-mitra" className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title">
     <div className="panel-heading"><div><p className="eyebrow">DAINIK SAHAYAK AI MITRA</p><h2 id="ai-mitra-title">AI Mitra · {language}</h2></div><span className="count-pill">Prototype</span></div>
     <p className="ai-mitra-reply" role="status" aria-live="polite">{reply}</p>
     <form className="task-form" onSubmit={ask}>
