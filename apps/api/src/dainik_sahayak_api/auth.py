@@ -1,0 +1,42 @@
+"""Security primitives for the Stable Release identity boundary.
+
+Public authentication routes stay disabled until an approved identity/challenge
+delivery provider is configured. Never persist raw passwords or bearer tokens.
+"""
+from __future__ import annotations
+
+import hashlib
+import secrets
+
+from pwdlib import PasswordHash
+
+_password_hasher = PasswordHash.recommended()
+
+
+def hash_password(password: str) -> str:
+    """Hash a password with the recommended Argon2id configuration."""
+    if len(password) < 12:
+        raise ValueError("Password must contain at least 12 characters")
+    if len(password) > 1024:
+        raise ValueError("Password is too long")
+    return _password_hasher.hash(password)
+
+
+def verify_password(password: str, password_hash: str) -> bool:
+    """Verify a password without exposing hash details to callers."""
+    try:
+        return _password_hasher.verify(password, password_hash)
+    except (ValueError, TypeError):
+        return False
+
+
+def issue_session_token() -> str:
+    """Create a high-entropy opaque bearer token; store only its digest."""
+    return secrets.token_urlsafe(48)
+
+
+def hash_session_token(token: str) -> str:
+    """Return the SHA-256 hex digest for constant-format database lookup."""
+    if not token or len(token) > 512:
+        raise ValueError("Invalid session token")
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
