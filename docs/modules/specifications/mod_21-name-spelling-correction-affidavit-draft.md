@@ -2,6 +2,7 @@
 
 - Module ID: mod_21
 - Exact catalogue name: Name / Spelling Correction Affidavit Draft
+- Exact catalogue name: Name / Spelling Correction Affidavit Draft
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 04; formal review not started
 - Product/domain owner: Unassigned
