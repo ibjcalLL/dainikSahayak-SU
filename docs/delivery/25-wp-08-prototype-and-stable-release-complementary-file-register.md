@@ -160,3 +160,16 @@ The new run `51930369228` confirmed the TypeScript declaration fix: repository v
 - `apps/api/openapi.yaml` defines the initial health and metadata contract.
 - This is a backend foundation, not the completed Stable Release backend. Authentication, identity provider, RBAC enforcement, module business APIs, privacy/retention, production secret management, deployment, monitoring, backups and restore tests remain unimplemented/gated.
 - API verification workflow has been upgraded to run PostgreSQL 16, apply the migration twice, check schema tables and smoke-test API readiness. Await its run result before marking database integration green.
+
+## 12. Backend container and deployment complements — 2026-12-26
+
+Added and tracked:
+- `apps/api/.npmrc` and `apps/api/package-lock.json` for strict Node 24 dependency installation.
+- `apps/api/Dockerfile` multi-stage image build, production-only dependency install and non-root runtime.
+- `apps/api/.dockerignore` to exclude local environments and build/dependency output.
+- `apps/api/compose.yaml` loopback-bound local PostgreSQL/API development stack with health dependency.
+- `apps/api/DEPLOYMENT_READINESS.md` with explicit Stable Release blockers and production gates.
+- `apps/api/DB_OPERATIONS.md` with migration/runtime role separation, migration, backup and data-minimisation guidance.
+- API CI now builds the production container image and runs PostgreSQL migration/readiness checks.
+
+Do not interpret these files as a production deployment. Hosting, identity provider, secret manager, production database, backup/restore, monitoring and legal/privacy decisions remain open. No production credentials are stored in the repository.
