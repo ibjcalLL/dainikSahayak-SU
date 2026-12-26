@@ -29,7 +29,7 @@ export default function PrivacyControls({ tasks, onClear }: { tasks: Task[]; onC
     setMessage("Dashboard tasks cleared from this browser's local store.");
   }
 
-  return <section className="panel privacy-panel" aria-labelledby="privacy-controls-title">
+  return <section id="privacy-controls" className="panel privacy-panel" aria-labelledby="privacy-controls-title">
     <div className="panel-heading"><div><p className="eyebrow">SHARED PLATFORM · CAPABILITY 17</p><h2 id="privacy-controls-title">Local data controls</h2></div></div>
     <p className="leave-description">Export or delete this browser's dashboard task list. These controls do not export or delete an account, server data, uploaded documents or other module records.</p>
     <div className="privacy-actions">
