@@ -538,3 +538,15 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R149 (Open): mod_89 capabilities 20 and 35 are Not applicable; sharing, reminders, remote notices and export remain conditional and purpose-limited.
 - Five specifications and tracker rows updated; mapping batches 05/08/09 and capability 35 consumer list reconciled. Each reviewed row retains 38 unique classifications.
 - WP07-R005 remains Open. No independent approval, implementation or release is implied.
+
+
+## 37. WP-07 R3 High semantic review — Wave K
+
+- Evidence: `docs/governance/66-wp-07-r3-high-semantic-review-wave-k.md`.
+- Scope: mod_93, mod_96, mod_98 and mod_101.
+- WP07-R150 (Open): mod_93 capability 21 Required; capabilities 20 and 35 Not applicable; gateway 24 remains Conditional.
+- WP07-R151 (Open): mod_96 capabilities 20 and 35 Not applicable; 12 and 13 Required; verification provenance and stale listing controls required.
+- WP07-R152 (Open): mod_98 capability 05 Required; capabilities 20 and 35 Not applicable; redaction integrity and immutable originals required.
+- WP07-R153 (Open): mod_101 capabilities 20 and 35 Not applicable; secure allowlisted conversion and sandboxing required.
+- Four specifications, tracker rows, mapping batches 10/11 and capability consumer matrix updated. All four rows retain 38 unique classifications.
+- All 54 R3 High modules have now received first-pass semantic review across Waves A–K. This does not constitute independent approval. WP07-R005 remains Open.
