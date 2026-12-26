@@ -1,6 +1,8 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-06 Specification Quality Review — Batch 03](governance/36-wp-06-specification-quality-review-batch-03.md) | Detailed review of mod_16–mod_30; canonical metadata and provisional risk-tier reconciliation | 15 drafts reviewed; legacy template migration, specialist review and capability mapping remain pending |
+
 | [WP-06 Specification Quality Review — Batch 02](governance/35-wp-06-specification-quality-review-batch-02.md) | Detailed review of mod_01–mod_15; canonical metadata corrections and domain-specific follow-up findings | 15 drafts reviewed; 2 legacy template migrations and specialist reviews pending |
 
 | [WP-06 Specification Quality Review — Batch 01](governance/34-wp-06-specification-quality-review-batch-01.md) | Repository inventory, tracker integrity and representative structural audit; records template-conformance and capability-mapping findings | Initial audit complete; catalogue-wide module review continues |
@@ -113,7 +115,7 @@ This index tracks the approved planning documents and the next documentation wor
 | [Stable, Advanced and Supreme Ultra Roadmap](delivery/09-stable-advanced-and-supreme-ultra-roadmap.md) | Release tier definitions and readiness criteria | Proposed; exact scope open |
 
 | [Module Specification Template](modules/module-specification-template.md) | Canonical detailed specification structure for each of the 102 modules | Draft baseline; pilot and review required |
-| [Module Specification Tracker](modules/module-specification-tracker.md) | Status, owner, risk, capability mapping and release decision tracker for mod_01–mod_102 | Ninety-three drafts tracked; remaining 9 not started |
+| [Module Specification Tracker](modules/module-specification-tracker.md) | Status, owner, risk, capability mapping and release decision tracker for mod_01–mod_102 | 102 drafts recorded; formal reviews, owners and release decisions pending |
 | [Module Specification Governance and Risk Rubric](governance/08-module-specification-governance-and-risk-rubric.md) | Risk tiers, reviewer roles, specification gates and representative pilot set | Proposed governance baseline |
 
 ## WP-03 capability traceability
