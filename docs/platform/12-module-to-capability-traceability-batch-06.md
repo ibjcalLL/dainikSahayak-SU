@@ -34,7 +34,7 @@ The 38 capability IDs and exact names remain those in the shared capability regi
 ## 3. Module-specific rationale and conditions
 
 ### mod_51 — OCR Document Reader
-User-selected document/image capture, OCR extraction, confidence and human correction make OCR and secure processing core. PDF/export is conditional; verification adapters may only be used as separately authorised checks. OCR itself never authenticates or certifies a document.
+User-selected document/image capture, OCR extraction, confidence and human correction make OCR and secure processing core. Capability 05 remains conditional for document/PDF export. Authenticity verification (22), remote notification delivery (27) and structured data import/export (33) are Not applicable to the current OCR extraction/correction workflow. OCR itself never authenticates or certifies a document.
 
 ### mod_52 — Voice Typing & Dictation
 Microphone permission, speech transcription, review and confirmed insertion are core. Speech and text-to-speech support the dictation workflow; optional export/remote notification/data exchange remain gated. No always-on recording, voice identity proof or automatic send.
