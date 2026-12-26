@@ -125,3 +125,11 @@ Repository support-file coverage is substantially populated, but “100% complet
 ### Follow-up: Vite 8 production build correction
 
 The new run `51930369228` confirmed the TypeScript declaration fix: repository verification passed, including typecheck, conflict audit, 14/14 Indic fixture checks, 13/13 prototype integrity checks and 12/12 client-secret scanner fixtures. It then exposed a Vite 8 build blocker. Removing the explicit `minify: "esbuild"` override alone did not resolve it, because Vite's transpilation path still required the package. Added `esbuild` (`^0.27.0`) to `apps/web/package.json` in commit `1eac061e85647a34d359ab03d3da8056e1edefd5`. The latest observed workflow run after that change is still queued; a successful production build and green status have not yet been confirmed.
+
+### Green main-branch verification confirmed
+
+- GitHub Actions run **51930539511** completed with conclusion **success** on main commit `a22280f6129bb336b8a81f0016d9f50a29b82039`.
+- Confirmed successful steps: Node.js 24 setup, dependency installation, `npm run verify:source`, `npm run build`, and web artifact upload.
+- Artifact: `dainik-sahayak-web-dist`, artifact ID `17905053759`, SHA-256 digest `9955a91fc48c697566aa9c82b8bdc6f928592e6f04a4d3a9386930c4daefd8f1`, expires 2027-01-02.
+- This clears the current main-branch web verification red cross for the verified commit. Older failed runs remain visible in Actions history.
+- It proves a successful web prototype build in GitHub Actions, not Android APK generation, physical-device acceptance, or Stable Release readiness.
