@@ -194,4 +194,18 @@ The identity/session security verification run initially used the pre-authentica
 - New tests cover the 102 module rows and 38 shared capability rows, including planned lifecycle assertions.
 - First regression run `51935545427` exposed a test-double shape mismatch (mapping rows versus attribute-access rows), not a production route failure.
 - Corrected fake SQL result rows to expose both SQLAlchemy-style `_mapping` and attribute access. Commit: `979909f4fd7f490a34a063de5394cd1663074651`.
-- Fresh API verification run `51935703832` is in progress. Dependency lock bootstrap run: `51935703870`. Do not mark this regression increment passed until the fresh API run concludes successfully.
+- Fresh API verification run `51935703832` passed all steps, including Python tests/compile, migrations twice, production API container build and FastAPI/PostgreSQL readiness smoke test. Dependency lock bootstrap run `51935703870` also passed.
+
+
+## 14. First service vertical slice — mod_01 Leave Application
+
+Implementation started:
+- Added `POST /api/v1/modules/mod_01/draft`.
+- Validates applicant/recipient/institution, reason, date range and optional details.
+- Returns an editable English leave-application draft with an explicit not-saved notice.
+- Rejects an end date earlier than the start date.
+- Does not persist submitted personal information and does not submit the application to a school or employer.
+- Implementation files: `apps/api/src/dainik_sahayak_api/modules/leave_application.py`, router registration in `main.py`, tests in `apps/api/tests/test_module_01_leave_application.py`.
+- Code commits: `26fd11b4bfd58062962f0290791654b0cf0aa8a9`, `1d49338fba30d076755f1eb600f86e09f38c0051`, `2691efb512005a65113234b9d3e1630022e4e384`.
+- CI run `51935914746` is queued for the final test commit; module implementation must not be marked verified until it passes.
+- Scope limitation: current first increment generates English drafts only. Bengali, Banglish, Hindi and Hinglish output, web/mobile UI integration, document export, user save/history, permissions and acceptance testing remain outstanding.
