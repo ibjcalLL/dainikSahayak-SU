@@ -1,6 +1,7 @@
 # Crop Fertilizer & Seed Cost Calculator — Detailed Module Specification
 
 - Module ID: mod_14
+- Exact catalogue name: Crop Fertilizer & Seed Cost Calculator
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
