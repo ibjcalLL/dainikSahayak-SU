@@ -1,6 +1,7 @@
 # Small Shop / Udyam MSME Helper — Detailed Module Specification
 
 - Module ID: mod_33
+- Exact catalogue name: Small Shop / Udyam MSME Helper
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 05; formal review not started
 - Product/domain owner: Unassigned
