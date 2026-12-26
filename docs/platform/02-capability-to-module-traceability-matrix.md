@@ -149,8 +149,8 @@ A generic "uses AI" or "uses notifications" label is not sufficient. Map only th
 - [Batch 01 — mod_01–mod_10](07-module-to-capability-traceability-batch-01.md): 10 modules × 38 classifications.
 - [Batch 02 — mod_11–mod_20](08-module-to-capability-traceability-batch-02.md): 10 modules × 38 classifications.
 - [Batch 03 — mod_21–mod_30](09-module-to-capability-traceability-batch-03.md): 10 modules × 38 classifications.
-- Current proposed coverage: 30/102 modules; all 38 capability IDs are classified once per module in each completed batch.
-- Remaining scope: mod_31–mod_102. Product/domain, architecture, security/privacy and specialist approvals remain pending.
+- Current proposed coverage: 40/102 modules; all 38 capability IDs are classified once per module in each completed batch.
+- Remaining scope: mod_41–mod_102. Product/domain, architecture, security/privacy and specialist approvals remain pending.
 
 ## 12. Acceptance criteria for WP-03
 
@@ -164,3 +164,15 @@ A generic "uses AI" or "uses notifications" label is not sufficient. Map only th
 - [x] Tracker and documentation index updated with accurate provisional status.
 
 **Current disposition:** Pilot mappings reconciled at draft level. All 38 capability rows remain planning-level; the eight pilot mappings are provisional and await product/domain, architecture, security/privacy and specialist review. Not an approved implementation architecture, API specification, provider integration or release commitment.
+
+
+## 13. WP-07 module-level mapping progress
+
+- [Batch 01 — mod_01–mod_10](07-module-to-capability-traceability-batch-01.md): 10 modules × 38 classifications.
+- [Batch 02 — mod_11–mod_20](08-module-to-capability-traceability-batch-02.md): 10 modules × 38 classifications.
+- [Batch 03 — mod_21–mod_30](09-module-to-capability-traceability-batch-03.md): 10 modules × 38 classifications.
+- [Batch 04 — mod_31–mod_40](10-module-to-capability-traceability-batch-04.md): 10 modules × 38 classifications.
+- Current proposed coverage: 40/102 modules; 1,520 module-capability classifications across the four batches.
+- Remaining scope: mod_41–mod_102. Product/domain, architecture, security/privacy and specialist approvals remain pending.
+
+**Disposition:** Batch 04 extends proposed coverage only. WP07-R005 remains Open; no mapping is approved for implementation or release planning.
