@@ -115,7 +115,14 @@ No API, authentication, KYC or database integration is approved. Source register
 
 ## 10. Shared platform capabilities and dependencies
 
-Candidate dependencies: source registry, multilingual UI, safe-link handling, secure local storage, consent/permissions, privacy controls, offline cache, audit and AI Mitra. No identity/KYC gateway or document vault dependency is required for baseline. Capability IDs and Required/Optional/Conditional mapping remain pending WP-03 reconciliation.
+WP-07 Batch 03 records the following proposed mapping for the current checklist-only scope:
+
+- **Required:** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 13, 19, 29, 31, 32.
+- **Conditional:** None.
+- **Not applicable:** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38.
+
+Capabilities 21 (universal form autofill), 22 (document authenticity verification), 24 (government gateway), 25 (DigiLocker) and 35 (advanced fraud/risk detection) are not justified by the baseline: the module neither autofills official forms nor verifies identity/documents, connects to government systems or implements a fraud-scoring workflow. Reconsider only through a reviewed scope change with explicit consent, provider/legal/security controls. The helper does not store identity-document images or full identifiers. All classifications are proposed, not approved contracts.
 
 ## 11. AI Mitra assistance and tool contract
 
