@@ -39,15 +39,15 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_09 | Staff / Worker Monthly Salary Slip | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_10 | Loan EMI & Total Interest Calculator | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 10, 13, 17, 19; 05 conditional for PDF/report rendering |
 | mod_11 | Post Office RD / SIP Savings Estimator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_12 | GST Tax & Shop Profit Margin Calculator | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
-| mod_13 | Gold Loan Value & Interest Estimator | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
-| mod_14 | Crop Fertilizer & Seed Cost Calculator | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
-| mod_15 | Mandi Harvest Profit & Transport Calculator | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
-| mod_16 | Kisan Credit Card (KCC) Application Draft | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
-| mod_17 | Electricity Bill / Meter Complaint Draft | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
+| mod_12 | GST Tax & Shop Profit Margin Calculator | Initial review complete | Drafting | Unassigned | Pending risk assessment | Pending module-specific WP-03 reconciliation | Open |
+| mod_13 | Gold Loan Value & Interest Estimator | Initial review complete | Drafting | Unassigned | Pending risk assessment | Pending module-specific WP-03 reconciliation | Open |
+| mod_14 | Crop Fertilizer & Seed Cost Calculator | Initial review complete | Drafting | Unassigned | Pending risk assessment | Pending module-specific WP-03 reconciliation | Open |
+| mod_15 | Mandi Harvest Profit & Transport Calculator | Initial review complete | Drafting | Unassigned | Pending risk assessment | Pending module-specific WP-03 reconciliation | Open |
+| mod_16 | Kisan Credit Card (KCC) Application Draft | Initial review complete | Drafting | Unassigned | Pending risk assessment | Pending module-specific WP-03 reconciliation | Open |
+| mod_17 | Electricity Bill / Meter Complaint Draft | Initial review complete | Drafting | Unassigned | Pending risk assessment | Pending module-specific WP-03 reconciliation | Open |
 | mod_18 | Ration Card Member Add / Name Correction | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_19 | Birth / Death Certificate Late Registration Request | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
-| mod_20 | Character / Domicile Certificate Application | Initial review complete | Drafting | Unassigned | Pending module-specific WP-03 reconciliation | Open | Open |
+| mod_19 | Birth / Death Certificate Late Registration Request | Initial review complete | Drafting | Unassigned | Pending risk assessment | Pending module-specific WP-03 reconciliation | Open |
+| mod_20 | Character / Domicile Certificate Application | Initial review complete | Drafting | Unassigned | Pending risk assessment | Pending module-specific WP-03 reconciliation | Open |
 | mod_21 | Name / Spelling Correction Affidavit Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_22 | School Transfer Certificate (TC) Request | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_23 | School / College Fee Concession Application | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
