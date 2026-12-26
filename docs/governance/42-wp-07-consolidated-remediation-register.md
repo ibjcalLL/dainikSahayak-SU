@@ -120,18 +120,17 @@ Complete Medium findings, including tracker integrity, status wording, reversibl
 
 ## 4. Specification template conformance inventory
 
-The source reports identify the following legacy/compact drafts for migration or formal equivalence review. This is an initial union of reported cases; a fresh repository-wide heading audit must confirm the final set before marking this task complete.
+The WP-07 Batch 02 structural audit fetched all 102 specification files and inspected numbered level-two headings. It confirmed 85 files with sequential sections 1–17, eight legacy files with sections 1–11, and nine compact files with sections 1–14. The 17 non-canonical files below require migration or an approved section-by-section equivalence map. See `docs/governance/43-wp-07-structural-audit-batch-02.md` for exact filenames and method.
 
-| Modules | Source evidence | Required action |
-|---|---|---|
-| mod_01, mod_07 | WP-06 Batches 01–02 | Canonical 17-section migration or approved equivalence map |
-| mod_18, mod_29 | WP-06 Batch 03 | Canonical migration/equivalence |
-| mod_42 | WP-06 Batch 04 | Canonical migration/equivalence |
-| mod_83 | WP-06 Batch 07 | Canonical migration/equivalence |
-| mod_91–mod_94, mod_96–mod_101 | WP-06 Batch 08 | Canonical migration/equivalence |
-| mod_100 | WP-06 Batch 01 compact-structure finding; included in Batch 08 compact group | Confirm canonical completeness and reconcile any remaining omissions |
+| Structural class | Modules | Count | Required action |
+|---|---|---:|---|
+| Legacy 11-section | mod_01, mod_07, mod_18, mod_29, mod_42, mod_55, mod_83, mod_92 | 8 | Canonical 17-section migration or reviewed equivalence map |
+| Compact 14-section | mod_91, mod_93, mod_94, mod_96, mod_97, mod_98, mod_99, mod_100, mod_101 | 9 | Canonical 17-section migration or reviewed equivalence map |
+| Canonical 17-section | Remaining 85 modules | 85 | Structural alignment only; semantic completeness and specialist review remain pending |
 
-Do not infer that metadata correction alone constitutes structural migration. The migration must retain the existing domain requirements and add explicit, justified content for missing sections.
+**Reconciliation note:** WP-06 Batch 08 grouped ten modules (mod_91–mod_94 and mod_96–mod_101) as compact. The audit confirms all ten are non-canonical, but mod_92 is an 11-section legacy file; the other nine have 14 numbered sections. WP-06 Batch 01 separately noted mod_100's 14-section structure. The consolidated non-canonical inventory is 17 unique files, not 18.
+
+Do not infer that metadata correction alone constitutes structural migration. Migration must retain existing domain requirements and add explicit, justified content for missing sections. A 17-heading count does not prove section content is complete or approved.
 
 ## 5. Catalogue-wide architecture readiness workstreams
 
