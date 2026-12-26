@@ -1,0 +1,81 @@
+# Platform Ownership and Responsibility Matrix
+
+- Project: Dainik Sahayak Supreme Ultra
+- Work package: WP-03 — Shared capability ownership
+- Version: 0.1
+- Status: Draft / provisional; review pending
+- Important: Roles below describe intended accountability. No individual or team has been appointed. This document does not authorise implementation, provider access or release.
+
+## 1. Ownership principles
+
+1. Each shared capability has one accountable platform-domain role.
+2. Module product/domain owners retain ownership of module business rules, data meaning, permissions, user outcomes and acceptance criteria.
+3. Platform owners own reusable service contracts, security controls, compatibility, reliability and operations—not module data.
+4. Specialist security, privacy, legal, clinical, financial, accessibility and language review remains independent where required.
+5. Support/admin access is limited to operational metadata by default; private content requires an authorised, audited exception.
+6. Until staffing decisions are made, role-holders remain Unassigned.
+
+## 2. Platform domain ownership
+
+| Platform domain | Capability IDs | Accountable role (unassigned) | Responsible delivery roles | Consulted / independent review | Operational responsibility |
+|---|---|---|---|---|---|
+| AI Mitra and speech | 01, 04, 07, 29 | AI Platform Owner | AI/application and speech engineering | Module owners, privacy/security, language and accessibility reviewers | Model/provider configuration, tool registry, safety evaluation, speech adapter health and disable switch |
+| Experience, localisation and accessibility | 02, 16, 19 | Product Experience Owner | UX/design system, frontend and localisation engineering | Module owners, native-language reviewers, accessibility specialist, user research | Design system, locale catalogue, accessibility standards and dashboard shell |
+| Discovery and search | 12, 13 | Discovery Platform Owner | Search/geospatial engineering | Module owners, privacy/security, data governance | Index freshness, permission filtering, location precision, cache expiry and deletion propagation |
+| Offline, client data and sync | 03, 10, 34 | Client Data & Sync Owner | Android/web client and data engineering | Module owners, security/key management, privacy, QA | Local persistence, encryption integration, durable queue, conflict/recovery, bandwidth budgets |
+| Document intelligence and rendering | 05, 06 | Document Platform Owner | Document/OCR engineering | Module owners, privacy/security, accessibility, legal as needed | Templates, OCR quality/retention, file validation and export pipeline |
+| Identity, family access and consent | 08 | Identity & Access Owner | Identity/backend engineering | Module owners, privacy/legal, safeguarding specialist | Invitations, record-level grants, consent, revocation, session controls and access audit |
+| Reminder scheduling and notification delivery | 09, 27, 28 | Notification & Safety Owner | Scheduling and channel-adapter engineering | Source-module owners, privacy/security, safeguarding/emergency-safety reviewer | Local scheduler, channel routing, delivery receipts, retries, opt-outs and emergency-flow limits |
+| Privacy rights and lifecycle | 17 | Privacy Platform Owner | Privacy workflow and data engineering | Data owners, legal/privacy counsel, security | Export/deletion orchestration, retention/hold policy and request evidence |
+| Architecture and extensibility | 14, 15, 18, 20 | Platform Architecture Owner | Architecture and workflow engineering | Module owners, security, operations, product | Module registry, contracts, orchestration, plugin sandbox/revocation and ADRs |
+| Forms and workflow assistance | 21 | Forms Platform Owner | Forms/workflow engineering | Module owners, privacy/security, accessibility, legal as applicable | Schema registry, provenance, autofill scope, preview and submission boundary |
+| Trust, verification and government adapters | 22, 24, 25 | Trust & Government Integration Owner | Integration engineering | Legal/regulatory, privacy/security, agency/provider owners, modules | Eligibility, authorisation, token lifecycle, evidence provenance and adapter suspension |
+| eSign and signature evidence | 23 | Trust & Government Integration Owner | Signature integration engineering | Legal counsel, security, module owners | Signer/consent flow, document hash, provider receipt, validation and revocation |
+| Payments | 11, 26 | Payments Platform Owner | Payment product/backend and adapter engineering | Finance/compliance, security, legal, commerce modules | Merchant onboarding, payment intents, signed callbacks, reconciliation, refunds and incidents |
+| Recommendations and personalisation | 30 | Personalisation Platform Owner | Data/product engineering | Product owners, privacy, fairness reviewer | Purpose-bound signals, explanations, opt-out, model/version review and retention |
+| Feedback, helpdesk and support | 31, 32 | Trust & Support Operations Owner | Support product/backend and moderation operations | Module owners, privacy/security, consumer protection | Case lifecycle, redaction, attachment consent, moderation and escalation |
+| Data import/export | 33 | Data Exchange Platform Owner | Import/export and file-processing engineering | Module data owners, privacy/security, records governance | Format allowlists, malware checks, preview, mapping, provenance and job recovery |
+| Fraud/risk signals | 35 | Risk Governance Owner | Risk engineering/analyst function | Module owners, legal/compliance, privacy, fairness/appeal reviewer | Signal quality, human review, false-positive monitoring, appeals and kill switch |
+| Backup and disaster recovery | 36 | Reliability & Recovery Owner | Infrastructure/SRE and data engineering | Data owners, security/key management, privacy | Backup isolation, integrity, restore drills, key recovery, RPO/RTO and expiry alignment |
+| Service quality monitoring | 37 | Reliability & Observability Owner | SRE/operations engineering | Security/privacy, platform and module owners | SLOs, alerts, incident linkage, trace/log redaction and capacity |
+| Admin/control plane | 38 | Platform Operations Owner | Admin-console and operations engineering | Security, privacy, compliance, moderation owners | RBAC/MFA, privileged access reviews, break-glass approval/audit and separation of duties |
+
+## 3. Module versus platform responsibility
+
+| Concern | Platform owner | Module owner |
+|---|---|---|
+| Identity and permissions | Authentication primitives, grant/consent APIs, enforcement hooks and audit mechanism | Record/action grants, business meaning and module access policy |
+| Data and sync | Secure storage primitives, queue, idempotency, conflict framework and recovery tools | Domain schema, canonical record, merge semantics, retention and user correction |
+| AI Mitra | Model adapter, retrieval/tool framework, safety controls and confirmation envelope | Allowed intents/actions, domain validation, exact payload and final business outcome |
+| Documents/OCR | Capture, file validation, rendering and extraction infrastructure | Field mapping, accuracy threshold, user confirmation, source meaning and retention |
+| Notifications | Scheduling/delivery infrastructure, channel consent and receipt states | Event meaning, schedule correctness, message sensitivity and acknowledgement |
+| Payments | Payment intent/adapter, callback verification, reconciliation and refund primitives | Order/invoice state, price, fulfilment and user-visible order outcome |
+| Government/legal/health | Secure provider adapter and provenance controls where authorised | Jurisdiction, content correctness, professional boundaries and final user decision |
+| Marketplace trust | Moderation, support, risk and admin primitives | Seller/listing eligibility, authenticity evidence, order/dispute policy and appeal outcome |
+| Privacy rights | Request orchestration, status and evidence framework | Locate/process records in the module domain, subject to lawful holds |
+| Observability | Safe telemetry pipeline, access controls, SLO/incident framework | Domain error taxonomy and operational signals without private payloads |
+
+## 4. RACI conventions
+
+- **A — Accountable:** exactly one role owns the outcome.
+- **R — Responsible:** performs design, implementation, testing or operation.
+- **C — Consulted:** gives specialist/domain input.
+- **I — Informed:** receives status and material changes.
+- A module-level change normally has the module owner as A for business behaviour and the platform owner as A for the shared service contract. Record linked decisions for cross-boundary changes rather than assigning two A roles to one deliverable.
+- Independent security/privacy/legal review cannot be waived by product delivery.
+
+## 5. Minimum ownership record before implementation
+
+Every capability must have a named accountable role-holder and deputy, contract owner, data steward, security/privacy reviewer, operational support route, provider owner where relevant, SLO, incident and rollback procedure, consumer list and compatibility evidence.
+
+## 6. Open decisions
+
+1. Assign actual people/teams and deputies to every role.
+2. Decide whether domains should be combined/split after staffing and scale are known.
+3. Confirm local-device versus hosted-service operational ownership.
+4. Define RACI for shared changes across multiple modules and architecture decision authority.
+5. Set capability-specific SLOs, support hours and incident severity.
+6. Approve specialist review and escalation roster.
+7. Reconcile roles with the final organisation and delivery structure.
+
+**Disposition:** Proposed ownership model only. All role-holders remain unassigned; formal architecture, security/privacy and product review pending.
