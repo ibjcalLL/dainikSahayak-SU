@@ -1,6 +1,7 @@
 # Family Calendar & Reminder Centre — Detailed Module Specification
 
 - Module ID: mod_40
+- Exact catalogue name: Family Calendar & Reminder Centre
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 06; formal review not started
 - Product/domain owner: Unassigned
