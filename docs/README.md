@@ -216,6 +216,8 @@ The following work is still required beyond the existing baseline documents. Exi
 
 ## Governance
 
+- [WP-08 POC target-device and toolchain compatibility matrix](delivery/18-wp-08-poc-target-device-and-toolchain-compatibility-matrix.md) — target classes, exact environment fields, Android/web toolchain compatibility chain and build evidence gates; selections and test results remain pending.
+
 - [WP-08 technical POC vertical-slice implementation package](delivery/17-wp-08-technical-poc-vertical-slice-implementation-package.md) — proposed synthetic-data POC source layout, implementation gates, Android build prerequisites and CI acceptance criteria; implementation remains unauthorised pending required decisions.
 
 - [WP-08 governance evidence reconciliation and implementation decision checklist](governance/68-wp-08-governance-evidence-reconciliation-and-decision-checklist.md) — reconciles 81 open WP-07 findings and separates product, POC, Android foundation and CI/APK decision gates.
