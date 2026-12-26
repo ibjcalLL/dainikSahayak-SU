@@ -44,7 +44,7 @@ The core is source-aware scheme discovery, jurisdiction filtering and cautious p
 Metadata-first expiry tracking and local reminders are core. OCR, controlled family access, form mapping, authenticity/DigiLocker checks, remote delivery and structured export are conditional. Reminder scheduling does not authenticate a document, establish legal validity or complete renewal.
 
 ### mod_44 — Public Grievance & Complaint Assistant
-User-reviewed factual drafting and document export are core. OCR, deadline reminders, form mapping, evidence verification, authorised government/DigiLocker adapters, remote delivery, structured export and explainable fraud/risk warnings are gated. No fabricated allegations, automatic filing, guaranteed resolution or unsupported legal advice.
+User-reviewed factual drafting, evidence checklists and official-channel guidance are core. Capability 09 remains conditional for user-configured local deadline/reminder scheduling. OCR, form autofill, evidence authenticity verification, government/DigiLocker adapters, remote channel delivery, structured data import/export and fraud/risk detection are Not applicable to the current scope. No fabricated allegations, automatic filing, guaranteed resolution or unsupported legal advice.
 
 ### mod_45 — Senior Citizen Assistance
 Accessible multilingual guidance and user-controlled trusted-contact/reminder workflows are core; family sharing requires explicit, revocable grants. Location discovery, remote delivery, emergency alert workflow and fraud-risk warnings are conditional, with autonomy, anti-coercion, false-positive and no-emergency-response-guarantee controls. No assumption of incapacity based on age.
