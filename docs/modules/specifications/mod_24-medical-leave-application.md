@@ -1,6 +1,7 @@
 # Medical Leave Application — Detailed Module Specification
 
 - Module ID: mod_24
+- Exact catalogue name: Medical Leave Application
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 04; formal review not started
 - Product/domain owner: Unassigned
