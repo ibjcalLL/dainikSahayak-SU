@@ -50,6 +50,8 @@ jobs:
           test -s requirements-dev.txt
       - name: Install hash-verified dependencies
         run: python -m pip install --require-hashes -r requirements-dev.txt
+      - name: Verify authentication hashing dependency is installed
+        run: python -c "from pwdlib import PasswordHash; print('pwdlib Argon2 password hashing dependency available')"
       - name: Run tests and Python compile checks
         run: |
           python -m compileall -q src tests
