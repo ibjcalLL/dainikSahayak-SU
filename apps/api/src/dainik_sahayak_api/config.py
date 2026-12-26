@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     def reject_local_database_in_production(self):
         if self.app_env == "production" and "local_dev_only_change_me" in self.database_url:
             raise ValueError("A production DATABASE_URL must be supplied through the secret manager")
+        if self.app_env == "production" and not self.database_ssl:
+            raise ValueError("DATABASE_SSL must be enabled in production")
         return self
 
 
