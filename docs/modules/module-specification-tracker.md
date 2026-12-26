@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Fifty-six detailed module specifications drafted across seven batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: Sixty-four detailed module specifications drafted across eight batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -77,15 +77,15 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_47 | Exam & Admit Card Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_48 | Student Study Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_49 | Online Application Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 04, 06, 17, 21; 22 and 24 conditional on authorised provider/agency approval |
-| mod_50 | Translation & Letter Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_51 | OCR Document Reader | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_52 | Voice Typing & Dictation | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_53 | Digital Safety Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_54 | Phone & Internet Troubleshooter | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_50 | Translation & Letter Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_51 | OCR Document Reader | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_52 | Voice Typing & Dictation | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_53 | Digital Safety Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_54 | Phone & Internet Troubleshooter | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_55 | Crop Disease Identification Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_56 | Weather & Rainfall Alert | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_57 | Seed & Fertilizer Market Comparison | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_58 | Farm Equipment Rental Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_56 | Weather & Rainfall Alert | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_57 | Seed & Fertilizer Market Comparison | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_58 | Farm Equipment Rental Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_59 | Dairy & Livestock Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_60 | Farmer Marketplace | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_61 | Fisheries & Poultry Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
