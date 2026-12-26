@@ -34,10 +34,10 @@ The 38 capability IDs and exact names remain those in the shared capability regi
 ## 3. Module-specific rationale and conditions
 
 ### mod_61 — Fisheries & Poultry Manager
-Capabilities 02/03/10/16/17/18/34/36/37 are baseline controls. Local reminders support husbandry schedules; location is useful for local context but must be user-selected. OCR/import and remote alerts/risk signals remain optional or gated; no veterinary diagnosis or treatment prescription.
+Capabilities 02/03/09/10/16/17/18/34/36/37 are baseline controls; capability 12 is Optional for user-selected regional context, not mandatory precise location. Remote delivery (27) and structured import/export (33) remain Conditional. OCR (06) and advanced fraud/risk detection (35) are Not applicable to current recordkeeping. No veterinary diagnosis or treatment prescription.
 
 ### mod_62 — Family Emergency Contact Manager
-Family access controls, local reminders and a dedicated emergency-alert workflow are core. Remote delivery is conditional on channel/provider approval and recipient consent; delivery states must distinguish queued, accepted and delivered. Never imply dispatch or guaranteed response.
+Family access controls (08), local reminders (09) and dedicated emergency-alert workflow (28) are Required. Remote delivery (27) is Conditional on channel/provider approval and recipient consent; structured export (33) is Conditional on a separately requested feature. Advanced fraud/risk detection (35) is Not applicable to the current scope. Delivery states must distinguish queued, accepted and delivered; never imply dispatch or guaranteed response.
 
 ### mod_63 — Family Document Vault
 Encrypted storage, controlled grants and privacy lifecycle are core. Search is limited to authorised metadata. OCR and PDF export are conditional on user request; authenticity and DigiLocker adapters are separate, gated services. Revoke server access and disclose limitations of previously downloaded/offline copies.
@@ -52,7 +52,7 @@ Inventory records need secure local persistence, privacy controls and export/del
 Task assignment requires explicit family grants and local reminder scheduling. Task automation is optional and must remain user-confirmed; remote notifications and data exchange are conditional. Completion is an attributed user report, not proof of work.
 
 ### mod_67 — Travel & Journey Planner
-Destination discovery and itinerary planning use user-selected location/region and search. AI guidance is optional; voice workflow and dashboard summaries are optional. Booking/provider notifications, import/export and risk signals are gated; no booking or travel status is claimed without provider confirmation.
+Location-aware planning (12) and cross-service discovery (13) are Required. Local reminders (09), remote notification delivery (27) and structured import/export (33) remain Conditional on separately specified user-enabled workflows. Intelligent task automation (20) and advanced fraud/risk detection (35) are Not applicable to the current itinerary-planning scope. No booking or travel status is claimed without provider confirmation.
 
 ### mod_68 — Personal Goal & Habit Tracker
 Private goal/habit records require offline support, secure storage, privacy rights and accessible interaction. Reminders are core; AI coaching, task automation and dashboard summaries are optional. Remote delivery/import-export are conditional; no health diagnosis or coercive family monitoring.
