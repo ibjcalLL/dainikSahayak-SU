@@ -8,6 +8,7 @@
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
 - Last updated: 2026-12-26
+- Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
 ## 1. Purpose and users
 Provide controlled tools for basic image and document preparation, including crop, rotate, resize, annotate, reorder, redact, convert supported formats and export. Intended for personal, educational and small-business document workflows.
