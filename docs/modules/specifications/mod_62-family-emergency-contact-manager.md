@@ -1,6 +1,7 @@
 # Family Emergency Contact Manager — Detailed Module Specification
 
 - Module ID: mod_62
+- Exact catalogue name: Family Emergency Contact Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 08; formal review not started
 - Product/domain owner: Unassigned
