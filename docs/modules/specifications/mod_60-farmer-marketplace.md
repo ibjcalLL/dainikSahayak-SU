@@ -3,7 +3,7 @@
 - Module ID: mod_60
 - Exact catalogue name: Farmer Marketplace
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 08; formal review not started
+- Status: Draft — WP-07 R3 High Wave H first-pass semantic review complete; independent specialist/domain/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -86,7 +86,7 @@ No external provider, payment, logistics, emergency, veterinary or government in
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include authentication/roles, family profiles, consent, secure storage, offline sync, notifications, audit, backup/recovery, data export/deletion, localisation, accessibility, fraud detection, marketplace moderation and AI Mitra. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+Wave H first-pass semantic mapping: capability 12 remains Required for user-selected regional listing discovery; capability 08 remains Required for explicitly scoped seller/buyer profiles and access. Capabilities 09 (local reminders), 11 (UPI payment adapter), 26 (UPI payment gateway adapter), 27 (remote notification delivery), 33 (structured import/export) and 35 (explainable listing risk signals) remain Conditional on separate feature, provider, consent and legal gates. No payment settlement, product-quality guarantee or export-compliance claim.
 
 ## 11. AI Mitra boundaries
 
