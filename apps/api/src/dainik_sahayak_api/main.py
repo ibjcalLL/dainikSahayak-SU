@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -51,3 +52,16 @@ def get_api_metadata() -> dict[str, str]:
         "apiVersion": "v1",
         "environment": settings.app_env,
     }
+
+@app.get("/api/v1/modules", tags=["modules"])
+def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
+    with engine.connect() as connection:
+        rows = connection.execute(
+            text(
+                "SELECT module_code, display_name, lifecycle_status "
+                "FROM service_module_catalog ORDER BY module_code"
+            )
+        )
+        modules = [dict(row._mapping) for row in rows]
+    return {"modules": modules}
+\n
