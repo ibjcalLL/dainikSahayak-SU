@@ -14,5 +14,8 @@
 Apply the initial migration locally (after starting the Compose database):
 
 ```sh
-docker compose exec -T postgres psql -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 < db/migrations/0001_core_foundation.sql
+for migration in db/migrations/*.sql; do
+  docker compose exec -T postgres psql -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 < "$migration"
+done
 ```
+Migration `0002_service_module_catalog.sql` registers the 102 stable module identifiers (`mod_01` through `mod_102`) without inventing display names or module-specific data policies. Those policy rows remain pending until each module's approved data classification, retention and consent requirements are reviewed.
