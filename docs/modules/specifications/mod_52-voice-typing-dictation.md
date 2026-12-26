@@ -1,6 +1,7 @@
 # Voice Typing & Dictation — Detailed Module Specification
 
 - Module ID: mod_52
+- Exact catalogue name: Voice Typing & Dictation
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 07; formal review not started
 - Product/domain owner: Unassigned
