@@ -1,6 +1,7 @@
 # Fisheries & Poultry Manager — Detailed Module Specification
 
 - Module ID: mod_61
+- Exact catalogue name: Fisheries & Poultry Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 08; formal review not started
 - Product/domain owner: Unassigned
