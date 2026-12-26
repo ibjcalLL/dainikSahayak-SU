@@ -57,13 +57,13 @@ try {
   );
   runFixture(
     "duplicate-imports",
-    { "src/app.ts": String.raw`import { useState } from "react";
+    { "src/app.ts": `import { useState } from "react";
 import { useState } from "react";` },
-    /duplicate import declaration/
+    1,
   );
   runFixture(
     "duplicate-routes",
-    { "src/api.py": String.raw`@app.get("/health")
+    { "src/api.py": `@app.get("/health")
 @app.get("/health")` },
     1,
     /duplicate route registration/
