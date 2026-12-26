@@ -633,3 +633,12 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Reconciles all seven POC entry gates against the prepared scope, target, toolchain, security and QA documents; distinguishes drafted evidence from approvals and executed results.
 - P-01–P-07 remain Open. Candidate toolchain compatibility tests, independent security review, QA threshold/retention approval, named role acceptance and multi-role execution authorisation remain outstanding.
 - Repository audit at this revision: no Android source, Gradle wrapper/build files, GitHub Actions workflow YAML or APK artifacts detected. Local debug build must precede CI YAML creation.
+
+
+## 48. WP-08 owner direction — prototype-led Stable Version progression
+
+- Evidence: `docs/governance/73-wp-08-owner-direction-prototype-led-stable-version-progression.md`.
+- Records the project owner's direction to build a functional prototype representative of the intended Stable Version where needed, and to use successful operation against approved acceptance criteria as evidence for a formal decision to proceed to Stable Version development.
+- Clarifies that the task workflow is a shared-platform technical harness, not by itself the complete product prototype. A representative workflow must be selected through the formal Stable candidate-scope decision.
+- Records Redmi 13C 5G as the selected physical Android test device and Google Chrome, Mozilla Firefox, Microsoft Edge and Safari as selected browser families. Exact OS/build/browser versions and execution evidence remain pending.
+- P-01–P-07 remain Open except that owner direction and target-family selections are now documented inputs; no gate is automatically closed. No source implementation, local APK, GitHub Actions workflow or test execution is claimed.
