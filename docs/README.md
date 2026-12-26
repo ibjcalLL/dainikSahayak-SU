@@ -4,6 +4,8 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [WP-05 Module Specification Batch 02 Review](governance/22-wp-05-module-specification-batch-02-review.md) | Review of eight new drafts covering banking safety, legal drafting, employment and finance | Drafts created; formal review pending |
+
 | [WP-05 Module Specification Batch 01 Review](governance/21-wp-05-module-specification-batch-01-review.md) | Review of eight new module specifications and specialist risks | Drafts created; formal review pending |
 | [Module Specification Tracker](modules/module-specification-tracker.md) | Master status for all 102 modules; twenty-four drafts now recorded | Sixteen Drafting; owners/reviews/release decisions pending |
 
