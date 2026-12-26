@@ -1,6 +1,7 @@
 # Old Age / Widow Pension Application — Detailed Module Specification
 
 - Module ID: mod_32
+- Exact catalogue name: Old Age / Widow Pension Application
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 05; formal review not started
 - Product/domain owner: Unassigned
