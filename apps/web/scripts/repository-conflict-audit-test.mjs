@@ -50,12 +50,18 @@ try {
     /unterminated merge-conflict block/
   );
   runFixture(
+    "bare-conflict-markers",
+    { "src/app.ts": "<<<<<<<\\nconst value = 1;\\n>>>>>>>\\n" },
+    1,
+    /unresolved merge-conflict block/
+  );
+  runFixture(
     "duplicate-files",
     { "src/one.ts": "export const shared = true;\n", "src/two.ts": "export const shared = true;\n" },
     0,
     /byte-identical source\/configuration files/
   );
-  console.log("PASS repository conflict audit fixtures: 5/5");
+  console.log("PASS repository conflict audit fixtures: 6/6");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
