@@ -31,7 +31,7 @@ Each list contains capability IDs, not module numbers. Across R/O/C/N, every ID 
 | mod_05 Lost Mobile / Document Police Complaint Draft | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 27, 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
 | mod_06 Job Biodata / Resume Builder | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 30, 31, 32 | 06, 33 | 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 35, 38 |
 | mod_07 Cash Memo / GST-Ready Retail Bill | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32, 35 | 11, 26, 27, 33 | 06, 08, 09, 12, 14, 15, 20, 21, 22, 23, 24, 25, 28, 30, 38 |
-| mod_08 Customer Udhaar / Credit Ledger & Reminder | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 09, 13, 19, 29, 31, 32, 35 | 27, 33 | 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 38 |
+| mod_08 Customer Udhaar (Credit) Ledger & Reminder | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 09, 13, 19, 29, 31, 32, 35 | 27, 33 | 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 38 |
 | mod_09 Staff / Worker Monthly Salary Slip | 02, 03, 05, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 27, 33 | 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
 | mod_10 Loan EMI & Total Interest Calculator | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 19, 31, 32 | 05 | 01, 04, 06, 07, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 33, 35, 38 |
 
@@ -84,7 +84,7 @@ Each list contains capability IDs, not module numbers. Across R/O/C/N, every ID 
 - O35 is a human-review signal only; it cannot accuse a customer or autonomously block billing.
 - GST rules, invoice type and calculations remain governed by specialist-reviewed rulesets and golden vectors, not by the shared payment adapter.
 
-### mod_08 — Customer Udhaar / Credit Ledger & Reminder
+### mod_08 — Customer Udhaar (Credit) Ledger & Reminder
 - R05 supports printable/exportable ledger statements; C33 covers optional structured import/export and must preserve transaction provenance.
 - O09 covers user-created reminders; C27 is conditional on remote delivery and must distinguish scheduled, attempted, delivered and acknowledged states.
 - O35 may identify duplicate or unusual entries for user review only; it cannot make a credit decision or accuse a customer.
