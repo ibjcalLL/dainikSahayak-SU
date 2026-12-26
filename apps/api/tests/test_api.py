@@ -1,5 +1,8 @@
 from fastapi.testclient import TestClient
+import pytest
+from pydantic import ValidationError
 
+from dainik_sahayak_api.config import Settings
 from dainik_sahayak_api.main import app
 
 
@@ -19,10 +22,7 @@ def test_api_metadata_endpoint():
     assert payload["apiVersion"] == "v1"
 
 def test_production_configuration_requires_database_tls():
-    import pytest
-    from pydantic import ValidationError
 
-    from dainik_sahayak_api.config import Settings
 
     with pytest.raises(ValidationError):
         Settings(
@@ -34,10 +34,7 @@ def test_production_configuration_requires_database_tls():
 
 
 def test_production_configuration_requires_nonlocal_allowed_host():
-    import pytest
-    from pydantic import ValidationError
 
-    from dainik_sahayak_api.config import Settings
 
     with pytest.raises(ValidationError):
         Settings(
@@ -64,10 +61,7 @@ def test_leave_application_cors_allows_configured_development_origin():
 
 
 def test_production_configuration_rejects_wildcard_cors_origin():
-    import pytest
-    from pydantic import ValidationError
 
-    from dainik_sahayak_api.config import Settings
 
     with pytest.raises(ValidationError):
         Settings(
