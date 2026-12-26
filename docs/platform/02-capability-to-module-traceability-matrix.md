@@ -271,3 +271,12 @@ See `docs/platform/15-module-to-capability-traceability-batch-09.md` for full R/
 | 10 | mod_91–mod_100 | 380 (10 × 38) | Complete proposed mapping; review pending |
 
 See `docs/platform/16-module-to-capability-traceability-batch-10.md` for full R/O/C/N partitions and module-specific rationale. Cumulative coverage after this batch: 100/102 modules (3,800 proposed classifications). WP07-R005 remains Open pending all module mappings and reviews.
+
+
+## 10. WP-07 proposed module-level traceability — Batch 11 (mod_101–mod_102)
+
+| Batch | Module coverage | Proposed classifications | Status |
+|---|---|---:|---|
+| 11 | mod_101–mod_102 | 76 (2 × 38) | Complete proposed mapping; review pending |
+
+See `docs/platform/17-module-to-capability-traceability-batch-11.md` for full R/O/C/N partitions and module-specific rationale. Cumulative coverage: 102/102 modules (3,876 proposed classifications across eleven batches). WP07-R005 remains Open pending independent review and evidence acceptance.
