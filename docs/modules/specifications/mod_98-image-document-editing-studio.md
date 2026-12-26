@@ -3,13 +3,13 @@
 - Module ID: mod_98
 - Exact catalogue name: Image & Document Editing Studio
 - Specification version: 0.2
-- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
+- Status: Draft — WP-07 Wave K first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
 - Risk tier: R3 — High (provisional)
 - Release tier: Open
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
+- Shared capability mapping: WP-07 Wave K first-pass semantic review recorded; 38-ID mapping retained/refined; independent approval pending
 - Last updated: 2026-12-26
 - Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
@@ -47,8 +47,9 @@ Core local editing should work offline where supported. Cloud conversion is opti
 ## 9. Integrations
 Potential local codecs, OCR and secure storage adapters require licence, security and compatibility review. Remote conversion providers are not assumed. Export formats and accessibility quality require validation.
 
-## 10. AI Mitra boundaries
-AI Mitra may explain editing tools and suggest layout improvements. It must not alter material facts, fabricate official stamps/signatures, conceal edits or claim authenticity. Any AI-generated alteration must be disclosed and previewed.
+## 10. Shared platform capability mapping
+
+Local editing, annotation, explicit redaction, page arrangement and export require secure document handling. Capability 05 document creation/editing is Required; capability 33 remains Conditional for structured import/export workflows; OCR 06 remains Conditional where a supported, separately consented extraction workflow is enabled. Capabilities 20 and 35 are Not applicable: editing does not imply autonomous workflow execution or fraud scoring. Preserve immutable originals, version history, tested irreversible redaction, output labels, sandboxed parsing and malware/resource limits. Never represent edited output as an original or certify authenticity.
 
 ## 11. UX and accessibility
 Provide non-destructive undo/redo, keyboard alternatives, zoom, contrast controls, accessible page thumbnails and clear before/after previews. Warn when compression may reduce legibility.
@@ -88,3 +89,8 @@ Provide recovery for failed exports and a report path for suspected residual red
 Proposed release tier: Open; no Stable Release commitment. A constrained local-only editing subset may be evaluated after parser hardening, file-format/licence review, redaction verification, accessibility testing and privacy assessment. Do not enable remote processing by default. Feature flags must allow individual codecs and risky operations to be disabled without affecting original files.
 
 Specification completion is not implementation, test passage, specialist approval or release authorisation.
+
+
+## WP-07 Wave K semantic review disposition
+
+WP07-R152 (Open): Editing operations do not justify task automation or advanced fraud/risk detection; capabilities 20 and 35 are Not applicable. Capability 05 is Required; OCR 06 and data exchange 33 remain Conditional. Redaction must be tested for removal of underlying content/metadata, with immutable originals and explicit edited-copy labelling.
