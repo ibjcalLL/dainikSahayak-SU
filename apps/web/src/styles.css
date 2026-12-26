@@ -131,3 +131,16 @@ h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spa
 .privacy-actions button { min-height: 42px; border: 0; border-radius: 10px; padding: 0 15px; background: #176b55; color: #fff; font-weight: 700; cursor: pointer; }
 .privacy-actions .privacy-delete { background: #8b3d36; }
 .privacy-actions button:disabled { opacity: .45; cursor: not-allowed; }
+
+
+.module-directory { margin-top: 18px; }
+.directory-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.directory-tabs button { border: 1px solid #b8d7c8; border-radius: 10px; padding: 9px 13px; background: #f2faf5; color: #155b43; font-weight: 700; cursor: pointer; }
+.directory-tabs button[aria-pressed="true"] { background: #176b55; border-color: #176b55; color: white; }
+.directory-search { width: 100%; min-height: 42px; border: 1px solid #cbd9d2; border-radius: 10px; padding: 9px 12px; }
+.directory-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 8px; max-height: 480px; overflow: auto; }
+.directory-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #e0e9e4; border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.directory-list li div { min-width: 0; display: grid; gap: 3px; }
+.directory-list li strong { font-size: 13px; overflow-wrap: anywhere; }
+.directory-list li small { color: #66766e; font-size: 11px; }
+.directory-status { flex: 0 0 auto; font-size: 10px; color: #53685d; border-radius: 20px; background: #edf3ef; padding: 4px 7px; }
