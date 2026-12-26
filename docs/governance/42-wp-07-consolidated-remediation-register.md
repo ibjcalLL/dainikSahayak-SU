@@ -408,3 +408,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R099 (Open): mod_102 autofill 21, eSign 23, government gateway 24 and DigiLocker 25 N; domestic-first provider/phase gates retained.
 - Ten mapping rows, ten specification sections and tracker review states updated; all mappings remain proposed.
 - WP07-R005 remains Open. No implementation, provider or release approval is implied.
+
+
+## 27. WP-07 R3 High semantic review — Wave A
+
+- Evidence: `docs/governance/56-wp-07-r3-high-semantic-review-wave-a.md`.
+- Scope: mod_87, mod_91, mod_92, mod_94 and mod_95.
+- WP07-R100 (Open): mod_87 capability 35 is not justified by crop planning/advisory scope; proposed N.
+- WP07-R101 (Open): mod_91 capabilities 11 and 35 are not justified; payment processing is excluded and audit controls are not fraud scoring; proposed N.
+- WP07-R102 (Open): mod_92 OCR 06 and fraud 35 are not justified by manual masked-reference tracking; proposed N. Authorised agency API 24 remains conditional.
+- WP07-R103 (Open): mod_94 capabilities 06, 11, 22, 24, 25, 33 and 35 are not justified by evidence attachment, factual drafting and source-linked channel guidance; proposed N.
+- WP07-R104 (Open): mod_95 capabilities 06, 09, 11, 22, 23, 24, 25 and 33 are not justified by preliminary drafting/PDF export; proposed N. Capability 27 remains conditional for separately approved lawyer-share delivery.
+- Five specification sections, five mapping rows and tracker states updated. All rows retain 38 unique capability IDs; all mappings remain proposed.
+- WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
