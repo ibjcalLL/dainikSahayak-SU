@@ -31,7 +31,7 @@ const checks = [
   ["offline sync outbox persists idempotency keys and bounded operations", taskStore.includes("OUTBOX_KEY") && taskStore.includes("crypto.randomUUID") && taskStore.includes("MAX_OUTBOX_ITEMS = 1000")],
   ["offline sync retries use capped exponential backoff", taskStore.includes("nextAttemptAt: Date.now() + Math.min(3600000") && taskStore.includes("recordSyncFailure")],
   ["sync operations are acknowledged only by explicit idempotency key", taskStore.includes("acknowledgeSyncOperation") && taskStore.includes("item.idempotencyKey !== idempotencyKey")],
-  ["offline sync queue validates records before replay", taskStore.includes("readPendingSyncOperations") && taskStore.includes("saved.every(isSyncOperation"))],
+  ["offline sync queue validates records before replay", taskStore.includes("readPendingSyncOperations") && taskStore.includes("saved.every(isSyncOperation)")],
   ["main application exposes selected language", app.includes('<main className="app-shell" lang={languageTag[language]}>')],
   ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
   ["connection changes expose a polite live status", app.includes('role="status" aria-live="polite" aria-atomic="true"')],
