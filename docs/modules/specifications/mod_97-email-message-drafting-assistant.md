@@ -8,6 +8,7 @@
 - Risk tier: R2 — Elevated (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
 - Last updated: 2026-12-26
+- Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
 ## 1. Purpose and users
 Help users compose, rewrite, translate and organise email or message drafts while retaining user control over recipients, content and sending. Intended for general users, students, employees and small businesses.
