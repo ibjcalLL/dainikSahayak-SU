@@ -64,4 +64,4 @@ def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
         )
         modules = [dict(row._mapping) for row in rows]
     return {"modules": modules}
-\n
+
