@@ -5,3 +5,13 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+# Keep the generated Android project and Gradle wrapper in version control.
+# Ignore only machine-local state and generated build output.
+android/.gradle/
+android/local.properties
+android/.idea/
+android/.kotlin/
+android/captures/
+android/**/*.iml
+android/**/build/
