@@ -3,7 +3,7 @@
 - Module ID: mod_30
 - Exact catalogue name: Land Unit Converter & Mutation Draft
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 05; formal review not started
+- Status: Draft — first-pass WP-07 R3 High Wave D semantic review complete; independent land/revenue-domain/legal/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -84,10 +84,17 @@ Use stable opaque IDs, versioned mutations, idempotency keys and account/device-
 
 No provider or government integration is approved. Any official rule, conversion factor, scheme, fee, price, service availability or deadline must show authoritative source, geography, effective date and retrieval date. Future integration requires legal/permitted-use review, consent, security assessment, sandbox evidence, monitoring, rate/cost limits, incident contact and fallback. Manual user updates remain distinct from verified provider status.
 
-## 10. Shared platform capabilities
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate dependencies include multilingual UI, identity/access control, consent, offline/online operation, document/image generation where relevant, source registry, notifications, secure storage, audit, data export/deletion and backup. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+**Proposed Required (R):** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 13, 19, 29, 31, 32
+
+**Proposed Conditional (C):** None
+
+**Proposed Not applicable (N):** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38
+
+Rationale: The module converts locally entered land units using disclosed region-specific factors and prepares a factual mutation draft/checklist. It does not autofill official forms, authenticate documents, eSign, call government APIs, retrieve DigiLocker records or run fraud scoring. Official handoff and user-supplied parcel references do not justify those adapters. Privacy, accessibility, audit, offline and recovery remain platform-wide controls; these are not a grant of module-level authority to perform external actions. All classifications remain proposals pending specialist and architecture approval.
 ## 11. AI Mitra boundaries
 
 AI Mitra may explain workflows, translate user-provided content, help interpret displayed fields and draft text from explicit user instructions. It must not invent facts, certify eligibility/ownership, claim external completion, bypass permissions or present uncertain estimates as authoritative. Before export/share or a consequential action, show the exact content and obtain confirmation. Offline guidance must be deterministic/local where available.
