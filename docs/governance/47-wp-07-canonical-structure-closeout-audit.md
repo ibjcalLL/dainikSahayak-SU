@@ -33,7 +33,7 @@ The 85 files that already had the canonical numbered structure remain unchanged 
 
 ## 4. Current structural disposition
 
-<badge>102 / 102 structurally reconciled</badge>
+**102 / 102 structurally reconciled**
 
 - Repository inventory: 102 specification Markdown files.
 - Unique module IDs in filename inventory: mod_01–mod_102.
