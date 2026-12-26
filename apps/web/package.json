@@ -18,7 +18,8 @@
     "android:verify-project": "node scripts/android-project-verify.mjs",
     "security:client-scan": "node scripts/client-secret-scan.mjs",
     "test:indic-smoke": "node scripts/indic-text-smoke-test.mjs",
-    "test:prototype-integrity": "node scripts/prototype-integrity-check.mjs"
+    "test:prototype-integrity": "node scripts/prototype-integrity-check.mjs",
+    "verify:source": "npm run typecheck && npm run test:indic-smoke && npm run test:prototype-integrity && npm run security:client-scan"
   },
   "dependencies": {
     "react": "19.3.1",
