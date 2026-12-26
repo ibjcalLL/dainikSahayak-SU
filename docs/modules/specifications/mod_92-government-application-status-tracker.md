@@ -7,7 +7,7 @@
 | Module ID | mod_92 |
 | Exact catalogue name | Government Application Status Tracker |
 | Specification version | 0.2 |
-| Status | Draft — WP-07 structural migration; government/legal review pending |
+| Status | Draft — first-pass WP-07 R3 High semantic review complete; independent public-service/legal/security/privacy review pending |
 | Product/domain owner | Unassigned |
 | Engineering owner | Unassigned |
 | Reviewers | Pending: public-service domain, legal/compliance, security/privacy, accessibility, QA |
@@ -116,10 +116,17 @@ Provider refresh must never auto-run after reconnection without valid consent. S
 
 No government API or portal integration is approved or connected. Record agency, source URL, jurisdiction, checked date, terms, authentication model, sandbox and failure behaviour before any adapter is enabled.
 
-## 10. Shared platform capabilities and dependencies
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate dependencies: identity/authentication, permissions, consent, secure storage, offline sync, reminders/notifications, official service directory, external integration gateway, audit, localisation and AI Mitra. Exact capability IDs and Required/Optional/Conditional mapping remain pending WP-03 reconciliation. Adjacent application-preparation modules may hand off a reference only with user consent.
+**Proposed Required (R):** 02, 03, 10, 13, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 09, 19, 31, 32
+
+**Proposed Conditional (C):** 24, 27, 33
+
+**Proposed Not applicable (N):** 05, 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 25, 26, 28, 29, 30, 35, 38
+
+Rationale: secure private timelines, source provenance, search, offline records and privacy controls are required. The authorised status API (24) is conditional only for an agency-specific approved integration with written eligibility, consent and evidence; reminders/remote delivery and structured exchange remain separately gated. Capability 06 is N because the current workflow accepts masked references and manual status entries but defines no OCR/document-scanning workflow. Capability 35 is N because status provenance and phishing controls are not an advanced fraud-scoring workflow. No portal scraping, credential capture or submission is permitted. All classifications remain proposals pending agency, legal, security and privacy review.
 ## 11. AI Mitra assistance and tool contract
 
 Allowed: explain how to maintain a tracker, summarise user-entered events, identify missing source/date fields and guide users to official links. Draft/preparation: create a reminder or user-reviewed status note. Prohibited: claim an application has progressed, log in, collect credentials/OTP, scrape portals or submit/alter official applications. AI Mitra must label source and timestamp, inherit permissions and request confirmation before sharing or creating external effects.
