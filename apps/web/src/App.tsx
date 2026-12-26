@@ -5,7 +5,7 @@ import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
-import { readLocalTasks, writeLocalTasks } from "./taskStore";
+import { enqueueTaskSync, readLocalTasks, writeLocalTasks } from "./taskStore";
 import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
@@ -111,6 +111,7 @@ export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [tasksReady, setTasksReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  const [syncQueueError, setSyncQueueError] = useState(false);
   const [draft, setDraft] = useState("");
   const [online, setOnline] = useState(navigator.onLine);
   const [networkProfile, setNetworkProfile] = useState<NetworkProfile>(() => getNetworkProfile());
@@ -167,16 +168,32 @@ export default function App() {
     };
   }, []);
 
-  function addTask(event: FormEvent<HTMLFormElement>) {
+  async function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const title = draft.trim();
     if (!title) return;
-    setTasks((current) => [...current, { id: Date.now(), title, completed: false }]);
+    const task = { id: Date.now(), title, completed: false };
+    try {
+      await enqueueTaskSync("task-upsert", task.id, task);
+      setSyncQueueError(false);
+    } catch {
+      setSyncQueueError(true);
+    }
+    setTasks((current) => [...current, task]);
     setDraft("");
   }
 
-  function toggleTask(id: number) {
-    setTasks((current) => current.map((task) => task.id === id ? { ...task, completed: !task.completed } : task));
+  async function toggleTask(id: number) {
+    const existing = tasks.find((task) => task.id === id);
+    if (!existing) return;
+    const updated = { ...existing, completed: !existing.completed };
+    try {
+      await enqueueTaskSync("task-upsert", updated.id, updated);
+      setSyncQueueError(false);
+    } catch {
+      setSyncQueueError(true);
+    }
+    setTasks((current) => current.map((task) => task.id === id ? updated : task));
   }
 
   return (
@@ -268,6 +285,8 @@ export default function App() {
           </ul>
           <p className="demo-note">{text.demoTasks}</p>
           {storageError && <p className="leave-error" role="alert">Local storage is unavailable. Changes may not survive reload.</p>}
+          {syncQueueError && <p className="leave-error" role="status">Offline sync queue is unavailable. Your task remains local and has not been synced.</p>}
+          {!syncQueueError && <p className="demo-note" role="status">Pending task changes are queued locally for a future approved sync service; no server sync is active yet.</p>}
         </article>
 
         <aside className="panel mitra-panel">
