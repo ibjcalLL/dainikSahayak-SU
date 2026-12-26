@@ -594,3 +594,10 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - P-01–P-07 are individually reconciled as Open because approval, owner assignment, target selection, validated stack, threat review, approved test thresholds/evidence plan and multi-role execution authorisation are not evidenced as complete.
 - Documentation handoff and gated bootstrap sequence are prepared; source implementation remains blocked under the existing POC entry-gate rule.
 - GitHub Actions YAML remains gated on a real Android project and a reproducible clean-checkout local debug APK.
+
+
+## 43. WP-08 POC gate closure worksheet
+
+- Evidence: `docs/governance/71-wp-08-poc-gate-closure-evidence-worksheet.md`.
+- Adds a single evidence index and structured closure fields for P-01–P-07, named role acceptance, exact target inventory, toolchain evidence, threat review, QA thresholds and final authorisation.
+- All gates remain Open; this is a blank worksheet and does not record or imply approval.
