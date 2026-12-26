@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import LeaveApplication from "./LeaveApplication";
 import LoanEmiCalculator from "./LoanEmiCalculator";
+import GoldLoanEstimator from "./GoldLoanEstimator";
 import SavingsEstimator from "./SavingsEstimator";
 import GstProfitCalculator from "./GstProfitCalculator";
 import ServiceSearch from "./ServiceSearch";
@@ -329,6 +330,7 @@ export default function App() {
           <a className="showcase-card card-resume" href="#resume-title"><span>▤</span><strong>Job Biodata / Resume</strong><small>Create an editable resume draft</small></a>
           <a className="showcase-card card-leave" href="#leave-title"><span>✉</span><strong>Leave Application</strong><small>Prepare a multilingual leave letter</small></a>
           <a className="showcase-card card-loan" href="#loan-title"><span>▦</span><strong>Loan EMI Calculator</strong><small>Estimate EMI and interest</small></a>
+          <a className="showcase-card card-offer" href="#gold-loan-title"><span>◈</span><strong>Gold Loan Estimator</strong><small>Estimate gold value and interest</small></a>
           <a className="showcase-card card-offer" href="#savings-title"><span>◷</span><strong>RD / SIP Savings Estimator</strong><small>Compare contribution scenarios</small></a>
           <a className="showcase-card card-offer" href="#gst-profit-title"><span>₹</span><strong>GST &amp; Shop Profit</strong><small>Estimate tax and shop margin</small></a>
           <a className="showcase-card card-offer" href="#offer-title"><span>✧</span><strong>Shop Offer &amp; Festival</strong><small>Prepare promotional copy</small></a>
@@ -345,6 +347,7 @@ export default function App() {
       <ResumeBuilder />
       <LeaveApplication language={language} />
       <LoanEmiCalculator />
+      <GoldLoanEstimator />
       <SavingsEstimator />
       <GstProfitCalculator />
       <ServiceSearch networkProfile={networkProfile} />
