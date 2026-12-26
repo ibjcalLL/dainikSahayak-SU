@@ -65,6 +65,9 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## WP-03 capability traceability
 
+| [Platform Ownership and Responsibility Matrix](platform/05-platform-ownership-and-responsibility-matrix.md) | Proposed accountable platform roles, responsibility boundaries, reviewers and operational duties | Draft; roles unassigned and review pending |
+| [WP-03 Pilot Traceability Reconciliation](governance/09-wp-03-pilot-traceability-reconciliation.md) | Reconciles eight pilot specifications with capability mappings and records boundary corrections | Draft reconciliation complete; approval pending |
+
 | [Shared Capability-to-Module Traceability Matrix](platform/02-capability-to-module-traceability-matrix.md) | Initial mapping of all 38 shared capabilities to candidate module consumers | Draft; product/architecture review pending |
 | [Shared API and Event Contract Standards](platform/03-shared-api-and-event-contract-standards.md) | Proposed versioning, ownership, permission, idempotency, event and AI tool contract rules | Draft; architecture review pending |
 | [External Provider Eligibility and Integration Register](platform/04-external-provider-eligibility-and-integration-register.md) | Provider status model, evidence requirements, integration-family gates and mod_102 rollout controls | Draft; no providers approved or connected |
