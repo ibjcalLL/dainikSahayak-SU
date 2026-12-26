@@ -84,3 +84,19 @@ def test_service_catalog_search_matches_module_code_and_name(monkeypatch):
     assert [item["module_code"] for item in by_name["results"]] == ["mod_10"]
     assert [item["module_code"] for item in by_code["results"]] == ["mod_01"]
     assert by_name["results"][0]["lifecycle_status"] == "planned"
+
+
+
+def test_capability_search_matches_id_and_name(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=9, display_name="Daily reminders and intelligent notifications", lifecycle_status="planned"),
+        SimpleNamespace(capability_id=13, display_name="Search across all services", lifecycle_status="planned"),
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    by_name = main.search_shared_capabilities("reminders")
+    by_id = main.search_shared_capabilities("13")
+
+    assert [item["capability_id"] for item in by_name["results"]] == ["09"]
+    assert [item["capability_id"] for item in by_id["results"]] == ["13"]
+    assert by_name["results"][0]["lifecycle_status"] == "planned"
