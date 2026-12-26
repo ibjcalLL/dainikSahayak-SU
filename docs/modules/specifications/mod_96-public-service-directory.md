@@ -3,13 +3,13 @@
 - Module ID: mod_96
 - Exact catalogue name: Public Service Directory
 - Specification version: 0.2
-- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
+- Status: Draft — WP-07 Wave K first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
 - Risk tier: R3 — High (provisional)
 - Release tier: Open
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
+- Shared capability mapping: WP-07 Wave K first-pass semantic review recorded; 38-ID mapping retained/refined; independent approval pending
 - Last updated: 2026-12-26
 - Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
@@ -47,8 +47,9 @@ Cache bounded search results and listing metadata with timestamp and expiry. Cle
 ## 9. External sources and integrations
 Prefer official department/agency directories and open datasets with permitted reuse. Mapping, geocoding and calling integrations require provider and privacy review. No emergency dispatch or guaranteed response integration is assumed.
 
-## 10. AI Mitra boundaries
-AI Mitra may search and explain listing fields, compare locality/category results and help draft a correction report. It must not fabricate a facility, invent phone numbers/hours, claim official verification without evidence or contact emergency services on the user's behalf.
+## 10. Shared platform capability mapping
+
+The directory provides searchable public-facing listings with source, last-verified date, locality, corrections and moderation. Capability 12 location-aware discovery is Required with manual locality fallback; capability 13 cross-service search is Required. Capabilities 20 and 35 are Not applicable: listing moderation is not autonomous task execution or fraud scoring. Capabilities 27 and 33 remain Conditional for consented remote notices and controlled structured data exchange. No emergency dispatch, guaranteed opening status, paid ranking disguised as relevance or official endorsement.
 
 ## 11. UX, accessibility and localisation
 Support Bengali, Banglish, Hindi, Hinglish and English search aliases; screen-reader friendly list/map alternatives; low-bandwidth mode; readable addresses and tap-to-copy contacts. Always show verification date near critical contact details.
@@ -88,3 +89,8 @@ Provide public correction reporting and a moderator workflow for urgent safety/c
 Proposed release tier: Open; no Stable Release commitment. A small curated directory may be piloted only with traceable sources, visible verification dates, moderation capacity, takedown controls and privacy-safe location defaults. Exclude emergency dispatch and unsupported live availability claims. Use source-level disablement and stale-record suppression for rollback.
 
 Specification completion is not implementation, test passage, specialist approval or release authorisation.
+
+
+## WP-07 Wave K semantic review disposition
+
+WP07-R151 (Open): Public listing, correction and moderation workflows do not establish advanced fraud/risk detection or autonomous task automation; capabilities 20 and 35 are Not applicable. Capability 12 and cross-service search 13 are Required. Verification status must distinguish source-provided, editor-checked and independently confirmed data; stale emergency contacts require expiry/escalation.
