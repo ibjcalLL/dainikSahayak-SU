@@ -486,3 +486,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R129 (Open): mod_48 capabilities 06 and 35 lack current OCR/fraud-scoring workflows; proposed N. Guardian sharing, reminders, remote delivery and structured export remain conditional.
 - Five specifications, tracker rows and mapping batches 04/05 updated. Matrix consumers reconciled for capabilities 09, 12, 21, 22, 24, 25, 27, 28, 33 and 35. Each row retains 38 unique classifications.
 - WP07-R005 remains Open. No independent approval, implementation or release is implied.
+
+
+## 33. WP-07 R3 High semantic review — Wave G
+
+- Evidence: `docs/governance/62-wp-07-r3-high-semantic-review-wave-g.md`.
+- Scope: mod_51, mod_52, mod_53, mod_56 and mod_57.
+- WP07-R130 (Open): mod_51 capabilities 22, 27 and 33 are not consumed by OCR extraction/correction; 05 remains conditional and 06 required.
+- WP07-R131 (Open): mod_52 capabilities 06, 27 and 33 are not consumed by dictation; 05 remains conditional and 07 required.
+- WP07-R132 (Open): mod_53 capabilities 06, 22, 27 and 33 are not consumed by incident/message guidance; 35 remains conditional for explainable human-reviewed risk signals.
+- WP07-R133 (Open): mod_56 capabilities 33 and 35 are not consumed by forecast/alert preferences; 12 remains required, 09 and 27 conditional.
+- WP07-R134 (Open): mod_57 capabilities 06, 09, 27 and 33 are not consumed by listing comparison; 12 remains required and 35 conditional for human-reviewed seller/listing signals.
+- Five specifications, tracker rows and mapping batch 06 updated; matrix consumer lists reconciled for capabilities 05 and 33. Each row retains 38 unique classifications.
+- WP07-R005 remains Open. No independent approval, implementation or release is implied.
