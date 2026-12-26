@@ -421,3 +421,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R104 (Open): mod_95 capabilities 06, 09, 11, 22, 23, 24, 25 and 33 are not justified by preliminary drafting/PDF export; proposed N. Capability 27 remains conditional for separately approved lawyer-share delivery.
 - Five specification sections, five mapping rows and tracker states updated. All rows retain 38 unique capability IDs; all mappings remain proposed.
 - WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
+
+
+## 28. WP-07 R3 High semantic review — Wave B
+
+- Evidence: `docs/governance/57-wp-07-r3-high-semantic-review-wave-b.md`.
+- Scope: mod_04, mod_05, mod_07, mod_08 and mod_09.
+- WP07-R105 (Open): mod_04 capability 33 is not justified by document-draft/PDF export scope; proposed N.
+- WP07-R106 (Open): mod_05 capability 33 is not justified by complaint drafting and document export; proposed N. Capability 27 remains conditional only for a separately approved user-requested reminder/support channel.
+- WP07-R107 (Open): mod_07 capabilities 11, 26, 27, 33 and 35 are not justified by local billing, invoice issue/export and correction workflows; proposed N.
+- WP07-R108 (Open): mod_08 capability 33 is not justified by ledger statement export; capability 35 is not justified by local duplicate-entry validation; proposed N. Capability 27 remains conditional for confirmed remote reminder delivery.
+- WP07-R109 (Open): mod_09 capabilities 27 and 33 are not justified by current payslip preparation/export scope; proposed N.
+- Five specification sections, five Batch 01 mapping rows, tracker states and capability consumer lists updated. All rows retain 38 unique capability IDs; mappings remain proposed.
+- WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
