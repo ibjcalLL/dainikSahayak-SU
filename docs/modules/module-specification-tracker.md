@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Seventy-one detailed module specifications drafted across nine batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: Seventy-eight detailed module specifications drafted across nine batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -94,14 +94,14 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_64 | Household Maintenance Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_65 | Home Inventory Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_66 | Family Task & Responsibility Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_67 | Travel & Journey Planner | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_68 | Personal Goal & Habit Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_69 | Birthday, Anniversary & Occasion Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_70 | Personal Loan & Debt Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_67 | Travel & Journey Planner | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_68 | Personal Goal & Habit Tracker | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_69 | Birthday, Anniversary & Occasion Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_70 | Personal Loan & Debt Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_71 | Bank Transaction & Account Book | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 06 conditional, 10, 13, 17, 33, 35 optional |
-| mod_72 | Personal Income & Tax Record Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_73 | Small Business Stock & Inventory Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_74 | Supplier & Vendor Management | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_72 | Personal Income & Tax Record Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_73 | Small Business Stock & Inventory Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_74 | Supplier & Vendor Management | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_75 | Business Customer CRM | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_76 | Business Sales & Performance Dashboard | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_77 | Online Learning & Course Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
