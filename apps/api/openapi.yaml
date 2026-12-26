@@ -1,0 +1,47 @@
+openapi: 3.1.0
+info:
+  title: Dainik Sahayak API
+  version: 0.1.0
+  description: Initial health and service metadata contract. Business APIs remain gated pending module-level data and security design.
+servers:
+  - url: http://localhost:8080
+paths:
+  /health/live:
+    get:
+      operationId: getLiveness
+      summary: Process liveness
+      responses:
+        "200":
+          description: Process is running
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, const: ok }
+  /health/ready:
+    get:
+      operationId: getReadiness
+      summary: Database readiness
+      responses:
+        "200":
+          description: Database is reachable
+        "503":
+          description: Dependency is unavailable
+  /api/v1/meta:
+    get:
+      operationId: getApiMetadata
+      summary: API service metadata
+      responses:
+        "200":
+          description: Service metadata
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, apiVersion, environment]
+                properties:
+                  service: { type: string }
+                  apiVersion: { type: string }
+                  environment: { type: string, enum: [development, test, production] }
