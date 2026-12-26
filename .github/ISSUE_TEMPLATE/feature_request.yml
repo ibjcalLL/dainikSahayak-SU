@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a product, module, accessibility or engineering improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: "For Dainik Sahayak Supreme Ultra. Do not include private user data or credentials."
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Target scope
+      options:
+        - Prototype acceptance
+        - Stable Release
+        - Advanced / Supreme Ultra roadmap
+        - Shared platform capability
+        - Developer experience / CI
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: State observable, testable outcomes.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Dependencies, privacy, security or offline considerations
+    validations:
+      required: false
