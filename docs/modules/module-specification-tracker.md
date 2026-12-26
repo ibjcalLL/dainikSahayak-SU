@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Sixteen detailed module specifications drafted across two batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: Twenty-four detailed module specifications drafted across three batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -29,16 +29,16 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | ID | Exact catalogue name | WP-01 initial review | Specification status | Owner | Risk tier | Shared capability mapping | Release decision |
 |---|---|---|---|---|---|---|---|
 | mod_01 | Leave Application (School / Office) | Initial review complete | Drafting | Unassigned | R1 — Standard (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_02 | Bank KYC Update / Mobile Number Change | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_03 | Lost Cheque / ATM Card Block Request | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_04 | House / Shop Rent Agreement Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_05 | Lost Mobile / Document Police Complaint Draft | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_06 | Job Biodata / Resume Builder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_02 | Bank KYC Update / Mobile Number Change | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_03 | Lost Cheque / ATM Card Block Request | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_04 | House / Shop Rent Agreement Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_05 | Lost Mobile / Document Police Complaint Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_06 | Job Biodata / Resume Builder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_07 | Cash Memo / GST-Ready Retail Bill | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_08 | Customer Udhaar (Credit) Ledger & Reminder | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_09 | Staff / Worker Monthly Salary Slip | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_08 | Customer Udhaar (Credit) Ledger & Reminder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_09 | Staff / Worker Monthly Salary Slip | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_10 | Loan EMI & Total Interest Calculator | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 10, 13, 17, 19; 05 conditional for PDF/report rendering |
-| mod_11 | Post Office RD / SIP Savings Estimator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_11 | Post Office RD / SIP Savings Estimator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_12 | GST Tax & Shop Profit Margin Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_13 | Gold Loan Value & Interest Estimator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_14 | Crop Fertilizer & Seed Cost Calculator | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
