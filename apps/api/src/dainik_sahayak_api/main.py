@@ -13,6 +13,7 @@ from .database import check_database_connection, engine
 from .modules.leave_application import router as leave_application_router
 from .modules.loan_emi_calculator import router as loan_emi_calculator_router
 from .modules.resume_builder import router as resume_builder_router
+from .modules.savings_estimator import router as savings_estimator_router
 from .modules.shop_offer_banner import router as shop_offer_banner_router
 
 logger = logging.getLogger("dainik_sahayak.api")
@@ -148,4 +149,5 @@ def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
 app.include_router(leave_application_router)
 app.include_router(loan_emi_calculator_router)
 app.include_router(resume_builder_router)
+app.include_router(savings_estimator_router)
 app.include_router(shop_offer_banner_router)
