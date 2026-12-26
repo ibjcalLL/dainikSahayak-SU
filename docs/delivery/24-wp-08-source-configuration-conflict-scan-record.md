@@ -29,6 +29,13 @@
 - These are static remote-tree checks, not TypeScript compilation, bundler resolution, runtime tests, or proof that package versions can be installed together.
 - No source files were deleted or rewritten during these checks; similar-looking functionality was preserved.
 
+## UI source consistency follow-up
+
+- Compared the static `className` tokens in `src/App.tsx` with CSS class selectors in `src/styles.css`.
+- Found one class without a CSS rule: `tasks-panel`. Added a focused `min-width: 0` rule to protect the task panel as a grid item and prevent content from forcing grid overflow.
+- Rechecked the source: every statically identified App class now has a CSS selector (state classes are also defined), and the two static HTML IDs are unique.
+- This is a narrow CSS consistency correction; browser rendering and responsive-device testing remain pending.
+
 ## Limitations
 
 - The 286-file marker inspection was performed by fetching remote Git blobs and scanning their text content; it was not execution of the audit script against a complete local checkout.
