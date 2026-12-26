@@ -2,8 +2,8 @@
 
 - Module ID: mod_91
 - Exact catalogue name: Farmer Cooperative & Group Manager
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 12; formal review not started
+- Specification version: 0.2
+- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
 - Product/domain owner: Unassigned; Engineering owner: Unassigned; Reviewers: Pending
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
@@ -62,3 +62,25 @@ Risks: unauthorised access, coercive membership, false accounting, disputes, lea
 
 ## 14. Open decisions and readiness
 Confirm jurisdictional cooperative rules, governance models, member data retention, financial-ledger semantics and whether multiple cooperatives per account are supported. Domain, privacy and security review required. Owner unassigned; capability mapping pending; specification draft only; no implementation, testing or release approval.
+
+## 15. Observability, operations and support
+
+### Operational metrics
+Track invitation acceptance, membership/role changes, ledger submissions, disputed entries, corrections, export events, sync failures and access denials using privacy-minimised metadata. Do not expose member contribution details in analytics. Audit administrator actions and alert on unusual bulk exports or repeated privilege changes.
+
+### Support and incident handling
+Provide a member-reported dispute path, administrator abuse escalation and a documented process to suspend compromised accounts or groups. Preserve evidence and prior ledger versions during investigations; communicate whether a statement is internal, disputed or externally audited.
+
+## 16. Dependencies, risks and open decisions
+
+- Confirm cooperative/producer-group jurisdictional rules, governance templates and member rights.
+- Define canonical ownership for member identity, group membership, meeting records and contribution ledgers.
+- Map required shared capabilities and API/event contracts; payment, procurement and statutory filing adapters remain separately gated.
+- Assign domain, privacy, security and operational owners before implementation.
+- Risks include coercion, leader capture, collusion, false entries and offline divergence; retain independent dispute and correction controls.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release commitment. A limited internal group register and meeting/minutes workflow may be evaluated only after consent, role enforcement, audit, offline conflict handling and privacy review pass. Financial distribution, payments, statutory filings and procurement are excluded until separately authorised and reviewed. Rollout must be feature-flagged with export, suspension and recovery procedures.
+
+Specification completion is not implementation, test passage, specialist approval or release authorisation.
