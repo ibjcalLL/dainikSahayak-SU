@@ -27,18 +27,18 @@ Severity is inherited from the source WP-06 finding. Priority is a proposed sequ
 | WP07-R005 | Batch 01 F-05 | High | All 102 modules × 38 capabilities | Complete module-by-module Required/Optional/Conditional/Not applicable mapping, with owner, data, API/event, consent, offline and test evidence. | Open |
 | WP07-R006 | Batch 01 F-06 | High | All governance, tracker and release artefacts | Keep planning approval, specification approval, implementation, testing and release as separate states; add automated/document checks where feasible. | Open |
 | WP07-R007 | Batch 01 F-07 | Critical | Banking/KYC, health, family vault, legal, marketplace and other high-impact domains | Assign named domain, security/privacy, legal/compliance and accessibility reviewers; record signed review evidence before approval. | Open |
-| WP07-R008 | Batch 02 F-08 | High | mod_01, mod_07 | Migrate legacy sections or approve an explicit equivalence map; ensure roles, integrations, AI tool contract, threat controls, observability, acceptance traceability and release readiness are covered. | Open |
+| WP07-R008 | Batch 02 F-08 | High | mod_01, mod_07 | Canonical migration is structurally complete; substantively verify configurable leave calendars/date-count rules, guardian authority, tax-mode separation, offline invoice numbering, immutable corrections, roles, observability and release gates. Add date-boundary and privacy tests. | Open |
 | WP07-R009 | Batch 02 F-09 | Medium | mod_02–mod_06, mod_08–mod_15 | Verify exact catalogue-name metadata is retained and validated against canonical catalogue. | Open |
-| WP07-R010 | Batch 02 F-10 | High | mod_07, mod_10–mod_15 | Add independently checked synthetic golden vectors covering boundaries, rounding, dates/frequencies, unit conversion, negative cases and formula/rule versioning. | Open |
-| WP07-R011 | Batch 02 F-11 | Critical | mod_02–mod_05, mod_07–mod_15 | Obtain named specialist reviews for banking/KYC, legal/police drafting, tax/payroll, savings/investment illustrations, gold valuation and agronomy; attach decisions and scope. | Open |
+| WP07-R010 | Batch 02 F-10 | High | mod_07, mod_10–mod_15 | Add independently checked synthetic golden vectors for decimal precision, line/invoice discounts, inclusive/exclusive prices, split tax, rounding stages, mixed rates, returns/credit notes, exemptions, boundary and negative cases; version every ruleset and calculation. | Open |
+| WP07-R011 | Batch 02 F-11 | Critical | mod_02–mod_05, mod_07–mod_15 | Obtain named specialist reviews for banking/KYC, legal/police drafting, tax/payroll, savings/investment illustrations, gold valuation and agronomy; for mod_07 validate Indian GST ruleset provenance/effective dates, document-type boundaries and golden vectors; attach decisions and scope. | Open |
 | WP07-R012 | Batch 03 F-12 | Critical | KCC application draft module | Keep KCC strictly as user-reviewed application preparation; prohibit credit decisioning, eligibility guarantees and unsupported lender integration. Add boundary tests. | Open |
 | WP07-R013 | Batch 03 F-13 | High | Utility complaint module | Restrict to complaint/checklist support; prohibit hazardous electrical troubleshooting and unsafe repair steps. Add emergency routing tests. | Open |
 | WP07-R014 | Batch 03 F-14 | Critical | Late civil registration module | Validate event date, jurisdiction, authority, current rules and required evidence; add dated source register and specialist review. | Open |
 | WP07-R015 | Batch 03 F-15 | High | Identity, affidavit and land-record modules | Define non-authoritative drafting boundaries, record provenance, official verification boundaries and jurisdiction-specific review. | Open |
 | WP07-R016 | Batch 03 F-16 | High | Personal, education, health and financial dispute modules | Add purpose limitation, record-level permissions, minimisation, retention/deletion and audit controls with role-based tests. | Open |
-| WP07-R017 | Batch 03 F-17 | Medium | mod_18, mod_29 and other legacy drafts | Migrate to canonical template or approve section-equivalence maps. | Open |
+| WP07-R017 | Batch 03 F-17 | Medium | mod_18, mod_29 and other legacy drafts | Canonical migration is structurally complete; substantively verify distinct ration-card workflows, jurisdiction/source freshness, household authority, identity-secret non-persistence, official-link allowlisting, retention/deletion and offline safeguards. Preserve the separate Critical identity/security gate for mod_29. | Open |
 | WP07-R018 | Batch 03 F-18 | High | Domain-specific calculation and decision-support modules | Add reviewed test vectors, source evidence, formula/rule versions, boundary and failure cases. | Open |
-| WP07-R019 | Batch 04 F-19 | Critical | Welfare and scholarship modules | Use current jurisdiction-specific official sources; show eligibility assumptions and dates; avoid adjudication or benefit guarantees. | Open |
+| WP07-R019 | Batch 04 F-19 | Critical | Welfare and scholarship modules, including mod_42 scheme discovery | Maintain central/state/district source ownership, effective/withdrawal dates, rule versions and stale thresholds; ambiguous/conflicting criteria return insufficient information; audit geographic/language coverage; never adjudicate eligibility or guarantee benefits. | Open |
 | WP07-R020 | Batch 04 F-20 | High | Vehicle transfer and Udyam preparation modules | Make clear that assistance/drafts do not change official records, complete transfer or confer registration. | Open |
 | WP07-R021 | Batch 04 F-21 | High | LPG and water connection modules | Add emergency boundaries and official provider routes; suspected gas leak must never trigger DIY repair guidance. | Open |
 | WP07-R022 | Batch 04 F-22 | Critical | Income and scholarship certificate modules | Require truthful user inputs, provenance, correction controls and safeguards for minors/guardian authority. | Open |
@@ -205,4 +205,20 @@ Additional Wave C cross-cutting actions:
 - [ ] Add executable permission, abuse, offline conflict, retention/deletion, failure-recovery and security tests.
 - [ ] Obtain independent specialist review before changing any status.
 
-**Wave C disposition:** first-pass semantic review complete; all eight specifications remain drafts and all affected remediation findings remain Open.
+
+
+## 10. WP-07 migrated-specification semantic review — Wave B
+
+The first-pass review of mod_01, mod_07, mod_18, mod_29 and mod_42 is recorded in [50-wp-07-migrated-specification-semantic-review-wave-b.md](50-wp-07-migrated-specification-semantic-review-wave-b.md).
+
+The review confirms meaningful module-specific requirements but identifies remaining date/calendar rules, independently reviewed tax golden vectors, jurisdictional source registers, household/representative authority, identity-secret handling and scheme-rule governance. Existing items WP07-R008, R010, R011, R017 and R019 have been refined with these acceptance requirements; **all remain Open**. The Critical identity/security review gate for mod_29 remains in force and is not downgraded by its structural migration.
+
+Additional Wave B actions:
+- [ ] Establish configurable date/calendar and guardian-authority tests for mod_01.
+- [ ] Complete independent Indian tax/accounting review and versioned GST ruleset golden vectors for mod_07.
+- [ ] Establish current jurisdiction-specific ration-card source and household authority controls for mod_18.
+- [ ] Complete Critical identity, privacy, security and legal review for mod_29 before implementation.
+- [ ] Establish reviewed central/state/district scheme source register, criteria versioning and stale suppression for mod_42.
+- [ ] Complete module-specific capability mappings, assign accountable owners and named reviewers.
+
+**Wave B disposition:** first-pass semantic review complete; all five specifications remain drafts and all affected remediation findings remain Open.
