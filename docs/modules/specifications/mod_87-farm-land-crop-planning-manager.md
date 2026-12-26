@@ -3,7 +3,7 @@
 - Module ID: mod_87
 - Exact catalogue name: Farm Land & Crop Planning Manager
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 11; formal review not started
+- Status: Draft — first-pass WP-07 R3 High semantic review complete; independent agronomy/security/privacy review pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -82,10 +82,17 @@ Use opaque IDs, versioned mutations, idempotency keys and account-scoped queues.
 
 No healthcare provider, insurer, government scheme, weather service, sensor vendor or agricultural data provider is approved or connected. Each integration requires identity/eligibility checks, jurisdiction and permitted-use review, explicit consent, security assessment, sandbox evidence, data minimisation, source freshness, rate/cost limits, monitoring, incident contact and fallback. Never store third-party credentials or bypass provider access controls.
 
-## 10. Shared platform capability dependencies
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate capabilities include multilingual UI, AI Mitra, offline/sync, secure storage, family permissions, consent, notifications, OCR/document import, source registry, location, audit, backup/recovery, export/deletion, low-bandwidth optimisation and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+**Proposed Required (R):** 02, 03, 10, 12, 13, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 19, 30, 31, 32
+
+**Proposed Conditional (C):** 09, 20, 27, 33
+
+**Proposed Not applicable (N):** 05, 06, 08, 11, 14, 15, 21, 22, 23, 24, 25, 26, 28, 29, 35, 38
+
+Rationale: plot/crop context and location-aware discovery support the workflow; source search, secure offline records and privacy controls are required. Reminders, automation, remote alerts and structured exchange are conditional on explicit user workflows and approved delivery/contracts. Capability 35 is N: the draft contains no advanced fraud/risk-detection workflow; audit and access controls do not justify that separate engine. Image-based agronomy assistance is not OCR. All classifications remain proposals pending owner and specialist approval.
 ## 11. AI Mitra boundaries
 
 AI Mitra may explain the workflow, organise user-provided records, summarise documents, prepare checklists and present sourced general information within permissions. It must distinguish general education from professional advice, show source dates and uncertainty, and preserve original evidence. It must not diagnose, prescribe, determine vaccine schedules, interpret coverage as guaranteed, certify agricultural loss, prescribe chemical dosages, make employment decisions or submit claims without explicit action-specific confirmation and an authorised provider response. It must never bypass access controls.
