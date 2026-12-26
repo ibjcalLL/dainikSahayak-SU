@@ -37,7 +37,7 @@ The 38 capability IDs and exact names remain those in the shared capability regi
 User-selected document/image capture, OCR extraction, confidence and human correction make OCR and secure processing core. Capability 05 remains conditional for document/PDF export. Authenticity verification (22), remote notification delivery (27) and structured data import/export (33) are Not applicable to the current OCR extraction/correction workflow. OCR itself never authenticates or certifies a document.
 
 ### mod_52 — Voice Typing & Dictation
-Microphone permission, speech transcription, review and confirmed insertion are core. Speech and text-to-speech support the dictation workflow; optional export/remote notification/data exchange remain gated. No always-on recording, voice identity proof or automatic send.
+Microphone permission, speech transcription, review and confirmed insertion are core. Capability 05 remains conditional for separately requested document/PDF export. OCR (06), remote notification delivery (27) and structured data import/export (33) are Not applicable to the current microphone-to-reviewed-text workflow. No always-on recording, voice identity proof or automatic send.
 
 ### mod_53 — Digital Safety Assistant
 Safety education, suspicious-message review and bounded AI explanations are core. Export, selected-content OCR, verification/reference lookups, remote delivery, structured import/export and explainable fraud signals are optional/conditional. Never promise malware detection or take control of accounts/devices.
