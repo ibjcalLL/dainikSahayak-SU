@@ -3,7 +3,7 @@
 - Module ID: mod_35
 - Exact catalogue name: LPG Gas & Water Connection Helper
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 05; formal review not started
+- Status: Draft — WP-07 R3 High Wave E first-pass semantic review complete; independent public-utility/safety/legal/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -86,7 +86,7 @@ No provider or government integration is approved. Any official rule, conversion
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, identity/access control, consent, offline/online operation, document/image generation where relevant, source registry, notifications, secure storage, audit, data export/deletion and backup. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+First-pass WP-07 mapping reconciliation: capabilities 06 (OCR), 09 (reminder scheduling), 21 (form autofill), 22 (document authenticity), 24 (government/provider gateway), 25 (DigiLocker), 27 (remote notification delivery) and 35 (fraud/risk detection) are Not applicable to the current connection-guidance, checklist and user-reviewed draft scope. Capability 05 remains Required for user-requested document output. These exclusions do not prevent a separately reviewed future scope change.
 
 ## 11. AI Mitra boundaries
 
