@@ -1,86 +1,188 @@
 # Health Record & Medical Report Vault — Detailed Module Specification
 
-- Module ID: mod_83
-- Exact catalogue name: Health Record & Medical Report Vault
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 01; formal review not started
-- Product/domain owner: Unassigned
-- Engineering owner: Unassigned
-- Reviewers: Pending assignment
-- Risk tier: R4 — Critical (provisional)
-- Release tier: Open; no Stable Release decision
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
-- Last updated: 2026-12-26
+## Document control
 
-## 1. Purpose and intended users
+| Field | Value |
+|---|---|
+| Module ID | mod_83 |
+| Exact catalogue name | Health Record & Medical Report Vault |
+| Specification version | 0.2 |
+| Status | Draft — WP-07 structural migration; formal specialist review pending |
+| Product/domain owner | Unassigned |
+| Engineering owner | Unassigned |
+| Reviewers | Pending: health-data privacy, security/cryptography, clinical-domain, accessibility, QA |
+| Last updated | 2026-12-26 |
+| Risk tier | R4 — Critical (provisional) |
+| Release tier | Open; no Stable Release decision |
+| Source catalogue | docs/modules/01-master-service-module-catalogue.md |
 
-Provide secure user-controlled storage and organisation of health records and reports, with explicit access grants and export/deletion controls. It does not interpret records as a clinical decision service.
+## 1. Purpose and outcomes
 
-**Intended users:** Adult record owner; explicitly delegated caregiver; guardian under separately reviewed safeguards.
+Provide secure, user-controlled storage and organisation of health records and medical reports, with explicit access grants, provenance, export and deletion controls. It is a document-management service, not a diagnostic or clinical decision system.
 
-## 2. Primary user journey
+Primary users: adult record owners; explicitly delegated caregivers; guardians only under separately reviewed child-safeguard rules. Outcomes include reliable retrieval, controlled sharing and transparent access history.
 
-Add/import record; classify and tag; view/download; share a selected item with a named recipient for a defined purpose and expiry; revoke future access; export and delete under retention policy.
+## 2. Scope and exclusions
+
+### In scope
+- Import supported health documents and user-entered metadata.
+- Organise by document type, date and provider as user-supplied or clearly verified metadata.
+- Preview, search, export and delete records.
+- Share selected records with named recipients for a defined purpose and expiry.
+- Revoke future access and inspect access history.
+
+### Explicitly out of scope
+- Diagnosis, treatment recommendations, medication changes or clinical triage.
+- Claiming OCR-extracted data is clinically verified.
+- Unrestricted family-wide or caregiver access.
+- Guaranteeing deletion of copies already downloaded by recipients.
+- Assuming interoperability with a hospital, insurer or government health record system.
+
+### Boundaries with adjacent modules
+Appointment, vaccination and insurance modules may request explicitly selected documents through permissioned handoff. This vault remains canonical owner of stored document objects and sharing grants.
 
 ## 3. Functional requirements
 
-FR-001 Import: accept supported file types after malware/type/size checks. FR-002 Organisation: tag document type, date and provider as user-supplied metadata. FR-003 Access: deny by default; grant item-specific, purpose-bound, time-limited access. FR-004 Audit: record access/share/revoke events without logging document contents. FR-005 Rights: export and delete with clear backup/retention consequences.
+| Requirement ID | Actor | Trigger | Preconditions | Expected behaviour | Priority |
+|---|---|---|---|---|---|
+| MOD-83-FR-001 | Owner | Import document | Authenticated owner; supported file | Validate file type, size and malware; preserve original | Must |
+| MOD-83-FR-002 | Owner | Add metadata | Document exists | Store user-entered metadata with provenance | Must |
+| MOD-83-FR-003 | Owner | Preview/download | Permission and re-auth policy satisfied | Deliver protected content without public URL exposure | Must |
+| MOD-83-FR-004 | Owner | Share document | Recipient, purpose, expiry selected | Create item-specific grant and record consent | Must |
+| MOD-83-FR-005 | Owner | Revoke access | Active grant exists | Block future access and record revocation | Must |
+| MOD-83-FR-006 | Owner | Export/delete | Ownership verified | Execute documented lifecycle policy and show backup limits | Must |
+| MOD-83-FR-007 | System | Record access | Any sensitive access | Audit actor, object, action and outcome without document content | Must |
 
-## 4. Data model and classification
+## 4. User journeys and workflow state machine
 
-Health documents and metadata are highly sensitive special-category health data. Encryption, key management, backup, access logs, malware scanning, recovery and deletion semantics require specialist threat review.
+Import journey: select file → disclose processing and storage → validate → encrypt/store → add metadata → preview. Sharing journey: select exact item → identify recipient → choose purpose/expiry → review disclosure → confirm → grant active → revoke or expire.
 
-Data retention, export, deletion, backup and audit semantics must be aligned with the platform privacy/security policies before approval. Do not place secrets or sensitive content in telemetry.
+States: local draft, upload pending, stored, quarantined/rejected, shared active, shared expired, revoked, deletion pending, deleted (active store), backup expiry pending. A successful local upload is not proof of external provider record ingestion. Failed/quarantined files are not made available to other users.
 
-## 5. API and integration boundary
+## 5. Inputs, validation and outputs
 
-Secure file/object storage adapter, metadata API, audit service and key-management integration; no provider connection or medical-record interoperability assumed.
+| Field | Required? | Type/format | Validation | Sensitivity | Source |
+|---|---|---|---|---|---|
+| Document file | Yes for import | Allowlisted PDF/image formats initially | MIME/content match, malware scan, size/page/resource limits | Highly sensitive health data | Owner |
+| Document category | Optional | Controlled enum | Unknown allowed | Sensitive | User |
+| Provider name | Optional | Text | Label user-entered unless verified | Sensitive | User |
+| Document date | Optional | Date | Plausibility warning, not silent correction | Sensitive | User/document |
+| Share recipient | Required for share | Verified account/contact | Resolve identity before grant | Sensitive | Owner |
+| Purpose and expiry | Required for share | Controlled purpose + timestamp | Expiry bounded; no indefinite default | Sensitive | Owner |
 
-Proposed API operations (names are logical, not frozen endpoints): create/update workspace; list/read workspace; validate or calculate; generate preview; export; delete/archive where applicable. Every operation must enforce authenticated ownership, schema validation, idempotency for retried mutations, safe errors and audit requirements. Final endpoint and event contracts require architecture/API review.
+Outputs: protected preview, metadata, access history, export package and deletion status. Preserve original files; any OCR text is derived and must be labelled as unverified extraction.
 
-## 6. UX and screen states
+## 6. Data classification, ownership and lifecycle
 
-Vault overview, upload/import, document preview, metadata editor, sharing consent, access history, revoke, export and deletion workflow.
+| Data entity | Data subject/owner | Classification | Purpose | Local/server | Retention | Deletion/export |
+|---|---|---|---|---|---|---|
+| Original health document | Patient/data subject; account owner controls storage | Highly sensitive health data | User-directed record keeping | Encrypted local/server object store | User-selected policy subject to law | Export original; delete active copies and track backup expiry |
+| Metadata | Owner/data subject | Sensitive health data | Search/organisation | Local/server | Same lifecycle policy | Export/delete |
+| Sharing grant | Owner and recipient | Sensitive access metadata | Controlled sharing | Server authoritative | Audit schedule to approve | Revoke; retain minimal audit |
+| Access audit | Relevant users | Sensitive security metadata | Accountability | Server | Defined security retention | Restricted export/deletion policy |
 
-Every screen must include loading, empty, validation, permission-denied, offline, stale-data, retry and recoverable-error states where applicable. Bengali, Banglish, Hindi, Hinglish and English require terminology review; accessibility includes keyboard, screen-reader, text scaling and contrast checks.
+Apply purpose limitation, minimisation, encryption at rest/in transit, managed keys, strict tenant isolation, backup expiry, legal retention review, breach response and deletion propagation. Do not use document contents for model training. Never place report content, identifiers or secrets in telemetry.
 
-## 7. Security, privacy and AI Mitra
+## 7. Roles, permissions and consent
 
-Strong authentication; least privilege; no default family-wide access. AI Mitra cannot read vault contents unless user explicitly selects and authorises a bounded item; no model training on content.
+| Role | Read | Create | Update | Share/export | Delete/admin |
+|---|---|---|---|---|---|
+| Record owner | Own vault | Yes | Own metadata | Explicit per-document grant/export | Own records |
+| Named recipient | Only active granted items | No | No | No onward sharing by default | No |
+| Caregiver/delegate | Only items explicitly granted | As separately granted | As separately granted | No onward share by default | No |
+| Guardian | Only under approved child/guardian policy | As authorised | As authorised | Restricted, auditable | Subject to policy |
+| Support/admin | No routine content access | No | No | No | Metadata-only; audited break-glass |
 
-Apply least privilege, explicit consent, data minimisation, secure storage/transport, account isolation, user-visible provenance and auditable state transitions. AI Mitra is an assistant interface, not an authority escalation path; it inherits the same module permissions and confirmation requirements.
+Deny by default. Re-authenticate for high-risk exports/shares. Consent is granular and revocable for future access. Adult family relationships do not confer authority. Child data requires specialist legal/privacy review.
 
-## 8. Offline and sync behaviour
+## 8. Offline, sync and recovery contract
 
-Offline metadata and explicitly protected cached files only after key/device threat review. Sync encrypted; no silent conflict overwrite; lost-device/revocation behaviour defined.
+| Action | Offline class | Local data needed | Queue allowed? | Idempotency key | Conflict policy | User-visible state |
+|---|---|---|---|---|---|---|
+| View cached metadata | Limited offline | Encrypted cache | N/A | N/A | Server version wins for grants | Cached / stale |
+| View cached document | Conditional offline | Encrypted protected file + device key | No queue | N/A | Revalidate grant before online access | Offline copy; last verified time |
+| Import document | Offline capture; sync later | Encrypted staging | Upload only after consent | Import UUID | Preserve original; duplicate detection advisory | Local / upload pending |
+| Share/revoke | Online required for authoritative grant | Grant state | No offline activation | Grant/revoke UUID | Server authoritative; revoke blocks future access | Pending / active / revoked |
+| Delete | Local hide immediately; server sync | Tombstone | Yes | Delete UUID | Deletion tombstone wins | Pending / server-confirmed / backup expiry |
 
-Sync must use stable operation IDs, server-authoritative ownership/versioning, idempotent retries and visible conflict resolution. Never silently overwrite user data. Any offline limitation must be visible before the user relies on the action.
+Offline caching requires a separate device/key threat review. Define secure device binding, lost-device revocation, key recovery that does not weaken encryption, retry limits and conflict behaviour. Never silently restore revoked grants.
 
-## 9. Acceptance criteria
+## 9. External sources and integrations
 
-Cross-account denial, encrypted storage/transport, secure preview, share expiry/revocation, export/deletion and audit tests pass before release. Security review mandatory.
+| Provider/source | Purpose | Jurisdiction | Authorisation/eligibility | Consent | Data exchanged | Failure/fallback |
+|---|---|---|---|---|---|---|
+| Object storage | Encrypted document storage | Residency/legal review pending | Provider not selected | User storage consent | Encrypted objects | Local protected staging; disclose sync unavailable |
+| Key management service | Encryption key lifecycle | Provider not selected | Security architecture approval | Covered by service terms | Key operations only | Fail closed; no plaintext fallback |
+| OCR adapter | Optional text extraction | Source/provider not selected | Security/privacy and accuracy review | Explicit per-use disclosure | Selected document content | Preserve original; user transcription |
+| Hospital/health records | Future interoperability only | Jurisdiction-specific | No eligibility verified | Explicit consent | Minimum selected records | Manual import/export |
 
-Additional cross-cutting acceptance:
-- All mutation paths enforce owner and role permissions.
-- All external facts show source and freshness where relevant.
-- All user-visible outcomes distinguish draft, locally saved, queued, provider-confirmed and completed states.
-- Error, cancellation and retry paths do not create duplicate effects.
-- Required accessibility and five-language test evidence is recorded.
+No provider is approved or connected. Any integration requires legal basis, provider terms, sandbox, security review, consent, data minimisation and source provenance.
 
-## 10. Risks, exclusions and open decisions
+## 10. Shared platform capabilities and dependencies
 
-No diagnosis, treatment recommendation or guaranteed permanent deletion from recipient copies. Critical module: no implementation until security architecture, retention and recovery decisions approved.
+Candidate dependencies: identity/authentication, granular authorisation, secure file storage, encryption/key management, consent, audit, backup/disaster recovery, malware scanning, OCR adapter, export/deletion, notifications, AI Mitra and offline sync. Capability IDs and Required/Optional/Conditional mapping remain pending reconciliation. This module owns document objects and grants; other modules receive only selected, authorised references.
 
-Open decisions: named domain/security reviewers; exact jurisdiction/content sources; capability mapping; field-level retention; API schema; numerical performance budgets; target device/browser matrix; release classification. Risk tier is provisional and must be confirmed using the WP-02 rubric.
+## 11. AI Mitra assistance and tool contract
 
-## 11. Review and approval record
+AI Mitra may explain vault operations and summarise metadata or a document only after the owner explicitly selects the item and authorises the purpose. It must not diagnose, recommend treatment or infer verified facts from OCR. No background indexing or model training on contents. Share, export and delete are consequential actions requiring explicit confirmation. AI Mitra cannot bypass item-level grants. If content processing is unavailable or unsafe, offer manual access instead.
 
-| Review | Reviewer | Outcome | Evidence/date |
-|---|---|---|---|
-| Product/domain | Unassigned | Pending | — |
-| Engineering/API | Unassigned | Pending | — |
-| Security/privacy | Unassigned | Pending | — |
-| UX/accessibility/localisation | Unassigned | Pending | — |
-| QA | Unassigned | Pending | — |
+## 12. UX, accessibility and localisation
 
-Approval of this specification, if later granted, does not itself authorise implementation, external integration or release.
+Android/web screens: vault list, import progress, quarantine/error, document preview, metadata editor, share consent, access history, revoke, export and deletion. Use privacy-preserving notifications and mask sensitive metadata in previews/notifications. Bengali, Banglish, Hindi, Hinglish and English require health-document terminology review. Support screen readers, keyboard, text scaling, contrast, low-bandwidth upload recovery and accessible consent summaries.
+
+## 13. Safety, abuse cases and threat controls
+
+| Threat/abuse case | Impact | Preventive control | Detection/response | Residual risk owner |
+|---|---|---|---|---|
+| Cross-account access | Severe health privacy breach | Tenant isolation, object-level auth, negative tests | Alert and incident response | Unassigned security owner |
+| Stolen device/cache | Document exposure | Encryption, device binding, remote revoke, minimal cache | Lost-device workflow | Unassigned security owner |
+| Coercive family sharing | Privacy/autonomy harm | Deny-by-default, item-level consent, revocation | Access audit and support escalation | Unassigned product owner |
+| Malicious upload/parser exploit | System compromise | Allowlist, sandbox, resource limits, patching | Quarantine and security monitoring | Unassigned engineering owner |
+| Backup/recipient copy persistence | False deletion expectation | Disclose lifecycle, expiry and recipient-copy limits | Deletion audit | Unassigned privacy owner |
+| AI leakage or unsafe inference | Sensitive disclosure/clinical harm | Explicit selection, no training, no diagnosis | AI audit and disable switch | Unassigned AI safety owner |
+
+Independent threat modelling, cryptographic design review and penetration testing are mandatory before implementation of sensitive storage/sharing. R4 Critical remains provisional.
+
+## 14. Observability and operations
+
+Record metadata-only security events: import result, access, share, revoke, export, deletion, key errors and suspicious access. Never log file content, OCR text, health identifiers or keys. Define availability, recovery objectives, key rotation, backup restore drills, incident escalation, support break-glass approval and feature-flag rollback. Operational and data-protection owners remain unassigned.
+
+## 15. Acceptance criteria and test traceability
+
+| Acceptance ID | Given / When / Then | Test level | Test data | Evidence |
+|---|---|---|---|---|
+| MOD-83-AC-001 | User A requests User B object → access denied and audited | Security/integration | Synthetic accounts | Pending |
+| MOD-83-AC-002 | Owner shares one file → recipient cannot access other vault files | Security/E2E | Synthetic documents | Pending |
+| MOD-83-AC-003 | Grant expires/revoked → future server access denied | Integration | Synthetic grant | Pending |
+| MOD-83-AC-004 | Malformed/oversized file uploaded → quarantined/rejected safely | Security | Test fixtures | Pending |
+| MOD-83-AC-005 | Delete requested → active object inaccessible and backup expiry disclosed | Lifecycle | Synthetic object | Pending |
+| MOD-83-AC-006 | AI Mitra not authorised → document content remains inaccessible | Security/AI eval | Synthetic record | Pending |
+| MOD-83-AC-007 | Export/share flow → accessible consent and five-language review evidence | Manual/E2E | Localised fixtures | Pending |
+
+## 16. Dependencies, risks and open decisions
+
+Critical open decisions: cryptographic architecture, key custody/recovery, storage provider/residency, retention and backup expiry, deletion semantics, guardian rules, recipient authentication, break-glass support, malware/OCR provider, capability mapping, API schema, performance and recovery objectives. Named security/privacy and clinical-domain reviewers are mandatory. No implementation until critical security review and threat model are accepted.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release decision. Do not include vault storage/sharing in a release until encryption, key recovery, access isolation, deletion, backup and independent security gates pass. Any rollout must be feature-flagged with tested restore/rollback. Operational owner unassigned.
+
+### Definition of Ready check
+- [ ] Purpose, users, scope and exclusions agreed.
+- [ ] Product/domain owner assigned.
+- [ ] Data, permissions, consent and risk tier assessed.
+- [ ] External dependencies and unverified assumptions identified.
+- [ ] Shared capability and adjacent-module boundaries mapped.
+- [ ] Offline action expectations recorded.
+- [ ] UX and language requirements identified.
+- [ ] Acceptance criteria are testable.
+
+### Definition of Done for the specification
+- [ ] All applicable sections completed or marked N/A with rationale.
+- [ ] Product/domain, engineering, security/privacy and relevant specialist reviews recorded.
+- [ ] Requirements trace to UX, data/API contracts and tests.
+- [ ] Risks, decisions, dependencies and owners recorded.
+- [ ] Open issues have owners and target resolution gates.
+- [ ] Specification version and approval evidence recorded.
+
+Specification completion is not code completion, test passage or release approval.
