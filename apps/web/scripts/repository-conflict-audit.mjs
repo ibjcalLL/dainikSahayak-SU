@@ -8,11 +8,11 @@ const targetRoot = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
 const ignoredDirectories = new Set([".git", "node_modules", "dist", "coverage", ".gradle", "build"]);
 const textExtensions = new Set([
   ".md", ".txt", ".json", ".jsonc", ".yml", ".yaml", ".toml", ".ini", ".properties",
-  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".scss", ".html", ".xml",
+  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".py", ".css", ".scss", ".html", ".xml",
   ".gradle", ".kts", ".sh", ".bat", ".ps1", ".sql", ".conf", ".cfg", ".gitignore", ".npmrc"
 ]);
 const duplicateCheckExtensions = new Set([
-  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json", ".yml", ".yaml",
+  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".py", ".json", ".yml", ".yaml",
   ".toml", ".gradle", ".kts", ".sh", ".ps1"
 ]);
 const conflictStart = /^<<<<<<<(?: .*)?$/;
@@ -21,6 +21,7 @@ const conflictEnd = /^>>>>>>>(?: .*)?$/;
 const conflictBase = /^\|{7}(?: .*)?$/;
 const conflictFindings = [];
 const duplicateImportFindings = [];
+const duplicateRouteFindings = [];
 const duplicateCandidates = new Map();
 let scannedFiles = 0;
 
@@ -37,14 +38,23 @@ function inspectFile(path) {
   scannedFiles += 1;
   const lines = content.split(/\r?\n/);
   const imports = new Map();
+  const registrations = new Map();
   for (let index = 0; index < lines.length; index += 1) {
     const normalized = lines[index].trim();
-    if (/^(?:import\s.+|from\s+.+\s+import\s+.+)$/.test(normalized)) {
+    if (/^(?:import\\s.+|from\\s+.+\\s+import\\s+.+)$/.test(normalized)) {
       const previous = imports.get(normalized);
       if (previous !== undefined) {
         duplicateImportFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate import declaration`);
       } else {
         imports.set(normalized, index + 1);
+      }
+    }
+    if (/^(?:@(?:app|router)\\.(?:get|post|put|patch|delete)\\(|app\\.include_router\\()/.test(normalized)) {
+      const previous = registrations.get(normalized);
+      if (previous !== undefined) {
+        duplicateRouteFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate route registration`);
+      } else {
+        registrations.set(normalized, index + 1);
       }
     }
   }
@@ -114,4 +124,11 @@ if (duplicateImportFindings.length) {
   console.log("PASS no exact duplicate import declarations detected.");
 }
 
-if (conflictFindings.length || duplicateImportFindings.length) process.exitCode = 1;
+if (duplicateRouteFindings.length) {
+  console.error("FAIL duplicate route registrations:");
+  for (const finding of duplicateRouteFindings) console.error(`  ${finding}`);
+} else {
+  console.log("PASS no exact duplicate route registrations detected.");
+}
+
+if (conflictFindings.length || duplicateImportFindings.length || duplicateRouteFindings.length) process.exitCode = 1;
