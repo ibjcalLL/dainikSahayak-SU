@@ -28,7 +28,7 @@ The 38 capability IDs and exact names remain those in the shared capability regi
 | mod_56 Weather & Rainfall Alert | 02, 03, 10, 12, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 30, 31, 32 | 09, 27 | 05, 06, 08, 11, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 33, 35, 38 |
 | mod_57 Seed & Fertilizer Market Comparison | 02, 03, 10, 12, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 30, 31, 32 | 35 | 05, 06, 08, 09, 11, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 33, 38 |
 | mod_58 Farm Equipment Rental Manager | 02, 03, 08, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 09, 12, 27, 33, 35 | 05, 06, 11, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 38 |
-| mod_59 Dairy & Livestock Manager | 02, 03, 08, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 06, 27, 28, 33, 35 | 05, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 30, 38 |
+| mod_59 Dairy & Livestock Manager | 02, 03, 08, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 27, 33 | 05, 06, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
 | mod_60 Farmer Marketplace | 02, 03, 08, 10, 12, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 29, 30, 31, 32 | 09, 11, 26, 27, 33, 35 | 05, 06, 14, 15, 20, 21, 22, 23, 24, 25, 28, 38 |
 
 ## 3. Module-specific rationale and conditions
@@ -58,7 +58,7 @@ Seed/fertilizer product and price comparison needs source/date/location context 
 Equipment rental records, availability, agreements and consented sharing require controlled family/business access and reliable offline recordkeeping. Booking/reminder notifications, location search, structured import/export and fraud signals are conditional. No payment settlement, equipment safety certification or dispute adjudication.
 
 ### mod_59 — Dairy & Livestock Manager
-Animal profiles, production/feed/breeding records and routine schedules require privacy, offline data, reminders and controlled access. OCR and alert/notification/risk features are conditional. No veterinary diagnosis, treatment prescription, animal-health certification or guaranteed yield.
+Animal profiles, production/feed/breeding records and routine schedules require privacy, offline data, reminders (09) and controlled access. Remote delivery (27) and structured import/export (33) remain Conditional. OCR (06), family emergency alerts (28) and advanced fraud/risk detection (35) are Not applicable to current animal-recordkeeping. No veterinary diagnosis, treatment prescription, animal-health certification or guaranteed yield.
 
 ### mod_60 — Farmer Marketplace
 Marketplace listings, discovery and counterparty coordination require location/search, record-level access, privacy and offline/sync controls. Payment adapters, remote notifications, structured import/export and risk signals are conditional. No guarantee of seller identity, quality, settlement, delivery or export compliance.
