@@ -38,7 +38,7 @@ function isSyncOperation(value: unknown): value is SyncOperation {
 }
 
 export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: number, payload: LocalTask | null): Promise<SyncOperation> {
-  if (!Number.isSafeInteger(taskId) || (kind === "task-upsert" && (!payload || payload.id !== taskId || !isLocalTask(payload))) || (kind === "task-delete" && payload !== null)) {
+  if (!Number.isSafeInteger(taskId) || taskId < 0 || (kind !== "task-upsert" && kind !== "task-delete") || (kind === "task-upsert" && (!payload || payload.id !== taskId || !isLocalTask(payload))) || (kind === "task-delete" && payload !== null)) {
     throw new Error("Invalid task sync operation.");
   }
   if (!globalThis.crypto?.randomUUID) throw new Error("Secure idempotency key generation is unavailable in this browser.");
@@ -56,12 +56,14 @@ export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: numbe
           reject(new Error("Offline sync queue is damaged or exceeds its safety limit."));
           return;
         }
-        if (existing.length >= MAX_OUTBOX_ITEMS) {
+        const replacesTask = existing.some(item => item.taskId === taskId);
+        if (existing.length >= MAX_OUTBOX_ITEMS && !replacesTask) {
           transaction.abort();
           reject(new Error("Offline sync queue is full. Reconnect before adding more pending changes."));
           return;
         }
-        operation = { idempotencyKey: crypto.randomUUID(), kind, taskId, payload, createdAt: Date.now(), attempts: 0, nextAttemptAt: 0, lastError: null };
+        const safePayload = payload === null ? null : { ...payload, title: payload.title.trim() };
+        operation = { idempotencyKey: crypto.randomUUID(), kind, taskId, payload: safePayload, createdAt: Date.now(), attempts: 0, nextAttemptAt: 0, lastError: null };
         // Keep only the newest desired state per task. A delete supersedes an older
         // upsert, and a later upsert supersedes an older delete.
         const compacted = existing.filter(item => item.taskId !== taskId);
@@ -95,7 +97,7 @@ export async function readPendingSyncOperations(): Promise<SyncOperation[]> {
 }
 
 export async function readDueSyncOperations(now = Date.now(), limit = 100): Promise<SyncOperation[]> {
-  if (!Number.isFinite(now) || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) {
+  if (!Number.isFinite(now) || now < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) {
     throw new Error("Invalid offline sync replay window.");
   }
   const pending = await readPendingSyncOperations();
@@ -150,7 +152,13 @@ export async function acknowledgeSyncOperation(idempotencyKey: string): Promise<
       request.onsuccess = () => {
         const saved: unknown = request.result ?? [];
         if (!Array.isArray(saved) || !saved.every(isSyncOperation)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
-        store.put(saved.filter(item => item.idempotencyKey !== idempotencyKey), OUTBOX_KEY);
+        const remaining = saved.filter(item => item.idempotencyKey !== idempotencyKey);
+        if (remaining.length === saved.length) {
+          transaction.abort();
+          reject(new Error("Sync operation was not found in the pending queue."));
+          return;
+        }
+        store.put(remaining, OUTBOX_KEY);
       };
       request.onerror = () => reject(request.error ?? new Error("Unable to read sync acknowledgement state."));
       transaction.oncomplete = () => resolve();
@@ -165,15 +173,17 @@ function isLocalTask(value: unknown): value is LocalTask {
   if (!value || typeof value !== "object") return false;
   const task = value as Record<string, unknown>;
   return Number.isSafeInteger(task.id)
-    && typeof task.title === "string"
+    && Number(task.id) >= 0
+    && typeof task.title === "string
     && task.title.trim().length > 0
     && task.title.length <= MAX_TITLE_LENGTH
     && typeof task.completed === "boolean";
 }
 
 function validateTasks(tasks: LocalTask[]): void {
-  if (!Array.isArray(tasks) || tasks.length > MAX_TASKS || !tasks.every(isLocalTask)) {
-    throw new Error("Task data is invalid or exceeds the local storage limit.");
+  if (!Array.isArray(tasks) || tasks.length > MAX_TASKS || !tasks.every(isLocalTask)
+    || new Set(tasks.map(task => task.id)).size !== tasks.length) {
+    throw new Error("Task data is invalid, duplicated or exceeds the local storage limit.");
   }
 }
 
@@ -217,7 +227,8 @@ export async function readLocalTasks(): Promise<LocalTask[] | null> {
           return;
         }
         const valid = saved.filter(isLocalTask);
-        if (valid.length !== saved.length || valid.length > MAX_TASKS) {
+        if (valid.length !== saved.length || valid.length > MAX_TASKS
+          || new Set(valid.map(task => task.id)).size !== valid.length) {
           reject(new Error("Some saved local tasks are invalid. Export or clear local data before continuing."));
           return;
         }
