@@ -181,6 +181,30 @@ export default function App() {
         </label>
       </header>
 
+      <nav className="dashboard-nav" aria-label="Main navigation">
+        <a href="#home" className="nav-active">⌂ <span>Home</span></a>
+        <a href="#services">▦ <span>All services</span></a>
+        <a href="#my-tasks">✓ <span>My tasks</span></a>
+        <a href="#ai-mitra">✦ <span>AI Mitra</span></a>
+        <a href="#privacy-controls">♙ <span>Data &amp; privacy</span></a>
+      </nav>
+
+      <section className="global-hero" id="home" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <span className="hero-kicker">ONE PLATFORM · LOCAL SUPPORT · GLOBAL VISION</span>
+          <h1 id="hero-title">Your world.<br /><em>Made simpler.</em></h1>
+          <p>Meet Dainik Sahayak AI Mitra — your digital companion for discovering services, organising everyday tasks and finding guided support.</p>
+          <a className="hero-cta" href="#ai-mitra">✦ Explore AI Mitra <span aria-hidden="true">→</span></a>
+          <div className="hero-trust"><span>✓ Multilingual experience</span><span>✓ Privacy-aware design</span><span>✓ Built for local and global reach</span></div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
+          <div className="hero-globe">🌐</div><div className="hero-bot">✦</div>
+          <span className="float-chip chip-india">🇮🇳 India</span><span className="float-chip chip-world">🌍 Global</span>
+          <span className="float-chip chip-spark">✧</span>
+        </div>
+      </section>
+
       <section className="welcome">
         <div>
           <p className="eyebrow">{text.prototype}</p>
@@ -203,7 +227,7 @@ export default function App() {
       </section>
 
       <section className="content-grid">
-        <article className="panel tasks-panel">
+        <article className="panel tasks-panel" id="my-tasks">
           <div className="panel-heading">
             <div><p className="eyebrow">{text.organiser}</p><h2>{text.tasks}</h2></div>
             <span className="count-pill">{tasks.length}</span>
@@ -236,6 +260,15 @@ export default function App() {
         </aside>
       </section>
 
+      <section id="services" className="service-showcase" aria-label="Featured service shortcuts">
+        <div className="showcase-heading"><div><p className="eyebrow">A SMARTER EVERYDAY</p><h2>Services at your fingertips</h2><p>Quick access to the workflows currently available in this prototype.</p></div><a href="#module-directory-title">Browse all 102 services →</a></div>
+        <div className="showcase-grid">
+          <a className="showcase-card card-resume" href="#resume-title"><span>▤</span><strong>Job Biodata / Resume</strong><small>Create an editable resume draft</small></a>
+          <a className="showcase-card card-leave" href="#leave-title"><span>✉</span><strong>Leave Application</strong><small>Prepare a multilingual leave letter</small></a>
+          <a className="showcase-card card-loan" href="#loan-title"><span>▦</span><strong>Loan EMI Calculator</strong><small>Estimate EMI and interest</small></a>
+          <a className="showcase-card card-offer" href="#offer-title"><span>✧</span><strong>Shop Offer &amp; Festival</strong><small>Prepare promotional copy</small></a>
+        </div>
+      </section>
       <ModuleDirectory />
       <PrivacyControls tasks={tasks} onClear={() => setTasks([])} />
       <AiMitra language={language} />
