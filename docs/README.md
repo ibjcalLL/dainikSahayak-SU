@@ -1,6 +1,7 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-07 Catalogue Metadata Validation — Batch 04](governance/48-wp-07-catalogue-metadata-validation.md) | Validates canonical IDs/names and 11 document-control fields across all 102 module specifications | 102/102 metadata checks passed; owner assignment and substantive reviews remain open |
 | [WP-07 Canonical Structure Close-out Audit](governance/47-wp-07-canonical-structure-closeout-audit.md) | Reconciles the 85 initially canonical specifications and 17 migrated specifications across the 102-module inventory | 102/102 sequential 17-section structures reconciled; metadata, semantic and specialist reviews remain open |
 | [WP-07 Canonical Specification Migration — Wave C](governance/46-wp-07-canonical-migration-wave-c.md) | Migrates mod_91, mod_93, mod_94, mod_96–mod_99 and mod_101 to the canonical 17-section structure | Eight structural migrations verified; repository-wide audit and substantive reviews remain pending |
 | [WP-07 Canonical Specification Migration — Wave C](governance/46-wp-07-canonical-migration-wave-c.md) | Migrates mod_91, mod_93, mod_94, mod_96–mod_99 and mod_101 to the canonical 17-section structure | Eight structural migrations verified; repository-wide audit and substantive reviews remain pending |
