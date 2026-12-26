@@ -32,7 +32,7 @@ const checks = [
   ["offline sync retries use capped exponential backoff", taskStore.includes("const delay = Math.min(3600000") && taskStore.includes("2 ** Math.min(attempts - 1, 12)") && taskStore.includes("recordSyncFailure")],
   ["offline replay selects only due operations in stable order with a bounded batch", taskStore.includes("readDueSyncOperations") && taskStore.includes(".filter(operation => operation.nextAttemptAt <= now)") && taskStore.includes(".sort((left, right) => left.createdAt - right.createdAt") && taskStore.includes("left.idempotencyKey.localeCompare(right.idempotencyKey)") && taskStore.includes("limit > 1000")],
   ["sync operations are acknowledged only by explicit idempotency key", taskStore.includes("acknowledgeSyncOperation") && taskStore.includes("item.idempotencyKey !== idempotencyKey")],
-  ["offline sync queue validates records before replay", taskStore.includes("readPendingSyncOperations") && taskStore.includes("isValidSyncQueue(saved)") && taskStore.includes("saved.every(isSyncOperation)")],
+  ["offline sync queue validates records before replay", taskStore.includes("readPendingSyncOperations") && taskStore.includes("isValidSyncQueue(saved)") && taskStore.includes("value.every(isSyncOperation)")],
   ["main application exposes selected language", app.includes('<main className="app-shell" lang={languageTag[language]}>')],
   ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
   ["connection changes expose a polite live status", app.includes('role="status" aria-live="polite" aria-atomic="true"')],
