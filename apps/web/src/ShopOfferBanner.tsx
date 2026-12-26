@@ -38,7 +38,7 @@ export default function ShopOfferBanner() {
   }
 
   return (
-    <section className="panel offer-panel" aria-labelledby="offer-title">
+    <section id="offer-banner" className="panel offer-panel" aria-labelledby="offer-title">
       <div className="panel-heading"><div><p className="eyebrow">SERVICE MODULE · MOD_34</p><h2 id="offer-title">Shop Offer &amp; Festival WhatsApp Banner</h2></div></div>
       <p className="leave-description">Prepare editable promotional copy. This first slice is English-only and does not create an image or send a message.</p>
       <form className="leave-form" onSubmit={createDraft}>
