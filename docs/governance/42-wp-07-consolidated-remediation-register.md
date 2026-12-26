@@ -642,3 +642,10 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Clarifies that the task workflow is a shared-platform technical harness, not by itself the complete product prototype. A representative workflow must be selected through the formal Stable candidate-scope decision.
 - Records Redmi 13C 5G as the selected physical Android test device and Google Chrome, Mozilla Firefox, Microsoft Edge and Safari as selected browser families. Exact OS/build/browser versions and execution evidence remain pending.
 - P-01–P-07 remain Open except that owner direction and target-family selections are now documented inputs; no gate is automatically closed. No source implementation, local APK, GitHub Actions workflow or test execution is claimed.
+
+
+## 48. WP-08 security-first Stable Version prototype hardening direction
+
+Owner direction is to build a functional prototype representing the intended Stable Version and make it security-first. The proposed defence-in-depth baseline is recorded in `docs/security/10-wp-08-security-first-stable-prototype-architecture-and-hardening-baseline.md`. It covers identity/session security, server-side authorisation and account isolation, API/backend controls, Android hardening, Chrome/Safari/Firefox/Edge browser security, malware and malicious-file handling, dependency/supply-chain integrity, offline queue/sync protections, AI Mitra boundaries, privacy/logging, recovery and independent assessment.
+
+**Disposition:** planning baseline only. No control is claimed implemented or tested. “Hack-proof”/absolute malware immunity is not a valid assurance claim; measurable resistance, detection, containment and recovery are required. Security test cases SEC-P01–SEC-P14 begin Not Run. P-05 independent security/privacy review and P-06 QA/security acceptance remain Open. No production data, external provider integration, implementation or release is authorised by this entry. App Owner: Dr. Patitpaban Pal. Developed by: Owner.
