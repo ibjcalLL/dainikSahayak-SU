@@ -47,3 +47,5 @@ See [module catalogue and API contract requirements](MODULE_CATALOG.md) before a
 ## Database
 
 Apply reviewed SQL migrations in ascending order using a dedicated migration identity. The runtime API role should not own the database or have DDL privileges. Never commit production credentials or real personal data.
+- `GET /api/v1/capabilities` returns the 38 approved shared platform capability identifiers, names and lifecycle states from `shared_capability_catalog`.
+- Migration `0003_stable_release_catalogue_seed.sql` fills exact names for all 102 module IDs and seeds the 38 capability records from the approved catalogues.
