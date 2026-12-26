@@ -77,7 +77,9 @@ import { useState } from "react";` },
   );
   runFixture(
     "duplicate-python-imports",
-    { "src/api.py": "from fastapi import FastAPI\\nfrom fastapi import FastAPI\\n" },
+    { "src/api.py": `from fastapi import FastAPI
+from fastapi import FastAPI
+` },
     1,
     /duplicate import declaration/
   );
