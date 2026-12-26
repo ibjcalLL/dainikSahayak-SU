@@ -87,7 +87,14 @@ No map, booking, bank-data, tax authority, accounting, messaging, POS, supplier 
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, AI Mitra, offline/sync, secure storage, role-based permissions, consent, notifications, source registry, location, document import/export, audit, backup/recovery, data deletion and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation. Preserve existing pilot mappings for mod_71 pending formal review.
+WP-07 Batch 08 records the following proposed mapping for local income/tax record organisation and exportable preparation checklists:
+
+- **Required:** 02, 03, 10, 13, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 19, 31, 32.
+- **Conditional:** 05, 27, 33.
+- **Not applicable:** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38.
+
+Capability 05 is conditional for user-requested preparation-summary exports; capability 27 requires an approved delivery channel and explicit preferences; capability 33 requires a defined import/export contract. Capability 21 (universal form autofill) and capability 35 (advanced fraud/risk detection) are not applicable because filing, automated form completion and fraud scoring are outside the current recordkeeping scope. Tax authority, bank and accounting integrations remain unapproved; tax rules and forms require jurisdiction- and tax-year-specific authoritative sources.
 
 ## 11. AI Mitra boundaries
 
