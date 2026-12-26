@@ -55,3 +55,28 @@ def test_mandi_estimator_rejects_invalid_and_unknown_inputs():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
     assert response.status_code == 422
+
+
+def test_mandi_estimator_allows_zero_variable_charges_and_optional_costs():
+    payload = _payload()
+    payload.update({
+        "cultivation_cost_per_acre": 0,
+        "harvesting_cost_per_quintal": 0,
+        "transport_cost_per_quintal": 0,
+        "market_fees_total": 0,
+    })
+    payload.pop("other_cost_total")
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["estimated_total_cost"] == 0
+    assert result["estimated_net_profit"] == result["estimated_gross_revenue"]
+
+
+def test_mandi_estimator_rejects_non_finite_numeric_values():
+    payload = _payload()
+    payload["sale_price_per_quintal"] = float("inf")
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 422
