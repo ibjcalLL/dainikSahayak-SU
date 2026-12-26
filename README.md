@@ -43,7 +43,7 @@ Key documents:
 
 ## Project status
 
-**Current phase: repository foundation and architecture planning.** No production application implementation is implied by this documentation.
+**Current phase: architecture documentation and WP-08 implementation-readiness preparation.** The repository currently contains 102 module specification drafts but no Android application source, Gradle build foundation, GitHub Actions workflow or verified APK. No production application implementation is implied by this documentation.
 
 ## Working agreements
 
