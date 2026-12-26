@@ -1,6 +1,7 @@
 # Seed & Fertilizer Market Comparison — Detailed Module Specification
 
 - Module ID: mod_57
+- Exact catalogue name: Seed & Fertilizer Market Comparison
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 07; formal review not started
 - Product/domain owner: Unassigned
