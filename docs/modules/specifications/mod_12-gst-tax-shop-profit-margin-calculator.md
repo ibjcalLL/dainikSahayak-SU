@@ -1,6 +1,7 @@
 # GST Tax & Shop Profit Margin Calculator — Detailed Module Specification
 
 - Module ID: mod_12
+- Exact catalogue name: GST Tax & Shop Profit Margin Calculator
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
