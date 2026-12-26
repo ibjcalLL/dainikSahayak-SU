@@ -31,7 +31,7 @@ const gradleFiles = [
 
 const gradleText = gradleFiles.map((file) => readFileSync(file, "utf8")).join("\n");
 const minSdkMatches = [
-  ...gradleText.matchAll(/minSdk(?:Version)?\\s*(?:=\\s*)?(?:\\(?\\s*)(\\d+)/g)
+  ...gradleText.matchAll(/minSdk(?:Version)?\s*(?:=\s*)?(?:\(?\s*)(\d+)/g)
 ].map((match) => Number(match[1]));
 
 if (minSdkMatches.length === 0) {
@@ -45,7 +45,7 @@ if (minSdkMatches.length === 0) {
 const wrapperPath = join(androidDir, "gradle/wrapper/gradle-wrapper.properties");
 if (existsSync(wrapperPath)) {
   const wrapperText = readFileSync(wrapperPath, "utf8");
-  const distribution = wrapperText.match(/^distributionUrl=.*gradle-([^\\/-]+)-(?:bin|all)\\.zip/m);
+  const distribution = wrapperText.match(/^distributionUrl=.*gradle-([^\/-]+)-(?:bin|all)\.zip/m);
   if (distribution) console.log(`Gradle wrapper distribution: ${distribution[1]}`);
   else failures.push("Gradle wrapper distributionUrl is missing or could not be parsed.");
 }
@@ -53,7 +53,7 @@ if (existsSync(wrapperPath)) {
 const manifestPath = join(androidDir, "app/src/main/AndroidManifest.xml");
 if (existsSync(manifestPath)) {
   const manifest = readFileSync(manifestPath, "utf8");
-  const permissions = [...manifest.matchAll(/<uses-permission\\s+android:name="([^"]+)"/g)].map((match) => match[1]);
+  const permissions = [...manifest.matchAll(/<uses-permission\s+android:name="([^"]+)"/g)].map((match) => match[1]);
   console.log(`Manifest permissions (${permissions.length}): ${permissions.length ? permissions.join(", ") : "none"}`);
   if (permissions.some((permission) => /REQUEST_INSTALL_PACKAGES|SYSTEM_ALERT_WINDOW|BIND_ACCESSIBILITY_SERVICE|MANAGE_EXTERNAL_STORAGE/.test(permission))) {
     failures.push("Review high-risk/special Android permission declarations before proceeding.");
