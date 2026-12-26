@@ -9,6 +9,7 @@
 - Release tier: Open; no Stable Release decision
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
 - Last updated: 2026-12-26
+- Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
 ## 1. Purpose and intended users
 Allow users to convert and compress supported everyday files with transparent quality, compatibility and privacy controls. Intended users include families, students, employees, shopkeepers and small organisations.
