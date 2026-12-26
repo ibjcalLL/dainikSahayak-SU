@@ -1,6 +1,7 @@
 # Family Health & Vaccination Tracker — Detailed Module Specification
 
 - Module ID: mod_84
+- Exact catalogue name: Family Health & Vaccination Tracker
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 11; formal review not started
 - Product/domain owner: Unassigned
