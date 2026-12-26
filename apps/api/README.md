@@ -35,3 +35,17 @@ Endpoints:
 ## Database
 
 Apply reviewed SQL migrations in ascending order using a dedicated migration identity. The runtime API role should not own the database or have DDL privileges. Never commit production credentials or real personal data.
+
+## Container development
+
+The supplied `Dockerfile` builds a multi-stage Node 24 image and runs the compiled service as the unprivileged `node` user. `compose.yaml` is a loopback-bound local development stack only.
+
+From this directory:
+
+```sh
+docker compose up --build -d
+docker compose exec -T postgres psql -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 < db/migrations/0001_core_foundation.sql
+curl http://127.0.0.1:8080/health/ready
+```
+
+The Compose password is a local-only placeholder. Never reuse it or expose this stack in production. See [deployment readiness](DEPLOYMENT_READINESS.md) before any hosted deployment.
