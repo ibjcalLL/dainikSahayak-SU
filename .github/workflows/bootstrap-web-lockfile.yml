@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: bootstrap-web-lockfile
@@ -46,10 +46,26 @@ jobs:
           test -s package-lock.json
           node -e "const p=require('./package-lock.json'); if (p.lockfileVersion !== 3) throw new Error('Expected npm lockfileVersion 3'); if (p.packages?.['']?.engines?.node !== '>=24 <25') throw new Error('Root engine metadata mismatch'); console.log('Lockfile metadata checks passed')"
 
-      - name: Upload candidate lockfile
+      - name: Validate clean lockfile installation
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Commit generated lockfile
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/package-lock.json
+          if git diff --cached --quiet; then
+            echo "The committed package lockfile is already current."
+          else
+            git commit -m "build: generate Node 24 npm lockfile"
+            git push
+          fi
+
+      - name: Upload generated lockfile evidence
         uses: actions/upload-artifact@v4
         with:
-          name: dainik-sahayak-candidate-package-lock
+          name: dainik-sahayak-package-lock
           path: apps/web/package-lock.json
           if-no-files-found: error
           retention-days: 7
