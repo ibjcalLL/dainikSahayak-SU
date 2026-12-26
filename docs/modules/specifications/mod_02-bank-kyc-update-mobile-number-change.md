@@ -2,7 +2,6 @@
 
 - Module ID: mod_02
 - Exact catalogue name: Bank KYC Update / Mobile Number Change
-- Exact catalogue name: Bank KYC Update / Mobile Number Change
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 02; formal review not started
 - Product/domain owner: Unassigned
