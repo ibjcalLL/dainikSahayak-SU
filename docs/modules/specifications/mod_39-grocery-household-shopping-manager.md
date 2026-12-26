@@ -1,6 +1,7 @@
 # Grocery & Household Shopping Manager — Detailed Module Specification
 
 - Module ID: mod_39
+- Exact catalogue name: Grocery & Household Shopping Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 05; formal review not started
 - Product/domain owner: Unassigned
