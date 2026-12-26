@@ -4,6 +4,7 @@ import LoanEmiCalculator from "./LoanEmiCalculator";
 import GoldLoanEstimator from "./GoldLoanEstimator";
 import SavingsEstimator from "./SavingsEstimator";
 import GstProfitCalculator from "./GstProfitCalculator";
+import CropInputCostCalculator from "./CropInputCostCalculator";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -333,6 +334,7 @@ export default function App() {
           <a className="showcase-card card-offer" href="#gold-loan-title"><span>◈</span><strong>Gold Loan Estimator</strong><small>Estimate gold value and interest</small></a>
           <a className="showcase-card card-offer" href="#savings-title"><span>◷</span><strong>RD / SIP Savings Estimator</strong><small>Compare contribution scenarios</small></a>
           <a className="showcase-card card-offer" href="#gst-profit-title"><span>₹</span><strong>GST &amp; Shop Profit</strong><small>Estimate tax and shop margin</small></a>
+          <a className="showcase-card card-offer" href="#crop-input-title"><span>🌱</span><strong>Crop Input Budget</strong><small>Estimate seed and fertilizer costs</small></a>
           <a className="showcase-card card-offer" href="#offer-title"><span>✧</span><strong>Shop Offer &amp; Festival</strong><small>Prepare promotional copy</small></a>
         </div>
       </section>
@@ -350,6 +352,7 @@ export default function App() {
       <GoldLoanEstimator />
       <SavingsEstimator />
       <GstProfitCalculator />
+      <CropInputCostCalculator />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
