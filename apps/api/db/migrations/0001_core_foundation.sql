@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS user_accounts (
 CREATE TABLE IF NOT EXISTS user_preferences (
   user_id uuid PRIMARY KEY REFERENCES user_accounts(id) ON DELETE CASCADE,
   language_code text NOT NULL DEFAULT 'en'
-    CHECK (language_code IN ('en', 'bn', 'hi', 'bn-Latn', 'hi-Latn')),
+    CHECK (language_code IN ('en', 'bn', 'hi', 'banglish', 'hinglish')),
   timezone text NOT NULL DEFAULT 'Asia/Kolkata',
   accessibility_preferences jsonb NOT NULL DEFAULT '{}'::jsonb
     CHECK (jsonb_typeof(accessibility_preferences) = 'object'),
