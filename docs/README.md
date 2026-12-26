@@ -1,5 +1,12 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
+## Repository governance and build foundation
+
+- [Contributing guide](../CONTRIBUTING.md) — change, review, documentation and security expectations.
+- [Security policy](../SECURITY.md) — private vulnerability reporting and current prototype security boundaries.
+- [Support guide](../SUPPORT.md) — bug reports, build evidence and project limitations.
+- [WP-08 prototype and Stable Release complementary-file register](delivery/25-wp-08-prototype-and-stable-release-complementary-file-register.md) — added repository support files, missing lockfile/Android/CI artifacts and gated Stable Release foundations.
+
 ## Current quality-review work
 ## Prototype implementation scaffold
 
