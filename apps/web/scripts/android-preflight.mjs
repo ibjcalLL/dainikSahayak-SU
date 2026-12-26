@@ -22,7 +22,13 @@ const candidates = [
   process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Android", "Sdk") : undefined,
   process.env.ProgramFiles ? join(process.env.ProgramFiles, "Android", "Sdk") : undefined
 ].filter(Boolean);
-const sdk = [...new Set(candidates)].find((path) => existsSync(path));
+const uniqueCandidates = [...new Set(candidates)];
+// Prefer a directory that has recognizable SDK contents so a stale/empty
+// environment-variable path cannot hide a valid SDK in a later candidate.
+const sdkMarkers = ["platforms", "platform-tools", "cmdline-tools", "build-tools"];
+const sdk = uniqueCandidates.find((path) =>
+  existsSync(path) && sdkMarkers.some((marker) => existsSync(join(path, marker)))
+) ?? uniqueCandidates.find((path) => existsSync(path));
 
 if (!sdk) {
   failures.push("Android SDK not found. Install it with Android Studio and set ANDROID_HOME or ANDROID_SDK_ROOT.");
