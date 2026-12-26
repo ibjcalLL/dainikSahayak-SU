@@ -366,3 +366,14 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Tracker/matrix metadata: stale 70/102 matrix status and pending-all-module tracker mapping statements were reconciled to the completed proposed mapping coverage.
 - Limitations: this audit validates row coverage, uniqueness, ID range, partitions and catalogue labels. It does not approve classification semantics, API contracts, dependencies, providers, data flows, release scope or implementation.
 - Disposition: WP07-R005 remains Open pending product/domain, architecture, security/privacy and specialist review plus evidence acceptance. Mapping completeness alone is not a closure criterion.
+
+
+## 24. WP-07 R4 Critical semantic review — Wave A
+
+- Evidence: `docs/governance/53-wp-07-r4-critical-semantic-review-wave-a.md`.
+- Scope: mod_02, mod_03, mod_16, mod_19 and mod_28; first-pass review of module drafts against proposed R/O/C/N mappings and the 38-capability register.
+- WP07-R082 (Open): capability 35 not justified by an in-scope fraud-detection workflow in mod_02, mod_03 and mod_28; proposed N pending scope change.
+- WP07-R083 (Open): capabilities 23 and 24 not justified by current KCC draft scope in mod_16; proposed N pending separately approved signing/submission scope.
+- WP07-R084 (Open): capabilities 22, 24 and 25 not justified by current civil-registration draft scope in mod_19; proposed N pending explicit authorised verification/retrieval scope.
+- Five specifications and tracker rows updated to record first-pass review; all remain Draft and independent owner/security/privacy/specialist approvals are pending.
+- WP07-R005 remains Open. No formal approval, provider availability, implementation or release inclusion is implied.
