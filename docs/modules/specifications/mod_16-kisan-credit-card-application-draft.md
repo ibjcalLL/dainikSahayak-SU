@@ -88,7 +88,7 @@ Source/provider status is Unidentified / Not approved unless separately evidence
 
 ## 10. Shared platform capabilities
 
-Candidate capability areas include identity/access control, multilingual interface, offline/online modes, search, document generation/export, notifications where appropriate, audit/privacy, data export/deletion and secure backup. Exact capability IDs and required/conditional status must be reconciled against the 38-capability register. No new shared capability is created here.
+WP-07 Batch 02 records a proposed R/O/C/N mapping. Semantic review recommends capabilities 23 (eSign) and 24 (Government Integration Gateway) be Not applicable in the current scope because official submission/signing is excluded; any future addition requires a scope change and separate approval. No new shared capability is created here.
 
 ## 11. AI Mitra boundaries
 
@@ -127,7 +127,7 @@ Synthetic fixtures only. Add independently reviewed domain test vectors, boundar
 ## 16. Dependencies and open decisions
 
 - **Primary risks:** No invented landholding or income; no guarantee of eligibility; sensitive data minimised; AI cannot submit or alter official records.
-- **Shared capability mapping:** Pending module-specific WP-03 reconciliation.
+- **Shared capability mapping:** WP-07 Batch 02 proposed mapping recorded; semantic review recommends capabilities 23 and 24 be Not applicable for the current draft scope. Contracts remain unapproved.
 - **Open decisions:** named owners/reviewers; final risk tier; exact data schema/API; retention/legal basis; source/provider approval; test vectors; UX review; release tier.
 - **Blockers:** domain specialist review, security/privacy review, capability/API reconciliation and assigned accountable owners.
 - **Risk acceptance:** none recorded.
