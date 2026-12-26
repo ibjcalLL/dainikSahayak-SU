@@ -23,18 +23,39 @@ Versions are pinned as a first implementation candidate, not yet proven as an in
 
 ## Local commands
 
-From this directory:
+First confirm Node.js 24.x and inspect the host prerequisites. From this directory:
+
+```bash
+node --version
+npm --version
+npm run android:diagnose
+npm run android:preflight
+```
+
+Proceed only when the required Node.js and Android SDK checks pass. Then bootstrap the lockfile once:
 
 ```bash
 npm install
-npm run typecheck
+```
+
+Review and commit the generated `package-lock.json`. On every subsequent clean checkout, use `npm ci` instead of `npm install`, then run the source gates:
+
+```bash
+npm ci
+npm run verify:source
 npm run build
+```
+
+After the web build succeeds, generate the native Android project once, then synchronize it:
+
+```bash
 npx cap add android
 npx cap sync android
 npm run android:preflight
 npm run android:verify-project
-npm run security:client-scan
 ```
+
+If `android/` already exists, do not run `cap add android` again; use `npx cap sync android`. Inspect generated Gradle/JDK/AGP configuration before attempting the local debug build. The commands above are instructions, not evidence that any step has passed.
 
 Capacitor 9 requires Node.js 24+ and Android Studio 2026.1.4 or newer; its documented platform floor is Android API 26, while this project deliberately targets API 31 (Android 12) or higher. Run `npm run android:diagnose` for a read-only summary of Node, npm, Java, Gradle, Android Studio and SDK detection. Then run `npm run android:preflight` to enforce the required Node and local Android SDK prerequisites. After platform generation, run `npm run android:verify-project`, verify the generated minSdk is 31 or higher, inspect the manifest and Gradle files, and build a debug APK using the generated Gradle wrapper. The verifier is a structural gate only; it does not replace a Gradle build or device test. Do not guess or manually fabricate the wrapper/AGP/JDK/SDK tuple.
 
