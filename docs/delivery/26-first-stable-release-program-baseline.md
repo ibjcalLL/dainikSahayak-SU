@@ -172,7 +172,7 @@ The identity/session security verification run initially used the pre-authentica
 - Added coverage for English, Bengali, Banglish, Hindi and Hinglish; the document language tag is updated with the selected language and the task input carries the selected script's language tag.
 - This is a client-shell localisation increment, not proof that all 102 modules, all service-generated content, speech recognition, or backend messages are translated.
 - The dashboard remains a synthetic prototype: task data is still in-memory and resets on reload; no account or production service has been added.
-- CI runs `51935429972` (web verification) and `51935429992` (Android debug APK) were triggered by commit `c7c7ff8f6ed09e57be0e363bfeb8343c6ffb48c8`; results must be checked before this increment is marked verified.
+- CI verification: web run `51935429972` passed; Android debug APK run `51935429992` passed, including source checks, Capacitor sync, Android SDK policy, debug APK build, checksum generation and artifact upload. These runs validate the dashboard build/package path, not physical device acceptance or complete localisation.
 
 ## 11. Catalogue API regression coverage — implementation in progress
 
@@ -180,3 +180,18 @@ The identity/session security verification run initially used the pre-authentica
 - Tests assert stable first/last identifiers and that seeded catalogue rows remain in the `planned` lifecycle state until implementation evidence exists.
 - Commit: `86c7c32f3ac149fd4b92e54677abb4928bc39b28`.
 - API verification run `51935545427` and dependency bootstrap run `51935545391` were queued after this commit; wait for the API verification result before marking the regression tests passed.
+
+
+## 12. SR-03 dashboard CI and Android packaging evidence
+
+- Web verification run: `51935429972` — passed.
+- Android debug APK run: `51935429992` — passed.
+- Android artifact ID: `17906798761`; size: 4,176,023 bytes; SHA-256: `82b633bf42ac41cf096cb47d5c0c665f4bf8e69ce3504db3ed2b2bfcdf194bed`.
+- Artifact is an unsigned debug APK. It is not a signed production release and has not been physically accepted on the Redmi 13C 5G.
+
+## 13. Catalogue API regression tests — fixture correction in CI
+
+- New tests cover the 102 module rows and 38 shared capability rows, including planned lifecycle assertions.
+- First regression run `51935545427` exposed a test-double shape mismatch (mapping rows versus attribute-access rows), not a production route failure.
+- Corrected fake SQL result rows to expose both SQLAlchemy-style `_mapping` and attribute access. Commit: `979909f4fd7f490a34a063de5394cd1663074651`.
+- Fresh API verification run `51935703832` is in progress. Dependency lock bootstrap run: `51935703870`. Do not mark this regression increment passed until the fresh API run concludes successfully.
