@@ -40,7 +40,7 @@ User-selected document/image capture, OCR extraction, confidence and human corre
 Microphone permission, speech transcription, review and confirmed insertion are core. Capability 05 remains conditional for separately requested document/PDF export. OCR (06), remote notification delivery (27) and structured data import/export (33) are Not applicable to the current microphone-to-reviewed-text workflow. No always-on recording, voice identity proof or automatic send.
 
 ### mod_53 — Digital Safety Assistant
-Safety education, suspicious-message review and bounded AI explanations are core. Export, selected-content OCR, verification/reference lookups, remote delivery, structured import/export and explainable fraud signals are optional/conditional. Never promise malware detection or take control of accounts/devices.
+Safety education, suspicious-message review and bounded AI explanations are core. Capability 35 remains conditional only for explainable, user-requested suspicious-message risk signals subject to human review. OCR (06), document authenticity adapters (22), remote notification delivery (27) and structured import/export (33) are Not applicable to the current user-described incident and pasted-message workflow. Never promise malware detection or take control of accounts/devices.
 
 ### mod_54 — Phone & Internet Troubleshooter
 Safe, reversible troubleshooting guidance and user-reviewed steps are core. AI explanation is useful optional support; document/export and OCR apply only when user deliberately attaches diagnostic evidence. No remote control, destructive reset, credential capture or unsupported carrier diagnosis.
