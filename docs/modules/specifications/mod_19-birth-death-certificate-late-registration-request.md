@@ -3,7 +3,7 @@
 - Module ID: mod_19
 - Exact catalogue name: Birth / Death Certificate Late Registration Request
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 03; formal review not started
+- Status: Draft — WP-05 Batch 03; WP-07 first-pass semantic review completed; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
