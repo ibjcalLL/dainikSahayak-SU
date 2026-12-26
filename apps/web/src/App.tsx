@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useMemo, useState } from "react";
 import LeaveApplication from "./LeaveApplication";
 import LoanEmiCalculator from "./LoanEmiCalculator";
 import SavingsEstimator from "./SavingsEstimator";
+import GstProfitCalculator from "./GstProfitCalculator";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -129,6 +130,10 @@ export default function App() {
       setSyncQueueError(true);
     }
   }
+
+  useEffect(() => {
+    void refreshPendingSyncCount();
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -317,6 +322,7 @@ export default function App() {
           <a className="showcase-card card-leave" href="#leave-title"><span>✉</span><strong>Leave Application</strong><small>Prepare a multilingual leave letter</small></a>
           <a className="showcase-card card-loan" href="#loan-title"><span>▦</span><strong>Loan EMI Calculator</strong><small>Estimate EMI and interest</small></a>
           <a className="showcase-card card-offer" href="#savings-title"><span>◷</span><strong>RD / SIP Savings Estimator</strong><small>Compare contribution scenarios</small></a>
+          <a className="showcase-card card-offer" href="#gst-profit-title"><span>₹</span><strong>GST &amp; Shop Profit</strong><small>Estimate tax and shop margin</small></a>
           <a className="showcase-card card-offer" href="#offer-title"><span>✧</span><strong>Shop Offer &amp; Festival</strong><small>Prepare promotional copy</small></a>
         </div>
       </section>
@@ -331,6 +337,7 @@ export default function App() {
       <LeaveApplication language={language} />
       <LoanEmiCalculator />
       <SavingsEstimator />
+      <GstProfitCalculator />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
