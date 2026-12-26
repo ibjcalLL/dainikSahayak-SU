@@ -83,12 +83,12 @@ The initial database migration includes account references, language/accessibili
 
 | Evidence | Result |
 |---|---|
-| Web source verification, 339 text/source/config files scanned, zero conflict blocks, 6/6 audit fixtures, production web build — run `51933502403` | Passed |
+| Web source verification, 339 text/source/config files scanned, zero conflict blocks, 6/6 audit fixtures, production web build — run `51933602420` | Passed |
 | Android debug APK, SHA-256 and artifact upload — run `51931522307` | Passed |
-| FastAPI lockfile generation, Python tests, both PostgreSQL migrations applied twice, 102 module IDs verified, container build and readiness — run `51933358079` | Passed |
+| FastAPI lockfile generation and full bootstrap — run `51933358079` | Passed |
 
 | FastAPI module registry migration (102 IDs), module API endpoint and latest security guards — run `51933193042` / `51933192925` | Pending; confirm after Actions finish |
-| Physical Redmi 13C 5G and browser acceptance | Pending |
+| FastAPI and PostgreSQL verification including production configuration guards, migration idempotency, module schema, Docker build and API readiness — run `51933485960` | Passed |\n| Physical Redmi 13C 5G and browser acceptance | Pending |
 
 APK SHA-256:
 `1b4488db9d2217234fb67c4719c2bccc383aefe090956bdbe3ead0f90b3351ba`
