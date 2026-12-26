@@ -447,3 +447,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R114 (Open): mod_18 capabilities 21, 22, 24 and 25 are not justified by checklist, editable draft and official-link handoff; proposed N.
 - Five specification sections, five Batch 02 mapping rows, tracker states and capability consumer lists updated. All rows retain 38 unique capability IDs; mappings remain proposed.
 - WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
+
+
+## 30. WP-07 R3 High semantic review — Wave D
+
+- Evidence: `docs/governance/59-wp-07-r3-high-semantic-review-wave-d.md`.
+- Scope: mod_20, mod_21, mod_23, mod_27 and mod_30.
+- WP07-R115 (Open): mod_20 capabilities 21, 22, 24 and 25 are not justified by certificate checklist/draft/official-link guidance; proposed N.
+- WP07-R116 (Open): mod_21 capabilities 21, 22 and 23 are not justified by affidavit draft and discrepancy checklist; proposed N.
+- WP07-R117 (Open): mod_23 capabilities 09, 21 and 27 are not justified by fee-concession draft/checklist; proposed N.
+- WP07-R118 (Open): mod_27 capability 33 is not justified by biodata formatting/document export; proposed N.
+- WP07-R119 (Open): mod_30 capabilities 21–25 and 35 are not justified by local conversion and mutation-draft scope; proposed N.
+- Five specification sections, five mapping rows across Batch 02/03, tracker states and capability consumer lists updated. All rows retain 38 unique capability IDs; mappings remain proposed.
+- WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
