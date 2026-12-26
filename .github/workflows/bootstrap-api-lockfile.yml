@@ -67,11 +67,14 @@ jobs:
         env:
           PGPASSWORD: ci_test_only
         run: |
-          psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0001_core_foundation.sql
-          psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0002_service_module_catalog.sql
-          psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0001_core_foundation.sql
-          psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0002_service_module_catalog.sql
-          test "$(psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -Atc "SELECT count(*) FROM service_module_catalog")" = "102"
+          for migration in db/migrations/*.sql; do
+            psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f "$migration"
+          done
+          for migration in db/migrations/*.sql; do
+            psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f "$migration"
+          done
+          test "$(psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -Atc "SELECT count(*) FROM service_module_catalog WHERE display_name IS NOT NULL")" = "102"
+          test "$(psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -Atc "SELECT count(*) FROM shared_capability_catalog")" = "38"
       - name: Build production API container image
         run: docker build --pull -t dainik-sahayak-api:ci .
       - name: Smoke-test FastAPI and PostgreSQL readiness
@@ -91,7 +94,8 @@ jobs:
           curl --fail --silent http://127.0.0.1:8080/health/live
           curl --fail --silent http://127.0.0.1:8080/health/ready
           curl --fail --silent http://127.0.0.1:8080/api/v1/meta
-          curl --fail --silent http://127.0.0.1:8080/api/v1/modules | jq -e '.modules | length == 102'
+          curl --fail --silent http://127.0.0.1:8080/api/v1/modules | jq -e '.modules | length == 102 and all(.[]; .display_name != null)'
+          curl --fail --silent http://127.0.0.1:8080/api/v1/capabilities | jq -e '.capabilities | length == 38'
       - name: Commit generated hash-pinned requirements
         shell: bash
         run: |
