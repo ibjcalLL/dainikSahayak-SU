@@ -1,6 +1,7 @@
 # Business Sales & Performance Dashboard — Detailed Module Specification
 
 - Module ID: mod_76
+- Exact catalogue name: Business Sales & Performance Dashboard
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 10; formal review not started
 - Product/domain owner: Unassigned
