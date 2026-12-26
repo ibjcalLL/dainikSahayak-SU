@@ -1,6 +1,8 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-07 Canonical Structure Close-out Audit](governance/47-wp-07-canonical-structure-closeout-audit.md) | Reconciles the 85 initially canonical specifications and 17 migrated specifications across the 102-module inventory | 102/102 sequential 17-section structures reconciled; metadata, semantic and specialist reviews remain open |
+| [WP-07 Canonical Specification Migration — Wave C](governance/46-wp-07-canonical-migration-wave-c.md) | Migrates mod_91, mod_93, mod_94, mod_96–mod_99 and mod_101 to the canonical 17-section structure | Eight structural migrations verified; repository-wide audit and substantive reviews remain pending |
 | [WP-07 Canonical Specification Migration — Wave C](governance/46-wp-07-canonical-migration-wave-c.md) | Migrates mod_91, mod_93, mod_94, mod_96–mod_99 and mod_101 to the canonical 17-section structure | Eight structural migrations verified; repository-wide audit and substantive reviews remain pending |
 | [WP-07 Canonical Specification Migration — Wave B](governance/45-wp-07-canonical-migration-wave-b.md) | Migrates mod_01, mod_07, mod_18, mod_29 and mod_42 to the canonical 17-section specification template | Five structural migrations verified; substantive and specialist reviews remain pending |
 | [WP-07 Canonical Specification Migration — Wave A](governance/44-wp-07-canonical-migration-wave-a.md) | Migrates mod_55, mod_83, mod_92 and mod_100 to the canonical 17-section specification template, preserving domain-specific safeguards | Four structural migrations verified; semantic and specialist reviews remain pending |
