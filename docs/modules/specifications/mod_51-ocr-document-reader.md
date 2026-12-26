@@ -1,6 +1,7 @@
 # OCR Document Reader — Detailed Module Specification
 
 - Module ID: mod_51
+- Exact catalogue name: OCR Document Reader
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 07; formal review not started
 - Product/domain owner: Unassigned
