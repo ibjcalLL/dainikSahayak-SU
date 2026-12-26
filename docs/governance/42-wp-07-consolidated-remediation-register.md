@@ -296,3 +296,13 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Mapping status: Proposed; product/domain, architecture, security/privacy and specialist approval remain pending.
 - Cumulative coverage: 50/102 modules; 1,900 proposed classifications.
 - WP07-R005 remains Open. No provider integration, release inclusion, implementation or test completion is implied.
+
+
+## 16. WP-07 capability traceability — Batch 06
+
+- Coverage added: mod_51–mod_60 (10 modules; 380 proposed classifications).
+- Evidence: `docs/platform/12-module-to-capability-traceability-batch-06.md`.
+- Structural check: each of the 10 rows partitions capability IDs 01–38 exactly once across Required, Optional, Conditional and Not applicable.
+- Mapping status: Proposed; product/domain, architecture, security/privacy and specialist approval remain pending.
+- Cumulative coverage: 60/102 modules; 2,280 proposed classifications.
+- WP07-R005 remains Open. No provider integration, release inclusion, implementation or test completion is implied.
