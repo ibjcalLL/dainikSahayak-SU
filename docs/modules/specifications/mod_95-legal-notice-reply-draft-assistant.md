@@ -3,7 +3,7 @@
 - Module ID: `mod_95`
 - Exact catalogue name: Legal Notice & Reply Draft Assistant
 - Specification version: 0.1
-- Status: Draft — pilot specification; formal review not started
+- Status: Draft — first-pass WP-07 R3 High semantic review complete; qualified legal/security/privacy review pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -121,18 +121,26 @@ No legal database, e-signature, process server or court filing provider is appro
 
 Any future provider must have a named owner, permitted-use and contract review, consent, security assessment, sandbox evidence, rate-limit/cost model, monitoring, incident contact, source freshness and tested fallback. Until then the provider status is **Proposed / Not verified**.
 
-## 10. Shared platform capabilities and dependencies
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-| Capability ID | Exact capability name | Use / contract |
+| Capability ID | Exact capability name | Proposed classification and rationale |
 | --- | --- | --- |
-| 05 | Document creation, editing and PDF export | Editable draft and PDF. |
-| 02 | Multilingual interface | Draft language selection with legal terminology review. |
-| 04 | AI-powered question-answering assistant | Bounded draft assistance and explanation. |
-| 17 | Data export, deletion and privacy controls | Matter data lifecycle. |
-| 22 | Document Authenticity & Verification Adapter | Not used to certify legal validity; only future evidence verification if approved. |
+| 02 | Bengali, Banglish, Hindi, Hinglish and English interface | Required for the supported multilingual drafting workflow. |
+| 03 | Offline and online operating modes | Required for offline draft preparation and dated online source checks. |
+| 05 | Document creation, editing and PDF export | Required for editable preliminary legal drafts and user-requested PDF output. |
+| 10 | Secure local database and backup | Required for confidential matter records and recovery. |
+| 13 | Search across all services | Required for permitted matter records and retrieval. |
+| 16 | Accessibility support for senior citizens | Required platform accessibility control. |
+| 17 | Data export, deletion and privacy controls | Required for highly sensitive matter lifecycle. |
+| 18 | Modular architecture for future expansion to 100+ services | Required platform boundary and isolation. |
+| 34 | Low-Bandwidth Optimisation Engine | Required for reliable drafting access. |
+| 36 | Automated Backup & Disaster Recovery | Required for recovery of confidential records. |
+| 37 | Service Quality & Availability Monitoring | Required privacy-safe operational monitoring. |
+| 01, 04, 07, 19, 31, 32 | Multilingual voice assistant; AI Q&A; speech services; smart dashboard; feedback; support | Optional enhancements only; no legal conclusion or external action. |
+| 27 | Smart Notification Delivery | Conditional only if a separately approved channel is enabled for a user-requested lawyer-share workflow with recipient/content preview and explicit send confirmation. |
+| 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 33, 35, 38 | OCR; family sharing; reminders; UPI; location; orchestration; plugins; automation; autofill; authenticity; eSign; government gateway; DigiLocker; payment adapter; emergency alerts; voice workflow; recommendations; feedback/support/operations capabilities as listed in the canonical register | Not applicable to the current preliminary drafting scope. Document export (05) is not structured data import/export (33); preserving evidence is not authenticity verification (22); drafting is not signing, filing, serving or government submission (23–25). |
 
-Capability names are copied from the approved 38-capability planning register; the exact service/API contract and mapping remain subject to WP-03. Other module dependencies: mod_04 Rent Agreement Draft and mod_28 Money Recovery/Cheque Bounce Reminder are adjacent but separate templates and workflows. mod_94 Consumer Rights & Complaint Assistant may provide a handoff, not legal conclusions.
-
+All classifications are proposed. No legal database, e-signature, process server, court filing or sending provider is approved. Qualified legal review, jurisdiction/source validation and independent security/privacy review remain mandatory before specification approval.
 ## 11. AI Mitra assistance and tool contract
 
 Allowed: organise user facts, ask clarifying questions, draft neutral editable language and explain generic process from verified sources. Prohibited: fabricate facts/citations, advise evasion, claim lawyer-client relationship, make definitive legal predictions or submit/serve. Always label AI-generated text and list placeholders and assumptions; user must review and seek qualified legal advice.
