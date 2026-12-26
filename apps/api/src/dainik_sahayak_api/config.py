@@ -24,6 +24,9 @@ class Settings(BaseSettings):
             raise ValueError("A production DATABASE_URL must be supplied through the secret manager")
         if self.app_env == "production" and not self.database_ssl:
             raise ValueError("DATABASE_SSL must be enabled in production")
+        local_hosts = {"localhost", "127.0.0.1", "testserver"}
+        if self.app_env == "production" and set(self.allowed_hosts).issubset(local_hosts):
+            raise ValueError("Production ALLOWED_HOSTS must contain the approved service hostname")
         return self
 
 
