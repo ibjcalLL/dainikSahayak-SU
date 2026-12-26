@@ -609,3 +609,11 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Current official requirements were reconciled into a candidate compatibility envelope: Node 24 / Capacitor 9 / Android Studio 2026.1.4 / AGP 9.4.0 / Gradle 9.6.0 / JDK 17, with Vite 8 and Python >=3.11 as candidate web/backend constraints.
 - Candidate A is preferred for a disposable compatibility spike only; the complete Capacitor/native-plugin/AGP integration has not been tested. Exact package pins, local persistence versions and CI runner remain unselected.
 - P-04 remains Open pending actual compatibility experiments and architecture disposition. P-01–P-03 and P-05–P-07 remain Open; no source implementation, workflow YAML or APK is authorised/claimed.
+
+
+## 45. WP-08 synthetic POC security and privacy review package
+
+- Evidence: `docs/security/09-wp-08-synthetic-poc-security-privacy-and-data-flow-review.md`.
+- Adds a POC-specific synthetic data inventory, trust-boundary/data-flow sequence, 16 abuse cases, control requirements for identity, local offline queues, secrets/logging, AI Mitra, environment isolation and cleanup, plus 14 security test specifications.
+- All threats remain Open and all tests Not run. Independent security/privacy review, risk disposition, environment/retention approval and P-05 approval remain pending.
+- This is a reviewer handoff package only; it does not authorise source implementation or close any POC entry gate.
