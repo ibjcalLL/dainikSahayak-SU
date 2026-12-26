@@ -227,3 +227,25 @@ Code commits:
 - `5707adc9647f17b616a4be797d565766a49f4c8b` — five-language and invalid-language tests.
 
 CI run `51936047873` is queued against the latest test commit. Earlier run `51935914746` passed Python test and compile steps, but its database/container stages were cancelled/skipped; it is not treated as a full verification pass. Do not mark mod_01 verified until the latest full workflow completes successfully.
+
+
+## 16. mod_01 dashboard integration and API browser security
+
+Web dashboard integration:
+- Added a responsive leave-application form component and mounted it in the dashboard.
+- Form submits to `POST /api/v1/modules/mod_01/draft`, mapping the selected dashboard language to the five approved API language codes.
+- Displays validation/network errors, renders the generated letter, and provides a copy action.
+- Form fields include applicant, recipient, school/office, reason, start/end dates and optional details.
+- The draft remains in browser component state only; no account save, backend persistence, PDF export or external submission is implemented.
+- The web client uses optional `VITE_API_BASE_URL`; deployment must set this to the API origin when web and API are hosted separately.
+
+Web CI:
+- Run `51936179293` passed for commit `2bba7c62eebc126ff3b1e951c75916b4b255323b`.
+- Android debug build for the integrated form is run `51936179360`; it was pending at the time of this update.
+
+API CORS hardening:
+- Added configurable `CORS_ORIGINS`, development defaults limited to localhost Vite origins.
+- API allows only GET, POST and OPTIONS with Content-Type and disables credentialed cross-origin requests.
+- Production configuration rejects wildcard CORS origins; operators must explicitly set approved web origins.
+- Added preflight and production wildcard-rejection tests.
+- Latest API verification run `51936238360` queued against commit `06a2e5e8533a21092c531b4af3288ec06d87fe67`. The earlier mod_01 API verification `51936047873` passed before CORS hardening; the new CORS changes must pass fresh CI before being treated as verified.
