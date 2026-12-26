@@ -3,7 +3,7 @@
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-03 — Shared capability mapping
 - Version: 0.2
-- Status: Eight WP-02 pilot mappings plus WP-07 proposed module-level Batches 01–07 (mod_01–mod_70); full 102-module reconciliation pending
+- Status: Eight WP-02 pilot mappings plus WP-07 proposed module-level Batches 01–07; 70/102 module rows and 2,660 classifications recorded, with full 102-module reconciliation pending
 - Source registers: `docs/platform/01-shared-platform-capability-register.md`, `docs/modules/01-master-service-module-catalogue.md`
 - Important: Capability inclusion and mapping are planning statements, not proof of implementation, provider availability, release inclusion or approval to process data.
 
