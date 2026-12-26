@@ -86,3 +86,12 @@ This register records decisions and proposals for Dainik Sahayak Supreme Ultra. 
 - **Decision under evaluation:** No external provider integration may enter sandbox or production use without recorded eligibility, official documentation, legal/privacy review, security approval, consent design, operational fallback and named accountable owners.
 - **Rationale:** Prevent unsupported assumptions about access to regulated, government, payment, identity, health and communication systems.
 - **Consequences:** Provider status and evidence must be maintained in `docs/platform/04-external-provider-eligibility-and-integration-register.md`. Provider names and access remain unapproved until evidence exists.
+
+
+## ADR-013 — Evidence-gated technical stack approval
+
+- **Status:** Proposed; architecture and engineering review required
+- **Decision under evaluation:** Do not lock ADR-008 candidate technologies until a bounded cross-client proof of concept has been executed, its evidence dossier reviewed, and functional, offline/data-integrity, security/privacy, accessibility/localisation and reproducibility gates passed.
+- **Rationale:** A technology choice must be supported by measurable evidence from the intended Android-first, web-compatible and offline-capable product context.
+- **Consequences:** POC scope, target devices/browsers, thresholds, ownership and evidence retention must be agreed before execution. A POC pass does not imply production security certification, legal approval, scale readiness or release approval. ADR-008 must record Approved, Approved with conditions, Rejected or Superseded only after authorised review.
+- **Related document:** `docs/architecture/11-stable-release-technical-proof-of-concept-plan.md`
