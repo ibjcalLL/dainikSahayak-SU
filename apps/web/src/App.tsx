@@ -4,6 +4,7 @@ import LoanEmiCalculator from "./LoanEmiCalculator";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
+import AiMitra from "./AiMitra";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -206,6 +207,7 @@ export default function App() {
         </aside>
       </section>
 
+      <AiMitra language={language} />
       <ResumeBuilder />
       <LeaveApplication language={language} />
       <LoanEmiCalculator />
