@@ -1,6 +1,8 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-06 Specification Quality Review — Batch 07](governance/40-wp-06-specification-quality-review-batch-07.md) | Detailed review of mod_76–mod_90; business, education, child-data, health, agriculture and labour safeguards | 15 drafts reviewed; legacy template migration, specialist review and capability mapping remain pending |
+| [WP-06 Specification Quality Review — Batch 08](governance/41-wp-06-specification-quality-review-batch-08.md) | Final group review of mod_91–mod_102; legal/government, directory, messaging, file safety, account security and marketplace controls | 12 drafts reviewed; ten compact specifications need migration/equivalence review; formal approvals pending |
 | [WP-06 Specification Quality Review — Batch 06](governance/39-wp-06-specification-quality-review-batch-06.md) | Detailed review of mod_61–mod_75; canonical metadata corrections and family, finance, travel and small-business safeguards | 15 drafts reviewed; specialist review and capability mapping remain pending |
 
 | [WP-06 Specification Quality Review — Batch 05](governance/38-wp-06-specification-quality-review-batch-05.md) | Detailed review of mod_46–mod_60; canonical metadata corrections and employment, student, voice, OCR, cyber-safety and agriculture safeguards | 15 drafts reviewed; legacy template migration, specialist review and capability mapping remain pending |
