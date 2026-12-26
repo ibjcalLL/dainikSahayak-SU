@@ -38,6 +38,12 @@ try {
     /unresolved merge-conflict block/
   );
   runFixture(
+    "malformed-complete-conflict",
+    { "src/app.ts": "<<<<<<< HEAD\nconst value = 1;\n>>>>>>> feature\n" },
+    1,
+    /unresolved merge-conflict block/
+  );
+  runFixture(
     "unterminated-conflict",
     { "src/app.ts": "<<<<<<< HEAD\nconst value = 1;\n" },
     1,
