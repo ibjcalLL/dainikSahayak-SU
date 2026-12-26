@@ -4,6 +4,9 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [WP-05 Module Specification Batch 01 Review](governance/21-wp-05-module-specification-batch-01-review.md) | Review of eight new module specifications and specialist risks | Drafts created; formal review pending |
+| [Module Specification Tracker](modules/module-specification-tracker.md) | Master status for all 102 modules; sixteen drafts now recorded | Sixteen Drafting; owners/reviews/release decisions pending |
+
 | [WP-04 Final POC Handoff Review](governance/19-wp-04-final-poc-handoff-review.md) | Consolidated assessment of Batches 01–08, handoff boundary and remaining blockers | Documentation prepared; formal approval pending |
 | [Core POC Backlog-to-Acceptance Traceability](delivery/17-core-poc-backlog-acceptance-traceability.md) | Maps ten proposed issues to acceptance evidence, tests, dependencies and end-to-end quality threads | Proposed; issue creation and execution not authorised |
 | [POC Preflight and Go/No-Go Register](governance/20-poc-preflight-go-no-go-register.md) | Fourteen mandatory gates and formal start decision record | NO-GO / NOT AUTHORISED |
