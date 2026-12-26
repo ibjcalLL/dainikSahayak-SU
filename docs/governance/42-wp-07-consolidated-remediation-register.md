@@ -473,3 +473,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R124 (Open): mod_44 capabilities 06, 21, 22, 24, 25, 27, 33 and 35 are not justified by factual drafting/evidence-checklist scope; proposed N. Capability 09 remains conditional for local reminders.
 - Five specifications and tracker rows updated; mapping batches 04/05 and matrix consumer lists reconciled. All rows retain 38 unique capability IDs; mappings remain proposed.
 - WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
+
+
+## 32. WP-07 R3 High semantic review — Wave F
+
+- Evidence: `docs/governance/61-wp-07-r3-high-semantic-review-wave-f.md`.
+- Scope: mod_31, mod_33, mod_45, mod_46 and mod_48.
+- WP07-R125 (Open): mod_31 capabilities 09, 21, 22, 24, 25, 27 and 35 exceed the current private vehicle-sale draft/checklist workflow; proposed N.
+- WP07-R126 (Open): mod_33 capabilities 06, 21, 22, 24, 25 and 35 exceed the current Udyam preparation/checklist scope; proposed N; capability 33 remains N.
+- WP07-R127 (Open): mod_45 capabilities 28 and 35 lack explicit emergency-alert and automated risk-scoring workflows; proposed N. Capabilities 12 and 27 remain conditional.
+- WP07-R128 (Open): mod_46 capabilities 06, 21 and 22 lack current vacancy-search workflows; proposed N. Capabilities 09, 12, 27 and 33 remain conditional; capability 35 optional for human-reviewed risk signals.
+- WP07-R129 (Open): mod_48 capabilities 06 and 35 lack current OCR/fraud-scoring workflows; proposed N. Guardian sharing, reminders, remote delivery and structured export remain conditional.
+- Five specifications, tracker rows and mapping batches 04/05 updated. Matrix consumers reconciled for capabilities 09, 12, 21, 22, 24, 25, 27, 28, 33 and 35. Each row retains 38 unique classifications.
+- WP07-R005 remains Open. No independent approval, implementation or release is implied.
