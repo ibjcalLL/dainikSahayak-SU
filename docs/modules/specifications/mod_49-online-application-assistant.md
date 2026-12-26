@@ -3,7 +3,7 @@
 - Module ID: `mod_49`
 - Exact catalogue name: Online Application Assistant
 - Specification version: 0.1
-- Status: Draft — pilot specification; formal review not started
+- Status: Draft — WP-07 R3 High Wave J first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -122,18 +122,9 @@ Official portal navigation is link-out/manual by default. Each portal adapter is
 
 Any future provider must have a named owner, permitted-use and contract review, consent, security assessment, sandbox evidence, rate-limit/cost model, monitoring, incident contact, source freshness and tested fallback. Until then the provider status is **Proposed / Not verified**.
 
-## 10. Shared platform capabilities and dependencies
+## 10. Shared platform capability mapping
 
-| Capability ID | Exact capability name | Use / contract |
-| --- | --- | --- |
-| 21 | Universal Form Autofill Engine | Prepare local field mapping; never submit without review. |
-| 22 | Document Authenticity & Verification Adapter | Only if authorised and verified; not assumed. |
-| 24 | Government Integration Gateway | Future authorised adapter; gated. |
-| 06 | OCR and document scanning | Optional extraction with user confirmation. |
-| 17 | Data export, deletion and privacy controls | Applicant data rights. |
-| 03 | Offline and online operating modes | Local draft, online verification boundary. |
-
-Capability names are copied from the approved 38-capability planning register; the exact service/API contract and mapping remain subject to WP-03. Other module dependencies: mod_29 Aadhaar/PAN/Voter ID helper and mod_18–mod_20 certificate helpers may provide user-selected documents; do not automatically pull identity data. mod_92 status tracker may consume a confirmed provider status only via explicit contract.
+Application preparation and guided completion must remain distinct from official submission. Capability 21 is Required for reviewed form-field mapping/autofill; 06, 22, 23, 24 and 25 remain Conditional only where an authorised provider, supported document type, legal basis and explicit user consent exist. Capability 35 is Not applicable: no fraud-scoring workflow is defined. Never collect portal passwords/OTPs, bypass eligibility checks, or represent a draft/receipt screenshot as official submission or status.
 
 ## 11. AI Mitra assistance and tool contract
 
@@ -222,3 +213,8 @@ Acceptance criteria are proposed and must be refined by assigned domain, enginee
 - [ ] Acceptance criteria approved and implementation tests linked.
 
 **Current disposition:** Draft for review; not approved, implemented, tested or released.
+
+
+## WP-07 Wave J semantic review disposition
+
+WP07-R145 (Open): The assistant prepares and guides applications but does not itself adjudicate or submit them. Capability 21 is Required; capabilities 06, 22–25 remain Conditional on authorised document/provider workflows. Capability 35 is Not applicable absent a defined fraud-signal workflow. Submission and status must be provider-confirmed, with jurisdiction, source date and receipt provenance.
