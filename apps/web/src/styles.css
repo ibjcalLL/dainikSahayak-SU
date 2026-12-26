@@ -218,3 +218,13 @@ body { color:var(--ink); background:radial-gradient(ellipse at 12% 0%,#e7f5ff 0,
 @media (max-width:900px) { .global-hero { padding:28px;grid-template-columns:minmax(0,1fr) minmax(220px,.7fr); }.showcase-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:680px) { .app-shell { width:min(100% - 22px,560px);padding-top:10px; }.topbar { margin:0 -3px;padding:13px 14px;border-radius:18px; }.brand strong { font-size:16px; }.brand-mark { width:43px;height:43px; }.dashboard-nav { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:10px 0; }.dashboard-nav a { flex-direction:column;gap:3px;padding:8px 2px;font-size:17px; }.dashboard-nav a span { font-size:9px; }.global-hero { grid-template-columns:1fr;gap:0;padding:24px 21px 18px;border-radius:21px; }.global-hero h1 { font-size:43px; }.global-hero p { font-size:13px; }.hero-art { min-height:155px;margin-top:8px; }.hero-globe { width:130px;height:130px;font-size:59px; }.hero-bot { width:51px;height:51px;right:16%;font-size:27px; }.orbit-one { width:220px;height:82px; }.orbit-two { width:250px;height:110px; }.chip-india { left:3%;bottom:12%; }.chip-world { right:3%;bottom:12%; }.chip-spark { left:18%;top:0; }.welcome { padding:22px 2px 14px; }.content-grid { grid-template-columns:1fr; }.showcase-heading { align-items:flex-start;flex-direction:column; }.showcase-heading h2 { font-size:22px; }.showcase-card { min-height:130px;padding:14px; }.summary-card { padding:15px;min-height:110px; }.summary-card strong { font-size:25px; }.panel { padding:17px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+
+
+/* Capability 16: user-controlled readable dashboard text sizing */
+.app-shell { font-size:calc(16px * var(--user-text-scale, 1)); }
+.accessibility-tools { display:flex;align-items:center;gap:5px;margin-left:auto;padding:4px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12;color:#fff; }
+.accessibility-tools button { min-width:34px;min-height:32px;border:0;border-radius:999px;background:#ffffff20;color:inherit;font-size:13px;font-weight:850;cursor:pointer; }
+.accessibility-tools button:disabled { opacity:.45;cursor:not-allowed; }
+.accessibility-tools span { min-width:38px;text-align:center;color:#e0edff;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums; }
+.accessibility-tools button:focus-visible,.dashboard-nav a:focus-visible,.hero-cta:focus-visible,.showcase-card:focus-visible { outline:3px solid #ffc94a;outline-offset:3px; }
+@media (max-width:680px) { .accessibility-tools { margin-left:auto;margin-right:4px; }.accessibility-tools button { min-width:30px;min-height:30px; } }
