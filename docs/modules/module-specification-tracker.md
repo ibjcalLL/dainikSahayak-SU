@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: All 102 detailed module specifications drafted across thirteen batches; eight pilot capability mappings reconciled provisionally; remaining module-specific mappings and all formal reviews pending
+- Status: All 102 detailed module specifications drafted; WP-07 proposed R/O/C/N mapping coverage completed for all 102 modules (3,876 classifications); formal mapping review and all specialist approvals pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -28,108 +28,108 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 
 | ID | Exact catalogue name | WP-01 initial review | Specification status | Owner | Risk tier | Shared capability mapping | Release decision |
 |---|---|---|---|---|---|---|---|
-| mod_01 | Leave Application (School / Office) | Initial review complete | Drafting | Unassigned | R1 — Standard (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_02 | Bank KYC Update / Mobile Number Change | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_03 | Lost Cheque / ATM Card Block Request | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_04 | House / Shop Rent Agreement Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_05 | Lost Mobile / Document Police Complaint Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_06 | Job Biodata / Resume Builder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_07 | Cash Memo / GST-Ready Retail Bill | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_08 | Customer Udhaar (Credit) Ledger & Reminder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_09 | Staff / Worker Monthly Salary Slip | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_10 | Loan EMI & Total Interest Calculator | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 10, 13, 17, 19; 05 conditional for PDF/report rendering |
-| mod_11 | Post Office RD / SIP Savings Estimator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_12 | GST Tax & Shop Profit Margin Calculator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_13 | Gold Loan Value & Interest Estimator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_14 | Crop Fertilizer & Seed Cost Calculator | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_15 | Mandi Harvest Profit & Transport Calculator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_16 | Kisan Credit Card (KCC) Application Draft | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_17 | Electricity Bill / Meter Complaint Draft | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_18 | Ration Card Member Add / Name Correction | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_19 | Birth / Death Certificate Late Registration Request | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_20 | Character / Domicile Certificate Application | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_21 | Name / Spelling Correction Affidavit Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_22 | School Transfer Certificate (TC) Request | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_23 | School / College Fee Concession Application | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_24 | Medical Leave Application | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_25 | Employer No Objection Certificate (NOC) | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_26 | Job Resignation Letter | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_27 | Traditional Marriage Biodata Formatter | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_28 | Money Recovery / Cheque Bounce Reminder | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_29 | Aadhaar / PAN / Voter ID Helper | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_30 | Land Unit Converter & Mutation Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_31 | Vehicle Sale NOC & RC Helper | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_32 | Old Age / Widow Pension Application | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_33 | Small Shop / Udyam MSME Helper | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_34 | Shop Offer & Festival WhatsApp Banner | Initial review complete | Drafting | Unassigned | R1 — Standard (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_35 | LPG Gas & Water Connection Helper | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_36 | Income & Scholarship Certificate Draft | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_37 | Family Budget & Expense Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 08, 09, 10, 17; 33 conditional for supported import/export; 35 optional |
-| mod_38 | Medicine & Health Reminder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 07, 08 optional, 09, 10, 16, 17; 27 conditional for approved remote channel delivery |
-| mod_39 | Grocery & Household Shopping Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_40 | Family Calendar & Reminder Centre | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_41 | All-in-One Bill Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_42 | Government Scheme Discovery Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_43 | Document Expiry & Renewal Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_44 | Public Grievance & Complaint Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_45 | Senior Citizen Assistance | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_46 | Job Vacancy Finder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_47 | Exam & Admit Card Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_48 | Student Study Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_49 | Online Application Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 04, 06, 17, 21; 22 and 24 conditional on authorised provider/agency approval |
-| mod_50 | Translation & Letter Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_51 | OCR Document Reader | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_52 | Voice Typing & Dictation | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_53 | Digital Safety Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_54 | Phone & Internet Troubleshooter | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_55 | Crop Disease Identification Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_56 | Weather & Rainfall Alert | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_57 | Seed & Fertilizer Market Comparison | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_58 | Farm Equipment Rental Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_59 | Dairy & Livestock Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_60 | Farmer Marketplace | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_61 | Fisheries & Poultry Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_62 | Family Emergency Contact Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_63 | Family Document Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 04 conditional, 06 conditional, 08, 10, 13, 17, 18, 36 |
-| mod_64 | Household Maintenance Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_65 | Home Inventory Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_66 | Family Task & Responsibility Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_67 | Travel & Journey Planner | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_68 | Personal Goal & Habit Tracker | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_69 | Birthday, Anniversary & Occasion Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_70 | Personal Loan & Debt Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_71 | Bank Transaction & Account Book | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 06 conditional, 10, 13, 17, 33, 35 optional |
-| mod_72 | Personal Income & Tax Record Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_73 | Small Business Stock & Inventory Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_74 | Supplier & Vendor Management | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_75 | Business Customer CRM | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_76 | Business Sales & Performance Dashboard | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_77 | Online Learning & Course Tracker | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_78 | Competitive Exam Preparation Centre | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_79 | Interview Preparation Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_80 | Skill Development & Career Planner | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_81 | Student Attendance & Academic Record Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_82 | Doctor Appointment & Visit Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_83 | Health Record & Medical Report Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_84 | Family Health & Vaccination Tracker | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_85 | Health Insurance & Claim Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_86 | Fitness, Water & Wellness Tracker | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_87 | Farm Land & Crop Planning Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_88 | Irrigation & Water Management Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_89 | Farm Labour & Work Management | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_90 | Agricultural Insurance & Claim Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_91 | Farmer Cooperative & Group Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_92 | Government Application Status Tracker | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_93 | RTI Application Drafting Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_94 | Consumer Rights & Complaint Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_95 | Legal Notice & Reply Draft Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 04, 05, 17; 22 conditional for future evidence verification only |
-| mod_96 | Public Service Directory | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_97 | Email & Message Drafting Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_98 | Image & Document Editing Studio | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_99 | QR Code & Barcode Utility | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_100 | Password & Digital Account Safety Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_101 | Digital File Converter & Compressor | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_102 | Village-Specific Products & Artisan Marketplace | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 12, 13, 17, 27, 31, 32, 35, 36, 38; 11 and 26 conditional |
+| mod_01 | Leave Application (School / Office) | Initial review complete | Drafting | Unassigned | R1 — Standard (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_02 | Bank KYC Update / Mobile Number Change | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_03 | Lost Cheque / ATM Card Block Request | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_04 | House / Shop Rent Agreement Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_05 | Lost Mobile / Document Police Complaint Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_06 | Job Biodata / Resume Builder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_07 | Cash Memo / GST-Ready Retail Bill | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_08 | Customer Udhaar (Credit) Ledger & Reminder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_09 | Staff / Worker Monthly Salary Slip | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_10 | Loan EMI & Total Interest Calculator | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-03 pilot mapping retained; WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending | 02, 03, 10, 13, 17, 19; 05 conditional for PDF/report rendering |
+| mod_11 | Post Office RD / SIP Savings Estimator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_12 | GST Tax & Shop Profit Margin Calculator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_13 | Gold Loan Value & Interest Estimator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_14 | Crop Fertilizer & Seed Cost Calculator | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_15 | Mandi Harvest Profit & Transport Calculator | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_16 | Kisan Credit Card (KCC) Application Draft | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_17 | Electricity Bill / Meter Complaint Draft | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_18 | Ration Card Member Add / Name Correction | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_19 | Birth / Death Certificate Late Registration Request | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_20 | Character / Domicile Certificate Application | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_21 | Name / Spelling Correction Affidavit Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_22 | School Transfer Certificate (TC) Request | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_23 | School / College Fee Concession Application | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_24 | Medical Leave Application | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_25 | Employer No Objection Certificate (NOC) | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_26 | Job Resignation Letter | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_27 | Traditional Marriage Biodata Formatter | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_28 | Money Recovery / Cheque Bounce Reminder | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_29 | Aadhaar / PAN / Voter ID Helper | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_30 | Land Unit Converter & Mutation Draft | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_31 | Vehicle Sale NOC & RC Helper | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_32 | Old Age / Widow Pension Application | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_33 | Small Shop / Udyam MSME Helper | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_34 | Shop Offer & Festival WhatsApp Banner | Initial review complete | Drafting | Unassigned | R1 — Standard (provisional) | WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_35 | LPG Gas & Water Connection Helper | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_36 | Income & Scholarship Certificate Draft | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_37 | Family Budget & Expense Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 pilot mapping retained; WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | 02, 03, 08, 09, 10, 17; 33 conditional for supported import/export; 35 optional |
+| mod_38 | Medicine & Health Reminder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 pilot mapping retained; WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | 02, 03, 07, 08 optional, 09, 10, 16, 17; 27 conditional for approved remote channel delivery |
+| mod_39 | Grocery & Household Shopping Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_40 | Family Calendar & Reminder Centre | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_41 | All-in-One Bill Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_42 | Government Scheme Discovery Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_43 | Document Expiry & Renewal Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_44 | Public Grievance & Complaint Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_45 | Senior Citizen Assistance | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_46 | Job Vacancy Finder | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_47 | Exam & Admit Card Reminder | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_48 | Student Study Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_49 | Online Application Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 pilot mapping retained; WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | 02, 03, 04, 06, 17, 21; 22 and 24 conditional on authorised provider/agency approval |
+| mod_50 | Translation & Letter Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_51 | OCR Document Reader | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_52 | Voice Typing & Dictation | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_53 | Digital Safety Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_54 | Phone & Internet Troubleshooter | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_55 | Crop Disease Identification Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_56 | Weather & Rainfall Alert | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_57 | Seed & Fertilizer Market Comparison | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_58 | Farm Equipment Rental Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_59 | Dairy & Livestock Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_60 | Farmer Marketplace | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_61 | Fisheries & Poultry Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_62 | Family Emergency Contact Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_63 | Family Document Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-03 pilot mapping retained; WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | 02, 03, 04 conditional, 06 conditional, 08, 10, 13, 17, 18, 36 |
+| mod_64 | Household Maintenance Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_65 | Home Inventory Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_66 | Family Task & Responsibility Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_67 | Travel & Journey Planner | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_68 | Personal Goal & Habit Tracker | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_69 | Birthday, Anniversary & Occasion Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_70 | Personal Loan & Debt Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_71 | Bank Transaction & Account Book | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 pilot mapping retained; WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | 02, 03, 06 conditional, 10, 13, 17, 33, 35 optional |
+| mod_72 | Personal Income & Tax Record Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_73 | Small Business Stock & Inventory Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_74 | Supplier & Vendor Management | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_75 | Business Customer CRM | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_76 | Business Sales & Performance Dashboard | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_77 | Online Learning & Course Tracker | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_78 | Competitive Exam Preparation Centre | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_79 | Interview Preparation Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_80 | Skill Development & Career Planner | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_81 | Student Attendance & Academic Record Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_82 | Doctor Appointment & Visit Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_83 | Health Record & Medical Report Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_84 | Family Health & Vaccination Tracker | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_85 | Health Insurance & Claim Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_86 | Fitness, Water & Wellness Tracker | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_87 | Farm Land & Crop Planning Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_88 | Irrigation & Water Management Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_89 | Farm Labour & Work Management | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_90 | Agricultural Insurance & Claim Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 09 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_91 | Farmer Cooperative & Group Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_92 | Government Application Status Tracker | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_93 | RTI Application Drafting Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_94 | Consumer Rights & Complaint Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_95 | Legal Notice & Reply Draft Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 pilot mapping retained; WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | 02, 03, 04, 05, 17; 22 conditional for future evidence verification only |
+| mod_96 | Public Service Directory | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_97 | Email & Message Drafting Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_98 | Image & Document Editing Studio | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_99 | QR Code & Barcode Utility | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_100 | Password & Digital Account Safety Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_101 | Digital File Converter & Compressor | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-07 Batch 11 proposed R/O/C/N mapping complete; formal review pending | Open |
+| mod_102 | Village-Specific Products & Artisan Marketplace | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-03 pilot mapping retained; WP-07 Batch 11 proposed R/O/C/N mapping complete; formal review pending | 02, 03, 12, 13, 17, 27, 31, 32, 35, 36, 38; 11 and 26 conditional |
 
 ## 3. Required tracker updates
 
@@ -150,7 +150,7 @@ For every module, maintain:
 1. IDs and exact names are copied from the canonical catalogue and must not be changed here.
 2. Owners must be assigned before a specification enters formal review.
 3. Risk tier is assessed using the WP-02 rubric; do not guess it from module title alone.
-4. Shared capability mappings for the eight pilot drafts are provisionally reconciled in WP-03 Batch 03; all other modules remain pending.
+4. Eight pilot mappings retain their WP-03 reconciliation history; all 102 modules now have proposed WP-07 R/O/C/N mappings. Formal product/domain, architecture, security/privacy and specialist review remains pending.
 5. Stable Release, Advanced and Supreme Ultra placement remains open until WP-04 approval.
 6. External integrations remain unapproved until provider eligibility and legal/security checks are evidenced.
 7. Every material status change must link to review or implementation evidence.
