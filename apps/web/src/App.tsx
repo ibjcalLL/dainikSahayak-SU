@@ -308,7 +308,11 @@ export default function App() {
         </div>
       </section>
       <ModuleDirectory />
-      <PrivacyControls tasks={tasks} onClear={() => setTasks([])} />
+      <PrivacyControls tasks={tasks} onClear={async () => {
+        const results = await Promise.allSettled(tasks.map((task) => enqueueTaskSync("task-delete", task.id, null)));
+        setSyncQueueError(results.some((result) => result.status === "rejected"));
+        setTasks([]);
+      }} />
       <AiMitra language={language} />
       <ResumeBuilder />
       <LeaveApplication language={language} />
