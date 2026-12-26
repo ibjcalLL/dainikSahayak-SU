@@ -9,9 +9,11 @@
 
 ## 1. Purpose and scope boundary
 
-This package translates the existing synthetic-data technical POC into an implementation-ready engineering sequence. It does **not** select a Stable Release module, approve a public product feature, or authorise execution of the POC.
+This package translates the POC into an implementation-ready engineering sequence. The project owner's approved direction is prototype-led progression: where necessary, build and validate a functional prototype representative of the intended Stable Version; if it operates successfully and meets the approved acceptance criteria, use the evidence and required governance decisions to authorise the Stable Version development phase. This is a progression pathway, not automatic Stable Release approval or public-launch approval.
 
-The first slice remains the isolated technical demonstration already described in the blueprint:
+The POC should be treated as a **functional Stable Version prototype**, not merely a toy demonstration. The task workflow below remains a technical harness for proving identity, persistence, offline sync and conflict controls; it is not by itself proof that the complete Stable Version is ready. Once the Stable Release candidate scope is formally selected, the prototype must include at least one representative, user-valued end-to-end Stable candidate workflow alongside the shared-platform technical harness. Until that scope is approved, do not invent or silently select a production module.
+
+The shared-platform technical harness includes:
 - one shared client experience delivered to web and an Android wrapper;
 - synthetic test identity with at least two isolated test accounts;
 - a small task workflow with server persistence;
@@ -26,9 +28,9 @@ The task demo is a technical test fixture only. It is not a decision to include 
 
 | Gate | Required evidence | Authority |
 |---|---|---|
-| P-01 POC scope | Written acceptance of synthetic-only task demo, exclusions and stop conditions | Product + architecture authority |
+| P-01 POC scope | Written acceptance of prototype-led Stable Version progression, selected representative workflow, synthetic-only test data, exclusions and stop conditions | Product + architecture authority |
 | P-02 Owners | Named engineering lead, QA lead, security/privacy reviewer and architecture reviewer | Project authority |
-| P-03 Targets | Exact Android device/OS and at least two browser engine/version targets | Engineering + QA |
+| P-03 Targets | Redmi 13C 5G exact hardware/Android build plus exact Chrome, Firefox, Edge and Safari version/OS combinations | Engineering + QA |
 | P-04 Stack | Evidence-backed ADR disposition for web, Android packaging, backend, database and local persistence | Architecture authority |
 | P-05 Threat review | POC threat model, test identity design, local data handling, log redaction and cleanup | Security/privacy authority |
 | P-06 Test evidence | Synthetic fixtures, acceptance thresholds, test plan, evidence retention/access and cleanup plan | QA + security/privacy |
@@ -140,6 +142,6 @@ All proposed work units remain Not started. No issue, branch or PR is created by
 
 ## 10. Exit criteria
 
-The POC engineering package may move to implementation only after P-01–P-07 are satisfied. The APK workflow may be created only after the Android host produces a reproducible debug APK from a clean checkout. A successful debug APK is a technical POC artifact, not a Stable Release or public-release approval.
+The POC engineering package may move to implementation only after P-01–P-07 are satisfied. The APK workflow may be created only after the Android host produces a reproducible debug APK from a clean checkout. A successful debug APK is only one part of the evidence. A successful functional prototype, passing the approved acceptance suite on the selected targets, may support a formal decision to begin Stable Version development. It does not itself approve a production release, production signing, public distribution or launch.
 
 **Disposition:** Implementation sequence and evidence criteria are prepared. Mandatory POC authorisation, target selection, named owners and technology decisions remain open.
