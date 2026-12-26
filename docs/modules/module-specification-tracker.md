@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: One hundred detailed module specifications drafted across twelve batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: All 102 detailed module specifications drafted across thirteen batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -127,8 +127,8 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_97 | Email & Message Drafting Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_98 | Image & Document Editing Studio | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_99 | QR Code & Barcode Utility | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_100 | Password & Digital Account Safety Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_101 | Digital File Converter & Compressor | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_100 | Password & Digital Account Safety Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_101 | Digital File Converter & Compressor | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_102 | Village-Specific Products & Artisan Marketplace | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 12, 13, 17, 27, 31, 32, 35, 36, 38; 11 and 26 conditional |
 
 ## 3. Required tracker updates
