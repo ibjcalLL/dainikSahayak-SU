@@ -17,3 +17,32 @@ def test_api_metadata_endpoint():
     payload = response.json()
     assert payload["service"] == "dainik-sahayak-api"
     assert payload["apiVersion"] == "v1"
+
+def test_production_configuration_requires_database_tls():
+    import pytest
+    from pydantic import ValidationError
+
+    from dainik_sahayak_api.config import Settings
+
+    with pytest.raises(ValidationError):
+        Settings(
+            app_env="production",
+            database_url="postgresql+psycopg://api_user:example@db.example.invalid/app",
+            database_ssl=False,
+            allowed_hosts=["api.example.invalid"],
+        )
+
+
+def test_production_configuration_requires_nonlocal_allowed_host():
+    import pytest
+    from pydantic import ValidationError
+
+    from dainik_sahayak_api.config import Settings
+
+    with pytest.raises(ValidationError):
+        Settings(
+            app_env="production",
+            database_url="postgresql+psycopg://api_user:example@db.example.invalid/app",
+            database_ssl=True,
+            allowed_hosts=["localhost"],
+        )
