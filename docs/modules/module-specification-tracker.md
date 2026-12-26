@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Seventy-eight detailed module specifications drafted across nine batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: Eighty-six detailed module specifications drafted across ten batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -102,14 +102,14 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_72 | Personal Income & Tax Record Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_73 | Small Business Stock & Inventory Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_74 | Supplier & Vendor Management | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_75 | Business Customer CRM | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_76 | Business Sales & Performance Dashboard | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_77 | Online Learning & Course Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_78 | Competitive Exam Preparation Centre | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_79 | Interview Preparation Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_80 | Skill Development & Career Planner | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_81 | Student Attendance & Academic Record Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_82 | Doctor Appointment & Visit Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_75 | Business Customer CRM | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_76 | Business Sales & Performance Dashboard | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_77 | Online Learning & Course Tracker | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_78 | Competitive Exam Preparation Centre | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_79 | Interview Preparation Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_80 | Skill Development & Career Planner | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_81 | Student Attendance & Academic Record Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_82 | Doctor Appointment & Visit Manager | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_83 | Health Record & Medical Report Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_84 | Family Health & Vaccination Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_85 | Health Insurance & Claim Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
