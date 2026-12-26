@@ -20,6 +20,7 @@ const conflictSeparator = /^=======$/;
 const conflictEnd = /^>>>>>>>(?: .*)?$/;
 const conflictBase = /^\|{7}(?: .*)?$/;
 const conflictFindings = [];
+const duplicateImportFindings = [];
 const duplicateCandidates = new Map();
 let scannedFiles = 0;
 
@@ -35,6 +36,18 @@ function inspectFile(path) {
   const content = readFileSync(path, "utf8");
   scannedFiles += 1;
   const lines = content.split(/\r?\n/);
+  const imports = new Map();
+  for (let index = 0; index < lines.length; index += 1) {
+    const normalized = lines[index].trim();
+    if (/^(?:import\\s.+|from\\s+.+\\s+import\\s+.+)$/.test(normalized)) {
+      const previous = imports.get(normalized);
+      if (previous !== undefined) {
+        duplicateImportFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate import declaration`);
+      } else {
+        imports.set(normalized, index + 1);
+      }
+    }
+  }
   let inConflict = false;
   let startLine = 0;
 
@@ -94,4 +107,11 @@ if (exactDuplicates.length) {
   console.log("PASS no byte-identical source/configuration files detected.");
 }
 
-if (conflictFindings.length) process.exitCode = 1;
+if (duplicateImportFindings.length) {
+  console.error("FAIL duplicate import declarations:");
+  for (const finding of duplicateImportFindings) console.error(`  ${finding}`);
+} else {
+  console.log("PASS no exact duplicate import declarations detected.");
+}
+
+if (conflictFindings.length || duplicateImportFindings.length) process.exitCode = 1;
