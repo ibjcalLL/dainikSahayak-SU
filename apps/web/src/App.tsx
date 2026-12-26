@@ -11,6 +11,7 @@ import { enqueueTaskSync, readLocalTasks, readPendingSyncOperations, writeLocalT
 import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
+import { readDashboardPreferences, writeDashboardPreferences } from "./dashboardPreferences";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -108,8 +109,9 @@ const languageTag: Record<Language, string> = {
 };
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>("English");
-  const [textScale, setTextScale] = useState(1);
+  const [language, setLanguage] = useState<Language>(() => readDashboardPreferences().language);
+  const [textScale, setTextScale] = useState(() => readDashboardPreferences().textScale);
+  const [preferencesStorageError, setPreferencesStorageError] = useState(false);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [tasksReady, setTasksReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
@@ -134,6 +136,10 @@ export default function App() {
   useEffect(() => {
     void refreshPendingSyncCount();
   }, []);
+
+  useEffect(() => {
+    setPreferencesStorageError(!writeDashboardPreferences({ language, textScale }));
+  }, [language, textScale]);
 
   useEffect(() => {
     let active = true;
@@ -265,6 +271,8 @@ export default function App() {
         </div>
         <span role="status" aria-live="polite" aria-atomic="true" className={online ? "connection online" : "connection offline"}>{online ? text.online : text.offline}</span>
       </section>
+
+      {preferencesStorageError && <p className="demo-note" role="status">Dashboard preferences could not be saved on this device. Your current selections remain active until the app closes.</p>}
 
       <section className="summary-grid" aria-label={text.dailyOverview}>
         <article className="summary-card">
