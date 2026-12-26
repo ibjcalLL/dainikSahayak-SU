@@ -8,6 +8,7 @@
 - Risk tier: R2 — Elevated (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
 - Last updated: 2026-12-26
+- Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
 ## 1. Purpose and users
 Generate and scan common QR codes and supported barcodes for benign personal, business and inventory workflows. Intended users include consumers, shopkeepers, educators and small organisations.
