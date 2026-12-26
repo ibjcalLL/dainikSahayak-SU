@@ -1,4 +1,4 @@
-# digital-safety-assistant — Detailed Module Specification
+# Digital Safety Assistant — Detailed Module Specification
 
 - Module ID: mod_53
 - Specification version: 0.1
@@ -6,25 +6,25 @@
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
-- Risk tier: Digital Safety Assistant
+- Risk tier: R3 — High (provisional)
 - Release tier: Open; no Stable Release decision
 - Last updated: 2026-12-26
 
 ## 1. Purpose and outcomes
 
-**Domain:** R3 — High (provisional).
+**Domain:** Practical scam, account and device-safety education.
 
-Practical scam, account and device-safety education
+Provide plain-language safety guidance, suspicious-message review and safe next-step checklists without taking control of accounts or devices.
 
 The module is a user-controlled assistance tool. It does not replace official authorities, qualified professionals, verified providers or the user's own review.
 
 ## 2. Scope and exclusions
 
 ### In scope
-Provide plain-language safety guidance, suspicious-message review and safe next-step checklists without taking control of accounts or devices.
+User-described incident, optional pasted message/link metadata, device/platform type and selected safety topic.
 
 ### Explicitly out of scope
-User-described incident, optional pasted message/link metadata, device/platform type and selected safety topic.
+Offensive security, credential harvesting, account takeover, remote device control, guaranteed malware detection or impersonating law enforcement/banks.
 
 ## 3. Functional requirements
 
@@ -35,8 +35,8 @@ User-described incident, optional pasted message/link metadata, device/platform 
 | FR-003 | Preserve provenance: user-supplied content, model-generated output, OCR/transcription and external source data remain distinguishable. | Must |
 | FR-004 | Apply least-privilege access, explicit permission checks and secure handling to every file, audio, location or external request. | Must |
 | FR-005 | Provide clear failure, uncertainty, stale-data and recovery states; never imply an operation succeeded when it did not. | Must |
-| FR-006 | Practical scam, account and device-safety education | Must |
-| FR-007 | Provide plain-language safety guidance, suspicious-message review and safe next-step checklists without taking control of accounts or devices. | Must |
+| FR-006 | Provide plain-language safety guidance, suspicious-message review and safe next-step checklists without taking control of accounts or devices. | Must |
+| FR-007 | User-described incident, optional pasted message/link metadata, device/platform type and selected safety topic. | Must |
 
 ## 4. User journey and workflow states
 
@@ -51,7 +51,7 @@ States: New → Permission required (if applicable) → Input selected → Proce
 
 ## 5. Inputs, validation and outputs
 
-**Candidate inputs:** Provide plain-language safety guidance, suspicious-message review and safe next-step checklists without taking control of accounts or devices.
+**Candidate inputs:** User-described incident, optional pasted message/link metadata, device/platform type and selected safety topic.
 
 Validate file types/size, language/script, text length, location precision, device compatibility, source dates and user permissions as applicable. Preserve original source content separately from transformed output. Outputs may include translated text, OCR text, transcripts, safety checklists, troubleshooting steps, forecasts, comparisons or booking records. Show confidence, provenance, limitations and freshness wherever applicable.
 
@@ -59,7 +59,7 @@ Validate file types/size, language/script, text length, location precision, devi
 
 | Data class | Examples | Controls |
 |---|---|---|
-| User content | Provide plain-language safety guidance, suspicious-message review and safe next-step checklists without taking control of accounts or devices. | Purpose limitation, minimisation, correction and deletion |
+| User content | User-described incident, optional pasted message/link metadata, device/platform type and selected safety topic. | Purpose limitation, minimisation, correction and deletion |
 | Sensitive content | Identity documents, voice, location, messages, farm/business records | Encryption, masking, explicit consent, bounded retention |
 | Derived content | OCR, transcript, translation, AI explanation, forecast/comparison | Label as derived; retain link to source and confidence/provenance |
 | External reference | Weather feeds, threat advisories, seller listings, device support guidance | Source, geography, publication/effective time, retrieval time and expiry |
@@ -73,13 +73,13 @@ The user controls their own content. Microphone, camera, file, location, notific
 
 ## 8. Offline, sync and recovery
 
-**Offline classification:** Messages and incident descriptions may contain credentials, personal data or financial details; warn users to remove secrets, redact by default and avoid retaining raw payloads.
+**Offline classification:** Downloaded safety guidance and checklists may work offline; live threat intelligence requires current, sourced online data.
 
 Use stable opaque IDs, idempotent jobs, versioned records and account-scoped sync queues. Offline queues must not silently upload files/audio when connectivity returns if the user did not consent to that processing. Show cache age and expiry. Handle interrupted processing, duplicate retries, storage exhaustion, permission revocation, app termination and account switching. Never silently overwrite user corrections.
 
 ## 9. External sources and integrations
 
-**Dependencies:** Downloaded safety guidance and checklists may work offline; live threat intelligence requires current, sourced online data.
+**Dependencies:** AI Mitra, source registry, secure reporting, localisation, helpdesk and notification capabilities; threat-intelligence providers unapproved.
 
 No external provider, OEM, carrier, weather feed, seller feed or threat-intelligence source is approved. Each future integration requires permitted-use and legal review, explicit consent, security assessment, sandbox evidence, source-quality/freshness policy, rate/cost limits, monitoring, incident contact and fallback. Show source identity, retrieval time and geographic or device applicability. Do not present an unverified third-party claim as an official fact.
 
@@ -97,7 +97,7 @@ Provide Android and responsive web experiences with clear permission rationale, 
 
 ## 13. Safety and threat controls
 
-**Module-specific safety focus:** AI Mitra, source registry, secure reporting, localisation, helpdesk and notification capabilities; threat-intelligence providers unapproved.
+**Module-specific safety focus:** Never request passwords, OTPs, recovery codes or full card data; do not open/run suspicious files; avoid definitive claims from text-only inspection; emergency escalation guidance must be verified.
 
 | Threat | Control |
 |---|---|
@@ -124,7 +124,7 @@ Add synthetic fixtures for multilingual/mixed-script inputs, low-quality images/
 
 ## 16. Dependencies and open decisions
 
-- **Primary risks:** AI Mitra, source registry, secure reporting, localisation, helpdesk and notification capabilities; threat-intelligence providers unapproved.
+- **Primary risks:** Never request passwords, OTPs, recovery codes or full card data; do not open/run suspicious files; avoid definitive claims from text-only inspection; emergency escalation guidance must be verified.
 - **Shared capability mapping:** Pending module-specific WP-03 reconciliation.
 - **Open decisions:** owners/reviewers; final risk tier; supported languages/devices/file types; local versus cloud processing; provider eligibility; confidence thresholds; retention; schema/API; UX/accessibility review; test evidence; release placement.
 - **Blockers:** specialist review, privacy/security review, provider/legal checks, capability/API reconciliation and accountable owners.
