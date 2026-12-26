@@ -60,7 +60,7 @@ The draft supports factual complaint organisation, user-reviewed drafting, evide
 - Five module specifications: mod_35, mod_37, mod_38, mod_42 and mod_44.
 - Mapping batch 04: mod_35.
 - Mapping batch 05: mod_42 and mod_44.
-- Capability-to-module matrix: consumer lists reconciled for capabilities 21, 24, 27 and 35.
+- Capability-to-module matrix: consumer lists reconciled for capabilities 09, 21, 24, 27 and 35.
 - Module specification tracker: all five rows now record Wave E first-pass review and outstanding independent approval.
 - Consolidated remediation register: WP07-R120–R124 added as Open findings.
 
