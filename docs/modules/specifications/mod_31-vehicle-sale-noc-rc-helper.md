@@ -1,6 +1,7 @@
 # Vehicle Sale NOC & RC Helper — Detailed Module Specification
 
 - Module ID: mod_31
+- Exact catalogue name: Vehicle Sale NOC & RC Helper
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 05; formal review not started
 - Product/domain owner: Unassigned
