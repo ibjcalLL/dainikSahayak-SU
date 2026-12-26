@@ -561,3 +561,12 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP08-R004 (Open, High): No Android application source/build foundation was found in the audited repository tree; create a scoped Android vertical slice and verify a reproducible baseline build.
 - WP08-R005 (Open, High): No GitHub Actions workflow or verified APK build was found; create the workflow only after a buildable Android project and toolchain are established.
 - These findings record blockers and required evidence; they do not authorise release scope, external providers, credentials, signing or implementation exceptions.
+
+
+## 39. WP-08 technical vertical-slice package
+
+- Evidence: `docs/delivery/17-wp-08-technical-poc-vertical-slice-implementation-package.md`.
+- Scope is the previously defined synthetic-data technical POC task demo, not a Stable Release module selection.
+- Implementation entry gates P-01–P-07 require POC scope approval, named owners, target matrix, stack decision, threat review, test evidence and multi-role execution authorisation.
+- The proposed repository layout and toolchain remain candidates; no version pins or implementation claims are made.
+- Android Gradle/Capacitor build prerequisites and CI acceptance specification are documented. YAML remains gated on a reproducible clean-checkout Android debug build.
