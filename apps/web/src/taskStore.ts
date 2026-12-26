@@ -19,6 +19,13 @@ export type SyncOperation = {
   lastError: string | null;
 };
 
+function isValidSyncQueue(value: unknown): value is SyncOperation[] {
+  if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS || !value.every(isSyncOperation)) return false;
+  const keys = new Set(value.map(item => item.idempotencyKey));
+  const taskIds = new Set(value.map(item => item.taskId));
+  return keys.size === value.length && taskIds.size === value.length;
+}
+
 function isSyncOperation(value: unknown): value is SyncOperation {
   if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
@@ -51,7 +58,7 @@ export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: numbe
       let operation: SyncOperation;
       request.onsuccess = () => {
         const existing: unknown = request.result ?? [];
-        if (!Array.isArray(existing) || existing.length > MAX_OUTBOX_ITEMS || !existing.every(isSyncOperation)) {
+        if (!isValidSyncQueue(existing)) {
           transaction.abort();
           reject(new Error("Offline sync queue is damaged or exceeds its safety limit."));
           return;
@@ -85,7 +92,7 @@ export async function readPendingSyncOperations(): Promise<SyncOperation[]> {
       const request = transaction.objectStore(STORE_NAME).get(OUTBOX_KEY);
       request.onsuccess = () => {
         const saved: unknown = request.result ?? [];
-        if (!Array.isArray(saved) || saved.length > MAX_OUTBOX_ITEMS || !saved.every(isSyncOperation)) {
+        if (!isValidSyncQueue(saved)) {
           reject(new Error("Offline sync queue is invalid; automatic replay has been stopped."));
           return;
         }
@@ -120,7 +127,7 @@ export async function recordSyncFailure(idempotencyKey: string, message: string)
       const request = store.get(OUTBOX_KEY);
       request.onsuccess = () => {
         const saved: unknown = request.result ?? [];
-        if (!Array.isArray(saved) || !saved.every(isSyncOperation)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
+        if (!isValidSyncQueue(saved)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
         const exists = saved.some(item => item.idempotencyKey === idempotencyKey);
         if (!exists) { transaction.abort(); reject(new Error("Sync operation was not found in the pending queue.")); return; }
         const updated = saved.map(item => {
