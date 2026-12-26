@@ -1,6 +1,7 @@
 # Bank Transaction & Account Book — Detailed Module Specification
 
 - Module ID: `mod_71`
+- Exact catalogue name: Bank Transaction & Account Book
 - Specification version: 0.1
 - Status: Draft — pilot specification; formal review not started
 - Product/domain owner: Unassigned
