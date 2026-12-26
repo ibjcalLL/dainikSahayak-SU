@@ -34,6 +34,8 @@ Endpoints:
 - `GET /health/ready`
 - `GET /api/v1/meta`
 
+- `GET /api/v1/modules` returns the 102 registered module identifiers and lifecycle states from the database. Display names and module-specific workflows are deliberately not fabricated; fill them from the approved module catalogue and reviewed module contracts.
+
 ## Local containers
 
 `compose.yaml` is local-only and binds services to loopback. Start it with `docker compose up --build -d`, apply the migration using the command in [DB operations](DB_OPERATIONS.md), then check `http://127.0.0.1:8080/health/ready`. Never reuse its placeholder password.
