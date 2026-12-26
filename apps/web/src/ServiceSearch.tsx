@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import type { NetworkProfile } from "./networkProfile";
 
 type SearchResult = {
   module_code: string;
@@ -11,7 +12,7 @@ type CapabilityResult = {
   lifecycle_status: string;
 };
 
-export default function ServiceSearch() {
+export default function ServiceSearch({ networkProfile }: { networkProfile: NetworkProfile }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [capabilities, setCapabilities] = useState<CapabilityResult[]>([]);
@@ -34,10 +35,23 @@ export default function ServiceSearch() {
     setSearched(false);
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-      const [serviceResponse, capabilityResponse] = await Promise.all([
-        fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`),
-        fetch(`${baseUrl}/api/v1/search/capabilities?q=${encodeURIComponent(term)}`)
-      ]);
+      if (networkProfile.label === "offline") {
+        throw new Error("You are offline. Reconnect to search the live service catalogue.");
+      }
+      const requestInit: RequestInit = { credentials: "same-origin", headers: { Accept: "application/json" }, cache: "default" };
+      let serviceResponse: Response;
+      let capabilityResponse: Response;
+      if (networkProfile.constrained) {
+        // Avoid competing requests on a constrained connection.
+        serviceResponse = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, requestInit);
+        if (!serviceResponse.ok) throw new Error("Service search is temporarily unavailable.");
+        capabilityResponse = await fetch(`${baseUrl}/api/v1/search/capabilities?q=${encodeURIComponent(term)}`, requestInit);
+      } else {
+        [serviceResponse, capabilityResponse] = await Promise.all([
+          fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, requestInit),
+          fetch(`${baseUrl}/api/v1/search/capabilities?q=${encodeURIComponent(term)}`, requestInit)
+        ]);
+      }
       if (!serviceResponse.ok || !capabilityResponse.ok) throw new Error("Catalogue search is temporarily unavailable.");
       const [servicePayload, capabilityPayload] = await Promise.all([serviceResponse.json(), capabilityResponse.json()]);
       setResults(servicePayload.results as SearchResult[]);
@@ -58,6 +72,8 @@ export default function ServiceSearch() {
         <div><p className="eyebrow">SHARED PLATFORM · CAPABILITY 13</p><h2 id="service-search-title">Search all services</h2></div>
       </div>
       <p className="leave-description">Find an approved service by its name or module ID across the service catalogue.</p>
+      {networkProfile.label === "reduced-data" && <p className="demo-note" role="status">Reduced-data mode: catalogue requests are sent sequentially to limit simultaneous network activity.</p>}
+      {networkProfile.label === "offline" && <p className="demo-note" role="status">Offline: live catalogue search is unavailable. Your locally stored tasks remain on this device.</p>}
       <form className="task-form" onSubmit={search}>
         <label className="sr-only" htmlFor="service-search-query">Service name or module ID</label>
         <input id="service-search-query" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try “Leave Application” or “mod_10”" maxLength={100} />
