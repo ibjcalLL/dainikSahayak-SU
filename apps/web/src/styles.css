@@ -118,3 +118,9 @@ h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spa
 
 .resume-panel { margin-top: 18px; }
 .resume-output { width: 100%; min-width: 0; border: 1px solid #dce5e0; border-radius: 10px; padding: 12px; background: #fff; color: #203b33; font: inherit; font-size: 13px; line-height: 1.6; resize: vertical; }
+
+
+.ai-mitra-panel { margin-top: 18px; }
+.ai-mitra-reply { margin: 0 0 16px; padding: 14px; border-radius: 12px; background: #f0f6f2; color: #30463e; font-size: 14px; line-height: 1.65; }
+.ai-mitra-panel .task-form { margin-bottom: 10px; }
+.ai-mitra-panel .count-pill { white-space: nowrap; }
