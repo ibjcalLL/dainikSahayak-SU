@@ -5,10 +5,16 @@ type SearchResult = {
   display_name: string;
   lifecycle_status: string;
 };
+type CapabilityResult = {
+  capability_id: string;
+  display_name: string;
+  lifecycle_status: string;
+};
 
 export default function ServiceSearch() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
+  const [capabilities, setCapabilities] = useState<CapabilityResult[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
@@ -19,6 +25,7 @@ export default function ServiceSearch() {
     if (term.length < 2) {
       setError("Enter at least two characters.");
       setResults([]);
+      setCapabilities([]);
       setSearched(false);
       return;
     }
@@ -27,14 +34,19 @@ export default function ServiceSearch() {
     setSearched(false);
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`);
-      const payload = await response.json();
-      if (!response.ok) throw new Error("Service search is temporarily unavailable.");
-      setResults(payload.results as SearchResult[]);
+      const [serviceResponse, capabilityResponse] = await Promise.all([
+        fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`),
+        fetch(`${baseUrl}/api/v1/search/capabilities?q=${encodeURIComponent(term)}`)
+      ]);
+      if (!serviceResponse.ok || !capabilityResponse.ok) throw new Error("Catalogue search is temporarily unavailable.");
+      const [servicePayload, capabilityPayload] = await Promise.all([serviceResponse.json(), capabilityResponse.json()]);
+      setResults(servicePayload.results as SearchResult[]);
+      setCapabilities(capabilityPayload.results as CapabilityResult[]);
       setSearched(true);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Unable to connect to the service catalogue API.");
       setResults([]);
+      setCapabilities([]);
     } finally {
       setLoading(false);
     }
@@ -52,14 +64,20 @@ export default function ServiceSearch() {
         <button type="submit" disabled={loading || query.trim().length < 2}>{loading ? "Searching…" : "Search"}</button>
       </form>
       {error && <p className="leave-error" role="alert">{error}</p>}
-      {searched && results.length === 0 && <p className="demo-note" role="status">No matching catalogue services found.</p>}
-      {results.length > 0 && <ul className="service-search-results" aria-live="polite">
+      {searched && results.length === 0 && capabilities.length === 0 && <p className="demo-note" role="status">No matching catalogue services or capabilities found.</p>}
+      {results.length > 0 && <><h3 className="search-results-heading">Services</h3><ul className="service-search-results" aria-live="polite">
         {results.map(item => <li key={item.module_code}>
           <div><strong>{item.display_name}</strong><small>{item.module_code}</small></div>
           <span>{item.lifecycle_status}</span>
         </li>)}
-      </ul>}
-      <p className="demo-note">Search covers catalogue names and IDs only. It does not search personal records or perform service actions. Service status reflects the catalogue, not full implementation acceptance.</p>
+      </ul></>}
+      {capabilities.length > 0 && <><h3 className="search-results-heading">Shared platform capabilities</h3><ul className="service-search-results" aria-live="polite">
+        {capabilities.map(item => <li key={item.capability_id}>
+          <div><strong>{item.display_name}</strong><small>Capability {item.capability_id}</small></div>
+          <span>{item.lifecycle_status}</span>
+        </li>)}
+      </ul></>}
+      <p className="demo-note">Search covers approved catalogue names and IDs only. It does not search personal records or perform service actions. Catalogue status does not prove implementation acceptance.</p>
     </section>
   );
 }
