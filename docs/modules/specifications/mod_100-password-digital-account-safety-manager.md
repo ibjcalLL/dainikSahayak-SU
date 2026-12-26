@@ -115,7 +115,14 @@ No login, password manager, breach lookup, SMS interception, email scanning or d
 
 ## 10. Shared platform capabilities and dependencies
 
-Candidate dependencies: multilingual content, secure local storage, consent/permissions, reminders, verified-link directory, search, audit, privacy controls, offline cache and AI Mitra. Exact capability IDs and Required/Optional/Conditional mapping remain pending WP-03 reconciliation. This module must not become a credential-management subsystem by implication.
+WP-07 Batch 10 records the following proposed mapping for the baseline Digital Account Safety Assistant (not a password vault):
+
+- **Required:** 02, 03, 10, 13, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 19, 31, 32.
+- **Conditional:** 27.
+- **Not applicable:** 05, 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 33, 35, 38.
+
+Capability 27 is conditional on user-enabled review reminders and approved notification preferences. Capability 06 (OCR), 33 (general import/export engine) and 35 (advanced fraud/risk-detection engine) are not justified by the current checklist-and-education workflow; phishing education and safe-link guidance do not imply automated scanning, breach lookup or fraud scoring. No password, passkey, recovery-code or secret vault is in scope. Any future expansion requires a separate threat model, cryptographic/key-recovery design, independent security review, penetration testing and explicit product approval.
 
 ## 11. AI Mitra assistance and tool contract
 
