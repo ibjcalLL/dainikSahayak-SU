@@ -434,3 +434,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R109 (Open): mod_09 capabilities 27 and 33 are not justified by current payslip preparation/export scope; proposed N.
 - Five specification sections, five Batch 01 mapping rows, tracker states and capability consumer lists updated. All rows retain 38 unique capability IDs; mappings remain proposed.
 - WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
+
+
+## 29. WP-07 R3 High semantic review — Wave C
+
+- Evidence: `docs/governance/58-wp-07-r3-high-semantic-review-wave-c.md`.
+- Scope: mod_11, mod_12, mod_13, mod_15 and mod_18.
+- WP07-R110 (Open): mod_11 capability 33 is not justified by RD/SIP estimate and document export; proposed N.
+- WP07-R111 (Open): mod_12 capability 33 is not justified by tax/margin arithmetic and itemised report export; proposed N.
+- WP07-R112 (Open): mod_13 capability 33 is not justified by gold-loan scenario estimate/export; proposed N.
+- WP07-R113 (Open): mod_15 capability 33 is not justified by harvest-profit scenario/report export; proposed N.
+- WP07-R114 (Open): mod_18 capabilities 21, 22, 24 and 25 are not justified by checklist, editable draft and official-link handoff; proposed N.
+- Five specification sections, five Batch 02 mapping rows, tracker states and capability consumer lists updated. All rows retain 38 unique capability IDs; mappings remain proposed.
+- WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
