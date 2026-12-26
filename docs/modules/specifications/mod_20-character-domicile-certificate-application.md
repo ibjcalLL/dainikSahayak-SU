@@ -2,7 +2,6 @@
 
 - Module ID: mod_20
 - Exact catalogue name: Character / Domicile Certificate Application
-- Exact catalogue name: Character / Domicile Certificate Application
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
