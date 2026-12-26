@@ -2,8 +2,8 @@
 
 - Module ID: mod_99
 - Exact catalogue name: QR Code & Barcode Utility
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 12; formal review not started
+- Specification version: 0.2
+- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
 - Owners: Unassigned; reviewers: Pending
 - Risk tier: R2 — Elevated (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
@@ -62,3 +62,25 @@ Risks: malicious links, exposed Wi-Fi secrets, camera over-permission and mistak
 
 ## 14. Open decisions and readiness
 Confirm supported barcode symbologies, platform camera APIs, file limits and URL-warning approach. Security, privacy and usability review required. Draft only; no implementation, testing or release approval.
+
+## 15. Observability, operations and support
+
+### Operational metrics
+Track supported-format decode/generation success, invalid payloads, camera permission denials, export failures and crash rates without retaining decoded content or scanned URLs. Monitor security reports involving deceptive codes and ensure analytics cannot reconstruct private payloads.
+
+### Support and incident handling
+Provide a report path for suspicious destinations and camera/privacy issues. Explain how to clear optional scan history and revoke camera permission. Security notices must avoid claiming that a decoded or externally checked URL is guaranteed safe.
+
+## 16. Dependencies, risks and open decisions
+
+- Confirm supported barcode symbologies, encoding libraries, platform camera permissions and file-import limits.
+- Define local processing, optional scan-history retention, payload redaction in diagnostics and URL-scheme allowlists.
+- Map camera/file picker, local generation/decoding, export, localisation and privacy controls.
+- Payment execution, merchant verification and comprehensive malware/phishing detection are explicitly excluded.
+- Risks include phishing, exposed Wi-Fi secrets, malicious URI schemes and users mistaking decoding for verification.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release commitment. A local generate/scan/preview/export utility may be evaluated after security, privacy, camera-permission, encoding and accessibility tests pass. Keep destination opening user-initiated and payment execution disabled. A feature flag can disable scanning or affected formats independently.
+
+Specification completion is not implementation, test passage, specialist approval or release authorisation.
