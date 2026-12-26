@@ -11,7 +11,7 @@
 - Define per-module data classification, retention, deletion, lawful basis and offline handling before creating module-specific tables.
 - Production connection strings and credentials must be injected by a secret manager; never commit them.
 
-Apply the initial migration locally (after starting the Compose database):
+Apply all ordered migrations locally (after starting the Compose database):
 
 ```sh
 for migration in db/migrations/*.sql; do
