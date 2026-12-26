@@ -1,7 +1,15 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 
-const roots = ["src", "index.html", "vite.config.ts", "capacitor.config.ts"];
+const roots = [
+  "src",
+  "index.html",
+  "vite.config.ts",
+  "capacitor.config.ts",
+  "package.json",
+  "package-lock.json",
+  ".npmrc"
+];
 const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".html", ".json", ".css"]);
 const findings = [];
 const checks = [
