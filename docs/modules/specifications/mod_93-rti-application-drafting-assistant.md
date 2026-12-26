@@ -8,6 +8,7 @@
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
 - Last updated: 2026-12-26
+- Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
 ## 1. Purpose and users
 Help users organise a request for information and prepare an editable draft for submission to an appropriate public authority. Users include citizens, authorised representatives and accessibility/support workers acting with consent.
