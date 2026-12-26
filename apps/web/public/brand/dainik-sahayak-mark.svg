@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Dainik Sahayak lotus emblem</title>
+  <desc id="desc">A gold and teal lotus surrounding a welcoming human figure, framed by a deep blue globe.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2a6"/><stop offset=".48" stop-color="#f8bd35"/><stop offset="1" stop-color="#d98212"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d8ed2"/><stop offset=".55" stop-color="#07529d"/><stop offset="1" stop-color="#082653"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ee7d0"/><stop offset="1" stop-color="#078d83"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <circle cx="128" cy="128" r="112" fill="#fff" stroke="url(#gold)" stroke-width="5"/>
+  <circle cx="128" cy="128" r="99" fill="url(#blue)" stroke="#e9f7ff" stroke-width="3"/>
+  <path d="M45 143a84 84 0 0 1 166 0" fill="none" stroke="#73d9ee" stroke-width="2.5" opacity=".7"/>
+  <path d="M58 164a75 75 0 0 0 140 0" fill="none" stroke="#73d9ee" stroke-width="2" opacity=".45"/>
+  <g filter="url(#shadow)" stroke="#07356e" stroke-width="3" stroke-linejoin="round">
+    <path d="M128 175C92 173 69 158 57 132c28-4 53 8 71 43Z" fill="url(#teal)"/>
+    <path d="M128 175c36-2 59-17 71-43-28-4-53 8-71 43Z" fill="url(#teal)"/>
+    <path d="M128 166c-28-21-39-46-30-72 22 10 33 32 30 72Z" fill="url(#gold)"/>
+    <path d="M128 166c28-21 39-46 30-72-22 10-33 32-30 72Z" fill="url(#gold)"/>
+    <path d="M128 161c-17-30-17-57 0-80 17 23 17 50 0 80Z" fill="#ffdc70"/>
+    <path d="M128 166c-11-17-12-34 0-51 12 17 11 34 0 51Z" fill="#fff5d5" stroke="#d99a21"/>
+    <path d="M72 181c18 15 37 23 56 25 19-2 38-10 56-25-27 5-45 2-56-8-11 10-29 13-56 8Z" fill="url(#teal)"/>
+    <circle cx="128" cy="111" r="12" fill="#fff" stroke="#f8c84d" stroke-width="2"/>
+    <path d="M105 148c2-20 10-29 23-29s21 9 23 29c-13 10-33 10-46 0Z" fill="#fff" stroke="#e7f5ff"/>
+    <path d="M128 122v24M111 139l17 10 17-10" fill="none" stroke="#0b68a7" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M48 202c23 17 51 26 80 26s57-9 80-26" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="22" r="4" fill="#fff0a2"/>
+</svg>
