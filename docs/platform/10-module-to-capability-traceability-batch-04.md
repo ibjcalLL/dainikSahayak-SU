@@ -47,7 +47,7 @@ Registration guidance and business-record preparation remain user-reviewed. OCR 
 The core output is a locally prepared promotional banner. Structured product/catalogue import-export is conditional; voice/AI/search/dashboard/feedback are optional enhancements. WhatsApp delivery is not assumed; no message is sent without a separately approved channel and confirmation.
 
 ### mod_35 — LPG Gas & Water Connection Helper
-Connection guidance and application preparation are distinct from provider action. OCR, reminders, official form mapping, document verification, government/provider gateway, DigiLocker and remote delivery require separate approval. Emergency gas-leak guidance must direct users to official emergency/provider channels, never DIY repair.
+Connection guidance, checklists and user-reviewed drafts do not consume OCR, reminder scheduling, form autofill, authenticity verification, government/provider gateway, DigiLocker or remote notification delivery in the current scope; these are classified Not applicable rather than merely gated. Fraud/risk detection is also Not applicable because no such workflow is specified. Capability 05 supports user-requested document output. Emergency gas-leak guidance must direct users to official emergency/provider channels, never DIY repair.
 
 ### mod_36 — Income & Scholarship Certificate Draft
 The module prepares evidence checklists and user-reviewed drafts only. OCR, deadline reminders, form mapping, authenticity checks, government/DigiLocker adapters, remote notifications and structured data exchange are conditional. No certificate issuance, income verification or scholarship adjudication.
