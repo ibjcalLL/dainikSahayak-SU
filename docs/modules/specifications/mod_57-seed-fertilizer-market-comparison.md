@@ -21,7 +21,7 @@ The module is a user-controlled assistance tool. It does not replace official au
 ## 2. Scope and exclusions
 
 ### In scope
-Crop/region, product category, brand/variety, pack size, price, seller, listing date, registration/label information where available.
+Crop/region, product category, brand/variety, pack size, price, seller, listing date and registration/label information where available.
 
 ### Explicitly out of scope
 Agronomic prescription, pesticide dosage, quality certification, guaranteed yield, investment advice or unverified seller endorsement.
@@ -36,7 +36,7 @@ Agronomic prescription, pesticide dosage, quality certification, guaranteed yiel
 | FR-004 | Apply least-privilege access, explicit permission checks and secure handling to every file, audio, location or external request. | Must |
 | FR-005 | Provide clear failure, uncertainty, stale-data and recovery states; never imply an operation succeeded when it did not. | Must |
 | FR-006 | Help farmers compare sourced seed/fertilizer product listings, pack sizes, declared attributes, prices and seller details without endorsing unsafe use or unverified quality. | Must |
-| FR-007 | Crop/region, product category, brand/variety, pack size, price, seller, listing date, registration/label information where available. | Must |
+| FR-007 | Crop/region, product category, brand/variety, pack size, price, seller, listing date and registration/label information where available. | Must |
 
 ## 4. User journey and workflow states
 
@@ -51,7 +51,7 @@ States: New → Permission required (if applicable) → Input selected → Proce
 
 ## 5. Inputs, validation and outputs
 
-**Candidate inputs:** Crop/region, product category, brand/variety, pack size, price, seller, listing date, registration/label information where available.
+**Candidate inputs:** Crop/region, product category, brand/variety, pack size, price, seller, listing date and registration/label information where available.
 
 Validate file types/size, language/script, text length, location precision, device compatibility, source dates and user permissions as applicable. Preserve original source content separately from transformed output. Outputs may include translated text, OCR text, transcripts, safety checklists, troubleshooting steps, forecasts, comparisons or booking records. Show confidence, provenance, limitations and freshness wherever applicable.
 
@@ -59,7 +59,7 @@ Validate file types/size, language/script, text length, location precision, devi
 
 | Data class | Examples | Controls |
 |---|---|---|
-| User content | Crop/region, product category, brand/variety, pack size, price, seller, listing date, registration/label information where available. | Purpose limitation, minimisation, correction and deletion |
+| User content | Crop/region, product category, brand/variety, pack size, price, seller, listing date and registration/label information where available. | Purpose limitation, minimisation, correction and deletion |
 | Sensitive content | Identity documents, voice, location, messages, farm/business records | Encryption, masking, explicit consent, bounded retention |
 | Derived content | OCR, transcript, translation, AI explanation, forecast/comparison | Label as derived; retain link to source and confidence/provenance |
 | External reference | Weather feeds, threat advisories, seller listings, device support guidance | Source, geography, publication/effective time, retrieval time and expiry |
