@@ -1,12 +1,12 @@
 # Android build and artifact procedure
 
-This file documents the intended local build sequence. It does not mean the native Android project or APK has already been generated.
+The Android debug CI workflow successfully generated the Capacitor project, generated/used the Gradle wrapper, built an unsigned debug APK, generated its SHA-256 checksum and uploaded the artifact (run 51931041423). The workflow is being upgraded to persist the generated native project and checksum into the repository; check the repository tree for those committed outputs before treating them as source-controlled.
 
 ## Supported baseline
 
 - Android 12 / API 31 minimum target policy.
 - Physical acceptance device: Redmi 13C 5G.
-- Capacitor 9 candidate toolchain; confirm the exact Android Studio, Android Gradle Plugin, Gradle wrapper and JDK compatibility from the generated project before pinning CI.
+- Capacitor 9 toolchain; CI has successfully executed the generated Android Gradle project with Java 21 and Android API 36/build-tools 36.0.0. Keep generated wrapper/AGP versions together when reviewing upgrades.
 - Node.js 24.x, as required by this repository's package engine policy.
 
 ## Bootstrap gates
@@ -24,7 +24,7 @@ This file documents the intended local build sequence. It does not mean the nati
 
 ## CI activation
 
-The Android Actions workflow intentionally checks for both the reviewed package lockfile and generated Gradle wrapper. Do not remove those guards. After a successful clean-checkout local debug build, commit the reviewed native project/wrapper and run the workflow manually. Confirm the workflow uses the same validated JDK/Gradle/AGP tuple.
+The Android Actions workflow requires the committed package lockfile, generates or synchronizes the Capacitor project, enforces minSdk 31, verifies the generated project, builds an unsigned debug APK, and records a checksum. A successful CI build is not a substitute for Redmi 13C 5G installation and device acceptance.
 
 ## Release boundary
 
