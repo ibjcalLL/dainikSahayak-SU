@@ -129,19 +129,14 @@ Any future provider must have a named owner, permitted-use and contract review, 
 
 ## 10. Shared platform capabilities and dependencies
 
-| Capability ID | Exact capability name | Use / contract |
-| --- | --- | --- |
-| 12 | Location-aware service discovery | Optional region-based product discovery with manual region option. |
-| 13 | Search across all services | Marketplace catalogue search. |
-| 11 | Verified UPI payment integration | Only after domestic payment-provider approval; not assumed available. |
-| 27 | Smart Notification Delivery | Order and seller updates with privacy-safe content. |
-| 35 | Advanced Fraud & Risk Detection | Seller/order risk signals with human review and appeal. |
-| 36 | Automated Backup & Disaster Recovery | Order and seller operational continuity. |
-| 38 | Admin & Platform Management Console | Seller verification, moderation, disputes and phase gates. |
-| 31 | User Feedback & Rating Engine | Verified-purchase feedback with anti-abuse controls. |
-| 32 | Helpdesk & Support Engine | Buyer/seller issue resolution. |
+The following is the proposed WP-07 Batch 11 mapping for the phased, domestic-first marketplace. It supplements the capability-specific contracts below; it does not approve any provider or phase.
 
-Capability names are copied from the approved 38-capability planning register; the exact service/API contract and mapping remain subject to WP-03. Other module dependencies: mod_60 Farmer Marketplace may share discovery/search primitives but must not silently merge seller identities or category rules. mod_74 Supplier & Vendor Management may support internal procurement only. Shared commerce domain owns listing/order state; payments remain a separate ledger/provider boundary.
+- **Required:** 02, 03, 10, 13, 16, 17, 18, 34, 35, 36, 37.
+- **Optional:** 01, 04, 07, 19, 30, 31, 32.
+- **Conditional:** 05, 06, 09, 11, 12, 14, 20, 22, 26, 27, 33, 38.
+- **Not applicable:** 08, 15, 21, 23, 24, 25, 28, 29.
+
+Capabilities 11 and 26 are conditional on a legally reviewed domestic payment model, authorised provider and exact user confirmation; neither payment processing nor funds custody is assumed. Capability 22 is conditional on a defined seller/document verification process and authorised verification provider; seller claims are not proof of origin/authenticity. Capability 12 is conditional on opt-in region-based discovery; 27 on approved order/seller notifications; 38 on a governed moderator/admin console; 05/06/33 on explicit listing/document import/export requirements. Capabilities 21, 23, 24 and 25 are not applicable because universal form autofill, eSign, government gateway and DigiLocker workflows are not specified. International payments, shipping, customs, returns and wholesale remain disabled until separate phase approvals.
 
 ## 11. AI Mitra assistance and tool contract
 
