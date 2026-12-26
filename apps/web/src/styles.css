@@ -112,3 +112,5 @@ h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spa
 .service-search-results li strong { color: #203b33; font-size: 14px; }
 .service-search-results li small, .service-search-results li span { color: #64766d; font-size: 11px; }
 .service-search-results li span { flex: 0 0 auto; }
+
+.search-results-heading { margin: 16px 0 8px; color: #52665d; font-size: 13px; }
