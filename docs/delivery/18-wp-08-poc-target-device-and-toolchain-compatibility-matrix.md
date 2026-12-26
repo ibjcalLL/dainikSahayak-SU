@@ -4,7 +4,7 @@
 - Work package: WP-08 — Implementation readiness and delivery transition
 - Revision: 01
 - Date: 2026-12-26
-- Status: Matrix and validation method prepared; target selections and compatibility evidence pending
+- Status: Primary physical Android device and required browser families selected by project owner; exact OS/build and browser versions plus compatibility evidence pending
 - Scope: Synthetic-data technical POC only; not a Stable Release support commitment
 
 ## 1. Purpose
@@ -13,7 +13,26 @@ This document converts the existing POC target and environment requirements into
 
 No device, OS, browser, SDK, JDK, Gradle, Node, Capacitor or plugin version is declared tested or approved here. Version choices must be selected together and verified from a clean checkout. The matrix is deliberately not a promise of support for every Android device or browser.
 
-## 2. Minimum POC target coverage
+## 2. Selected POC target coverage
+
+The project owner has selected **Redmi 13C 5G** as the physical Android test device and the following required browser families: **Google Chrome, Safari, Mozilla Firefox and Microsoft Edge**. These are target selections, not tested compatibility claims. Capture the exact device variant, Android version/build, browser versions and host OS before execution. Safari testing must identify whether the target is macOS Safari, iOS Safari or both; do not silently treat Safari as a Chromium browser. Browser coverage should include Chromium (Chrome and Edge), Gecko (Firefox) and WebKit (Safari) engines.
+
+| Target ID | Selected target | Required capture before testing | Status |
+|---|---|---|---|
+| AND-01 | Redmi 13C 5G physical handset | RAM/storage variant, Android version/build/API level, chipset/ABI, available storage, display and security patch | Device selected; environment capture pending |
+| WEB-01 | Google Chrome | Exact version, channel, OS/version and device class | Browser selected; version/OS pending |
+| WEB-02 | Mozilla Firefox | Exact version, channel, OS/version and device class | Browser selected; version/OS pending |
+| WEB-03 | Microsoft Edge | Exact version, channel, OS/version and device class | Browser selected; version/OS pending |
+| WEB-04 | Safari | Exact Safari version and macOS/iOS version/device; state whether macOS, iOS or both | Browser selected; platform/version pending |
+| CI-01 | GitHub-hosted or approved runner | Exact runner image/OS and available toolchain | Not selected |
+
+The Redmi 13C 5G is the required physical Android validation target. Emulators may supplement coverage but do not replace this handset. A second physical Android device is not a prerequisite for the initial POC unless risk review or test results establish a material compatibility gap.
+
+## 2A. Compatibility coverage and engine distinctions
+
+Chrome and Edge provide Chromium-family coverage; Firefox provides Gecko-family coverage; Safari provides WebKit coverage. Validate each named browser independently because browser-specific storage, lifecycle, permission, rendering and offline behaviour can differ even within an engine family. For responsive/mobile Safari, use an actual supported Apple device or an explicitly documented remote test environment; desktop Safari alone does not establish iOS Safari compatibility.
+
+## 2B. Legacy minimum target classes (reconciled)
 
 | Target ID | Platform class | Minimum selection requirement | Required validation | Selection status |
 |---|---|---|---|---|
@@ -118,8 +137,8 @@ The POC application ID must not impersonate a production package or imply public
 
 | Decision | Required owner | Current status |
 |---|---|---|
-| Android physical devices and OS/API coverage | Product/engineering authority with QA input | Pending |
-| Browser engines, versions and OS targets | Engineering + QA | Pending |
+| Redmi 13C 5G exact variant and Android OS/API build capture | Engineering + QA | Device selected; exact environment pending |
+| Chrome, Firefox, Edge and Safari exact versions/OS targets | Engineering + QA | Browser families selected; exact versions/OS pending |
 | Numerical performance budgets | Engineering + QA + product authority | Pending |
 | Accessibility tools and language reviewers | UX/accessibility + language reviewers | Pending |
 | JDK/Gradle/AGP/SDK/Capacitor compatible set | Android engineering + architecture authority | Pending |
@@ -129,8 +148,8 @@ The POC application ID must not impersonate a production package or imply public
 
 ## 9. Exit criteria for the matrix
 
-- [ ] AND-01 and AND-02 are selected and physically available for validation.
-- [ ] WEB-01, WEB-02 and WEB-03 exact browser/OS combinations are recorded.
+- [ ] Redmi 13C 5G exact variant, Android build/API and physical availability are recorded.
+- [ ] Chrome, Firefox, Edge and Safari exact versions and OS/device combinations are recorded; Safari platform (macOS/iOS/both) is explicit.
 - [ ] CI-01 runner image is selected.
 - [ ] Numerical performance and acceptance thresholds are approved.
 - [ ] Full compatible toolchain set is recorded with official references.
@@ -140,4 +159,4 @@ The POC application ID must not impersonate a production package or imply public
 - [ ] Security/privacy and QA review the environment and evidence plan.
 - [ ] ADR records the accepted, rejected and deferred technology choices.
 
-**Disposition:** The target classes, exact capture fields, compatibility dependency chain and acceptance matrix are prepared. Actual devices, browser versions, toolchain versions, thresholds, owners and results remain unselected or Not run. This document neither authorises POC execution nor proves that an APK can currently be built.
+**Disposition:** Redmi 13C 5G and Chrome, Firefox, Edge and Safari have been selected as target families by the project owner. Exact hardware/OS/browser versions, runner, toolchain, thresholds, owners and results remain pending or Not run. This selection does not authorise POC execution or prove that an APK can currently be built.
