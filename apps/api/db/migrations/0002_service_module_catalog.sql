@@ -41,7 +41,7 @@ CREATE INDEX IF NOT EXISTS module_data_policies_module_status_idx
 
 INSERT INTO service_module_catalog(module_code)
 SELECT 'mod_' || lpad(module_number::text, 2, '0')
-FROM generate_series(1, 102) AS module_number
+FROM generate_series(1, 102) AS module_numbers(module_number)
 ON CONFLICT (module_code) DO NOTHING;
 
 INSERT INTO schema_migrations(version) VALUES ('0002_service_module_catalog')
