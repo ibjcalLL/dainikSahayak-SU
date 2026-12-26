@@ -3,7 +3,7 @@
 - Module ID: mod_67
 - Exact catalogue name: Travel & Journey Planner
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 09; formal review not started
+- Status: Draft — WP-07 R3 High Wave H first-pass semantic review complete; independent specialist/domain/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -87,7 +87,7 @@ No map, booking, bank-data, tax authority, accounting, messaging, POS, supplier 
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, AI Mitra, offline/sync, secure storage, role-based permissions, consent, notifications, source registry, location, document import/export, audit, backup/recovery, data deletion and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation. Preserve existing pilot mappings for mod_71 pending formal review.
+Wave H first-pass semantic mapping: capabilities 12 and 13 remain Required for user-selected location-aware planning and cross-service discovery. Capabilities 09 (local reminders), 20 (intelligent task automation), 27 (remote notification delivery) and 33 (structured import/export) remain Conditional on separately specified and user-enabled workflows. Capability 35 (advanced fraud/risk detection) is Not applicable to the current itinerary-planning scope. Live routes, fares and bookings require current provider evidence; no unconfirmed booking claim.
 
 ## 11. AI Mitra boundaries
 
