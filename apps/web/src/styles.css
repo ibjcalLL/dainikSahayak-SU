@@ -114,3 +114,7 @@ h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spa
 .service-search-results li span { flex: 0 0 auto; }
 
 .search-results-heading { margin: 16px 0 8px; color: #52665d; font-size: 13px; }
+
+
+.resume-panel { margin-top: 18px; }
+.resume-output { width: 100%; min-width: 0; border: 1px solid #dce5e0; border-radius: 10px; padding: 12px; background: #fff; color: #203b33; font: inherit; font-size: 13px; line-height: 1.6; resize: vertical; }
