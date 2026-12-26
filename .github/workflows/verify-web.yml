@@ -37,8 +37,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
+          # Enable npm caching after the reviewed package-lock.json is committed.
 
       - name: Install dependencies
         shell: bash
