@@ -6,7 +6,7 @@ import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
-import { enqueueTaskSync, readLocalTasks, writeLocalTasks } from "./taskStore";
+import { enqueueTaskSync, readLocalTasks, readPendingSyncOperations, writeLocalTasks } from "./taskStore";
 import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
@@ -113,11 +113,22 @@ export default function App() {
   const [tasksReady, setTasksReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const [syncQueueError, setSyncQueueError] = useState(false);
+  const [pendingSyncCount, setPendingSyncCount] = useState(0);
   const [draft, setDraft] = useState("");
   const [online, setOnline] = useState(navigator.onLine);
   const [networkProfile, setNetworkProfile] = useState<NetworkProfile>(() => getNetworkProfile());
   const text = copy[language];
   const completedCount = useMemo(() => tasks.filter((task) => task.completed).length, [tasks]);
+
+  async function refreshPendingSyncCount() {
+    try {
+      const pending = await readPendingSyncOperations();
+      setPendingSyncCount(pending.length);
+      setSyncQueueError(false);
+    } catch {
+      setSyncQueueError(true);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -287,7 +298,7 @@ export default function App() {
           <p className="demo-note">{text.demoTasks}</p>
           {storageError && <p className="leave-error" role="alert">Local storage is unavailable. Changes may not survive reload.</p>}
           {syncQueueError && <p className="leave-error" role="status">Offline sync queue is unavailable. Your task remains local and has not been synced.</p>}
-          {!syncQueueError && <p className="demo-note" role="status">Pending task changes are queued locally for a future approved sync service; no server sync is active yet.</p>}
+          {!syncQueueError && <p className="demo-note" role="status">{pendingSyncCount} pending change(s) stored in the local outbox. They are not uploaded or synchronised to a server yet.</p>}
         </article>
 
         <aside className="panel mitra-panel">
