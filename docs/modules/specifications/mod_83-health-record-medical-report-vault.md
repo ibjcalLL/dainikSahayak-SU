@@ -120,7 +120,14 @@ No provider is approved or connected. Any integration requires legal basis, prov
 
 ## 10. Shared platform capabilities and dependencies
 
-Candidate dependencies: identity/authentication, granular authorisation, secure file storage, encryption/key management, consent, audit, backup/disaster recovery, malware scanning, OCR adapter, export/deletion, notifications, AI Mitra and offline sync. Capability IDs and Required/Optional/Conditional mapping remain pending reconciliation. This module owns document objects and grants; other modules receive only selected, authorised references.
+WP-07 Batch 09 records the following proposed mapping for the health-record and medical-report vault:
+
+- **Required:** 02, 03, 08, 10, 13, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 19, 31, 32.
+- **Conditional:** 05, 06, 27, 33.
+- **Not applicable:** 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38.
+
+Capability 06 is conditional on explicit per-document OCR selection and user review; 05/33 apply only to user-requested export or a separately defined import/export contract; 27 requires approved, discreet notification delivery and user preferences. Capabilities 22 and 25 are not applicable because the current scope does not specify authenticity-verification or DigiLocker retrieval workflows. OCR output is not clinically verified. Health records remain the canonical objects of this module; adjacent modules receive only selected, permissioned references. Independent cryptographic, key-management, recovery and penetration reviews remain mandatory.
 
 ## 11. AI Mitra assistance and tool contract
 
