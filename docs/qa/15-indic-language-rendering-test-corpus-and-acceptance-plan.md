@@ -2,7 +2,7 @@
 
 **Project:** Dainik Sahayak | Daily Helper — Supreme Ultra  
 **Work package:** WP-08 — Prototype quality and build-readiness  
-**Status:** Proposed test specification; not executed and not an approved release gate.
+**Status:** Proposed test specification; limited Unicode-integrity smoke evidence recorded below; not an approved release gate.
 
 ## 1. Purpose and scope
 
@@ -110,7 +110,9 @@ It is not an Android runtime dependency. Its Qt/PySide6 rendering path is not ev
 
 ## 8. Execution status and next steps
 
-- This document defines test design only; no rendering tests are claimed as executed.
+- A local equivalent run of the 14 fixture-level Unicode-integrity checks completed with 14/14 passing under Node.js 22.16.0. This is limited smoke evidence, not a supported-toolchain run of the repository package command.
+- The committed `test:indic-smoke` script still needs to be run through the project command under Node.js 24.x after dependency/bootstrap readiness.
+- No visual rendering, font coverage, shaping, browser, Android, screen-reader, or physical-device tests are claimed as executed.
 - Add executable browser/Android fixtures after the web dependency lock and Android project are reproducibly generated.
 - Run P0 fixtures first, then expand to P1/P2 after script-specific review.
 - Obtain independent QA review and owner approval of numerical thresholds before treating this as a release gate.
