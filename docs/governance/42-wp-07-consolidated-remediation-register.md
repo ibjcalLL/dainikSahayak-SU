@@ -460,3 +460,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R119 (Open): mod_30 capabilities 21–25 and 35 are not justified by local conversion and mutation-draft scope; proposed N.
 - Five specification sections, five mapping rows across Batch 02/03, tracker states and capability consumer lists updated. All rows retain 38 unique capability IDs; mappings remain proposed.
 - WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
+
+
+## 31. WP-07 R3 High semantic review — Wave E
+
+- Evidence: `docs/governance/60-wp-07-r3-high-semantic-review-wave-e.md`.
+- Scope: mod_35, mod_37, mod_38, mod_42 and mod_44.
+- WP07-R120 (Open): mod_35 capabilities 06, 09, 21, 22, 24, 25 and 27 are not justified by current connection-guidance/checklist/draft scope; capability 35 is not justified by a fraud-detection workflow; proposed N.
+- WP07-R121 (Open): mod_37 current mapping is retained; finance-domain, import provenance, household access and AI-processing controls require independent review.
+- WP07-R122 (Open): mod_38 OCR capability 06 is not justified by user-entered/transcribed reminder schedules; proposed N. Caregiver sharing and remote delivery remain gated.
+- WP07-R123 (Open): mod_42 capabilities 06, 21, 22, 24, 25, 27, 33 and 35 are not justified by source-linked discovery/checklist scope; proposed N. Capability 12 remains conditional.
+- WP07-R124 (Open): mod_44 capabilities 06, 21, 22, 24, 25, 27, 33 and 35 are not justified by factual drafting/evidence-checklist scope; proposed N. Capability 09 remains conditional for local reminders.
+- Five specifications and tracker rows updated; mapping batches 04/05 and matrix consumer lists reconciled. All rows retain 38 unique capability IDs; mappings remain proposed.
+- WP07-R005 remains Open. No independent approval, provider authorisation, implementation or release is implied.
