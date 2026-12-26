@@ -48,7 +48,7 @@ function inspectFile(path) {
       continue;
     }
     if (inConflict && conflictEnd.test(line)) {
-      if (hasSeparator) conflictFindings.push(`${relative(targetRoot, path)}:${startLine}-${index + 1} unresolved merge-conflict block`);
+      conflictFindings.push(`${relative(targetRoot, path)}:${startLine}-${index + 1} unresolved merge-conflict block`);
       inConflict = false;
     }
   }
