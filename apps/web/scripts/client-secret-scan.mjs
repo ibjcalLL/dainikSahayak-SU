@@ -9,13 +9,10 @@ const roots = [
   "capacitor.config.ts",
   "package.json",
   "package-lock.json",
-  ".npmrc",
-  ".env",
-  ".env.local",
-  ".env.development",
-  ".env.production",
-  ".env.example"
+  ".npmrc"
 ];
+// Include every root-level .env* file, including mode-specific variants such
+// as .env.production.local and .env.test, without recursively scanning folders.
 const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".html", ".json", ".css"]);
 const findings = [];
 const checks = [
@@ -43,7 +40,11 @@ function inspect(path) {
   }
 }
 
-for (const root of roots) {
+const rootEnvFiles = readdirSync(".", { withFileTypes: true })
+  .filter((entry) => entry.isFile() && entry.name.startsWith(".env"))
+  .map((entry) => entry.name);
+
+for (const root of [...roots, ...rootEnvFiles]) {
   if (!existsSync(root)) continue;
   if (root === "src" || root === "public") walk(root);
   else inspect(root);
