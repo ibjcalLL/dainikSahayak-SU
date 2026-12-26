@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bootstrap-web-lockfile
+  group: repository-write-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
