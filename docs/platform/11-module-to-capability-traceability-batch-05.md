@@ -56,7 +56,7 @@ Approved-source vacancy discovery and user-controlled filters are core. Local re
 Local exam milestones and reminders are core. OCR, guardian/family sharing, form mapping, document authenticity/DigiLocker checks, remote delivery and structured export are conditional. Distinguish user-entered expected dates from official release notices; no exam-account access or admit-card issuance.
 
 ### mod_48 — Student Study Assistant
-AI-assisted explanation and practice are part of the core learning workflow, with age-appropriate safeguards and accessible multilingual interaction. OCR/material import, guardian sharing, study reminders, remote delivery, structured export and risk screening are conditional. No dishonest completion of assessed work, high-stakes assessment or unsupervised collection of minor data.
+AI-assisted explanation and practice are part of the core learning workflow, with age-appropriate safeguards and accessible multilingual interaction. Guardian/family sharing, local study reminders, separately approved remote delivery and supported structured study-plan export remain conditional. The current scope does not specify OCR or advanced fraud/risk scoring. No dishonest completion of assessed work, high-stakes assessment or unsupervised collection of minor data.
 
 ### mod_49 — Online Application Assistant
 Guided checklists, user-entered information, editable drafts and document export are core. OCR, scoped family/delegate access, reminders, field autofill, authenticity/eSign/government/DigiLocker adapters, remote delivery, structured export and fraud-risk signals remain separately gated. Manual official-portal completion is the default; no credential/OTP harvesting, CAPTCHA bypass or unconfirmed submission.
