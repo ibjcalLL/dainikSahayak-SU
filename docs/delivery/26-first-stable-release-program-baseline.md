@@ -274,3 +274,23 @@ Next module vertical slice — mod_10:
 - Includes illustrative-calculation disclaimer; this is a calculator, not a lender quote or recommendation.
 - Added tests for a standard 12-month example, zero-interest case and invalid principal.
 - API verification for this module is pending; no module completion claim until CI and acceptance evidence pass.
+
+
+## 18. mod_10 backend verification and dashboard integration
+
+Backend implementation:
+- Exact catalogue name: `Loan EMI & Total Interest Calculator`.
+- Endpoint: `POST /api/v1/modules/mod_10/calculate`.
+- Reducing-balance EMI formula with zero-interest support.
+- Response includes monthly EMI, total payment, total interest, principal and INR currency.
+- Input bounds: principal greater than zero up to INR 1,000,000,000; annual interest 0–100%; tenure 1–600 months.
+- Calculation is not persisted. Response includes an illustrative-estimate disclaimer.
+- Tests cover a 12-month INR 100,000 example at 12%, a zero-interest case, and invalid principal.
+- Full FastAPI/PostgreSQL verification run `51945726240` passed for commit `f6260d678a0152083d85a762bab4bd0a9ac6c2c9`, including test/compile checks, migrations, container build and readiness smoke test.
+
+Dashboard integration:
+- Added `apps/web/src/LoanEmiCalculator.tsx` and mounted it in the dashboard.
+- Added INR summary display for monthly EMI, total interest and total payment.
+- The web form calls the mod_10 API and displays errors; result remains unsaved.
+- Latest web verification run `51945865176` and Android debug APK run `51945865196` are queued for the combined dashboard source at commit `cee16394ee65e733851d2a9c0d973c0333306679`.
+- The earlier web run `51945838605` was cancelled during rapid commits and is not treated as evidence.
