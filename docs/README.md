@@ -216,6 +216,8 @@ The following work is still required beyond the existing baseline documents. Exi
 
 ## Governance
 
+- [WP-08 implementation entry-gate disposition and bootstrap handoff](governance/70-wp-08-implementation-entry-gate-disposition-and-bootstrap-handoff.md) — reconciles P-01–P-07, identifies required approvals, defines permitted preparation and gives the gated Android/CI handoff sequence.
+
 - [WP-08 Android project bootstrap and debug-build checklist](delivery/19-wp-08-android-project-bootstrap-and-debug-build-checklist.md) — minimal POC Android host, Capacitor integration, Gradle wrapper, package identity and first local debug-build acceptance gates; no source implementation is claimed.
 
 - [WP-08 POC target-device and toolchain compatibility matrix](delivery/18-wp-08-poc-target-device-and-toolchain-compatibility-matrix.md) — target classes, exact environment fields, Android/web toolchain compatibility chain and build evidence gates; selections and test results remain pending.
