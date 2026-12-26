@@ -2,7 +2,6 @@
 
 - Module ID: mod_03
 - Exact catalogue name: Lost Cheque / ATM Card Block Request
-- Exact catalogue name: Lost Cheque / ATM Card Block Request
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 02; formal review not started
 - Product/domain owner: Unassigned
