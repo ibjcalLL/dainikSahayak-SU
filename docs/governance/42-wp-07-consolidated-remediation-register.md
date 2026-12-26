@@ -377,3 +377,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R084 (Open): capabilities 22, 24 and 25 not justified by current civil-registration draft scope in mod_19; proposed N pending explicit authorised verification/retrieval scope.
 - Five specifications and tracker rows updated to record first-pass review; all remain Draft and independent owner/security/privacy/specialist approvals are pending.
 - WP07-R005 remains Open. No formal approval, provider availability, implementation or release inclusion is implied.
+
+
+## 25. WP-07 R4 Critical semantic review — Wave B
+
+- Evidence: `docs/governance/54-wp-07-r4-critical-semantic-review-wave-b.md`.
+- Scope: mod_29, mod_32, mod_36, mod_55 and mod_63.
+- WP07-R085 (Open): mod_29 identity helper excludes autofill, authenticity verification, government gateway, DigiLocker and fraud detection; proposed N for capabilities 21, 22, 24, 25 and 35.
+- WP07-R086 (Open): mod_32 pension preparation excludes OCR, autofill, authenticity verification, eSign, government gateway, DigiLocker and fraud detection; proposed N for 06, 21, 22, 24, 25 and 35; 09/27 conditional on user preferences and approved delivery.
+- WP07-R087 (Open): mod_36 income/scholarship draft excludes OCR, autofill, authenticity verification, eSign, government gateway, DigiLocker and fraud detection; proposed N for 06, 21, 22, 24, 25 and 35; 09/27/33 conditional on explicit workflows.
+- WP07-R088 (Open): mod_55 image inference is not OCR; proposed N for 06, 27 and 35; model/provider validation and agronomy specialist approval remain mandatory.
+- WP07-R089 (Open): mod_63 storage/OCR does not establish authenticity and no DigiLocker workflow exists; proposed N for 22 and 25; independent security/key/recovery review remains mandatory.
+- Five module specifications, mapping rows and tracker review states updated. All mappings remain proposed; formal owner/security/privacy/specialist approval pending.
+- WP07-R005 remains Open. No implementation, provider or release approval is implied.
