@@ -60,6 +60,7 @@ try {
     { "src/app.ts": `import { useState } from "react";
 import { useState } from "react";` },
     1,
+    /duplicate import declaration/
   );
   runFixture(
     "duplicate-routes",
