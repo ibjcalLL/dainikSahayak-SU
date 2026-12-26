@@ -324,3 +324,23 @@ Verification status at documentation time:
 
 Scope boundary:
 - This increment advances catalogue discovery and removes one hardcoded prototype admin identifier. It does not implement AI inference/voice, durable offline storage or synchronisation, provider integrations, or the full 102 module workflows.
+
+
+## 20. Latest-source APK evidence and mod_34 initial vertical slice
+
+Latest-source build evidence:
+- Android debug APK workflow run `51946910109` passed for source SHA `46e7c8431117bd37b33d64caac248677422d76f8`.
+- Artifact: `dainik-sahayak-android-debug`, artifact ID `17911603613`, size 4,179,659 bytes.
+- Artifact service digest: `sha256:e0c95f94211d6636b58a8e5b5dda2ca43ed4e2ac4e4bfe6a9b0b9e1a1c94b49c`.
+- Workflow generated a SHA-256 manifest and uploaded it with the unsigned debug APK.
+- Latest-source web verification run `51946910077` passed. Its source audit scanned 353 supported text/source/configuration files, found no merge-conflict blocks or byte-identical source/configuration files, and passed 6/6 conflict-audit and 12/12 client-secret scanner fixtures.
+- API/PostgreSQL verification run `51946897856` passed tests, Python compile checks, hash-verified dependency installation, repeated migrations/schema checks, production container build and readiness smoke test.
+- These CI results do not establish physical-device, browser-family, signing or production-release acceptance.
+
+mod_34 initial vertical slice:
+- Exact catalogue name: `Shop Offer & Festival WhatsApp Banner`.
+- Added `POST /api/v1/modules/mod_34/draft` with bounded shop name, offer title/description, price text, validity dates and optional terms.
+- Added date-range and field validation, API regression tests and a dashboard form with editable generated copy.
+- This first slice is English-only, in-memory/not saved, and explicitly does not generate a banner image or send a WhatsApp message. It is not full module acceptance or a release approval.
+- Formal domain, privacy, accessibility and localization review remains pending; all prices, dates and terms are user-provided and must be checked by the user.
+- Fresh CI for this increment is required before it is treated as verified.
