@@ -1,6 +1,7 @@
 # Customer Udhaar (Credit) Ledger & Reminder — Detailed Module Specification
 
 - Module ID: mod_08
+- Exact catalogue name: Customer Udhaar (Credit) Ledger & Reminder
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 02; formal review not started
 - Product/domain owner: Unassigned
