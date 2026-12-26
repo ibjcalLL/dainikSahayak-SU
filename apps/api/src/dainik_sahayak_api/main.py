@@ -11,6 +11,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .config import settings
 from .database import check_database_connection, engine
 from .modules.leave_application import router as leave_application_router
+from .modules.loan_emi_calculator import router as loan_emi_calculator_router
 
 logger = logging.getLogger("dainik_sahayak.api")
 
@@ -95,3 +96,4 @@ def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
 
 
 app.include_router(leave_application_router)
+app.include_router(loan_emi_calculator_router)
