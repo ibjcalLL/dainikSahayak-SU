@@ -4,6 +4,11 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [WP-04 POC Decision Disposition Register](governance/18-wp-04-poc-decision-disposition-register.md) | Recommended dispositions for all 30 architecture decisions, with authority boundaries | All decisions pending authorised review |
+| [Core POC Task, Sync and Conflict Contract](architecture/15-core-poc-task-sync-conflict-contract.md) | Review draft for task lifecycle, idempotency, cursor and explicit conflict semantics | Proposed; API/security approval pending |
+| [POC Engineering Estimation Worksheet](delivery/15-wp-04-poc-engineering-estimation-worksheet.md) | Work packages, role coverage, capacity and estimation template | No estimates or owners assigned |
+| [Core POC GitHub Issue Creation Package](delivery/16-core-poc-github-issue-creation-package.md) | Ten proposed implementation issues and dependency-aware PR sequence | Not created; execution authorisation required |
+
 | [WP-04 Technical POC Architecture Review](governance/15-wp-04-technical-poc-architecture-review.md) | Cross-batch scope reconciliation, 12 findings and architecture invariants | Draft review; sign-off pending |
 | [WP-04 POC Architecture Decision Checklist](governance/16-wp-04-poc-architecture-decision-checklist.md) | 30 decisions covering scope, contracts, security, experience and technology | All decisions pending |
 | [POC Execution Authorisation Template](governance/17-poc-execution-authorisation-template.md) | Formal scope, owners, preconditions, stop conditions and approvals | Not authorised; template only |
