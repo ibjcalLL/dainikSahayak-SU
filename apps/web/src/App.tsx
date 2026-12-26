@@ -294,7 +294,7 @@ export default function App() {
       <ResumeBuilder />
       <LeaveApplication language={language} />
       <LoanEmiCalculator />
-      <ServiceSearch />
+      <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
       <section className="panel admin-panel" aria-labelledby="admin-panel-title">
