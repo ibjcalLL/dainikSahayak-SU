@@ -3,7 +3,7 @@
 - Module ID: mod_03
 - Exact catalogue name: Lost Cheque / ATM Card Block Request
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 02; formal review not started
+- Status: Draft — WP-05 Batch 02; WP-07 first-pass semantic review completed; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
