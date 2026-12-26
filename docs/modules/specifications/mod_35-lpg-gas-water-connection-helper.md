@@ -1,6 +1,7 @@
 # LPG Gas & Water Connection Helper — Detailed Module Specification
 
 - Module ID: mod_35
+- Exact catalogue name: LPG Gas & Water Connection Helper
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 05; formal review not started
 - Product/domain owner: Unassigned
