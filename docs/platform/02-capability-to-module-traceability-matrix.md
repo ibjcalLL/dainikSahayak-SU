@@ -244,3 +244,12 @@ Occasion dates and reminder scheduling are core; contact sharing is only with ex
 Private debt records, scenario calculations and due-date reminders require secure local data, privacy and offline support. AI explanations and search are optional; remote reminders/import-export are gated. Payment adapters are conditional only for a separately authorised payment workflow; no credit scoring, lender access or automatic repayment.
 
 All ten rows classify the 38 capability IDs exactly once. These proposed relationships do not establish implementation, release inclusion, provider availability or approval. Product/domain, architecture, security/privacy and specialist review remain pending.
+
+
+## 7. WP-07 proposed module-level traceability — Batch 08 (mod_71–mod_80)
+
+| Batch | Module coverage | Proposed classifications | Status |
+|---|---|---:|---|
+| 08 | mod_71–mod_80 | 380 (10 × 38) | Complete proposed mapping; review pending |
+
+See `docs/platform/14-module-to-capability-traceability-batch-08.md` for full R/O/C/N partitions and module-specific rationale. Cumulative coverage after this batch: 80/102 modules (3,040 proposed classifications). WP07-R005 remains Open pending all module mappings and reviews.
