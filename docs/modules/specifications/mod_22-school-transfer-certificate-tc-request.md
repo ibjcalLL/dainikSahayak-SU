@@ -2,7 +2,6 @@
 
 - Module ID: mod_22
 - Exact catalogue name: School Transfer Certificate (TC) Request
-- Exact catalogue name: School Transfer Certificate (TC) Request
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 04; formal review not started
 - Product/domain owner: Unassigned
