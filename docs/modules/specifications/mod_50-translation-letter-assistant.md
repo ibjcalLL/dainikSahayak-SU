@@ -1,6 +1,7 @@
 # Translation & Letter Assistant — Detailed Module Specification
 
 - Module ID: mod_50
+- Exact catalogue name: Translation & Letter Assistant
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 07; formal review not started
 - Product/domain owner: Unassigned
