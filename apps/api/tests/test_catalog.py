@@ -68,3 +68,19 @@ def test_shared_capability_catalogue_returns_all_38_seeded_capabilities(monkeypa
     assert payload["capabilities"][0]["capability_id"] == "01"
     assert payload["capabilities"][-1]["capability_id"] == "38"
     assert all(item["lifecycle_status"] == "planned" for item in payload["capabilities"])
+
+
+def test_service_catalog_search_matches_module_code_and_name(monkeypatch):
+    rows = [
+        {"module_code": "mod_01", "display_name": "Leave Application (School / Office)", "lifecycle_status": "planned"},
+        {"module_code": "mod_10", "display_name": "Loan EMI & Total Interest Calculator", "lifecycle_status": "planned"},
+        {"module_code": "mod_11", "display_name": "Example Other Service", "lifecycle_status": "planned"},
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    by_name = main.search_service_catalog("loan")
+    by_code = main.search_service_catalog("mod_01")
+
+    assert [item["module_code"] for item in by_name["results"]] == ["mod_10"]
+    assert [item["module_code"] for item in by_code["results"]] == ["mod_01"]
+    assert by_name["results"][0]["lifecycle_status"] == "planned"
