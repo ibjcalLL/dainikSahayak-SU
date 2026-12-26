@@ -346,3 +346,13 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Module-specific review gates: cooperative governance and member rights; authorised government status sources; RTI and consumer procedure accuracy; qualified legal review; directory verification/moderation; messaging consent; secure document parsing/redaction; QR phishing; and strict non-secret scope for Digital Account Safety Assistant.
 - Status: Proposed; product/domain, architecture, security/privacy and specialist approval remain pending. No implementation or release inclusion is implied.
 - WP07-R005 remains Open until all 102 modules are mapped and evidence independently reviewed and accepted.
+
+
+## 22. WP-07 capability traceability — Batch 11 (mod_101–mod_102)
+
+- Evidence: `docs/platform/17-module-to-capability-traceability-batch-11.md` and the updated consolidated matrix.
+- Coverage added: 2 modules × 38 capabilities = 76 proposed classifications; each module row partitions all 38 IDs exactly once across R/O/C/N.
+- Cumulative mapping coverage: mod_01–mod_102 (102/102 modules; 3,876 proposed classifications across eleven batches).
+- Module-specific review gates: file parser security, allowlisted formats, licensing and remote processing consent (mod_101); seller verification, marketplace fraud, payments, fulfilment, provenance, disputes and export compliance (mod_102).
+- Status: Proposed mapping complete; product/domain, architecture, security/privacy and specialist approval remain pending. No implementation or release inclusion is implied.
+- WP07-R005 remains Open until all mappings are independently reviewed and evidence is accepted; coverage completion alone does not close the finding.
