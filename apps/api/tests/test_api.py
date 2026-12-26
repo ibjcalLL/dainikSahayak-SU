@@ -60,7 +60,7 @@ def test_leave_application_cors_allows_configured_development_origin():
         )
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
-    assert response.headers["access-control-allow-credentials"] == "false"
+    assert "access-control-allow-credentials" not in response.headers
 
 
 def test_production_configuration_rejects_wildcard_cors_origin():
