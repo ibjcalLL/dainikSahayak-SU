@@ -45,7 +45,7 @@ function inspect(path) {
 
 for (const root of roots) {
   if (!existsSync(root)) continue;
-  if (root === "src") walk(root);
+  if (root === "src" || root === "public") walk(root);
   else inspect(root);
 }
 
