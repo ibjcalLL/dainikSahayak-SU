@@ -396,3 +396,12 @@ mod_34 initial vertical slice:
 - This is local persistence only. It is not encrypted storage, a cross-device sync engine, a durable server queue, conflict resolution, idempotent replay, backup or recovery. Those remain pending and are required before SR-06 acceptance.
 - Automated web verification for this increment is pending at the time of this record.
 
+
+
+### SR-03 — Privacy controls increment (capability 17)
+
+- Added `apps/web/src/PrivacyControls.tsx` for JSON export and explicit-confirmation deletion of the dashboard's local task list.
+- Scope is deliberately limited to local browser tasks; it does not claim account-wide export/deletion or server-record erasure.
+- UI identifies the limited scope and warns that downloaded exports should be kept private.
+- Automated verification for the latest combined dashboard source is queued; this capability is not yet accepted.
+
