@@ -3,7 +3,7 @@
 - Module ID: mod_09
 - Exact catalogue name: Staff / Worker Monthly Salary Slip
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 02; formal review not started
+- Status: Draft — first-pass WP-07 R3 High semantic review complete; independent payroll/accounting/legal/security/privacy review pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Reviewers: Pending assignment
@@ -86,10 +86,17 @@ Use stable record IDs, versioned mutations, idempotency keys and account/device-
 
 Provider and source status is Unidentified / Not approved unless separately evidenced in the provider register. Any future integration requires named ownership, permitted-use/legal review, consent, security assessment, sandbox evidence, cost/rate limits, monitoring, incident contact, freshness metadata and tested fallback. No external transaction or status is claimed without provider confirmation.
 
-## 10. Shared platform capabilities and dependencies
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate capability areas: identity and access control; multilingual interface; offline/online operation; document generation/export where applicable; search/discovery; notifications where applicable; audit, privacy and data export/deletion; secure backup and recovery. Exact capability IDs, mandatory/conditional status and API contracts require module-specific WP-03 reconciliation. No new shared capability is created by this specification.
+**Proposed Required (R):** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 13, 19, 29, 31, 32
+
+**Proposed Conditional (C):** None
+
+**Proposed Not applicable (N):** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38
+
+Rationale: Current scope is employer-entered salary calculation and draft/final payslip export. Capability 27 is N because remote payslip delivery is not specified; capability 33 is N because no structured payroll import/export workflow is defined. Payroll disbursement and statutory compliance determination are excluded. Platform-wide privacy, accessibility, audit, offline and recovery controls remain shared platform responsibilities; this mapping does not make the module an owner of those services. All classifications remain proposals pending product/domain, architecture and specialist approval.
 ## 11. AI Mitra assistance and tool boundaries
 
 AI Mitra may explain the workflow, help navigate, translate user-provided text and prepare a draft from explicit user instructions. It must not invent facts, access hidden records, bypass permissions, make professional determinations or claim provider success. Any write action must use the module's authenticated service and permission checks. Consequential actions require exact-payload preview and explicit user confirmation. Offline assistance is limited to deterministic local help where available.
