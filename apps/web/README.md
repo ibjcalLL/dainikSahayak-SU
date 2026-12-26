@@ -33,9 +33,14 @@ npx cap add android
 npx cap sync android
 npm run android:preflight
 npm run android:verify-project
+npm run security:client-scan
 ```
 
 Capacitor 9 requires Node.js 24+ and Android Studio 2026.1.4 or newer; its documented platform floor is Android API 26, while this project deliberately targets API 31 (Android 12) or higher. Run `npm run android:preflight` to check Node and local Android SDK prerequisites. After platform generation, run `npm run android:verify-project`, verify the generated minSdk is 31 or higher, inspect the manifest and Gradle files, and build a debug APK using the generated Gradle wrapper. The verifier is a structural gate only; it does not replace a Gradle build or device test. Do not guess or manually fabricate the wrapper/AGP/JDK/SDK tuple.
+
+## Client-side secret check
+
+Run `npm run security:client-scan` before committing frontend changes. It checks the client source and build configuration for several high-confidence credential patterns. This heuristic can catch accidental exposure but is not a complete secret scanner and does not replace repository-level scanning or independent security review.
 
 ## Build status
 
