@@ -24,6 +24,7 @@ const duplicateImportFindings = [];
 const duplicateRouteFindings = [];
 const duplicateCandidates = new Map();
 let scannedFiles = 0;
+let scannedPythonFiles = 0;
 
 function inspectFile(path) {
   const extension = extname(path).toLowerCase();
@@ -36,6 +37,7 @@ function inspectFile(path) {
 
   const content = readFileSync(path, "utf8");
   scannedFiles += 1;
+  if (extension === ".py") scannedPythonFiles += 1;
   const lines = content.split(/\r?\n/);
   const imports = new Map();
   const registrations = new Map();
@@ -100,7 +102,7 @@ function walk(directory) {
 
 console.log("Dainik Sahayak repository conflict audit");
 walk(targetRoot);
-console.log(`Scanned ${scannedFiles} supported text/source/configuration files.`);
+console.log(`Scanned ${scannedFiles} supported text/source/configuration files, including ${scannedPythonFiles} Python files.`);
 
 if (conflictFindings.length) {
   console.error("FAIL unresolved merge-conflict markers:");
