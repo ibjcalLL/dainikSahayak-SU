@@ -1,0 +1,95 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, extname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const ignoredDirectories = new Set([".git", "node_modules", "dist", "coverage", ".gradle", "build"]);
+const textExtensions = new Set([
+  ".md", ".txt", ".json", ".jsonc", ".yml", ".yaml", ".toml", ".ini", ".properties",
+  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".scss", ".html", ".xml",
+  ".gradle", ".kts", ".sh", ".bat", ".ps1", ".gitignore", ".npmrc"
+]);
+const duplicateCheckExtensions = new Set([
+  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json", ".yml", ".yaml",
+  ".toml", ".gradle", ".kts", ".sh", ".ps1"
+]);
+const conflictStart = /^<<<<<<< .+$/;
+const conflictSeparator = /^=======$/;
+const conflictEnd = /^>>>>>>> .+$/;
+const conflictBase = /^\|\|\|\|\|\|\| .+$/;
+const conflictFindings = [];
+const duplicateCandidates = new Map();
+let scannedFiles = 0;
+
+function inspectFile(path) {
+  const extension = extname(path).toLowerCase();
+  const name = path.split(/[\\/]/).pop();
+  if (!textExtensions.has(extension) && ![".gitignore", ".npmrc"].includes(name)) return;
+
+  const content = readFileSync(path, "utf8");
+  scannedFiles += 1;
+  const lines = content.split(/\r?\n/);
+  let inConflict = false;
+  let hasSeparator = false;
+  let startLine = 0;
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (!inConflict && conflictStart.test(line)) {
+      inConflict = true;
+      hasSeparator = false;
+      startLine = index + 1;
+      continue;
+    }
+    if (inConflict && (conflictBase.test(line) || conflictSeparator.test(line))) {
+      if (conflictSeparator.test(line)) hasSeparator = true;
+      continue;
+    }
+    if (inConflict && conflictEnd.test(line)) {
+      if (hasSeparator) conflictFindings.push(`${relative(repoRoot, path)}:${startLine}-${index + 1} unresolved merge-conflict block`);
+      inConflict = false;
+    }
+  }
+  if (inConflict) conflictFindings.push(`${relative(repoRoot, path)}:${startLine} unterminated merge-conflict block`);
+
+  if (duplicateCheckExtensions.has(extension)) {
+    const digest = createHash("sha256").update(content).digest("hex");
+    const entries = duplicateCandidates.get(digest) ?? [];
+    entries.push(relative(repoRoot, path));
+    duplicateCandidates.set(digest, entries);
+  }
+}
+
+function walk(directory) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isSymbolicLink()) continue;
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      if (!ignoredDirectories.has(entry.name)) walk(path);
+    } else if (entry.isFile()) {
+      inspectFile(path);
+    }
+  }
+}
+
+console.log("Dainik Sahayak repository conflict audit");
+walk(repoRoot);
+console.log(`Scanned ${scannedFiles} supported text/source/configuration files.`);
+
+if (conflictFindings.length) {
+  console.error("FAIL unresolved merge-conflict markers:");
+  for (const finding of conflictFindings) console.error(`  ${finding}`);
+} else {
+  console.log("PASS no complete or unterminated Git merge-conflict blocks detected.");
+}
+
+const exactDuplicates = [...duplicateCandidates.values()].filter((paths) => paths.length > 1);
+if (exactDuplicates.length) {
+  console.warn("WARN byte-identical source/configuration files (review; not automatically errors):");
+  for (const paths of exactDuplicates) console.warn(`  ${paths.join(" = ")}`);
+} else {
+  console.log("PASS no byte-identical source/configuration files detected.");
+}
+
+if (conflictFindings.length) process.exitCode = 1;
