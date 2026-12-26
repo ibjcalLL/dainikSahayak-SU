@@ -9,7 +9,7 @@
 - Reviewers: Pending assignment
 - Risk tier: R3 — High (provisional)
 - Release tier: Open
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
+- Shared capability mapping: WP-07 proposed R/O/C/N mapping and first-pass semantic review complete; independent approval pending
 - Last updated: 2026-12-26
 - Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
