@@ -3,7 +3,7 @@
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-03 — Shared capability mapping
 - Version: 0.2
-- Status: Eight WP-02 pilot mappings plus WP-07 proposed module-level Batch 01 (mod_01–mod_10); full 102-module reconciliation pending
+- Status: Eight WP-02 pilot mappings plus WP-07 proposed module-level Batches 01–07 (mod_01–mod_70); full 102-module reconciliation pending
 - Source registers: `docs/platform/01-shared-platform-capability-register.md`, `docs/modules/01-master-service-module-catalogue.md`
 - Important: Capability inclusion and mapping are planning statements, not proof of implementation, provider availability, release inclusion or approval to process data.
 
@@ -194,3 +194,53 @@ Batch 05 adds ten module rows to the compact 38-capability classification set. S
 | 06 | mod_51–mod_60 | 380 (10 × 38) | Complete proposed mapping; review pending |
 
 See `docs/platform/12-module-to-capability-traceability-batch-06.md` for the full R/O/C/N partitions and module-specific rationale. Cumulative coverage after this batch: 60/102 modules (2,280 proposed classifications). WP07-R005 remains Open pending all module mappings and reviews.
+
+
+## 5. WP-07 proposed module-level classifications — Batch 07 (mod_61–mod_70)
+
+| Module | Required (R) | Optional (O) | Conditional (C) | Not applicable (N) |
+|---|---|---|---|---|
+| mod_61 Fisheries & Poultry Manager | 02, 03, 09, 10, 12, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 29, 31, 32 | 06, 27, 33, 35 | 05, 08, 11, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 38 |
+| mod_62 Family Emergency Contact Manager | 02, 03, 08, 09, 10, 16, 17, 18, 28, 34, 36, 37 | 01, 07, 19, 29, 31, 32 | 27, 33, 35 | 04, 05, 06, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 30, 38 |
+| mod_63 Family Document Vault | 02, 03, 08, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 31, 32 | 05, 06, 22, 25, 27, 33 | 09, 11, 12, 14, 15, 20, 21, 23, 24, 26, 28, 29, 30, 35, 38 |
+| mod_64 Household Maintenance Manager | 02, 03, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 31, 32 | 27, 33, 35 | 05, 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
+| mod_65 Home Inventory Manager | 02, 03, 10, 13, 16, 17, 18, 34, 36, 37 | 01, 07, 19, 31, 32 | 05, 06, 08, 09, 27, 33, 35 | 04, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 38 |
+| mod_66 Family Task & Responsibility Manager | 02, 03, 08, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 07, 19, 20, 29, 31, 32 | 27, 33, 35 | 04, 05, 06, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26, 28, 30, 38 |
+| mod_67 Travel & Journey Planner | 02, 03, 10, 12, 13, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 29, 30, 31, 32 | 09, 20, 27, 33, 35 | 05, 06, 08, 11, 14, 15, 21, 22, 23, 24, 25, 26, 28, 38 |
+| mod_68 Personal Goal & Habit Tracker | 02, 03, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 19, 20, 29, 31, 32 | 27, 33 | 05, 06, 08, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
+| mod_69 Birthday, Anniversary & Occasion Manager | 02, 03, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 07, 19, 29, 31, 32 | 27, 33 | 04, 05, 06, 08, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 35, 38 |
+| mod_70 Personal Loan & Debt Manager | 02, 03, 09, 10, 16, 17, 18, 34, 36, 37 | 01, 04, 07, 13, 19, 31, 32 | 11, 26, 27, 33, 35 | 05, 06, 08, 12, 14, 15, 20, 21, 22, 23, 24, 25, 28, 29, 30, 38 |
+
+## 6. Batch 07 rationale and review boundaries
+
+### mod_61 — Fisheries & Poultry Manager
+Capabilities 02/03/10/16/17/18/34/36/37 are baseline controls. Local reminders support husbandry schedules; location is useful for local context but must be user-selected. OCR/import and remote alerts/risk signals remain optional or gated; no veterinary diagnosis or treatment prescription.
+
+### mod_62 — Family Emergency Contact Manager
+Family access controls, local reminders and a dedicated emergency-alert workflow are core. Remote delivery is conditional on channel/provider approval and recipient consent; delivery states must distinguish queued, accepted and delivered. Never imply dispatch or guaranteed response.
+
+### mod_63 — Family Document Vault
+Encrypted storage, controlled grants and privacy lifecycle are core. Search is limited to authorised metadata. OCR and PDF export are conditional on user request; authenticity and DigiLocker adapters are separate, gated services. Revoke server access and disclose limitations of previously downloaded/offline copies.
+
+### mod_64 — Household Maintenance Manager
+Local maintenance records and reminders are core. AI explanations, speech and search are optional; remote notification, data exchange and fraud signals are gated. Never provide hazardous electrical/gas/structural repair instructions or certify work.
+
+### mod_65 — Home Inventory Manager
+Inventory records need secure local persistence, privacy controls and export/deletion. Search and dashboard summaries are optional. Document/PDF, OCR, family sharing, reminders, remote delivery, import/export and risk flags apply only when explicitly enabled; value estimates are not appraisals.
+
+### mod_66 — Family Task & Responsibility Manager
+Task assignment requires explicit family grants and local reminder scheduling. Task automation is optional and must remain user-confirmed; remote notifications and data exchange are conditional. Completion is an attributed user report, not proof of work.
+
+### mod_67 — Travel & Journey Planner
+Destination discovery and itinerary planning use user-selected location/region and search. AI guidance is optional; voice workflow and dashboard summaries are optional. Booking/provider notifications, import/export and risk signals are gated; no booking or travel status is claimed without provider confirmation.
+
+### mod_68 — Personal Goal & Habit Tracker
+Private goal/habit records require offline support, secure storage, privacy rights and accessible interaction. Reminders are core; AI coaching, task automation and dashboard summaries are optional. Remote delivery/import-export are conditional; no health diagnosis or coercive family monitoring.
+
+### mod_69 — Birthday, Anniversary & Occasion Manager
+Occasion dates and reminder scheduling are core; contact sharing is only with explicit grants. Voice and dashboard features are optional. Remote delivery and data import/export are conditional; message preparation does not send messages automatically.
+
+### mod_70 — Personal Loan & Debt Manager
+Private debt records, scenario calculations and due-date reminders require secure local data, privacy and offline support. AI explanations and search are optional; remote reminders/import-export are gated. Payment adapters are conditional only for a separately authorised payment workflow; no credit scoring, lender access or automatic repayment.
+
+All ten rows classify the 38 capability IDs exactly once. These proposed relationships do not establish implementation, release inclusion, provider availability or approval. Product/domain, architecture, security/privacy and specialist review remain pending.
