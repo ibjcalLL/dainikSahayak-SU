@@ -359,3 +359,20 @@ mod_34 initial vertical slice:
 - Android debug APK run `51948159427` passed for that same dashboard commit. Artifact ID `17912575768`, size 4,180,078 bytes, service digest `sha256:edfecc4e5695b258a141d736bbcc8d247b9ce0d48867fcc6e83777fd6752d281`.
 - The APK contains the mod_34 dashboard form, but predates the backend-only formatting/whitespace hardening commits. The API verification above covers the later backend/test source. The APK is unsigned debug output; physical Redmi 13C 5G testing, browser acceptance, signing and production readiness remain outstanding.
 - mod_34 remains an initial English-only draft-copy slice, not a complete banner-generation or WhatsApp-delivery module. It does not persist drafts, generate images or send messages.
+
+
+## 6.2 mod_06 — Job Biodata / Resume Builder initial vertical slice
+
+- Backend endpoint: `POST /api/v1/modules/mod_06/draft`.
+- Backend implementation: `apps/api/src/dainik_sahayak_api/modules/resume_builder.py`; registered in the FastAPI application.
+- Dashboard: `apps/web/src/ResumeBuilder.tsx`, mounted in `App.tsx`.
+- Captures full name, contact details, professional summary, skills, education and optional work experience.
+- Produces an editable English plain-text draft; user can edit the generated result and copy it.
+- Required values are trimmed and whitespace-only values rejected; optional blank experience is omitted.
+- Explicit data boundary: endpoint returns `persistence: not_saved`; this prototype does not retain the submitted details, create a PDF, or submit a job application.
+- Regression coverage includes exact section output, required-field whitespace rejection, trimming and optional experience omission.
+- Backend/API and PostgreSQL verification passed for source commit `f62e3d526455dc4a905782184e5e16ba6f2fd94a`.
+- Web source verification and production bundle passed for frontend source commit `26601f661117dbd66d12d37b64619ec185b8a478`.
+- Android debug APK workflow for the latest frontend source is queued behind an earlier APK build; no artifact for `26601f6` is confirmed yet.
+- This is an initial vertical slice, not full module acceptance. PDF export, templates, multilingual resume generation, durable user storage, privacy review and physical-device acceptance remain out of scope or pending.
+
