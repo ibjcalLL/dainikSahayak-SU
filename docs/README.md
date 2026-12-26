@@ -1,6 +1,7 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-06 Specification Quality Review — Batch 02](governance/35-wp-06-specification-quality-review-batch-02.md) | Detailed review of mod_01–mod_15; canonical metadata corrections and domain-specific follow-up findings | 15 drafts reviewed; 2 legacy template migrations and specialist reviews pending |
 
 | [WP-06 Specification Quality Review — Batch 01](governance/34-wp-06-specification-quality-review-batch-01.md) | Repository inventory, tracker integrity and representative structural audit; records template-conformance and capability-mapping findings | Initial audit complete; catalogue-wide module review continues |
 
