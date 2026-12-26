@@ -68,7 +68,7 @@ This does **not** mean the Stable Release is complete. The backend is a foundati
 | `apps/api/db/migrations/0001_core_foundation.sql` | Initial account, preference, consent, role, audit and offline receipt schema | Committed; PostgreSQL CI migration test passed |
 | `apps/api/openapi.yaml` | Initial versioned API contract | Committed |
 | `apps/api/DB_OPERATIONS.md` | Migration and database operations guidance | Committed |
-| `apps/api/Dockerfile`, `.dockerignore` | Multi-stage, non-root API container | Committed; container-build CI pending/current run must be checked |
+| `apps/api/Dockerfile`, `.dockerignore` | Multi-stage, non-root API container | Committed; production image build passed in API CI run `51932088832` |
 | `apps/api/compose.yaml` | Loopback-only local PostgreSQL/API stack | Committed; local development only |
 | `apps/api/DEPLOYMENT_READINESS.md` | Production blockers and release gates | Committed |
 | `.github/workflows/bootstrap-api-lockfile.yml` | Generate API lockfile under Node 24 | Successful |
@@ -85,7 +85,7 @@ The database migration includes core account references, language/accessibility 
 | Android debug APK, SHA-256 and artifact upload — run `51931522307` | Passed |
 | API lockfile generation, clean install, typecheck and build — run `51931669369` | Passed |
 | API PostgreSQL migration twice and live readiness smoke test — run `51931804637` | Passed |
-| API production container build — run `51932015774` | Check latest Actions result before treating as passed |
+| API production container build and PostgreSQL readiness — run `51932088832` | Passed |
 
 APK checksum:
 `1b4488db9d2217234fb67c4719c2bccc383aefe090956bdbe3ead0f90b3351ba`
@@ -115,3 +115,7 @@ The following are not complete and must not be represented as production-ready:
 - **Prototype:** synthetic data only; unsigned debug APK; no production authentication or production backend integration.
 - **Stable Release:** not approved until the outstanding security, data, module, operational, legal, device/browser and owner-acceptance gates are satisfied.
 - Never commit production secrets, signing keys, real personal data or fabricated build evidence.
+
+### Latest repository-wide conflict-audit evidence
+
+Web verification run `51932199125` completed successfully on the tree containing the API, SQL migration, Docker files, generated Android project and complementary documentation. The audit scanned **341 supported text/source/configuration files**, reported zero complete or unterminated merge-conflict blocks and zero byte-identical source/configuration files. All **6/6** conflict-audit regression fixtures passed, followed by TypeScript checks and production web build.
