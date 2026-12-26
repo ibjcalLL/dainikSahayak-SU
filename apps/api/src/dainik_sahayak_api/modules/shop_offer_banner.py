@@ -2,9 +2,10 @@ from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_34", tags=["mod_34-shop-offer-banner"])
+
 
 class OfferDraftRequest(BaseModel):
     shop_name: str = Field(min_length=1, max_length=120)
@@ -16,24 +17,37 @@ class OfferDraftRequest(BaseModel):
     terms: str | None = Field(default=None, max_length=500)
     language: Literal["en"] = "en"
 
+    @field_validator("shop_name", "offer_title", "offer_description", "price_text")
+    @classmethod
+    def strip_required_text(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("This field must contain non-whitespace text")
+        return cleaned
+
+    @field_validator("terms")
+    @classmethod
+    def strip_optional_terms(cls, value: str | None) -> str | None:
+        return value.strip() if value is not None else None
+
     @model_validator(mode="after")
     def validate_dates(self):
         if self.valid_until < self.valid_from:
             raise ValueError("valid_until must be on or after valid_from")
         return self
 
+
 @router.post("/draft")
 def create_offer_draft(payload: OfferDraftRequest) -> dict[str, str]:
-    terms = payload.terms.strip() if payload.terms else ""
     draft = (
-        f"{payload.shop_name.strip()}\\n"
-        f"{payload.offer_title.strip()}\\n\\n"
-        f"{payload.offer_description.strip()}\\n"
-        f"Price: {payload.price_text.strip()}\\n"
+        f"{payload.shop_name}\n"
+        f"{payload.offer_title}\n\n"
+        f"{payload.offer_description}\n"
+        f"Price: {payload.price_text}\n"
         f"Valid: {payload.valid_from.isoformat()} to {payload.valid_until.isoformat()}"
     )
-    if terms:
-        draft += f"\\nTerms: {terms}"
+    if payload.terms:
+        draft += f"\nTerms: {payload.terms}"
     return {
         "module_code": "mod_34",
         "module_name": "Shop Offer & Festival WhatsApp Banner",
