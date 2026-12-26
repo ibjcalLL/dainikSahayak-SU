@@ -109,7 +109,7 @@ export async function readDueSyncOperations(now = Date.now(), limit = 100): Prom
 export async function recordSyncFailure(idempotencyKey: string, message: string): Promise<void> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)
     || typeof message !== "string") throw new Error("Invalid sync failure details.");
-  const safeMessage = message.replace(/[\\u0000-\\u001f\\u007f]/g, " ").replace(/\\s+/g, " ").trim().slice(0, 240) || "Sync attempt failed.";
+  const safeMessage = message.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 240) || "Sync attempt failed.";
   const database = await openTaskDatabase();
   try {
     await new Promise<void>((resolve, reject) => {
