@@ -1,6 +1,7 @@
 # Gold Loan Value & Interest Estimator — Detailed Module Specification
 
 - Module ID: mod_13
+- Exact catalogue name: Gold Loan Value & Interest Estimator
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
