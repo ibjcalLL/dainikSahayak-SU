@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Sixty-four detailed module specifications drafted across eight batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: Seventy-one detailed module specifications drafted across nine batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -86,14 +86,14 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_56 | Weather & Rainfall Alert | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_57 | Seed & Fertilizer Market Comparison | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_58 | Farm Equipment Rental Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_59 | Dairy & Livestock Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_60 | Farmer Marketplace | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_61 | Fisheries & Poultry Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_62 | Family Emergency Contact Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_59 | Dairy & Livestock Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_60 | Farmer Marketplace | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_61 | Fisheries & Poultry Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_62 | Family Emergency Contact Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_63 | Family Document Vault | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 04 conditional, 06 conditional, 08, 10, 13, 17, 18, 36 |
-| mod_64 | Household Maintenance Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_65 | Home Inventory Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_66 | Family Task & Responsibility Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_64 | Household Maintenance Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_65 | Home Inventory Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_66 | Family Task & Responsibility Manager | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_67 | Travel & Journey Planner | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_68 | Personal Goal & Habit Tracker | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_69 | Birthday, Anniversary & Occasion Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
