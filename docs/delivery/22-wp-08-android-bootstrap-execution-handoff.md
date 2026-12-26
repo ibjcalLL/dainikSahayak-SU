@@ -68,9 +68,9 @@ Do not create the GitHub Actions APK workflow until a clean checkout reproduces 
 - Web source scaffold: committed.
 - Admin placeholder: committed and inactive.
 - Android native project: not generated.
-- Package lockfile: not present.
+- Package lockfile: not present; project `.npmrc` now enforces strict Node engine matching and npm lockfile usage. Generate the lockfile with a real reviewed install; do not hand-author it.
 - Node dependency installation/typecheck/web build: not run.
-- Android preflight checker: committed, not run (remote runtime is missing Node 24 and Android SDK).
+- Android preflight checker: committed, not run (remote runtime is Node 22.16.0; Android SDK/ANDROID_HOME/ANDROID_SDK_ROOT are absent). A local environment probe also confirmed Java 21 is installed and no Gradle executable is available; the generated project's required JDK must be selected from its actual AGP/Gradle requirements.
 - Gradle wrapper: not present.
 - Android SDK build: not run.
 - APK: not built.
@@ -79,4 +79,4 @@ Do not create the GitHub Actions APK workflow until a clean checkout reproduces 
 
 ## Next exit criteria
 
-The next executable milestone is to obtain a clean Node 24 dependency install and generated lockfile, then pass typecheck and production web build. Android generation follows only after those checks. A failed prerequisite is a recorded blocker, not a reason to fabricate build files.
+The next executable milestone is to run the environment preflight on a Node 24 + Android SDK development machine, obtain a clean dependency install and generated lockfile, then pass typecheck and production web build. Android generation follows only after those checks. A failed prerequisite is a recorded blocker, not a reason to fabricate build files.
