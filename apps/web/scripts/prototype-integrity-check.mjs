@@ -7,6 +7,7 @@ const network = readFileSync("src/networkProfile.ts", "utf8");
 const serviceSearch = readFileSync("src/ServiceSearch.tsx", "utf8");
 const brandMark = readFileSync("public/brand/dainik-sahayak-mark.svg", "utf8");
 const brandWordmark = readFileSync("public/brand/dainik-sahayak-wordmark.svg", "utf8");
+const taskStore = readFileSync("src/taskStore.ts", "utf8");
 const checks = [
   ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
@@ -23,6 +24,10 @@ const checks = [
   ["catalogue search receives live network profile", app.includes("<ServiceSearch networkProfile={networkProfile} />")],
   ["offline catalogue search is blocked with a clear message", serviceSearch.includes('networkProfile.label === "offline"') && serviceSearch.includes("Reconnect to search the live service catalogue")],
   ["reduced-data catalogue requests run sequentially", serviceSearch.includes("if (networkProfile.constrained)") && serviceSearch.includes("serviceResponse = await fetch") && serviceSearch.includes("capabilityResponse = await fetch")],
+  ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
+  ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
+  ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
+  ["IndexedDB blocked upgrades expose a recoverable error", taskStore.includes("request.onblocked")],
   ["main application exposes selected language", app.includes('<main className="app-shell" lang={languageTag[language]}>')],
   ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
   ["connection changes expose a polite live status", app.includes('role="status" aria-live="polite" aria-atomic="true"')],
