@@ -32,18 +32,9 @@ The Redmi 13C 5G is the required physical Android validation target. Emulators m
 
 Chrome and Edge provide Chromium-family coverage; Firefox provides Gecko-family coverage; Safari provides WebKit coverage. Validate each named browser independently because browser-specific storage, lifecycle, permission, rendering and offline behaviour can differ even within an engine family. For responsive/mobile Safari, use an actual supported Apple device or an explicitly documented remote test environment; desktop Safari alone does not establish iOS Safari compatibility.
 
-## 2B. Legacy minimum target classes (reconciled)
+## 2B. Target-ID reconciliation
 
-| Target ID | Platform class | Minimum selection requirement | Required validation | Selection status |
-|---|---|---|---|---|
-| AND-01 | Representative lower-resource Android phone | Exact manufacturer/model, RAM/storage class, Android version/API level, screen resolution | Install, launch, navigation, task create/edit, restart, offline persistence, reconnect, permission denial, text scaling | Not selected |
-| AND-02 | Second Android compatibility target | Exact model and Android/API level materially different from AND-01; emulator may supplement but not replace physical-device testing | Install/upgrade, lifecycle, storage, network interruption, Bengali/Devanagari rendering | Not selected |
-| WEB-01 | Chromium-family desktop browser | Exact browser version and desktop OS/version | Main journey, responsive layout, offline cache, accessibility and sync | Not selected |
-| WEB-02 | Independent browser engine | Exact browser/version and OS/version; use a non-Chromium engine where available | Contract parity, IndexedDB behaviour, offline/reconnect, layout and accessibility | Not selected |
-| WEB-03 | Mobile browser | Exact browser/version and physical device/OS | Responsive workflow, touch/focus, storage quota, lifecycle and reconnect | Not selected |
-| CI-01 | GitHub-hosted or approved runner | Exact runner image/OS and available toolchain | Clean checkout, lockfile install, web/API tests, Android debug build and artifact inspection | Not selected |
-
-AND-01 should represent a lower-resource device relevant to the intended audience, not a flagship-only device. AND-02 should add meaningful OS/API or vendor variation. The project authority must select actual devices and record why the chosen pair is representative. Emulator coverage is supplementary.
+The selected target IDs in section 2 supersede the earlier generic AND-01/AND-02 and WEB-01/WEB-02/WEB-03 planning slots. There is one required physical Android handset (AND-01), four independently tested browser targets (WEB-01 through WEB-04), and one CI runner (CI-01). A second physical Android handset may be added if test evidence or risk review justifies it; it is not a baseline prerequisite.
 
 ## 3. Exact environment record — required fields
 
@@ -91,12 +82,12 @@ Version numbers must be recorded only after this chain is tested. Any version ch
 
 | Test ID | Target(s) | Acceptance evidence | Current result |
 |---|---|---|---|
-| COMP-01 | AND-01, AND-02, CI-01 | Clean debug build and APK metadata inspection | Not run |
+| COMP-01 | AND-01, CI-01 | Clean debug build and APK metadata inspection | Not run |
 | COMP-02 | AND-01, AND-02 | Install, cold launch, resume and process-restart smoke test | Not run |
 | COMP-03 | AND-01 | Lower-resource performance and memory observation under agreed workload | Not run |
 | COMP-04 | AND-01, AND-02 | Offline task mutation survives process restart and is labelled local-pending | Not run |
-| COMP-05 | AND-01, AND-02, WEB-01, WEB-02 | Cross-client sync, duplicate retry and conflict resolution | Not run |
-| COMP-06 | WEB-01, WEB-02, WEB-03 | Browser storage, quota and offline/reconnect behaviour | Not run |
+| COMP-05 | AND-01, AND-02, WEB-01, WEB-02, WEB-03, WEB-04 | Cross-client sync, duplicate retry and conflict resolution | Not run |
+| COMP-06 | WEB-01, WEB-02, WEB-03, WEB-04 | Browser storage, quota and offline/reconnect behaviour | Not run |
 | COMP-07 | AND-01, AND-02, WEB-01, WEB-02, WEB-03 | Bengali, Banglish, Hindi, Hinglish and English rendering; human terminology review | Not run |
 | COMP-08 | AND-01, AND-02, WEB-01, WEB-02 | Accessibility, keyboard/touch, screen reader and text scaling | Not run |
 | COMP-09 | AND-01, AND-02 | Microphone/file permission deny and revoke behaviour where those adapters are present | Not run |
@@ -127,7 +118,7 @@ The POC application ID must not impersonate a production package or imply public
 3. Run Gradle wrapper validation and dependency resolution; commit wrapper files and lockfiles as appropriate.
 4. Build web assets and synchronise them into the Android host using the documented command.
 5. Build the debug APK locally on a clean machine or disposable runner.
-6. Install on AND-01 and AND-02; record launch and basic lifecycle evidence.
+6. Install on AND-01; record launch and basic lifecycle evidence.
 7. Re-run the same commit on CI-01 and compare build metadata and dependency resolution.
 8. Investigate non-reproducibility; do not waive unexplained version drift.
 9. Freeze the tested version set in an ADR and environment inventory.
