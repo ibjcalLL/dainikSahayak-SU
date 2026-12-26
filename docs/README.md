@@ -1,6 +1,7 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-07 Structural Audit — Batch 02](governance/43-wp-07-structural-audit-batch-02.md) | Audits numbered section headings across all 102 module specifications; identifies 85 canonical structures and 17 files requiring migration/equivalence | Structural inventory complete; semantic review and remediation pending |
 | [WP-07 Consolidated Remediation Register](governance/42-wp-07-consolidated-remediation-register.md) | Consolidates 81 findings from WP-06 Batches 01–08 into unique WP07-R001–R081 IDs, with severity, affected scope, remediation evidence and architecture-readiness workstreams | Register established; all items initially Open; remediation, template conformance, 102×38 traceability and approvals remain pending |
 | [WP-06 Specification Quality Review — Batch 07](governance/40-wp-06-specification-quality-review-batch-07.md) | Detailed review of mod_76–mod_90; business, education, child-data, health, agriculture and labour safeguards | 15 drafts reviewed; legacy template migration, specialist review and capability mapping remain pending |
 | [WP-06 Specification Quality Review — Batch 08](governance/41-wp-06-specification-quality-review-batch-08.md) | Final group review of mod_91–mod_102; legal/government, directory, messaging, file safety, account security and marketplace controls | 12 drafts reviewed; ten compact specifications need migration/equivalence review; formal approvals pending |
