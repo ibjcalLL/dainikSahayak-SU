@@ -70,8 +70,8 @@ jobs:
           psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0001_core_foundation.sql
           psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0002_service_module_catalog.sql
           psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0001_core_foundation.sql
-          test "$(psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -Atc "SELECT count(*) FROM service_module_catalog")" = "102"
           psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 -f db/migrations/0002_service_module_catalog.sql
+          test "$(psql -h 127.0.0.1 -U dainik_sahayak -d dainik_sahayak -Atc "SELECT count(*) FROM service_module_catalog")" = "102"
       - name: Build production API container image
         run: docker build --pull -t dainik-sahayak-api:ci .
       - name: Smoke-test FastAPI and PostgreSQL readiness
