@@ -45,5 +45,7 @@ jobs:
             echo "API lockfile is already current."
           else
             git commit -m "build(api): generate Node 24 dependency lockfile"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
