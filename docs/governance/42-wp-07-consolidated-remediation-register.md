@@ -570,3 +570,11 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Implementation entry gates P-01–P-07 require POC scope approval, named owners, target matrix, stack decision, threat review, test evidence and multi-role execution authorisation.
 - The proposed repository layout and toolchain remain candidates; no version pins or implementation claims are made.
 - Android Gradle/Capacitor build prerequisites and CI acceptance specification are documented. YAML remains gated on a reproducible clean-checkout Android debug build.
+
+
+## 40. WP-08 POC target and toolchain compatibility matrix
+
+- Evidence: `docs/delivery/18-wp-08-poc-target-device-and-toolchain-compatibility-matrix.md`.
+- Target classes AND-01/02, WEB-01/02/03 and CI-01, environment capture fields, compatibility dependency order, test IDs COMP-01–COMP-12, artifact identity and pinning procedure are documented.
+- Actual device/browser/runner selections, numerical thresholds, exact toolchain versions, owners and execution results remain Pending/Not run.
+- The document is a validation method, not evidence of a tested or approved stack and not POC execution authorisation.
