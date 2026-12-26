@@ -26,7 +26,7 @@ if (!sdk) {
   console.log(`Android SDK: ${sdk}`);
   const platformsDir = join(sdk, "platforms");
   const installedPlatforms = existsSync(platformsDir)
-    ? readdirSync(platformsDir).filter((name) => /^android-\\d+$/.test(name)).map((name) => Number(name.slice(8))).sort((a, b) => a - b)
+    ? readdirSync(platformsDir).filter((name) => /^android-\d+$/.test(name)).map((name) => Number(name.slice(8))).sort((a, b) => a - b)
     : [];
   if (installedPlatforms.some((api) => api >= 31)) {
     console.log(`PASS Android SDK platform API ${installedPlatforms.filter((api) => api >= 31).join(", ")} installed`);
