@@ -1,6 +1,7 @@
 # Competitive Exam Preparation Centre — Detailed Module Specification
 
 - Module ID: mod_78
+- Exact catalogue name: Competitive Exam Preparation Centre
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 10; formal review not started
 - Product/domain owner: Unassigned
