@@ -8,8 +8,8 @@ Implemented:
 - Environment validation using Pydantic Settings.
 - FastAPI liveness, database-readiness and versioned metadata routes.
 - PostgreSQL connectivity through SQLAlchemy/psycopg.
-- Trusted-host validation and production-only suppression of interactive API documentation.
-- Core SQL migration for account references, language/accessibility preferences, consent history, role assignments, minimised audit events and offline-sync receipts.
+- Trusted-host validation, production database-TLS/host guards and production-only suppression of interactive API documentation.
+- Core SQL migrations for account references, language/accessibility preferences, consent history, role assignments, minimised audit events, offline-sync receipts, 102 module identifiers and pending module data-policy records.
 - OpenAPI contract, test suite, container and local Compose foundation.
 
 Not implemented and not production-ready:
