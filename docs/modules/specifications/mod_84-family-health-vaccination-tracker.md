@@ -84,7 +84,14 @@ No healthcare provider, insurer, government scheme, weather service, sensor vend
 
 ## 10. Shared platform capability dependencies
 
-Candidate capabilities include multilingual UI, AI Mitra, offline/sync, secure storage, family permissions, consent, notifications, OCR/document import, source registry, location, audit, backup/recovery, export/deletion, low-bandwidth optimisation and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+WP-07 Batch 09 records the following proposed mapping for the family health and vaccination tracker:
+
+- **Required:** 02, 03, 08, 09, 10, 13, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 19, 31, 32.
+- **Conditional:** 05, 06, 27, 33.
+- **Not applicable:** 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38.
+
+Capabilities 22 and 25 are not applicable because document references and user-entered records do not constitute authenticity verification or DigiLocker retrieval. Capability 35 is not applicable because no fraud/risk-detection workflow is defined. Capability 06 is conditional on explicit OCR/import consent and user review; 05/33 on user-requested record export/import; 27 on approved discreet notification delivery and user preferences. No vaccine schedule, dose, eligibility or administration status is clinically determined or verified by this module.
 
 ## 11. AI Mitra boundaries
 
@@ -127,7 +134,7 @@ Use synthetic data only. Include child/guardian permission tests, health-record 
 ## 16. Dependencies and open decisions
 
 - **Primary domain risks:** Require verified authority for child profiles and granular family access; show jurisdiction, source and effective date for schedules; clinician confirmation for uncertain or catch-up schedules; no notification should expose unnecessary health details.
-- **Shared capability mapping:** Pending module-specific WP-03 reconciliation.
+- **Shared capability mapping:** WP-07 Batch 09 proposed R/O/C/N mapping recorded; first-pass semantic review refinements documented in WP-07 R4 Critical Wave C. Independent approval remains pending.
 - **Open decisions:** accountable owners/reviewers; final risk tier; jurisdiction; role and consent model; retention; clinical/insurance/agronomy/labour review; provider eligibility; source quality; record schema; UX and accessibility; synthetic test evidence; release placement.
 - **Blockers:** specialist review, privacy/security approval, API/data contract reconciliation, provider legal checks and documented risk acceptance.
 - **Risk acceptance:** none recorded.
