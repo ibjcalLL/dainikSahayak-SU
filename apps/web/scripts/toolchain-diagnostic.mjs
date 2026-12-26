@@ -34,7 +34,8 @@ const sdkCandidates = [
   join(homedir(), "Library", "Android", "sdk"),
   join(homedir(), "Android", "Sdk"),
   join(homedir(), "AppData", "Local", "Android", "Sdk"),
-  process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Android", "Sdk") : undefined
+  process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "Android", "Sdk") : undefined,
+  process.env.ProgramFiles ? join(process.env.ProgramFiles, "Android", "Sdk") : undefined
 ].filter(Boolean);
 const sdk = [...new Set(sdkCandidates)].find((candidate) => existsSync(candidate));
 
@@ -56,7 +57,7 @@ if (!sdk) {
   add("Android Build-Tools", buildTools.join(", ") || "Not detected", buildTools.length ? "FOUND" : "MISSING");
 
   const cmdlinePath = join(sdk, "cmdline-tools");
-  add("Android SDK Command-line Tools", existsSync(cmdlinePath) ? readdirSync(cmdlinePath).join(", ") || "Directory exists" : "Not detected", existsSync(cmdlinePath) ? "FOUND" : "UNKNOWN");
+  add("Android SDK Command-line Tools", existsSync(cmdlinePath) ? readdirSync(cmdlinePath).join(", ") || "Directory exists" : "Not detected", existsSync(cmdlinePath) && readdirSync(cmdlinePath).length ? "FOUND" : "MISSING");
 }
 
 const studioCandidates = [
