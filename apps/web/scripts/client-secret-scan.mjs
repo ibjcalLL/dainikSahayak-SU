@@ -38,7 +38,7 @@ function inspect(path) {
 
 for (const root of roots) {
   if (root === "src") walk(root);
-  else inspect(root);
+  else if (existsSync(root)) inspect(root);
 }
 
 if (findings.length) {
