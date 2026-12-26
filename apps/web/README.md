@@ -36,7 +36,7 @@ npm run android:verify-project
 npm run security:client-scan
 ```
 
-Capacitor 9 requires Node.js 24+ and Android Studio 2026.1.4 or newer; its documented platform floor is Android API 26, while this project deliberately targets API 31 (Android 12) or higher. Run `npm run android:preflight` to check Node and local Android SDK prerequisites. After platform generation, run `npm run android:verify-project`, verify the generated minSdk is 31 or higher, inspect the manifest and Gradle files, and build a debug APK using the generated Gradle wrapper. The verifier is a structural gate only; it does not replace a Gradle build or device test. Do not guess or manually fabricate the wrapper/AGP/JDK/SDK tuple.
+Capacitor 9 requires Node.js 24+ and Android Studio 2026.1.4 or newer; its documented platform floor is Android API 26, while this project deliberately targets API 31 (Android 12) or higher. Run `npm run android:diagnose` for a read-only summary of Node, npm, Java, Gradle, Android Studio and SDK detection. Then run `npm run android:preflight` to enforce the required Node and local Android SDK prerequisites. After platform generation, run `npm run android:verify-project`, verify the generated minSdk is 31 or higher, inspect the manifest and Gradle files, and build a debug APK using the generated Gradle wrapper. The verifier is a structural gate only; it does not replace a Gradle build or device test. Do not guess or manually fabricate the wrapper/AGP/JDK/SDK tuple.
 
 ## Client-side secret check
 
