@@ -1,6 +1,7 @@
 # Legal Notice & Reply Draft Assistant — Detailed Module Specification
 
 - Module ID: `mod_95`
+- Exact catalogue name: Legal Notice & Reply Draft Assistant
 - Specification version: 0.1
 - Status: Draft — pilot specification; formal review not started
 - Product/domain owner: Unassigned
