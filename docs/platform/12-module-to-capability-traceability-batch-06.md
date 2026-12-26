@@ -49,7 +49,7 @@ Safe, reversible troubleshooting guidance and user-reviewed steps are core. AI e
 Crop issue identification support is high-risk and must present uncertainty, provenance and safe escalation; no pesticide dosage or definitive diagnosis. AI assistance, reference/OCR inputs, export, remote delivery, structured data and risk warnings are conditional or optional, subject to agronomist review and locally validated sources.
 
 ### mod_56 — Weather & Rainfall Alert
-Weather/rainfall awareness depends on selected location/region, source freshness and clear forecast uncertainty. Local records and offline cache are supported; reminders and remote alerts are conditional. Never present forecasts as guarantees or replace official severe-weather/emergency alerts.
+Weather/rainfall awareness depends on selected location/region, source freshness and clear forecast uncertainty. Capability 12 is Required; local reminder scheduling (09) and approved remote alert delivery (27) remain Conditional. Structured data import/export (33) and advanced fraud/risk detection (35) are Not applicable to the current forecast, cache and alert-preference scope. Never present forecasts as guarantees or replace official severe-weather/emergency alerts.
 
 ### mod_57 — Seed & Fertilizer Market Comparison
 Seed/fertilizer product and price comparison needs source/date/location context and clear distinction between seller claims, user observations and verified data. Search/location are core; OCR, reminders, remote delivery, structured import/export and risk warnings are conditional. No authenticity or agronomic suitability guarantee.
