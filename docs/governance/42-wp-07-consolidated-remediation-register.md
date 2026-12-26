@@ -120,17 +120,21 @@ Complete Medium findings, including tracker integrity, status wording, reversibl
 
 ## 4. Specification template conformance inventory
 
-The WP-07 Batch 02 structural audit fetched all 102 specification files and inspected numbered level-two headings. It confirmed 85 files with sequential sections 1–17, eight legacy files with sections 1–11, and nine compact files with sections 1–14. The 17 non-canonical files below require migration or an approved section-by-section equivalence map. See `docs/governance/43-wp-07-structural-audit-batch-02.md` for exact filenames and method.
+The baseline audit fetched all 102 specification files and identified 85 canonical 17-section files, eight legacy 11-section files and nine compact 14-section files. WP-07 migration Waves A, B and C have now migrated the 17 exceptions. The post-migration repository inventory contains 102 specification files; all 17 migrated files were fetched after commit and individually verified to contain exactly 17 sequential numbered headings (1–17). The original 85 were verified as canonical in the baseline audit. Combined repository evidence therefore reconciles all 102 specifications to the canonical numbered-section structure.
 
-| Structural class | Modules | Count | Required action |
+| Structural class | Modules | Count | Current disposition |
 |---|---|---:|---|
-| Legacy 11-section | mod_01, mod_07, mod_18, mod_29, mod_42, mod_55, mod_83, mod_92 | 8 | Canonical 17-section migration or reviewed equivalence map |
-| Compact 14-section | mod_91, mod_93, mod_94, mod_96, mod_97, mod_98, mod_99, mod_100, mod_101 | 9 | Canonical 17-section migration or reviewed equivalence map |
-| Canonical 17-section | Remaining 85 modules | 85 | Structural alignment only; semantic completeness and specialist review remain pending |
+| Originally legacy 11-section | mod_01, mod_07, mod_18, mod_29, mod_42, mod_55, mod_83, mod_92 | 8 | Migrated in Waves A/B; post-commit 17-section verification recorded |
+| Originally compact 14-section | mod_91, mod_93, mod_94, mod_96, mod_97, mod_98, mod_99, mod_100, mod_101 | 9 | Migrated in Waves A/C; post-commit 17-section verification recorded |
+| Originally canonical 17-section | Remaining 85 modules | 85 | Baseline structural audit passed; semantic completeness and specialist review remain pending |
+| **Current canonical numbered structure** | **mod_01–mod_102** | **102** | **All 102 reconciled to sequential sections 1–17** |
 
-**Reconciliation note:** WP-06 Batch 08 grouped ten modules (mod_91–mod_94 and mod_96–mod_101) as compact. The audit confirms all ten are non-canonical, but mod_92 is an 11-section legacy file; the other nine have 14 numbered sections. WP-06 Batch 01 separately noted mod_100's 14-section structure. The consolidated non-canonical inventory is 17 unique files, not 18.
+Migration evidence:
+- Wave A: `docs/governance/44-wp-07-canonical-migration-wave-a.md` — mod_55, mod_83, mod_92, mod_100 (4).
+- Wave B: `docs/governance/45-wp-07-canonical-migration-wave-b.md` — mod_01, mod_07, mod_18, mod_29, mod_42 (5).
+- Wave C: `docs/governance/46-wp-07-canonical-migration-wave-c.md` — mod_91, mod_93, mod_94, mod_96, mod_97, mod_98, mod_99, mod_101 (8).
 
-Do not infer that metadata correction alone constitutes structural migration. Migration must retain existing domain requirements and add explicit, justified content for missing sections. A 17-heading count does not prove section content is complete or approved.
+**Important limitation:** This is a structural conformance result. It does not establish that each section is complete, correctly tailored, technically feasible, legally compliant or approved. It does not close WP07-R001/R002 or any substantive finding without independent review of the evidence and section content. The 102 × 38 capability mapping, specialist approvals, ownership and release decisions remain open.
 
 ## 5. Catalogue-wide architecture readiness workstreams
 
@@ -178,8 +182,9 @@ No person, reviewer, provider or approval is assigned by this register. Ownershi
 - [x] Original source finding labels retained for traceability.
 - [x] Critical/high/medium severity retained from source reports.
 - [x] Initial priority sequence established without treating it as formal risk acceptance.
-- [ ] Fresh structural audit confirms all 102 specification headings and metadata.
-- [ ] All compact drafts migrated or approved through equivalence maps.
+- [x] Baseline structural audit inventoried all 102 specification files.
+- [x] All 17 originally non-canonical specifications migrated and post-commit checked for sequential headings 1–17.
+- [x] All 102 specifications reconciled to the canonical numbered-section structure; full metadata and semantic audit remain open.
 - [ ] All 102 module-to-capability mappings reviewed and reconciled.
 - [ ] Owners and specialist reviewers assigned.
 - [ ] Critical/high remediations evidenced and independently accepted.
