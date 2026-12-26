@@ -17,12 +17,13 @@ const checks = [
   { name: "GitHub personal access token", pattern: /gh[pousr]_[A-Za-z0-9_]{30,}/ },
   { name: "AWS access key identifier", pattern: /AKIA[0-9A-Z]{16}/ },
   { name: "hard-coded credential assignment", pattern: /(?:password|passwd|client_secret|api_secret)\s*[:=]\s*["'][^"'\s]{8,}["']/i },
-  { name: "embedded JWT-like token", pattern: /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/ }
+  { name: "embedded JWT-like token", pattern: /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/ },
+  { name: "hard-coded bearer token", pattern: /authorization\s*[:=]\s*["']Bearer\s+[A-Za-z0-9._~+\/-]{16,}["']/i },
+  { name: "Slack token", pattern: /xox[baprs]-[A-Za-z0-9-]{10,}/ }
 ];
 
 function walk(path) {
-  const entries = readdirSync(path, { withFileTypes: true });
-  for (const entry of entries) {
+  for (const entry of readdirSync(path, { withFileTypes: true })) {
     const full = join(path, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (extensions.has(extname(entry.name))) inspect(full);
@@ -37,8 +38,9 @@ function inspect(path) {
 }
 
 for (const root of roots) {
+  if (!existsSync(root)) continue;
   if (root === "src") walk(root);
-  else if (existsSync(root)) inspect(root);
+  else inspect(root);
 }
 
 if (findings.length) {
