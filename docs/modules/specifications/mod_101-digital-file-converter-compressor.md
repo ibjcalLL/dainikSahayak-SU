@@ -2,8 +2,8 @@
 
 - Module ID: mod_101
 - Exact catalogue name: Digital File Converter & Compressor
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 13; formal review not started
+- Specification version: 0.2
+- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
 - Product/domain owner: Unassigned; Engineering owner: Unassigned; Reviewers: Pending
 - Risk tier: R3 — High (provisional)
 - Release tier: Open; no Stable Release decision
@@ -81,3 +81,25 @@ Risks include parser vulnerabilities, malicious files, data leakage, lossy conve
 
 ## 14. Open decisions and readiness
 Confirm initial format allowlist, Android/web library choices, file-size limits, sandbox strategy, licence review process and retention policy. Security, privacy, accessibility and compatibility review required. Owner unassigned; capability mapping pending; draft only; no implementation, testing or release approval.
+
+## 15. Observability, operations and support
+
+### Operational metrics
+Track format-level success/failure, parser crashes, processing time, resource-limit termination, output-validation results, cancellation and temporary-file cleanup. Diagnostics must exclude file contents, sensitive paths and embedded metadata. Maintain software-component inventory and vulnerability response monitoring.
+
+### Support and incident handling
+Provide safe failure messages, retry guidance and a report path for corrupted output or suspected malicious input. Preserve originals on every failure. Disable vulnerable format handlers promptly and document recovery for interrupted batch jobs; never represent partial batch completion as full success.
+
+## 16. Dependencies, risks and open decisions
+
+- Approve an initial allowlist by platform, define size/time/memory/expansion quotas and select maintained licensed libraries.
+- Complete parser isolation, sandbox and malicious-file test design before implementation.
+- Map file picker, secure local storage, conversion/export, audit and backup capabilities.
+- Decide temporary-file lifecycle, metadata handling, accessibility preservation and vulnerability-update ownership.
+- Risks include parser compromise, decompression bombs, data leakage, lossy output and licence incompatibility.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release commitment. A narrow local-only format subset may be evaluated after security architecture, library/licence review, sandbox/resource-limit tests, output validation, privacy and accessibility review. Remote conversion remains disabled absent separate consent and provider approval. Feature flags must permit rapid per-format shutdown; originals must remain untouched.
+
+Specification completion is not implementation, test passage, specialist approval or release authorisation.
