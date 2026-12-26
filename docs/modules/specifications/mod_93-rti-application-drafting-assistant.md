@@ -4,8 +4,11 @@
 - Exact catalogue name: RTI Application Drafting Assistant
 - Specification version: 0.2
 - Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
-- Owners: Unassigned; reviewers: Pending
-- Risk tier: R3 — High (provisional); Release tier: Open
+- Product/domain owner: Unassigned
+- Engineering owner: Unassigned
+- Reviewers: Pending assignment
+- Risk tier: R3 — High (provisional)
+- Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
 - Last updated: 2026-12-26
 - Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
