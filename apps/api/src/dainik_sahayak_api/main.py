@@ -22,7 +22,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="Dainik Sahayak API",
     version="0.1.0",
-    description="Initial health and metadata API; module business routes remain gated.",
+    description="Stable Release platform API; module business routes are delivered through reviewed domain contracts.",
     docs_url=None if settings.app_env == "production" else "/docs",
     redoc_url=None if settings.app_env == "production" else "/redoc",
     openapi_url=None if settings.app_env == "production" else "/openapi.json",
@@ -65,4 +65,22 @@ def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
         )
         modules = [dict(row._mapping) for row in rows]
     return {"modules": modules}
+@app.get("/api/v1/capabilities", tags=["platform"])
+def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
+    with engine.connect() as connection:
+        rows = connection.execute(
+            text(
+                "SELECT capability_id, display_name, lifecycle_status "
+                "FROM shared_capability_catalog ORDER BY capability_id"
+            )
+        )
+        capabilities = [
+            {
+                "capability_id": str(row.capability_id).zfill(2),
+                "display_name": row.display_name,
+                "lifecycle_status": row.lifecycle_status,
+            }
+            for row in rows
+        ]
+    return {"capabilities": capabilities}
 
