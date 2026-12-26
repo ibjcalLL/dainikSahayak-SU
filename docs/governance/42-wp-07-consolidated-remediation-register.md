@@ -586,3 +586,11 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Defines the gated minimal POC Android host, logical repository layout, app identity/configuration controls, Capacitor integration sequence, Gradle wrapper controls, first local debug-build procedure and acceptance IDs AND-B01–AND-B12.
 - No exact versions, commands, task names or output paths are invented before the selected project/toolchain exists.
 - All acceptance items remain blocked, pending or not run; no Android project or APK has been created.
+
+
+## 42. WP-08 implementation entry-gate disposition
+
+- Evidence: `docs/governance/70-wp-08-implementation-entry-gate-disposition-and-bootstrap-handoff.md`.
+- P-01–P-07 are individually reconciled as Open because approval, owner assignment, target selection, validated stack, threat review, approved test thresholds/evidence plan and multi-role execution authorisation are not evidenced as complete.
+- Documentation handoff and gated bootstrap sequence are prepared; source implementation remains blocked under the existing POC entry-gate rule.
+- GitHub Actions YAML remains gated on a real Android project and a reproducible clean-checkout local debug APK.
