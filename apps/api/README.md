@@ -40,6 +40,10 @@ Endpoints:
 
 `compose.yaml` is local-only and binds services to loopback. Start it with `docker compose up --build -d`, apply the migration using the command in [DB operations](DB_OPERATIONS.md), then check `http://127.0.0.1:8080/health/ready`. Never reuse its placeholder password.
 
+## Module catalogue
+
+See [module catalogue and API contract requirements](MODULE_CATALOG.md) before adding any module-specific route or data table.
+
 ## Database
 
 Apply reviewed SQL migrations in ascending order using a dedicated migration identity. The runtime API role should not own the database or have DDL privileges. Never commit production credentials or real personal data.
