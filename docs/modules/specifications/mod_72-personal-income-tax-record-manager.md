@@ -1,4 +1,4 @@
-# personal-income-tax-record-manager — Detailed Module Specification
+# Personal Income & Tax Record Manager — Detailed Module Specification
 
 - Module ID: mod_72
 - Specification version: 0.1
@@ -6,7 +6,7 @@
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
-- Risk tier: Personal Income & Tax Record Manager
+- Risk tier: R4 — Critical (provisional)
 - Release tier: Open; no Stable Release decision
 - Last updated: 2026-12-26
 
