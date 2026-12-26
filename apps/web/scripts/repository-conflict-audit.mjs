@@ -39,7 +39,7 @@ function inspectFile(path) {
   const imports = new Map();
   for (let index = 0; index < lines.length; index += 1) {
     const normalized = lines[index].trim();
-    if (/^(?:import\\s.+|from\\s+.+\\s+import\\s+.+)$/.test(normalized)) {
+    if (/^(?:import\s.+|from\s+.+\s+import\s+.+)$/.test(normalized)) {
       const previous = imports.get(normalized);
       if (previous !== undefined) {
         duplicateImportFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate import declaration`);
