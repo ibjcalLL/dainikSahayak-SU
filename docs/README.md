@@ -216,6 +216,8 @@ The following work is still required beyond the existing baseline documents. Exi
 
 ## Governance
 
+- [WP-08 governance evidence reconciliation and implementation decision checklist](governance/68-wp-08-governance-evidence-reconciliation-and-decision-checklist.md) — reconciles 81 open WP-07 findings and separates product, POC, Android foundation and CI/APK decision gates.
+
 - [WP-08 consolidated governance and engineering readiness audit 01](governance/67-wp-08-consolidated-readiness-audit-01.md) — verified documentation inventory, outstanding governance gates, missing Android build foundation and prerequisites for GitHub Actions/APK work.
 
 - [WP-07 R3 High semantic review — Wave E](governance/60-wp-07-r3-high-semantic-review-wave-e.md) — first-pass review of mod_35, mod_37, mod_38, mod_42 and mod_44.
