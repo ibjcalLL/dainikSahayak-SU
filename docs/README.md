@@ -216,6 +216,8 @@ The following work is still required beyond the existing baseline documents. Exi
 
 ## Governance
 
+- [WP-08 consolidated governance and engineering readiness audit 01](governance/67-wp-08-consolidated-readiness-audit-01.md) — verified documentation inventory, outstanding governance gates, missing Android build foundation and prerequisites for GitHub Actions/APK work.
+
 - [WP-07 R3 High semantic review — Wave E](governance/60-wp-07-r3-high-semantic-review-wave-e.md) — first-pass review of mod_35, mod_37, mod_38, mod_42 and mod_44.
 - [WP-07 R3 High semantic review — Wave F](governance/61-wp-07-r3-high-semantic-review-wave-f.md) — first-pass review of mod_31, mod_33, mod_45, mod_46 and mod_48.
 - [WP-07 R3 High semantic review — Wave G](governance/62-wp-07-r3-high-semantic-review-wave-g.md) — first-pass review of mod_51, mod_52, mod_53, mod_56 and mod_57.
