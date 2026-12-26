@@ -1,6 +1,7 @@
 # Kisan Credit Card (KCC) Application Draft — Detailed Module Specification
 
 - Module ID: mod_16
+- Exact catalogue name: Kisan Credit Card (KCC) Application Draft
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
