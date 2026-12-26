@@ -3,7 +3,7 @@
 - Module ID: mod_56
 - Exact catalogue name: Weather & Rainfall Alert
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 07; formal review not started
+- Status: Draft — WP-07 R3 High Wave G first-pass semantic review complete; independent specialist/domain/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -87,7 +87,7 @@ No external provider, OEM, carrier, weather feed, seller feed or threat-intellig
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, AI Mitra, offline/online operation, secure storage, permissions/consent, notifications, source registry, OCR/speech adapters, location, fraud detection, accessibility, audit, export/deletion and backup. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+WP-07 R3 High Wave G first-pass semantic mapping: capability 12 remains Required for selected-location forecast retrieval. Capabilities 09 (local reminder scheduling) and 27 (remote alert delivery) remain Conditional for separately configured thresholds and approved channels. Capabilities 33 (structured data import/export) and 35 (advanced fraud/risk detection) are Not applicable to the current forecast, cached information and alert-preference scope. Show source, issue time, validity, geography and uncertainty; do not replace official warnings.
 
 ## 11. AI Mitra boundaries
 
