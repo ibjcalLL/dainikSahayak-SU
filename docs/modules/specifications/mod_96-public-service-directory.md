@@ -2,8 +2,8 @@
 
 - Module ID: mod_96
 - Exact catalogue name: Public Service Directory
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 12; formal review not started
+- Specification version: 0.2
+- Status: Draft — WP-07 Batch 03 canonical migration; formal review pending
 - Owners: Unassigned; reviewers: Pending
 - Risk tier: R3 — High (provisional); Release tier: Open
 - Shared capability mapping: Pending module-specific WP-03 reconciliation
@@ -62,3 +62,25 @@ Risks: stale emergency contacts, impersonation, fraudulent listings, discriminat
 
 ## 14. Open decisions and readiness
 Confirm directory categories, source licences, moderation staffing, freshness SLAs and location defaults. Public-service, privacy and accessibility review required. Draft only; no implementation, testing or release approval.
+
+## 15. Observability, operations and support
+
+### Operational metrics
+Track listing freshness, verification coverage, correction queue age, takedown response, duplicate detection, search failures and offline-cache age. Public analytics must not expose reporter identities or precise user search histories. Alert on expired critical contacts and suspicious bulk listing edits.
+
+### Support and incident handling
+Provide public correction reporting and a moderator workflow for urgent safety/contact errors, impersonation and abuse. Maintain provenance and change history. Suspend potentially dangerous entries pending review; do not silently replace official data with unverified community submissions.
+
+## 16. Dependencies, risks and open decisions
+
+- Confirm directory categories, source reuse licences, official-source owners, verification cadence and moderation staffing.
+- Define listing identity/deduplication, geographic precision, accessibility metadata and freshness expiry.
+- Map search, location, public-source ingestion, moderation, audit, notifications and offline cache capabilities.
+- Establish a safety escalation path for incorrect emergency/public-service contacts; no dispatch capability is implied.
+- Risks include stale contact details, fraudulent listings, discriminatory ranking and location privacy leakage.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open; no Stable Release commitment. A small curated directory may be piloted only with traceable sources, visible verification dates, moderation capacity, takedown controls and privacy-safe location defaults. Exclude emergency dispatch and unsupported live availability claims. Use source-level disablement and stale-record suppression for rollback.
+
+Specification completion is not implementation, test passage, specialist approval or release authorisation.
