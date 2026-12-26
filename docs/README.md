@@ -217,6 +217,7 @@ The following work is still required beyond the existing baseline documents. Exi
 ## Governance
 
 - [WP-07 R3 High semantic review — Wave E](governance/60-wp-07-r3-high-semantic-review-wave-e.md) — first-pass review of mod_35, mod_37, mod_38, mod_42 and mod_44.
+- [WP-07 R3 High semantic review — Wave F](governance/61-wp-07-r3-high-semantic-review-wave-f.md) — first-pass review of mod_31, mod_33, mod_45, mod_46 and mod_48.
 
 - Preserve module and capability IDs.
 - Record material decisions in the architecture decision register.
