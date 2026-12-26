@@ -84,6 +84,8 @@ This index tracks the approved planning documents and the next documentation wor
 | [mod_102 — Village-Specific Products & Artisan Marketplace](modules/specifications/mod_102-village-specific-products-artisan-marketplace.md) | WP-02 representative pilot specification | Draft; formal review pending |
 
 ## WP-04 Stable Release scope preparation
+| [Stable Release Engineering Work Breakdown Structure](delivery/11-stable-release-engineering-work-breakdown-structure.md) | Hierarchical work packages, dependencies, deliverables, acceptance criteria and estimation fields | Draft WBS; no tasks estimated or scheduled |
+| [WP-04 Engineering WBS Readiness and Estimation Register](governance/12-wp-04-engineering-wbs-readiness-and-estimation-register.md) | Estimation prerequisites, blockers, worksheet and sprint-readiness criteria | Draft; owners and estimates pending |
 
 | [Stable Release Candidate Evaluation Matrix](delivery/10-stable-release-candidate-evaluation-matrix.md) | Preliminary qualitative evaluation of 20 candidate modules, prerequisites and evidence gates | Draft; no module inclusion approved |
 | [WP-04 Stable Release Scope Decision Pack](governance/10-wp-04-stable-release-scope-decision-pack.md) | Decision principles, current evidence baseline, release gates and decision-record template | Draft; decision authority and final scope pending |
