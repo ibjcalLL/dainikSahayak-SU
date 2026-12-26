@@ -76,3 +76,14 @@ These are not safe to fabricate before the architecture and providers are select
 7. Complete backend, data, security, privacy, accessibility, domain and legal implementation/reviews before production Stable Release approval.
 
 **Decision:** Five repository-level support files were added. The lockfile, generated Android project and workflows remain gated by actual toolchain evidence. Stable Release implementation artefacts remain explicitly planned, not falsely represented as complete.
+
+## 6. CI workflow bootstrap — 2026-12-26
+
+Two GitHub Actions workflow files were added:
+
+- `.github/workflows/verify-web.yml`: runs on main pushes affecting web/source workflow paths, pull requests, and manual dispatch. Uses Node.js 24, installs dependencies, runs `npm run verify:source`, runs the production Vite build, and uploads the web dist artifact. Until the reviewed lockfile exists it temporarily uses `npm install --no-audit --no-fund`; after lockfile commit, change this to mandatory `npm ci` and enable npm caching.
+- `.github/workflows/android-debug-apk.yml`: manual dispatch only while the native project is being bootstrapped. It fails fast unless the reviewed package lockfile and generated Android Gradle wrapper are committed; then it runs npm ci, source checks, web build, Capacitor sync, project verification, Gradle assembleDebug and SHA-256 artifact upload. It is not yet runnable successfully because the required lockfile and Android project are absent.
+
+Also added root `.env.example` and `apps/web/.env.example`; both explicitly prohibit storing secrets and explain that `VITE_*` values are public.
+
+**Workflow files exist and are committed; no GitHub Actions run has yet been observed or claimed successful.**
