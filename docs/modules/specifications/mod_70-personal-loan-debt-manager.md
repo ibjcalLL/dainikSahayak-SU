@@ -87,7 +87,14 @@ No map, booking, bank-data, tax authority, accounting, messaging, POS, supplier 
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, AI Mitra, offline/sync, secure storage, role-based permissions, consent, notifications, source registry, location, document import/export, audit, backup/recovery, data deletion and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation. Preserve existing pilot mappings for mod_71 pending formal review.
+WP-07 Batch 07 records the following proposed mapping for user-controlled personal loan and debt records, calculations and reminders:
+
+- **Required:** 02, 03, 09, 10, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 13, 19, 31, 32.
+- **Conditional:** 27, 33.
+- **Not applicable:** 05, 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 35, 38.
+
+Capabilities 11 and 26 (UPI payment integration/gateway) are not applicable because automatic payment is explicitly excluded; 35 is not applicable because no fraud/risk-detection workflow is specified. Capability 27 is conditional on user-enabled reminder delivery; 33 is conditional on a defined, user-authorised import/export contract. No bank-data, payment, tax, accounting or other provider is approved. Preserve user-entered/imported/provider-confirmed provenance and never imply payment completion without attributable evidence.
 
 ## 11. AI Mitra boundaries
 
