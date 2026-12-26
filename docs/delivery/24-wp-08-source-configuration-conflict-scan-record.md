@@ -52,3 +52,11 @@
 5. Create the debug-only GitHub Actions APK workflow only after the local debug build and checksum evidence pass.
 
 **Decision:** Remote merge-conflict marker inspection passed for all 286 tracked files. Local audit execution, duplicate/semantic review, clean installation, Android build, and APK workflow gates remain unverified.
+
+## Follow-up configuration and UI checks
+
+- Re-fetched the current recursive Git tree; it reports 286 tracked blobs and is not truncated.
+- Confirmed that all eight local Node script targets referenced by the source-verification and Android preflight workflows exist in the tree.
+- Confirmed that `apps/web/package-lock.json` is absent and there is no `.github/workflows/` directory. These remain explicit build/automation blockers; neither file was fabricated.
+- Rechecked static App.tsx class names against styles.css selectors: no missing CSS class selectors were found. Utility/state selectors `task`, `completed`, and `connection` are defined for dynamic class names.
+- This pass did not execute npm, TypeScript, Vite, Capacitor, Gradle, or browser tests.
