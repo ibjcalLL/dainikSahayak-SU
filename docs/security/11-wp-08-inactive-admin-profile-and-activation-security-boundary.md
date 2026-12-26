@@ -13,7 +13,7 @@ The App Owner requested an Admin User Control Panel placeholder in the current p
 | Field | Prototype configuration | Security state |
 |---|---|---|
 | Admin username | `P3@allRounder` | Display/configuration label only; not an authenticated identity |
-| OTP contact | `pppal.ju@gmail.com` | Planned destination only; no OTP is sent |
+| OTP contact | Not recorded in repository | Configure through the secure backend only after activation approval |
 | Password | Not recorded | Must not be committed, embedded in source, exposed in logs or packaged in the APK |
 | Admin profile | Inactive | No roles, permissions, sessions or privileged operations |
 
