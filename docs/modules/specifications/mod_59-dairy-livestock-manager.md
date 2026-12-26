@@ -1,6 +1,7 @@
 # Dairy & Livestock Manager — Detailed Module Specification
 
 - Module ID: mod_59
+- Exact catalogue name: Dairy & Livestock Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 08; formal review not started
 - Product/domain owner: Unassigned
