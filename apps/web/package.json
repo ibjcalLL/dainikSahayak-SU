@@ -15,7 +15,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "android:preflight": "node scripts/android-preflight.mjs",
-    "android:verify-project": "node scripts/android-project-verify.mjs"
+    "android:verify-project": "node scripts/android-project-verify.mjs",
+    "security:client-scan": "node scripts/client-secret-scan.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
