@@ -3,7 +3,7 @@
 - Module ID: mod_62
 - Exact catalogue name: Family Emergency Contact Manager
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 08; formal review not started
+- Status: Draft — WP-07 R3 High Wave H first-pass semantic review complete; independent specialist/domain/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -86,7 +86,7 @@ No external provider, payment, logistics, emergency, veterinary or government in
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include authentication/roles, family profiles, consent, secure storage, offline sync, notifications, audit, backup/recovery, data export/deletion, localisation, accessibility, fraud detection, marketplace moderation and AI Mitra. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+Wave H first-pass semantic mapping: capabilities 08, 09 and 28 remain Required for scoped family profiles, local reminders and the dedicated emergency-alert workflow. Capability 27 remains Conditional on recipient consent and approved remote delivery channels; capability 33 remains Conditional for separately requested structured export. Capability 35 is Not applicable to the current emergency-contact and alert workflow. No background tracking, silent dispatch or guaranteed response.
 
 ## 11. AI Mitra boundaries
 
