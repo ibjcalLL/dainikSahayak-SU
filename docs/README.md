@@ -87,6 +87,8 @@ This index tracks the approved planning documents and the next documentation wor
 
 | [Stable Release Candidate Evaluation Matrix](delivery/10-stable-release-candidate-evaluation-matrix.md) | Preliminary qualitative evaluation of 20 candidate modules, prerequisites and evidence gates | Draft; no module inclusion approved |
 | [WP-04 Stable Release Scope Decision Pack](governance/10-wp-04-stable-release-scope-decision-pack.md) | Decision principles, current evidence baseline, release gates and decision-record template | Draft; decision authority and final scope pending |
+| [Stable Release Capability and Dependency Matrix](platform/06-stable-release-capability-dependency-matrix.md) | Maps 20 preliminary candidates to required/conditional capabilities, shared foundations, sequencing and test evidence | Draft; review pending |
+| [WP-04 Capability Dependency Reconciliation](governance/11-wp-04-capability-dependency-reconciliation.md) | Records mapping rules, scope boundaries, sequencing implications and unresolved delivery gaps | Draft reconciliation; approval pending |
 
 ## Remaining detailed work
 
