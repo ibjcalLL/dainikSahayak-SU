@@ -7,7 +7,7 @@
 | Module ID | mod_18 |
 | Exact catalogue name | Ration Card Member Add / Name Correction |
 | Specification version | 0.2 |
-| Status | Draft — WP-07 canonical migration; state/legal review pending |
+| Status | Draft — first-pass WP-07 R3 High Wave C semantic review complete; independent West Bengal/public-distribution, legal, security and privacy review pending |
 | Product/domain owner | Unassigned |
 | Engineering owner | Unassigned |
 | Reviewers | Pending: West Bengal/public distribution domain, legal/compliance, privacy, QA |
@@ -114,10 +114,17 @@ Never auto-submit on reconnect. If rules are stale, continue only with clearly l
 
 Do not assume a portal API or permission to automate. Verify exact authority, current forms, fees, deadlines, source dates and official URL before publishing instructions. No provider integration is approved.
 
-## 10. Shared platform capabilities and dependencies
+## 10. Shared platform capability dependencies — WP-07 first-pass review
 
-Candidate dependencies: localisation, secure storage, consent/permissions, document generation, official service directory, source freshness, offline sync, audit and AI Mitra. Identity document helper and document vault are optional handoffs. Exact capability IDs and Required/Optional/Conditional status remain pending WP-03 reconciliation.
+**Proposed Required (R):** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37
 
+**Proposed Optional (O):** 01, 04, 07, 13, 19, 29, 31, 32
+
+**Proposed Conditional (C):** None
+
+**Proposed Not applicable (N):** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33, 35, 38
+
+Rationale: The workflow is checklist guidance, factual editable draft preparation and user-initiated official-link handoff. No automatic field mapping/autofill, authenticity-verification provider, government API gateway or DigiLocker document retrieval is defined. A verified public link is not an authorised gateway integration. Platform-wide privacy, accessibility, audit, offline and recovery controls remain shared platform responsibilities; this mapping does not make the module an owner of those services. All classifications remain proposals pending product/domain, architecture and specialist approval.
 ## 11. AI Mitra assistance and tool contract
 
 AI Mitra may explain the two workflows, help users complete fields, identify missing information and draft factual text. It must not infer eligibility, fabricate relationships, alter official records, collect credentials/OTP or submit applications. It must show source jurisdiction/date and uncertainty. Sharing or external handoff requires explicit confirmation.
