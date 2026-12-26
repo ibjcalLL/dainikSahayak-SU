@@ -3,7 +3,7 @@
 - Module ID: mod_73
 - Exact catalogue name: Small Business Stock & Inventory Manager
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 09; formal review not started
+- Status: Draft — WP-07 R3 High Wave I first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -85,9 +85,9 @@ Use opaque IDs, versioned mutations, idempotency keys and account-scoped queues.
 
 No map, booking, bank-data, tax authority, accounting, messaging, POS, supplier or payment provider is approved. Each integration requires legal/permitted-use review, explicit consent, security assessment, sandbox evidence, data minimisation, source freshness, rate/cost limits, monitoring, incident contact and fallback. Financial data adapters must be authorised for the relevant jurisdiction and user consent. Do not store third-party credentials.
 
-## 10. Shared platform capabilities
+## 10. Shared platform capability mapping
 
-Candidate dependencies include multilingual UI, AI Mitra, offline/sync, secure storage, role-based permissions, consent, notifications, source registry, location, document import/export, audit, backup/recovery, data deletion and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation. Preserve existing pilot mappings for mod_71 pending formal review.
+Stock/SKU and movement records require searchable, secure local records. Reorder reminders (09), task automation (20), remote delivery (27), structured import/export (33) and risk signals (35) are not all equivalent: only 09, 27 and 33 remain Conditional for explicitly enabled user workflows; 20 and 35 are Not applicable in the current scope. Stock movements remain user-confirmed; no automatic sale/payment inference, certified stock audit or guaranteed valuation.
 
 ## 11. AI Mitra boundaries
 
@@ -108,6 +108,10 @@ Provide Android and responsive web workflows with clear totals, units, date rang
 | Import/parser manipulation or malformed files | Isolated parsing, size/type limits, malware scanning where available and review |
 | Unauthorised external action | Exact action preview, explicit confirmation, idempotency and provider receipt |
 
+### WP-07 Wave I semantic review disposition
+
+WP07-R140 (Open): Capability 20 task automation and capability 35 advanced fraud/risk detection are not supported by the current stock-recording workflow. Reorder thresholds do not themselves authorise autonomous purchasing or fraud scoring. Capabilities 09, 27 and 33 remain Conditional for user-enabled reminders, remote delivery and structured exchange.
+
 ## 14. Observability and operations
 
 Use privacy-safe metrics for calculation errors, import failures, sync conflicts, source freshness, notification outcomes and provider failures. Do not log raw statements, tax documents, debt details, precise travel history, private notes, account credentials or full contact/payment details. Audit imports, exports, sharing, permission changes, financial corrections and external actions. Define support escalation, incident response, retention and rollback before production.
@@ -127,7 +131,7 @@ Use synthetic financial, travel and business records. Include locale/date/curren
 ## 16. Dependencies and open decisions
 
 - **Primary risks:** Prevent silent negative-stock adjustments; preserve movement history, unit conversions and correction trail; distinguish draft sales from confirmed transactions.
-- **Shared capability mapping:** Pending module-specific WP-03 reconciliation; mod_71 pilot mapping retained for review.
+- **Shared capability mapping:** WP-07 Wave I first-pass semantic review recorded; proposed R/O/C/N row retains 38 unique capability IDs. Independent product/domain, architecture and specialist approval remains pending.
 - **Open decisions:** owners/reviewers; final risk tier; jurisdiction/currency/unit support; schemas and calculation rules; data retention; provider eligibility; role model; import formats; UX/accessibility review; synthetic evidence; release placement.
 - **Blockers:** domain and financial specialist review, privacy/security review, capability/API reconciliation, provider legal checks and accountable ownership.
 - **Risk acceptance:** none recorded.
