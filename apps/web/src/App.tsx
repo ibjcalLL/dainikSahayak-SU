@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
+import LeaveApplication from "./LeaveApplication";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -200,6 +201,8 @@ export default function App() {
           <div className="mitra-boundary">{text.mitraBoundary}</div>
         </aside>
       </section>
+
+      <LeaveApplication language={language} />
 
       <section className="panel admin-panel" aria-labelledby="admin-panel-title">
         <div className="panel-heading">
