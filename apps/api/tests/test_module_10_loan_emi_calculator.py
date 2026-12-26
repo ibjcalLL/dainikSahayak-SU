@@ -1,0 +1,56 @@
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+def test_loan_emi_calculator_returns_principal_interest_and_total():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_10/calculate",
+            json={
+                "principal_amount": 100000,
+                "annual_interest_rate_percent": 12,
+                "tenure_months": 12,
+            },
+        )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["module_code"] == "mod_10"
+    assert payload["currency"] == "INR"
+    assert payload["monthly_emi"] == 8884.88
+    assert payload["total_payment"] == 106618.55
+    assert payload["total_interest"] == 6618.55
+    assert payload["persistence"] == "not_saved"
+
+
+def test_loan_emi_calculator_handles_zero_interest():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_10/calculate",
+            json={
+                "principal_amount": 12000,
+                "annual_interest_rate_percent": 0,
+                "tenure_months": 12,
+            },
+        )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["monthly_emi"] == 1000
+    assert payload["total_payment"] == 12000
+    assert payload["total_interest"] == 0
+
+
+def test_loan_emi_calculator_rejects_invalid_inputs():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_10/calculate",
+            json={
+                "principal_amount": -1000,
+                "annual_interest_rate_percent": 12,
+                "tenure_months": 12,
+            },
+        )
+
+    assert response.status_code == 422
