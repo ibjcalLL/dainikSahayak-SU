@@ -209,3 +209,21 @@ Implementation started:
 - Code commits: `26fd11b4bfd58062962f0290791654b0cf0aa8a9`, `1d49338fba30d076755f1eb600f86e09f38c0051`, `2691efb512005a65113234b9d3e1630022e4e384`.
 - CI run `51935914746` is queued for the final test commit; module implementation must not be marked verified until it passes.
 - Scope limitation: current first increment generates English drafts only. Bengali, Banglish, Hindi and Hinglish output, web/mobile UI integration, document export, user save/history, permissions and acceptance testing remain outstanding.
+
+
+## 15. mod_01 language expansion
+
+The first leave-application draft endpoint now accepts the five approved language/script codes:
+- `en` — English
+- `bn` — Bengali
+- `bn-Latn` — Banglish (Bengali transliteration)
+- `hi` — Hindi
+- `hi-Latn` — Hinglish (Hindi transliteration)
+
+Each has a reviewed deterministic letter template; user-entered names and reason/details are preserved as supplied. Unsupported language codes are rejected. This is template-based drafting, not machine translation or AI-generated legal advice. The output remains an unsaved draft and is not submitted externally.
+
+Code commits:
+- `86e9085d3fe9063733fe8230bd92fb9f9cc7b43a` — five language templates.
+- `5707adc9647f17b616a4be797d565766a49f4c8b` — five-language and invalid-language tests.
+
+CI run `51936047873` is queued against the latest test commit. Earlier run `51935914746` passed Python test and compile steps, but its database/container stages were cancelled/skipped; it is not treated as a full verification pass. Do not mark mod_01 verified until the latest full workflow completes successfully.
