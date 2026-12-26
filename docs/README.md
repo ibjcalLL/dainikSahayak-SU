@@ -1,6 +1,7 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-07 Module-to-Capability Traceability — Batch 10](platform/16-module-to-capability-traceability-batch-10.md) | Proposed Required/Optional/Conditional/Not applicable classification of all 38 shared capabilities for mod_91–mod_100 | 100/102 module mappings drafted; owner, architecture and specialist approval pending |
 | [WP-07 Module-to-Capability Traceability — Batch 09](platform/15-module-to-capability-traceability-batch-09.md) | Proposed Required/Optional/Conditional/Not applicable classification of all 38 shared capabilities for mod_81–mod_90 | 90/102 module mappings drafted; owner, architecture and specialist approval pending |
 | [WP-07 Module-to-Capability Traceability — Batch 08](platform/14-module-to-capability-traceability-batch-08.md) | Proposed Required/Optional/Conditional/Not applicable classification of all 38 shared capabilities for mod_71–mod_80 | 80/102 module mappings drafted; owner, architecture and specialist approval pending |
 | [WP-07 Module-to-Capability Traceability — Batch 07](platform/13-module-to-capability-traceability-batch-07.md) | Proposed Required/Optional/Conditional/Not applicable classification of all 38 shared capabilities for mod_61–mod_70 | 70/102 module mappings drafted; owner, architecture and specialist approval pending |
