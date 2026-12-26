@@ -216,6 +216,8 @@ The following work is still required beyond the existing baseline documents. Exi
 
 ## Governance
 
+- [WP-08 evidence-based candidate toolchain baseline and compatibility decision](delivery/20-wp-08-evidence-based-candidate-toolchain-baseline-and-compatibility-decision.md) — compares current official Capacitor, Vite, Android Gradle, Gradle/JDK and FastAPI requirements; recommends a candidate compatibility spike without claiming an approved or tested stack.
+
 - [WP-08 implementation entry-gate disposition and bootstrap handoff](governance/70-wp-08-implementation-entry-gate-disposition-and-bootstrap-handoff.md)
 - [WP-08 POC gate closure evidence worksheet](governance/71-wp-08-poc-gate-closure-evidence-worksheet.md) — single evidence index for P-01–P-07, exact target/toolchain records, accountable approvals and implementation-hold release. — reconciles P-01–P-07, identifies required approvals, defines permitted preparation and gives the gated Android/CI handoff sequence.
 
