@@ -1,6 +1,7 @@
 # Village-Specific Products & Artisan Marketplace — Detailed Module Specification
 
 - Module ID: `mod_102`
+- Exact catalogue name: Village-Specific Products & Artisan Marketplace
 - Specification version: 0.1
 - Status: Draft — pilot specification; formal review not started
 - Product/domain owner: Unassigned
