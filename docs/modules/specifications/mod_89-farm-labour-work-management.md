@@ -3,7 +3,7 @@
 - Module ID: mod_89
 - Exact catalogue name: Farm Labour & Work Management
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 11; formal review not started
+- Status: Draft — WP-07 R3 High Wave J first-pass semantic review complete; independent approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -82,9 +82,9 @@ Use opaque IDs, versioned mutations, idempotency keys and account-scoped queues.
 
 No healthcare provider, insurer, government scheme, weather service, sensor vendor or agricultural data provider is approved or connected. Each integration requires identity/eligibility checks, jurisdiction and permitted-use review, explicit consent, security assessment, sandbox evidence, data minimisation, source freshness, rate/cost limits, monitoring, incident contact and fallback. Never store third-party credentials or bypass provider access controls.
 
-## 10. Shared platform capability dependencies
+## 10. Shared platform capability mapping
 
-Candidate capabilities include multilingual UI, AI Mitra, offline/sync, secure storage, family permissions, consent, notifications, OCR/document import, source registry, location, audit, backup/recovery, export/deletion, low-bandwidth optimisation and fraud detection. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+The module records assignments, attendance notes, agreed wage terms and task completion; it does not certify legal compliance or execute payroll. Capabilities 20 and 35 are Not applicable: no autonomous employment decisions, surveillance, risk scoring or fraud adjudication. Capabilities 08, 09, 27 and 33 remain Conditional for separately consented sharing, reminders, remote notices and structured export. Worker access, correction, dispute annotation, retention and export must be role-scoped and auditable.
 
 ## 11. AI Mitra boundaries
 
@@ -154,3 +154,8 @@ Use synthetic data only. Include child/guardian permission tests, health-record 
 - [ ] Implementation, tests and release evidence linked.
 
 **Current disposition:** Draft for review; not approved, implemented, tested or released.
+
+
+## WP-07 Wave J semantic review disposition
+
+WP07-R149 (Open): Farm work records do not justify task automation or advanced fraud/risk scoring; capabilities 20 and 35 are Not applicable. Worker rights require transparent corrections, access and dispute notes; attendance/wage entries are not proof of payment or legal compliance. Sharing, reminders, remote notices and export remain purpose-limited and consent-gated.
