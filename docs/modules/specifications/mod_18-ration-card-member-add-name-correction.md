@@ -1,86 +1,181 @@
 # Ration Card Member Add / Name Correction — Detailed Module Specification
 
-- Module ID: mod_18
-- Exact catalogue name: Ration Card Member Add / Name Correction
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 01; formal review not started
-- Product/domain owner: Unassigned
-- Engineering owner: Unassigned
-- Reviewers: Pending assignment
-- Risk tier: R3 — High (provisional)
-- Release tier: Open; no Stable Release decision
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
-- Last updated: 2026-12-26
+## Document control
 
-## 1. Purpose and intended users
+| Field | Value |
+|---|---|
+| Module ID | mod_18 |
+| Exact catalogue name | Ration Card Member Add / Name Correction |
+| Specification version | 0.2 |
+| Status | Draft — WP-07 canonical migration; state/legal review pending |
+| Product/domain owner | Unassigned |
+| Engineering owner | Unassigned |
+| Reviewers | Pending: West Bengal/public distribution domain, legal/compliance, privacy, QA |
+| Last updated | 2026-12-26 |
+| Risk tier | R3 — High (provisional) |
+| Release tier | Open |
+| Source catalogue | docs/modules/01-master-service-module-catalogue.md |
 
-Help a user understand a ration-card change process, organise required information and prepare a draft/checklist. Official eligibility, records and submission remain with the competent authority.
+## 1. Purpose and outcomes
 
-**Intended users:** Ration-card holder, authorised household representative and eligible applicants.
+Help ration-card holders and authorised household representatives understand distinct member-addition and name-correction workflows, organise minimum required information and prepare user-reviewed drafts/checklists. Eligibility and official record changes remain decisions of the competent authority.
 
-## 2. Primary user journey
+## 2. Scope and exclusions
 
-Select change type; capture minimum household/application details; show jurisdiction-configured checklist and source date; validate completeness; prepare editable draft/checklist; guide user to official channel without impersonating it.
+### In scope
+- Separate add-member and name-correction journeys.
+- Show jurisdiction-specific, source-dated checklists.
+- Identify missing/inconsistent information without determining eligibility.
+- Prepare editable draft text and supporting-document checklist.
+- Provide verified official-channel handoff and user-controlled record deletion.
+
+### Explicitly out of scope
+- Eligibility adjudication, guaranteed approval or changing government records.
+- Aadhaar authentication, OTP collection, portal login, scraping or automatic submission.
+- Fabricating household relationships, dates, identity evidence or supporting documents.
+- Legal advice or bypassing required verification.
+
+### Boundaries with adjacent modules
+Identity-document helper may provide generic guidance; document vault may provide a user-selected document through explicit consent. This module owns its application-preparation workspace, not identity records or government data.
 
 ## 3. Functional requirements
 
-FR-001 Change type: support add-member and name-correction as distinct journeys. FR-002 Checklist: show requirements with jurisdiction and last-verified date; unknown rules shown as unverified. FR-003 Data validation: flag missing or inconsistent fields without deciding eligibility. FR-004 Draft: create editable application text and document checklist. FR-005 Handoff: show official destination only after verified source review; no automatic submission.
+| Requirement ID | Actor | Trigger | Preconditions | Expected behaviour | Priority |
+|---|---|---|---|---|---|
+| MOD-18-FR-001 | Applicant | Select change | Choose add-member or correction | Load separate workflow and checklist | Must |
+| MOD-18-FR-002 | Applicant | Select jurisdiction | State/district known or marked unknown | Show reviewed rules with source/effective date | Must |
+| MOD-18-FR-003 | Applicant | Enter details | Consent and authority to act | Validate format/completeness, not legal eligibility | Must |
+| MOD-18-FR-004 | System | Prepare draft | Required fields available | Generate editable, factual draft; flag missing facts | Must |
+| MOD-18-FR-005 | Applicant | Official handoff | Verified link available | Explain external process; user initiates handoff | Must |
+| MOD-18-FR-006 | Applicant | Correct/delete | Owner verified | Preserve correction audit; support deletion | Must |
 
-## 4. Data model and classification
+## 4. User journeys and workflow state machine
 
-Application workspace, applicant/household member details, relationship and supporting-document checklist. High sensitivity; avoid storing full identity numbers or document images unless necessary and separately approved.
+Choose change type → select state/jurisdiction → read source-dated checklist → enter minimum details → review missing items → prepare draft → preview/export → user follows official channel → optionally record user-reported outcome.
 
-Data retention, export, deletion, backup and audit semantics must be aligned with the platform privacy/security policies before approval. Do not place secrets or sensitive content in telemetry.
+States: draft, locally saved, checklist incomplete, ready for user review, exported, official handoff opened, user-reported submitted, deleted. “Ready” does not mean eligible; handoff does not mean submitted or accepted. Add-member and name-correction data must not be mixed.
 
-## 5. API and integration boundary
+## 5. Inputs, validation and outputs
 
-No government API assumed. Optional official portal link directory must be verified and maintained; no credential capture or browser automation in baseline.
+| Field | Required? | Type/format | Validation | Sensitivity | Source |
+|---|---|---|---|---|---|
+| Change type | Yes | Add member/name correction | Fixed enum | Low | User |
+| Jurisdiction | Yes | State/district/local authority | Verified catalogue | Personal context | User |
+| Existing card reference | Optional | Masked token | Avoid full number by default | Sensitive identifier | User |
+| Applicant/member name | Conditional | Text | Script/format checks; no identity verification claim | Personal | User |
+| Relationship/event details | Conditional | Controlled + text | No inferred relationship or event | Sensitive | User |
+| Supporting documents | Optional | Checklist metadata | No upload unless separate consent | Sensitive | User |
+| Source version | System | URL/date/version | Freshness and jurisdiction | Public metadata | Platform |
 
-Proposed API operations (names are logical, not frozen endpoints): create/update workspace; list/read workspace; validate or calculate; generate preview; export; delete/archive where applicable. Every operation must enforce authenticated ownership, schema validation, idempotency for retried mutations, safe errors and audit requirements. Final endpoint and event contracts require architecture/API review.
+Outputs: checklist, missing-information report, editable draft and official source links. Avoid storing document images or full identity numbers by default.
 
-## 6. UX and screen states
+## 6. Data classification, ownership and lifecycle
 
-Change-type choice, household detail form, evidence checklist, draft review, official-channel guidance, saved application workspace and deletion controls.
+| Data entity | Data subject/owner | Classification | Purpose | Local/server | Retention | Deletion/export |
+|---|---|---|---|---|---|---|
+| Application workspace | Applicant/household member | Sensitive personal data | Preparation | Local-first; server if sync | Minimum period | Export/delete |
+| Member details | Named individual | Sensitive personal data | Draft | Local/server | Purpose-limited | Correct/delete |
+| Checklist/source metadata | Applicant/platform | Low to sensitive | Track readiness/provenance | Local/cache | Source freshness | Export/delete |
+| Audit metadata | Account owner | Sensitive security metadata | Accountability | Server | Defined policy | Restricted |
 
-Every screen must include loading, empty, validation, permission-denied, offline, stale-data, retry and recoverable-error states where applicable. Bengali, Banglish, Hindi, Hinglish and English require terminology review; accessibility includes keyboard, screen-reader, text scaling and contrast checks.
+Minimise identity data, encrypt records, prohibit secret collection and define consent, correction, deletion, backup expiry and breach response. Household membership does not establish consent from every adult.
 
-## 7. Security, privacy and AI Mitra
+## 7. Roles, permissions and consent
 
-Only account owner or explicitly authorised representative. Minor/household member data needs lawful guardian/representative controls. AI Mitra cannot determine eligibility or submit.
+| Role | Read | Create | Update | Share/export | Delete/admin |
+|---|---|---|---|---|---|
+| Card holder/owner | Own workspace | Yes | Own | Explicit export/share | Own |
+| Authorised representative | Only granted workspace | If authorised | Granted scope | Explicit consent | Granted scope |
+| Adult household member | Own data only by default | Own | Own | Own data | Own data |
+| Guardian | Child/ward data only under approved authority rules | If authorised | If authorised | Restricted | Subject to law |
+| Support/admin | No routine content access | No | No | No | Metadata-only audited support |
 
-Apply least privilege, explicit consent, data minimisation, secure storage/transport, account isolation, user-visible provenance and auditable state transitions. AI Mitra is an assistant interface, not an authority escalation path; it inherits the same module permissions and confirmation requirements.
+Record who is acting and on whose behalf. Require explicit authority confirmation and avoid representing self-declared authority as government-verified. No blanket family access.
 
-## 8. Offline and sync behaviour
+## 8. Offline, sync and recovery contract
 
-Offline drafting and checklist available; official rules/links require online freshness check. Clearly show cached content date and stale status.
+| Action | Offline class | Local data needed | Queue allowed? | Idempotency key | Conflict policy | User-visible state |
+|---|---|---|---|---|---|---|
+| Draft/checklist | Fully offline | Local workspace | Yes | UUID per mutation | Preserve both versions | Local/sync pending |
+| Read cached rules | Limited offline | Versioned source cache | N/A | N/A | New reviewed version supersedes | Show last verified date |
+| Official rule refresh | Online required | Jurisdiction | No | Request UUID | Source version authoritative | Fresh/stale/unavailable |
+| Official handoff | Online/app required | Verified link | No automatic queue | Handoff UUID | User retries | Handoff opened |
+| Delete | Offline tombstone | Workspace ID | Yes | Delete UUID | Deletion wins | Pending/confirmed |
 
-Sync must use stable operation IDs, server-authoritative ownership/versioning, idempotent retries and visible conflict resolution. Never silently overwrite user data. Any offline limitation must be visible before the user relies on the action.
+Never auto-submit on reconnect. If rules are stale, continue only with clearly labelled general preparation; block claims about current requirements.
 
-## 9. Acceptance criteria
+## 9. External sources and integrations
 
-Two journeys remain distinct; missing fields flagged; jurisdiction/source freshness visible; draft editable; no eligibility guarantee; no submission-success claim; deletion and access controls tested.
+| Provider/source | Purpose | Jurisdiction | Authorisation/eligibility | Consent | Data exchanged | Failure/fallback |
+|---|---|---|---|---|---|---|
+| West Bengal Food & Supplies official sources | State ration-card process | West Bengal | Source/link verification required | User chooses to open | Public information | Manual official-channel guidance |
+| Central/state public distribution sources | Policy context | Relevant jurisdiction | Current source review required | No personal data by default | Public rules | Mark unavailable/stale |
+| Document export | Draft/checklist | Platform | Local capability | User initiates | User's draft | Text copy |
 
-Additional cross-cutting acceptance:
-- All mutation paths enforce owner and role permissions.
-- All external facts show source and freshness where relevant.
-- All user-visible outcomes distinguish draft, locally saved, queued, provider-confirmed and completed states.
-- Error, cancellation and retry paths do not create duplicate effects.
-- Required accessibility and five-language test evidence is recorded.
+Do not assume a portal API or permission to automate. Verify exact authority, current forms, fees, deadlines, source dates and official URL before publishing instructions. No provider integration is approved.
 
-## 10. Risks, exclusions and open decisions
+## 10. Shared platform capabilities and dependencies
 
-No Aadhaar authentication, government database access, eligibility decision, guaranteed approval or automated portal submission. State-specific rules require authoritative review.
+Candidate dependencies: localisation, secure storage, consent/permissions, document generation, official service directory, source freshness, offline sync, audit and AI Mitra. Identity document helper and document vault are optional handoffs. Exact capability IDs and Required/Optional/Conditional status remain pending WP-03 reconciliation.
 
-Open decisions: named domain/security reviewers; exact jurisdiction/content sources; capability mapping; field-level retention; API schema; numerical performance budgets; target device/browser matrix; release classification. Risk tier is provisional and must be confirmed using the WP-02 rubric.
+## 11. AI Mitra assistance and tool contract
 
-## 11. Review and approval record
+AI Mitra may explain the two workflows, help users complete fields, identify missing information and draft factual text. It must not infer eligibility, fabricate relationships, alter official records, collect credentials/OTP or submit applications. It must show source jurisdiction/date and uncertainty. Sharing or external handoff requires explicit confirmation.
 
-| Review | Reviewer | Outcome | Evidence/date |
-|---|---|---|---|
-| Product/domain | Unassigned | Pending | — |
-| Engineering/API | Unassigned | Pending | — |
-| Security/privacy | Unassigned | Pending | — |
-| UX/accessibility/localisation | Unassigned | Pending | — |
-| QA | Unassigned | Pending | — |
+## 12. UX, accessibility and localisation
 
-Approval of this specification, if later granted, does not itself authorise implementation, external integration or release.
+Separate journey labels and forms are mandatory. Show state/district, authority, source date, required-vs-optional documents, review and export. Bengali and Banglish are important for West Bengal, alongside Hindi, Hinglish and English. Localise official terminology carefully; do not translate names/IDs ambiguously. Support screen readers, keyboard, large text, contrast and assisted use without exposing household data.
+
+## 13. Safety, abuse cases and threat controls
+
+| Threat/abuse case | Impact | Preventive control | Detection/response | Residual risk owner |
+|---|---|---|---|---|
+| False eligibility claim | Benefit disruption | No eligibility adjudication; source-dated criteria | Content correction route | Unassigned domain owner |
+| Household impersonation | Identity/privacy harm | Authority declaration and least privilege | Audit and revoke | Unassigned privacy owner |
+| Identity/OTP collection | Account compromise | Prohibit secret fields and reject secrets | Security tests | Unassigned security owner |
+| Stale state rules | Rejected application | Jurisdiction/effective-date governance | Expiry and source review | Unassigned content owner |
+| Fabricated supporting evidence | Legal harm | User-supplied facts only; no certificate generation | Abuse reporting | Unassigned product owner |
+
+## 14. Observability and operations
+
+Track aggregate workflow completion, source freshness, validation failures and export outcomes. Do not log names, card references, household relationships or document contents. Audit access, authority declarations, export and deletion. Maintain state-specific source owner and review schedule; provide a rapid stale-content takedown process.
+
+## 15. Acceptance criteria and test traceability
+
+| Acceptance ID | Given / When / Then | Test level | Test data | Evidence |
+|---|---|---|---|---|
+| MOD-18-AC-001 | User selects add-member vs correction → distinct workflow and fields appear | E2E | Synthetic cases | Pending |
+| MOD-18-AC-002 | Jurisdiction source is stale → warning shown; no current-rule claim | Integration | Versioned fixture | Pending |
+| MOD-18-AC-003 | Missing relationship/evidence → system flags missing, does not infer | Unit/AI eval | Synthetic data | Pending |
+| MOD-18-AC-004 | No API approved → handoff only; no submitted/approved state | E2E | Stub | Pending |
+| MOD-18-AC-005 | Adult household member lacks grant → access denied | Security | Synthetic accounts | Pending |
+| MOD-18-AC-006 | OTP/full ID secret entered → rejected and not persisted/logged | Security | Synthetic secrets | Pending |
+| MOD-18-AC-007 | Bengali/Banglish and accessibility review passes | Manual/E2E | Localised fixtures | Pending |
+
+## 16. Dependencies, risks and open decisions
+
+Open: current West Bengal and other jurisdiction process sources, household authority model, document retention, identity minimisation, capability mapping, API schema, translation glossary and release tier. Legal/public-service, privacy and security reviewers remain unassigned. No official integration or submission is authorised.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open. A checklist/draft-only workflow may be evaluated after current-source and privacy review. Official status changes and submissions remain out of scope. Feature-flag source-specific content and retain a generic safe fallback. Operational owner unassigned.
+
+### Definition of Ready check
+- [ ] Purpose, users, scope and exclusions agreed.
+- [ ] Product/domain owner assigned.
+- [ ] Data, permissions, consent and risk tier assessed.
+- [ ] External dependencies and unverified assumptions identified.
+- [ ] Shared capability and adjacent-module boundaries mapped.
+- [ ] Offline action expectations recorded.
+- [ ] UX and language requirements identified.
+- [ ] Acceptance criteria are testable.
+
+### Definition of Done for the specification
+- [ ] All applicable sections completed or marked N/A with rationale.
+- [ ] Product/domain, engineering, security/privacy and relevant specialist reviews recorded.
+- [ ] Requirements trace to UX, data/API contracts and tests.
+- [ ] Risks, decisions, dependencies and owners recorded.
+- [ ] Open issues have owners and target resolution gates.
+- [ ] Specification version and approval evidence recorded.
+
+Specification completion is not code completion, test passage or release approval.
