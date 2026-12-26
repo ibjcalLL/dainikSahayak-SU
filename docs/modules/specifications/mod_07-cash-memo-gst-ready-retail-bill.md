@@ -1,86 +1,185 @@
 # Cash Memo / GST-Ready Retail Bill — Detailed Module Specification
 
-- Module ID: mod_07
-- Exact catalogue name: Cash Memo / GST-Ready Retail Bill
-- Specification version: 0.1
-- Status: Draft — WP-05 Batch 01; formal review not started
-- Product/domain owner: Unassigned
-- Engineering owner: Unassigned
-- Reviewers: Pending assignment
-- Risk tier: R3 — High (provisional)
-- Release tier: Open; no Stable Release decision
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
-- Last updated: 2026-12-26
+## Document control
 
-## 1. Purpose and intended users
+| Field | Value |
+|---|---|
+| Module ID | mod_07 |
+| Exact catalogue name | Cash Memo / GST-Ready Retail Bill |
+| Specification version | 0.2 |
+| Status | Draft — WP-07 canonical migration; tax review pending |
+| Product/domain owner | Unassigned |
+| Engineering owner | Unassigned |
+| Reviewers | Pending: Indian tax/accounting, security/privacy, QA |
+| Last updated | 2026-12-26 |
+| Risk tier | R3 — High (provisional) |
+| Release tier | Open |
+| Source catalogue | docs/modules/01-master-service-module-catalogue.md |
 
-Create itemised sales bills and cash memos for small merchants, with transparent tax configuration and clear distinction between a basic cash memo and a legally compliant tax invoice.
+## 1. Purpose and outcomes
 
-**Intended users:** Small retailers, sole proprietors and authorised staff.
+Create itemised cash memos and configurable retail bills for small merchants, with deterministic calculations, transparent tax assumptions and an explicit distinction between a basic cash memo and a legally compliant GST tax invoice.
 
-## 2. Primary user journey
+Intended users: retailers, sole proprietors and authorised staff. Outcomes: accurate totals, traceable corrections, usable offline billing and fewer misleading tax claims.
 
-Set business profile and tax mode; add line items, quantity, unit price, discount and tax category; calculate totals; validate required invoice fields against a reviewed jurisdiction/configuration profile; preview, issue locally, export and record correction/void history.
+## 2. Scope and exclusions
+
+### In scope
+- Business profile and invoice numbering configuration.
+- Item, quantity, unit, price, discount and tax-line entry.
+- Cash memo and configurable invoice layouts.
+- Decimal-safe calculations, rounding and preview.
+- Issued-document correction/void trail, export and local history.
+
+### Explicitly out of scope
+- GST registration determination, tax/legal advice or guarantee of compliance.
+- GST returns, e-invoice, e-way bill or statutory filing unless separately approved and integrated.
+- Inventing GSTIN, HSN/SAC, tax rates, buyer details or registration status.
+- Silently editing an issued invoice or deleting statutory records contrary to retention law.
+
+### Boundaries with adjacent modules
+Inventory/CRM may supply item/customer references with permission. Billing owns invoice snapshots and totals; it does not own statutory filing or payment settlement.
 
 ## 3. Functional requirements
 
-FR-001 Profile: configure seller identity and invoice numbering without fabricating registration status. FR-002 Items: add/edit/remove lines with quantity and price validation. FR-003 Calculation: calculate subtotal, discount, tax and total using decimal-safe arithmetic and explicit rounding rules. FR-004 Tax mode: distinguish non-tax invoice, tax-inclusive and tax-exclusive modes; never infer GST registration. FR-005 Correction: issue a linked correction/void record; do not silently rewrite an issued bill.
+| Requirement ID | Actor | Trigger | Preconditions | Expected behaviour | Priority |
+|---|---|---|---|---|---|
+| MOD-07-FR-001 | Owner/admin | Configure profile | Business identity supplied | Store seller details and declared tax mode; no verification claim | Must |
+| MOD-07-FR-002 | Staff | Add line item | Permission granted | Validate quantity, unit price, discount and tax category | Must |
+| MOD-07-FR-003 | System | Calculate total | Valid line data and selected ruleset | Deterministic decimal arithmetic and documented rounding | Must |
+| MOD-07-FR-004 | Owner | Select document type | Profile configured | Distinguish cash memo from tax invoice; show required-field warnings | Must |
+| MOD-07-FR-005 | Owner | Issue/correct | Preview accepted | Freeze issued version; corrections create linked records | Must |
+| MOD-07-FR-006 | Owner | Export | Issued/draft state known | Export exact preview and document status | Must |
 
-## 4. Data model and classification
+## 4. User journeys and workflow state machine
 
-Business profile, invoice sequence, buyer fields only when required, line items, tax code/rate with source/effective date, rounding, totals, status, correction linkage and audit metadata. Financial/business data; minimise buyer personal data.
+Configure business → choose cash memo or tax-invoice layout → enter items → validate tax configuration → calculate → preview → confirm local issue → export/print → create linked credit/correction/void record when needed.
 
-Data retention, export, deletion, backup and audit semantics must be aligned with the platform privacy/security policies before approval. Do not place secrets or sensitive content in telemetry.
+States: draft, calculated, validation warning, locally issued, exported, correction pending, corrected/voided. Local issue is not statutory filing or tax-authority acceptance. Issued records are immutable; correction history is append-only.
 
-## 5. API and integration boundary
+## 5. Inputs, validation and outputs
 
-Local invoice API/domain service; export adapter. GST filing/e-invoice/e-way bill integrations are excluded unless separately authorised and provider/legal validation completed.
+| Field | Required? | Type/format | Validation | Sensitivity | Source |
+|---|---|---|---|---|---|
+| Seller profile | Required | Business fields | User-entered; verification state explicit | Business-sensitive | Owner |
+| GST registration status | Conditional | Declared enum + GSTIN if applicable | Format check only; no verification claim | Sensitive business data | Owner |
+| Item description | Yes | Text | Length and safe rendering | Commercial | User/catalogue |
+| Quantity/unit | Yes | Decimal + unit | Positive, precision limits | Commercial | User |
+| Unit price/discount | Yes | Decimal currency | Non-negative; discount bounded | Financial | User |
+| Tax category/rate | Conditional | Configured rule | Source, effective date and jurisdiction required | Tax/commercial | Reviewed config/user |
+| Buyer data | Conditional | Minimal fields | Required only for selected document type | Personal/business | User |
+| Rounding mode | System/config | Explicit rule | Versioned and testable | Financial | Approved config |
 
-Proposed API operations (names are logical, not frozen endpoints): create/update workspace; list/read workspace; validate or calculate; generate preview; export; delete/archive where applicable. Every operation must enforce authenticated ownership, schema validation, idempotency for retried mutations, safe errors and audit requirements. Final endpoint and event contracts require architecture/API review.
+Outputs include subtotal, discounts, taxable value, tax breakdown and total with calculation version. Clearly state if document is a basic cash memo or a configured draft not validated as a compliant tax invoice.
 
-## 6. UX and screen states
+## 6. Data classification, ownership and lifecycle
 
-Business setup, item editor, tax-mode selector, calculation breakdown, invoice preview, issue confirmation, invoice list, correction flow. Display tax assumptions and compliance caveat.
+| Data entity | Data subject/owner | Classification | Purpose | Local/server | Retention | Deletion/export |
+|---|---|---|---|---|---|---|
+| Business profile | Merchant | Confidential business data | Seller details | Local/server | Legal/business policy | Export/update |
+| Draft bill | Merchant | Commercial/financial | Prepare sale document | Local/server | User policy | Delete draft |
+| Issued bill | Merchant/buyer | Financial and possibly personal | Transaction evidence | Local/server | Applicable statutory retention | Export; deletion restricted by law |
+| Tax ruleset | Platform/source | Compliance reference | Calculation | Versioned cache/server | Effective-date history | Supersede, not overwrite |
 
-Every screen must include loading, empty, validation, permission-denied, offline, stale-data, retry and recoverable-error states where applicable. Bengali, Banglish, Hindi, Hinglish and English require terminology review; accessibility includes keyboard, screen-reader, text scaling and contrast checks.
+Minimise buyer personal data. Encrypt records, segregate staff access, audit issue/correction/export and define backup retention. Tax-rate/ruleset changes must not silently recalculate historical bills.
 
-## 7. Security, privacy and AI Mitra
+## 7. Roles, permissions and consent
 
-Business owner/admin can configure; staff roles restricted. AI Mitra may explain fields but cannot invent tax rates or registration. Audit issued/corrected records.
+| Role | Read | Create | Update | Share/export | Delete/admin |
+|---|---|---|---|---|---|
+| Business owner | All business bills | Yes | Drafts/profile | Yes | Configure and manage |
+| Billing staff | Assigned bills | Drafts | Drafts only | As granted | No admin |
+| Accountant | Explicit business scope | Optional | Review annotations | Export if granted | No deletion by default |
+| Buyer | Only bill shared with them | No | No | Own received copy | No |
+| Support/admin | Metadata only by default | No | No | No | Audited break-glass only |
 
-Apply least privilege, explicit consent, data minimisation, secure storage/transport, account isolation, user-visible provenance and auditable state transitions. AI Mitra is an assistant interface, not an authority escalation path; it inherits the same module permissions and confirmation requirements.
+Business role assignment must be explicit. Staff cannot change tax registration or ruleset without owner approval. Exporting buyer data requires legitimate business purpose and access controls.
 
-## 8. Offline and sync behaviour
+## 8. Offline, sync and recovery contract
 
-Drafting and calculations offline with cached reviewed tax profile; clearly mark stale configuration. Issuing a local memo may work offline; statutory submission/e-invoicing excluded.
+| Action | Offline class | Local data needed | Queue allowed? | Idempotency key | Conflict policy | User-visible state |
+|---|---|---|---|---|---|---|
+| Draft bill | Fully offline | Cached catalogue/profile | Yes | Bill UUID | Preserve versions | Local/sync pending |
+| Calculate | Fully offline | Versioned ruleset | Local only | Calculation version | Recalculate only on explicit selection | Calculated with ruleset date |
+| Issue local memo | Offline-capable | Unique local sequence allocation | Local issuance allowed only with collision-safe ID | Issue UUID | Server reconcile without renumbering silently | Locally issued/sync pending |
+| Tax rule refresh | Online required | Ruleset metadata | No silent replacement | Ruleset version | Preserve historical version | Current/stale |
+| Export | Offline-capable | Bill snapshot | Local | Export UUID | No overwrite without confirmation | Exported |
+| Correction/void | Offline draft; final sequence policy pending | Original bill | Queue with linked ID | Correction UUID | Append-only | Pending/confirmed locally |
 
-Sync must use stable operation IDs, server-authoritative ownership/versioning, idempotent retries and visible conflict resolution. Never silently overwrite user data. Any offline limitation must be visible before the user relies on the action.
+Offline sequence design must prevent duplicate invoice numbers across devices; if safe allocation cannot be guaranteed, restrict offline issuance and allow draft-only mode. No statutory submission on reconnect.
 
-## 9. Acceptance criteria
+## 9. External sources and integrations
 
-Decimal/rounding test vectors pass; totals reconcile; tax mode and source/effective date visible; unregistered status never misrepresented; corrections preserve history; export matches preview.
+| Provider/source | Purpose | Jurisdiction | Authorisation/eligibility | Consent | Data exchanged | Failure/fallback |
+|---|---|---|---|---|---|---|
+| Tax/GST rule source | Rates and invoice requirements | India; effective-date and state/context dependent | Expert verification required | No personal data | Public rules metadata | Manual configuration; mark unverified |
+| GST portal/e-invoice | Future statutory integration | India | No eligibility/provider approval | Explicit business consent | Statutory data | Excluded; user uses official channel |
+| PDF/print | Document output | Platform | Local capability | User initiates | Bill content | Printable HTML/text |
 
-Additional cross-cutting acceptance:
-- All mutation paths enforce owner and role permissions.
-- All external facts show source and freshness where relevant.
-- All user-visible outcomes distinguish draft, locally saved, queued, provider-confirmed and completed states.
-- Error, cancellation and retry paths do not create duplicate effects.
-- Required accessibility and five-language test evidence is recorded.
+No tax portal integration is approved. Tax rules require authoritative citations, effective dates and Indian tax/accounting review. Format compatibility alone does not establish legal compliance.
 
-## 10. Risks, exclusions and open decisions
+## 10. Shared platform capabilities and dependencies
 
-Not tax advice; no automatic GST filing or legal compliance guarantee. Tax rules and invoice requirements need India/jurisdiction-specific expert validation before release.
+Candidate dependencies: business profiles/roles, secure storage, offline database/sync, document generation/PDF export, audit, localisation, notifications and optional inventory/customer reference. Calculation engine should be deterministic and independently testable. Exact capability IDs and Required/Optional/Conditional mapping remain pending WP-03 reconciliation.
 
-Open decisions: named domain/security reviewers; exact jurisdiction/content sources; capability mapping; field-level retention; API schema; numerical performance budgets; target device/browser matrix; release classification. Risk tier is provisional and must be confirmed using the WP-02 rubric.
+## 11. AI Mitra assistance and tool contract
 
-## 11. Review and approval record
+AI Mitra may explain fields, assist data entry and summarise calculation breakdowns from the deterministic engine. It must not invent rates, tax classifications, GSTIN or legal compliance. It cannot alter issued bills or submit statutory returns. Any draft mutation requires user review; issue/correction/export requires explicit confirmation and permission. AI must never perform arithmetic as an unverified free-form substitute for the calculation engine.
 
-| Review | Reviewer | Outcome | Evidence/date |
-|---|---|---|---|
-| Product/domain | Unassigned | Pending | — |
-| Engineering/API | Unassigned | Pending | — |
-| Security/privacy | Unassigned | Pending | — |
-| UX/accessibility/localisation | Unassigned | Pending | — |
-| QA | Unassigned | Pending | — |
+## 12. UX, accessibility and localisation
 
-Approval of this specification, if later granted, does not itself authorise implementation, external integration or release.
+Screens: business setup, document type, item editor, tax assumptions, calculation breakdown, preview, issue confirmation, history and correction. Display currency, decimal precision, rounding and tax-source date. Bengali, Banglish, Hindi, Hinglish and English must preserve legal/tax terms accurately. Keyboard, screen reader, large text, contrast and receipt-print readability are required.
+
+## 13. Safety, abuse cases and threat controls
+
+| Threat/abuse case | Impact | Preventive control | Detection/response | Residual risk owner |
+|---|---|---|---|---|
+| False GST compliance claim | Tax/legal exposure | Explicit document classification and review gate | Audit configuration/content | Unassigned tax owner |
+| Wrong rate/rounding | Financial loss | Versioned ruleset and golden vectors | Reconciliation tests | Unassigned engineering owner |
+| Invoice tampering | Fraud/dispute | Immutable issued snapshot and linked correction | Audit trail | Unassigned security owner |
+| Staff misuse/customer data exposure | Privacy/financial harm | RBAC, minimisation, export audit | Access anomaly review | Unassigned business owner |
+| Duplicate offline numbering | Invalid/conflicting records | Collision-safe sequence strategy | Sync conflict alert | Unassigned engineering owner |
+
+## 14. Observability and operations
+
+Monitor calculation errors, reconciliation mismatches, offline sequence conflicts, export failures and ruleset freshness. Never log full buyer details or invoice free text. Audit tax configuration changes, issue, correction, void and export. Define ruleset rollback and incident process for incorrect calculations.
+
+## 15. Acceptance criteria and test traceability
+
+| Acceptance ID | Given / When / Then | Test level | Test data | Evidence |
+|---|---|---|---|---|
+| MOD-07-AC-001 | Golden input vectors → calculate → exact expected totals/rounding | Unit/property | Reviewed decimal vectors | Pending |
+| MOD-07-AC-002 | Unregistered/unknown seller status → invoice preview → no GST registration claim | E2E | Synthetic profile | Pending |
+| MOD-07-AC-003 | Issued bill edited → system requires linked correction; original unchanged | Integration | Synthetic bills | Pending |
+| MOD-07-AC-004 | Offline multi-device issue → duplicate number prevented or issue blocked | Sync | Concurrent fixtures | Pending |
+| MOD-07-AC-005 | Stale tax ruleset → user sees warning and cannot claim current validation | E2E | Versioned fixtures | Pending |
+| MOD-07-AC-006 | Role without export permission → export denied and audited | Security | Test roles | Pending |
+| MOD-07-AC-007 | Five-language/accessibility and print layout tests pass | Manual/E2E | Localised fixtures | Pending |
+
+## 16. Dependencies, risks and open decisions
+
+Open: Indian tax/accounting review, invoice-mode rules, HSN/SAC handling, tax rate provenance/effective dates, statutory retention, offline invoice-number strategy, decimal precision/rounding, capability mapping, API schema and release tier. No tax compliance claim until a qualified reviewer approves a defined jurisdictional ruleset.
+
+## 17. Release recommendation and readiness
+
+Proposed release tier: Open. A basic cash memo and deterministic local calculator may be evaluated separately from GST-ready tax-invoice claims. Tax invoice mode remains gated on Indian tax specialist review, current source evidence and full golden-vector tests. Feature flags must allow disabling tax mode without losing user-owned records.
+
+### Definition of Ready check
+- [ ] Purpose, users, scope and exclusions agreed.
+- [ ] Product/domain owner assigned.
+- [ ] Data, permissions, consent and risk tier assessed.
+- [ ] External dependencies and unverified assumptions identified.
+- [ ] Shared capability and adjacent-module boundaries mapped.
+- [ ] Offline action expectations recorded.
+- [ ] UX and language requirements identified.
+- [ ] Acceptance criteria are testable.
+
+### Definition of Done for the specification
+- [ ] All applicable sections completed or marked N/A with rationale.
+- [ ] Product/domain, engineering, security/privacy and relevant specialist reviews recorded.
+- [ ] Requirements trace to UX, data/API contracts and tests.
+- [ ] Risks, decisions, dependencies and owners recorded.
+- [ ] Open issues have owners and target resolution gates.
+- [ ] Specification version and approval evidence recorded.
+
+Specification completion is not code completion, test passage or release approval.
