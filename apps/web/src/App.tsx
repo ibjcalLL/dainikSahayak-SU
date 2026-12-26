@@ -3,6 +3,7 @@ import LeaveApplication from "./LeaveApplication";
 import LoanEmiCalculator from "./LoanEmiCalculator";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
+import ResumeBuilder from "./ResumeBuilder";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -205,6 +206,7 @@ export default function App() {
         </aside>
       </section>
 
+      <ResumeBuilder />
       <LeaveApplication language={language} />
       <LoanEmiCalculator />
       <ServiceSearch />
