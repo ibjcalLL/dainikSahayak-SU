@@ -1,0 +1,68 @@
+from contextlib import contextmanager
+from types import SimpleNamespace
+
+from dainik_sahayak_api import main
+
+
+class FakeResult:
+    def __init__(self, rows):
+        self._rows = rows
+
+    def __iter__(self):
+        return iter(self._rows)
+
+
+class FakeConnection:
+    def __init__(self, rows_by_query):
+        self._rows_by_query = rows_by_query
+
+    def execute(self, statement):
+        query = str(statement)
+        if "FROM service_module_catalog" in query:
+            return FakeResult(self._rows_by_query["modules"])
+        if "FROM shared_capability_catalog" in query:
+            return FakeResult(self._rows_by_query["capabilities"])
+        raise AssertionError(f"Unexpected catalogue query: {query}")
+
+
+class FakeEngine:
+    def __init__(self, rows_by_query):
+        self._rows_by_query = rows_by_query
+
+    @contextmanager
+    def connect(self):
+        yield FakeConnection(self._rows_by_query)
+
+
+def test_module_catalogue_returns_all_102_seeded_modules(monkeypatch):
+    rows = [
+        {"module_code": f"mod_{number:02d}", "display_name": f"Module {number}", "lifecycle_status": "planned"}
+        for number in range(1, 103)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    payload = main.list_service_modules()
+
+    assert len(payload["modules"]) == 102
+    assert payload["modules"][0]["module_code"] == "mod_01"
+    assert payload["modules"][-1]["module_code"] == "mod_102"
+    assert all(module["lifecycle_status"] == "planned" for module in payload["modules"])
+
+
+def test_shared_capability_catalogue_returns_all_38_seeded_capabilities(monkeypatch):
+    rows = [
+        SimpleNamespace(
+            capability_id=number,
+            display_name=f"Capability {number}",
+            lifecycle_status="planned",
+        )
+        for number in range(1, 39)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    payload = main.list_shared_capabilities()
+
+    assert len(payload["capabilities"]) == 38
+    assert payload["capabilities"][0]["capability_id"] == "01"
+    assert payload["capabilities"][-1]["capability_id"] == "38"
+    assert all(item["lifecycle_status"] == "planned" for item in payload["capabilities"])
