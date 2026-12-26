@@ -1,6 +1,7 @@
 # Medicine & Health Reminder — Detailed Module Specification
 
 - Module ID: `mod_38`
+- Exact catalogue name: Medicine & Health Reminder
 - Specification version: 0.1
 - Status: Draft — pilot specification; formal review not started
 - Product/domain owner: Unassigned
