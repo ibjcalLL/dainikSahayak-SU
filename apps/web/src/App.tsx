@@ -187,7 +187,7 @@ export default function App() {
     const task = { id: Date.now(), title, completed: false };
     try {
       await enqueueTaskSync("task-upsert", task.id, task);
-      setSyncQueueError(false);
+      await refreshPendingSyncCount();
     } catch {
       setSyncQueueError(true);
     }
@@ -201,7 +201,7 @@ export default function App() {
     const updated = { ...existing, completed: !existing.completed };
     try {
       await enqueueTaskSync("task-upsert", updated.id, updated);
-      setSyncQueueError(false);
+      await refreshPendingSyncCount();
     } catch {
       setSyncQueueError(true);
     }
