@@ -95,3 +95,12 @@ This register records decisions and proposals for Dainik Sahayak Supreme Ultra. 
 - **Rationale:** A technology choice must be supported by measurable evidence from the intended Android-first, web-compatible and offline-capable product context.
 - **Consequences:** POC scope, target devices/browsers, thresholds, ownership and evidence retention must be agreed before execution. A POC pass does not imply production security certification, legal approval, scale readiness or release approval. ADR-008 must record Approved, Approved with conditions, Rejected or Superseded only after authorised review.
 - **Related document:** `docs/architecture/11-stable-release-technical-proof-of-concept-plan.md`
+
+
+## ADR-014 — Bounded technical POC scope and execution authorisation
+
+- **Status:** Proposed; product, engineering, security and architecture approval required
+- **Decision under evaluation:** Reconcile the technical POC into one core synthetic task vertical slice, with file/camera and microphone/speech experiments treated as separately gated optional spikes. Use a local demo navigation fixture rather than claiming a production service-catalogue API. Keep AI Mitra read-only by default; enable a reversible write tool only after exact-payload confirmation and backend authorisation tests pass.
+- **Rationale:** Keep the first experiment bounded, reproducible and independently testable while preventing optional device capabilities or AI write behaviour from expanding the core scope.
+- **Consequences:** Task lifecycle, tombstone/retention, conflict resolution, account-switch/logout, API/idempotency/cursor semantics, target matrix, thresholds, owners and evidence controls must be decided before execution. The execution authorisation record must be completed and signed before implementation begins. ADR-008 remains Proposed until POC evidence is reviewed.
+- **Related documents:** `docs/governance/15-wp-04-technical-poc-architecture-review.md`, `docs/governance/16-wp-04-poc-architecture-decision-checklist.md`, `docs/governance/17-poc-execution-authorisation-template.md`
