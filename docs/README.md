@@ -83,6 +83,11 @@ This index tracks the approved planning documents and the next documentation wor
 | [mod_95 — Legal Notice & Reply Draft Assistant](modules/specifications/mod_95-legal-notice-reply-draft-assistant.md) | WP-02 representative pilot specification | Draft; formal review pending |
 | [mod_102 — Village-Specific Products & Artisan Marketplace](modules/specifications/mod_102-village-specific-products-artisan-marketplace.md) | WP-02 representative pilot specification | Draft; formal review pending |
 
+## WP-04 Stable Release scope preparation
+
+| [Stable Release Candidate Evaluation Matrix](delivery/10-stable-release-candidate-evaluation-matrix.md) | Preliminary qualitative evaluation of 20 candidate modules, prerequisites and evidence gates | Draft; no module inclusion approved |
+| [WP-04 Stable Release Scope Decision Pack](governance/10-wp-04-stable-release-scope-decision-pack.md) | Decision principles, current evidence baseline, release gates and decision-record template | Draft; decision authority and final scope pending |
+
 ## Remaining detailed work
 
 The following work is still required beyond the existing baseline documents. Existing architecture, security, UX and delivery documents are starting points, not completed implementation specifications.
@@ -91,8 +96,8 @@ The following work is still required beyond the existing baseline documents. Exi
 |---|---|
 | Governance | Architecture consolidation review; decision-status hygiene; change and approval log |
 | Module specifications | Detailed, independently reviewable specifications and acceptance criteria for all 102 modules |
-| Shared capabilities | Review the initial 38-capability mapping, assign accountable owners and define versioned API contracts and release dependencies |
-| Release scope | Explicitly approved Stable Release matrix; Advanced and Supreme Ultra tier mapping |
+| Shared capabilities | Review reconciled 38-capability mapping, assign accountable owners and define versioned API contracts and release dependencies |
+| Release scope | WP-04 candidate evaluation and decision pack drafted; explicit Stable Release matrix and Advanced/Supreme Ultra tier mapping still require approval |
 | Data and APIs | Physical ER diagrams, entity dictionary, migrations, versioned API schemas and error contracts |
 | AI Mitra | Technical architecture, tool permissions, speech pipeline, language evaluation and safety test plan |
 | Offline | Per-module offline capability matrix, local schema, queue semantics and sync acceptance tests |
