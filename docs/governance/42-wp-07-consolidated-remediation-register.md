@@ -336,3 +336,13 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Module-specific review gates: student/child data and institutional authority; healthcare appointment confirmation; health-vault cryptography and revocation; jurisdiction-specific vaccination sources; insurance policy/evidence semantics; wellness safety; crop provenance and agronomy; irrigation sensor freshness and physical safety; worker rights/wage semantics; agricultural insurance deadlines and evidence integrity.
 - Status: Proposed; product/domain, architecture, security/privacy and specialist approval remain pending. No implementation or release inclusion is implied.
 - WP07-R005 remains Open until all 102 modules are mapped and evidence independently reviewed and accepted.
+
+
+## 21. WP-07 capability traceability — Batch 10 (mod_91–mod_100)
+
+- Evidence: `docs/platform/16-module-to-capability-traceability-batch-10.md` and the updated consolidated matrix.
+- Coverage added: 10 modules × 38 capabilities = 380 proposed classifications; each module row partitions all 38 IDs exactly once across R/O/C/N.
+- Cumulative coverage: mod_01–mod_100 (100/102 modules; 3,800 classifications across ten batches).
+- Module-specific review gates: cooperative governance and member rights; authorised government status sources; RTI and consumer procedure accuracy; qualified legal review; directory verification/moderation; messaging consent; secure document parsing/redaction; QR phishing; and strict non-secret scope for Digital Account Safety Assistant.
+- Status: Proposed; product/domain, architecture, security/privacy and specialist approval remain pending. No implementation or release inclusion is implied.
+- WP07-R005 remains Open until all 102 modules are mapped and evidence independently reviewed and accepted.
