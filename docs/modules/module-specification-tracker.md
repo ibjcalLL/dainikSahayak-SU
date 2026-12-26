@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: Ninety-three detailed module specifications drafted across eleven batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
+- Status: One hundred detailed module specifications drafted across twelve batches; eight pilot capability mappings reconciled provisionally; Batch 02 mappings and all formal reviews pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
@@ -118,15 +118,15 @@ The five WP-01 review groups indicate initial planning-level domain/risk coverag
 | mod_88 | Irrigation & Water Management Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_89 | Farm Labour & Work Management | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_90 | Agricultural Insurance & Claim Assistant | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_91 | Farmer Cooperative & Group Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_91 | Farmer Cooperative & Group Manager | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_92 | Government Application Status Tracker | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
-| mod_93 | RTI Application Drafting Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_94 | Consumer Rights & Complaint Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_93 | RTI Application Drafting Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_94 | Consumer Rights & Complaint Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_95 | Legal Notice & Reply Draft Assistant | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 04, 05, 17; 22 conditional for future evidence verification only |
-| mod_96 | Public Service Directory | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_97 | Email & Message Drafting Assistant | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_98 | Image & Document Editing Studio | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
-| mod_99 | QR Code & Barcode Utility | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
+| mod_96 | Public Service Directory | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_97 | Email & Message Drafting Assistant | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_98 | Image & Document Editing Studio | Initial review complete | Drafting | Unassigned | R3 — High (provisional) | Pending module-specific WP-03 reconciliation | Open |
+| mod_99 | QR Code & Barcode Utility | Initial review complete | Drafting | Unassigned | R2 — Elevated (provisional) | Pending module-specific WP-03 reconciliation | Open |
 | mod_100 | Password & Digital Account Safety Manager | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_101 | Digital File Converter & Compressor | Initial review complete | Not started | Unassigned | To assess | Pending WP-03 | Open |
 | mod_102 | Village-Specific Products & Artisan Marketplace | Initial review complete | Drafting | Unassigned | R4 — Critical (provisional) | WP-03 Batch 03 reconciled; provisional; review pending | 02, 03, 12, 13, 17, 27, 31, 32, 35, 36, 38; 11 and 26 conditional |
