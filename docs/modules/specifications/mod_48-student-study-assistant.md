@@ -3,7 +3,7 @@
 - Module ID: mod_48
 - Exact catalogue name: Student Study Assistant
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 06; formal review not started
+- Status: Draft — WP-07 R3 High Wave F first-pass semantic review complete; independent education/child-safety/security/privacy/accessibility approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -86,7 +86,7 @@ No external provider or authority integration is approved. Official service info
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, AI Mitra where appropriate, notifications, family permissions, offline/online operation, source registry, secure storage, accessibility, audit, data export/deletion and backup. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+First-pass WP-07 mapping reconciliation: capabilities 08 (explicit guardian/family sharing), 09 (local study reminders), 27 (separately approved remote delivery) and 33 (supported structured study-plan/data export) remain Conditional. Capabilities 06 (OCR) and 35 (Advanced Fraud & Risk Detection) are Not applicable to the current study-planning, concept-explanation and practice scope; user-submitted materials do not by themselves establish an OCR workflow, and age-appropriate learning safeguards are not fraud scoring. Minor-data, guardian-consent and academic-integrity boundaries remain mandatory.
 
 ## 11. AI Mitra boundaries
 
