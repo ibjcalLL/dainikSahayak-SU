@@ -1,6 +1,7 @@
 # Document Expiry & Renewal Reminder — Detailed Module Specification
 
 - Module ID: mod_43
+- Exact catalogue name: Document Expiry & Renewal Reminder
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 06; formal review not started
 - Product/domain owner: Unassigned
