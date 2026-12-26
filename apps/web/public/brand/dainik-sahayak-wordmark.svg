@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-labelledby="title desc">
+  <title id="title">Dainik Sahayak | Daily Helper</title>
+  <desc id="desc">Bilingual Dainik Sahayak identity with a gold and teal lotus-and-human emblem on a royal navy background.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123f80"/><stop offset="1" stop-color="#061b43"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a1"/><stop offset=".55" stop-color="#f5bd38"/><stop offset="1" stop-color="#d88b16"/></linearGradient>
+  </defs>
+  <rect x="3" y="3" width="914" height="214" rx="34" fill="url(#navy)" stroke="url(#gold)" stroke-width="6"/>
+  <circle cx="116" cy="110" r="82" fill="#fff" stroke="url(#gold)" stroke-width="4"/>
+  <circle cx="116" cy="110" r="73" fill="#0a4383"/>
+  <g stroke="#07356e" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M116 151c-28-2-47-14-57-36 23-3 43 7 57 36Z" fill="#28b6a5"/>
+    <path d="M116 151c28-2 47-14 57-36-23-3-43 7-57 36Z" fill="#28b6a5"/>
+    <path d="M116 144c-22-17-30-36-23-57 17 8 26 25 23 57Z" fill="#f6bd39"/>
+    <path d="M116 144c22-17 30-36 23-57-17 8-26 25-23 57Z" fill="#f6bd39"/>
+    <path d="M116 139c-13-23-13-43 0-60 13 17 13 37 0 60Z" fill="#ffe28a"/>
+    <circle cx="116" cy="103" r="8" fill="#fff"/>
+    <path d="M99 132c1-15 7-22 17-22s16 7 17 22c-10 7-24 7-34 0Z" fill="#fff"/>
+    <path d="M116 113v19m-13-8 13 8 13-8" fill="none" stroke="#0b68a7" stroke-width="3"/>
+  </g>
+  <text x="225" y="83" fill="#fff" font-family="Noto Sans Devanagari, Mangal, sans-serif" font-size="52" font-weight="800">दैनिक सहायक</text>
+  <text x="225" y="137" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="43" font-weight="800" letter-spacing="1">DAINIK <tspan fill="#f7c545">SAHAYAK</tspan></text>
+  <text x="228" y="177" fill="#70dfd1" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="5">DAILY HELPER</text>
+  <path d="M720 174h148" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="887" cy="174" r="5" fill="#f7c545"/>
+</svg>
