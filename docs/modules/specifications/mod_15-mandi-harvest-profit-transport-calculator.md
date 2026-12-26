@@ -6,7 +6,7 @@
 - Status: Draft — WP-05 Batch 03; formal review not started
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
-- Specialist reviewers: Pending assignment
+- Reviewers: Pending assignment
 - Risk tier: R3 — High (provisional)
 - Release tier: Open; no Stable Release decision
 - Last updated: 2026-12-26
