@@ -512,3 +512,16 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - WP07-R139 (Open): mod_67 capabilities 20 and 35 are Not applicable; 09, 27 and 33 remain conditional; 12 and 13 required.
 - Five specifications and tracker rows updated; mapping batches 06/07 and matrix consumers reconciled for capabilities 09, 12, 27 and 33.
 - WP07-R005 remains Open. No independent approval, implementation or release is implied.
+
+
+## 35. WP-07 R3 High semantic review — Wave I
+
+- Evidence: `docs/governance/64-wp-07-r3-high-semantic-review-wave-i.md`.
+- Scope: mod_73, mod_74, mod_75, mod_76 and mod_78.
+- WP07-R140 (Open): mod_73 capabilities 20 and 35 are not justified by stock recording; 09, 27 and 33 remain conditional.
+- WP07-R141 (Open): mod_74 capability 35 is not justified by supplier profile/procurement coordination; document output, remote notices and data exchange remain gated.
+- WP07-R142 (Open): mod_75 capability 35 is not justified by customer relationship records; no fraud scoring or consequential profiling workflow exists.
+- WP07-R143 (Open): mod_76 capabilities 20 and 35 are not justified by read-oriented sales reporting; 27 and 33 remain conditional.
+- WP07-R144 (Open): mod_78 classifications are retained; official source freshness, content licensing, academic integrity and minor safeguards require evidence.
+- Five specifications and tracker rows updated; Batch 08 and capability 35 consumer list reconciled. Each reviewed row retains 38 unique classifications.
+- WP07-R005 remains Open. No independent approval, implementation or release is implied.
