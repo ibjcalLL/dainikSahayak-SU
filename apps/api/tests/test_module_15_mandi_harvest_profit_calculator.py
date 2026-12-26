@@ -1,0 +1,57 @@
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+def _payload():
+    return {
+        "land_area_acres": 2,
+        "yield_quintals_per_acre": 10,
+        "sale_price_per_quintal": 2500,
+        "cultivation_cost_per_acre": 5000,
+        "harvesting_cost_per_quintal": 100,
+        "transport_cost_per_quintal": 50,
+        "market_fees_total": 500,
+        "other_cost_total": 300,
+    }
+
+
+def test_mandi_estimator_calculates_revenue_costs_and_profit():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=_payload())
+
+    assert response.status_code == 200
+    result = response.json()
+    assert result["module_code"] == "mod_15"
+    assert result["estimated_harvest_quantity_quintals"] == 20
+    assert result["estimated_gross_revenue"] == 50000
+    assert result["estimated_cultivation_cost"] == 10000
+    assert result["estimated_harvesting_cost"] == 2000
+    assert result["estimated_transport_cost"] == 1000
+    assert result["estimated_total_cost"] == 13800
+    assert result["estimated_net_profit"] == 36200
+    assert result["estimated_profit_per_acre"] == 18100
+    assert result["persistence"] == "not_saved"
+
+
+def test_mandi_estimator_supports_loss_scenarios():
+    payload = _payload()
+    payload["sale_price_per_quintal"] = 500
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 200
+    assert response.json()["estimated_net_profit"] < 0
+
+
+def test_mandi_estimator_rejects_invalid_and_unknown_inputs():
+    payload = _payload()
+    payload["land_area_acres"] = 0
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 422
+
+    payload = _payload()
+    payload["unreviewed_market_adjustment"] = 999
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 422
