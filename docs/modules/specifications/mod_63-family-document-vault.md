@@ -1,6 +1,7 @@
 # Family Document Vault — Detailed Module Specification
 
 - Module ID: `mod_63`
+- Exact catalogue name: Family Document Vault
 - Specification version: 0.1
 - Status: Draft — pilot specification; formal review not started
 - Product/domain owner: Unassigned
