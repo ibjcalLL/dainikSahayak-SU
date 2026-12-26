@@ -344,3 +344,18 @@ mod_34 initial vertical slice:
 - This first slice is English-only, in-memory/not saved, and explicitly does not generate a banner image or send a WhatsApp message. It is not full module acceptance or a release approval.
 - Formal domain, privacy, accessibility and localization review remains pending; all prices, dates and terms are user-provided and must be checked by the user.
 - Fresh CI for this increment is required before it is treated as verified.
+
+
+## 21. mod_34 formatting hardening and CI checkpoint
+
+- Corrected the promotional-copy formatter so output contains real line breaks rather than literal escape sequences.
+- Required text fields are now trimmed and whitespace-only values are rejected; optional terms are trimmed.
+- Added regression tests for exact multiline output, whitespace-only rejection, trimming, date-order validation and unsupported-language rejection.
+- Backend source commit: `b0f32578c7a155312398f0a935fa85f5e64e2a43`.
+- Regression test commit: `9ffd6b6374046f08f796d088be53fca73b09bda0`.
+- API/PostgreSQL verification run `51948410214` passed for the test commit, including hash-verified dependency installation, Python tests/compile checks, migrations applied twice, production API container build and FastAPI/PostgreSQL readiness smoke test.
+- The lockfile bootstrap run `51948410209` was still installing hash-verified development dependencies at the time of this checkpoint; it is not marked passed here.
+- Web verification run `51948159395` passed for dashboard commit `5ec7cf03684964e4312268811a77e4c5715b8a5b`.
+- Android debug APK run `51948159427` passed for that same dashboard commit. Artifact ID `17912575768`, size 4,180,078 bytes, service digest `sha256:edfecc4e5695b258a141d736bbcc8d247b9ce0d48867fcc6e83777fd6752d281`.
+- The APK contains the mod_34 dashboard form, but predates the backend-only formatting/whitespace hardening commits. The API verification above covers the later backend/test source. The APK is unsigned debug output; physical Redmi 13C 5G testing, browser acceptance, signing and production readiness remain outstanding.
+- mod_34 remains an initial English-only draft-copy slice, not a complete banner-generation or WhatsApp-delivery module. It does not persist drafts, generate images or send messages.
