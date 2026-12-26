@@ -52,7 +52,7 @@ export default function ResumeBuilder() {
   }
 
   return (
-    <section className="panel resume-panel" aria-labelledby="resume-title">
+    <section id="resume-builder" className="panel resume-panel" aria-labelledby="resume-title">
       <div className="panel-heading">
         <div><p className="eyebrow">SERVICE MODULE · MOD_06</p><h2 id="resume-title">Job Biodata / Resume Builder</h2></div>
       </div>
