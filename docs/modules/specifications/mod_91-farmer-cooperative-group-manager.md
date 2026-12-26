@@ -9,7 +9,7 @@
 - Reviewers: Pending assignment
 - Risk tier: R3 — High (provisional)
 - Release tier: Open
-- Shared capability mapping: Pending module-specific WP-03 reconciliation
+- Shared capability mapping: WP-07 proposed R/O/C/N mapping and first-pass semantic review complete; independent approval pending
 - Last updated: 2026-12-26
 - Source catalogue: `docs/modules/01-master-service-module-catalogue.md`
 
@@ -73,7 +73,7 @@ Risks: unauthorised access, coercive membership, false accounting, disputes, lea
 - Exited members lose future access while retention obligations are preserved.
 
 ## 14. Open decisions and readiness
-Confirm jurisdictional cooperative rules, governance models, member data retention, financial-ledger semantics and whether multiple cooperatives per account are supported. Domain, privacy and security review required. Owner unassigned; capability mapping pending; specification draft only; no implementation, testing or release approval.
+Confirm jurisdictional cooperative rules, governance models, member data retention, financial-ledger semantics and whether multiple cooperatives per account are supported. Domain, privacy and security review required. Owner unassigned; proposed capability mapping reviewed at first pass; independent cooperative-governance, security and privacy approval remains pending. Specification draft only; no implementation, testing or release approval.
 
 ## 15. Observability, operations and support
 
