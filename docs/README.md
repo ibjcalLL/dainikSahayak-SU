@@ -144,7 +144,7 @@ This index tracks the approved planning documents and the next documentation wor
 | [Platform Ownership and Responsibility Matrix](platform/05-platform-ownership-and-responsibility-matrix.md) | Proposed accountable platform roles, responsibility boundaries, reviewers and operational duties | Draft; roles unassigned and review pending |
 | [WP-03 Pilot Traceability Reconciliation](governance/09-wp-03-pilot-traceability-reconciliation.md) | Reconciles eight pilot specifications with capability mappings and records boundary corrections | Draft reconciliation complete; approval pending |
 
-| [Shared Capability-to-Module Traceability Matrix](platform/02-capability-to-module-traceability-matrix.md) | Initial mapping of all 38 shared capabilities to candidate module consumers | Draft; 60/102 module rows proposed, product/architecture review pending |
+| [Shared Capability-to-Module Traceability Matrix](platform/02-capability-to-module-traceability-matrix.md) | Initial mapping of all 38 shared capabilities to candidate module consumers | Draft; 70/102 module rows proposed, product/architecture review pending |
 | [Shared API and Event Contract Standards](platform/03-shared-api-and-event-contract-standards.md) | Proposed versioning, ownership, permission, idempotency, event and AI tool contract rules | Draft; architecture review pending |
 | [External Provider Eligibility and Integration Register](platform/04-external-provider-eligibility-and-integration-register.md) | Provider status model, evidence requirements, integration-family gates and mod_102 rollout controls | Draft; no providers approved or connected |
 
@@ -157,10 +157,11 @@ This index tracks the approved planning documents and the next documentation wor
 | [Batch 03](platform/09-module-to-capability-traceability-batch-03.md) | mod_21–mod_30; 380 classifications | Proposed; review pending |
 | [Batch 04](platform/10-module-to-capability-traceability-batch-04.md) | mod_31–mod_40; 380 classifications | Proposed; review pending |
 | [Batch 05](platform/11-module-to-capability-traceability-batch-05.md) | mod_41–mod_50; 380 classifications | Proposed; review pending |
+| [Batch 07](platform/13-module-to-capability-traceability-batch-07.md) | mod_61–mod_70; 380 classifications | Proposed; review pending |
 | [Batch 06](platform/12-module-to-capability-traceability-batch-06.md) | mod_51–mod_60; 380 classifications | Proposed; review pending |
 | [WP-07 Consolidated Remediation Register](governance/42-wp-07-consolidated-remediation-register.md) | 81 source findings, structural migration, semantic reviews and mapping progress | Open; no formal closure or approval |
 
-Current proposed traceability coverage is 60/102 modules; 2,280 classifications are recorded across the six completed batches. Every completed row classifies all 38 capabilities once. All mappings remain provisional pending product/domain, architecture, security/privacy and specialist review.
+Current proposed traceability coverage is 70/102 modules; 2,660 classifications are recorded across the seven completed batches. Every completed row classifies all 38 capabilities once. All mappings remain provisional pending product/domain, architecture, security/privacy and specialist review.
 
 ## WP-02 pilot specifications
 
