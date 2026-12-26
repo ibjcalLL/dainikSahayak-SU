@@ -3,7 +3,7 @@
 - Project: Dainik Sahayak | Daily Helper — Supreme Ultra
 - Revision: 01
 - Date: 2026-12-26
-- Status: Blank decision/evidence worksheet; no gate is approved by this document
+- Status: Updated with App Owner direction/authorisation; independent gate approvals and evidence remain outstanding
 - Governing handoff: `docs/governance/70-wp-08-implementation-entry-gate-disposition-and-bootstrap-handoff.md`
 - Authorisation record: `docs/governance/17-poc-execution-authorisation-template.md`
 
@@ -17,13 +17,13 @@ Allowed gate states: **Open**, **Ready for review**, **Approved**, **Approved wi
 
 | Gate | Minimum evidence required | Evidence reference | Decision authority | Decision/date | State |
 |---|---|---|---|---|---|
-| P-01 Scope | Versioned scope; synthetic-only data boundary; included/excluded experiments; stop conditions | TBD | Product + architecture | TBD | Open |
+| P-01 Scope | Versioned scope; synthetic-only data boundary; included/excluded experiments; stop conditions | Owner direction record: docs/governance/74-wp-08-owner-authorization-android12-lightweight-prototype-bootstrap.md; exact representative workflow and stop conditions pending | Product + architecture | Owner direction recorded 2026-12-26; formal scope decision pending | Open |
 | P-02 Owners | Named accountable lead, engineering lead, QA lead, security/privacy approver, product approver, architecture authority; role acceptance | TBD | Project authority | TBD | Open |
-| P-03 Targets | Exact Android manufacturer/model/OS/API; browser engine/name/version/OS; test runner; network profiles | TBD | Engineering + QA | TBD | Open |
+| P-03 Targets | Exact Android manufacturer/model/OS/API; browser engine/name/version/OS; test runner; network profiles | Redmi 13C 5G; Android 12/API 31+ floor; Chrome, Safari, Firefox, Edge selected; exact builds/versions pending | Engineering + QA | Owner selections recorded 2026-12-26 | Open |
 | P-04 Stack | Official compatibility evidence; selected versions; ADR-008/013/014 disposition; reproducible dependency plan | TBD | Architecture + engineering | TBD | Open |
 | P-05 Threat review | Data-flow/threat model; test identity isolation; local data/key assumptions; log redaction; secret policy; reset/cleanup; reviewer findings | TBD | Security/privacy | TBD | Open |
 | P-06 QA/evidence | Versioned synthetic fixtures; test cases; numeric performance thresholds and protocol; evidence access/retention/deletion; exit criteria | TBD | QA + security/privacy | TBD | Open |
-| P-07 Authorisation | Completed authorisation record; all required approver decisions; start/time-box; scope version and starting commit | TBD | Required multi-role approvers | TBD | Open |
+| P-07 Authorisation | Completed authorisation record; all required approver decisions; start/time-box; scope version and starting commit | docs/governance/74-wp-08-owner-authorization-android12-lightweight-prototype-bootstrap.md (owner permission only; multi-role record incomplete) | Required multi-role approvers | Owner authorisation recorded 2026-12-26; full P-07 pending | Open |
 
 ## 3. P-01 — scope decision
 
@@ -56,12 +56,12 @@ A person must not approve their own security-sensitive work as the sole independ
 
 | Target ID | Manufacturer/model or browser/runner | OS/version/build/API | Hardware/browser engine/version | Owner | Evidence |
 |---|---|---|---|---|---|
-| AND-01 | TBD | TBD | TBD | TBD | TBD |
+| AND-01 | Redmi 13C 5G | Android 12/API 31+ support floor; installed build pending | RAM/storage variant and chipset/ABI pending | Owner selected; engineering/QA capture pending | TBD |
 | AND-02 | TBD | TBD | TBD | TBD | TBD |
-| WEB-01 | TBD | TBD | TBD | TBD | TBD |
-| WEB-02 | TBD | TBD | TBD | TBD | TBD |
-| WEB-03 | TBD | TBD | TBD | TBD | TBD |
-| CI-01 | TBD | TBD | TBD | TBD | TBD |
+| WEB-01 | Google Chrome | Exact host OS/build pending | Chromium; exact browser version pending | Owner selected; engineering/QA capture pending | TBD |
+| WEB-02 | Mozilla Firefox | Exact host OS/build pending | Gecko; exact browser version pending | Owner selected; engineering/QA capture pending | TBD |
+| WEB-03 | Microsoft Edge | Exact host OS/build pending | Chromium; exact browser version pending | Owner selected; engineering/QA capture pending | TBD |
+| WEB-04 | Safari | macOS/iOS target and OS build pending | WebKit; exact Safari version pending | Owner selected; engineering/QA capture pending | TBD |\n| CI-01 | GitHub Actions runner candidate | Runner image/OS pending | Toolchain pending | CI owner pending | TBD |
 
 Do not substitute a generic label such as “latest Android” or “Chrome current” for an exact recorded version.
 
@@ -138,4 +138,4 @@ Implementation hold may be released only when:
 3. The approved scope version, starting commit and exact targets are recorded.
 4. The first implementation issue is created only after the above evidence is linked.
 
-**Current disposition:** All gates remain Open. This worksheet is a blank control aid, not a request to treat missing evidence as approved and not authorisation to create source code, issues, CI workflows or APKs.
+**Current disposition:** The App Owner's permission to proceed with bounded prototype bootstrap is recorded in document 74. P-01 remains open pending exact representative workflow and exclusions; P-02, P-04, P-05 and P-06 remain open; P-03 has selected target families and Android 12/API 31+ floor but exact environment capture is pending; P-07 remains open pending required multi-role decisions, scope version, starting commit and time-box. Do not represent all P-01–P-07 as approved based on owner permission alone.
