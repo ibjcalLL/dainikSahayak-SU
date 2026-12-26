@@ -1,0 +1,14 @@
+[project]
+name = "dainik-sahayak-api"
+version = "0.1.0"
+description = "FastAPI and PostgreSQL foundation for Dainik Sahayak Supreme Ultra"
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
