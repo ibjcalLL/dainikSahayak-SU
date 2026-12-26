@@ -87,3 +87,16 @@ Two GitHub Actions workflow files were added:
 Also added root `.env.example` and `apps/web/.env.example`; both explicitly prohibit storing secrets and explain that `VITE_*` values are public.
 
 **Workflow files exist and are committed; no GitHub Actions run has yet been observed or claimed successful.**
+
+## 7. Additional repository completion files — 2026-12-26
+
+Created and committed:
+- `.github/dependabot.yml` — weekly npm and GitHub Actions dependency update proposals.
+- `.github/CODEOWNERS` — repository-owner review routing for workflows, package/toolchain, security documentation.
+- `.github/PULL_REQUEST_TEMPLATE.md` — implementation, verification, privacy and release-safety checklist.
+- `.github/ISSUE_TEMPLATE/bug_report.yml` — structured defect reporting with explicit secret/privacy warning.
+- `.github/ISSUE_TEMPLATE/feature_request.yml` — structured feature proposal and acceptance criteria.
+- `CODE_OF_CONDUCT.md` — contributor conduct and private reporting guidance.
+- `apps/web/ANDROID_BUILD.md` — exact gated local Android bootstrap, debug build and CI activation procedure.
+
+These are repository governance and build-procedure files. They do not substitute for the generated package lockfile, Capacitor Android project, Gradle wrapper, native build or test evidence.
