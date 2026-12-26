@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-debug-${{ github.ref }}
@@ -83,6 +83,20 @@ jobs:
         working-directory: apps/web
         run: npm run android:verify-project
 
+      - name: Commit generated Android project and Gradle wrapper
+        working-directory: apps/web
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android
+          if git diff --cached --quiet; then
+            echo "Generated Android project is already current."
+          else
+            git commit -m "build(android): add generated Capacitor project and Gradle wrapper"
+            git push
+          fi
+
       - name: Build debug APK
         working-directory: apps/web/android
         run: ./gradlew --no-daemon --stacktrace assembleDebug
@@ -94,6 +108,23 @@ jobs:
           APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK_PATH"
           sha256sum "$APK_PATH" | tee android/app/build/outputs/apk/debug/SHA256SUMS.txt
+
+      - name: Preserve APK checksum in delivery records
+        working-directory: apps/web
+        shell: bash
+        run: |
+          mkdir -p ../../docs/delivery
+          cp android/app/build/outputs/apk/debug/SHA256SUMS.txt ../../docs/delivery/android-debug-apk-SHA256SUMS.txt
+          cd ../..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/delivery/android-debug-apk-SHA256SUMS.txt
+          if git diff --cached --quiet; then
+            echo "APK checksum record is unchanged."
+          else
+            git commit -m "build(android): record debug APK SHA-256 checksum"
+            git push
+          fi
 
       - name: Upload unsigned debug APK and checksum
         uses: actions/upload-artifact@v4
