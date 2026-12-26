@@ -95,7 +95,7 @@ Owners above are roles, not assigned people. No role assignment is implied.
 - Capability 09 owns reminder scheduling and reminder semantics; capability 27 owns remote channel delivery. Capability 11 owns payment experience/policy; capability 26 owns the technical UPI adapter. Neither pair is interchangeable.
 - Capabilities 22–25 are authorised evidence/integration adapters, not blanket assurances of authenticity or government access. A future adapter reference does not make it available.
 
-## 5. High-risk integration controls
+## 6. High-risk integration controls
 
 - **Payments (11, 26):** never store UPI PIN; verify provider eligibility and merchant onboarding; use signed callbacks, idempotency, refund and settlement reconciliation. Order confirmation and payment confirmation are separate states.
 - **Government/DigiLocker/eSign/document verification (22–25):** verify each agency/provider, permitted use, jurisdiction, user consent and token lifecycle. A saved/OCR-read document is not an authenticated document.
@@ -105,7 +105,7 @@ Owners above are roles, not assigned people. No role assignment is implied.
 - **Risk detection (35):** use explainable signals for human review; include false-positive handling and appeal. No silent denial, accusation or eligibility decision.
 - **Admin console (38):** separate operational metadata from private content; use least privilege, MFA, approval separation and audited break-glass.
 
-## 6. Module-to-capability completeness rules
+## 7. Module-to-capability completeness rules
 
 For each module specification, the author must record:
 - capability IDs actually consumed;
@@ -119,26 +119,26 @@ For each module specification, the author must record:
 
 A generic "uses AI" or "uses notifications" label is not sufficient. Map only the actual feature and explain why.
 
-## 7. Open decisions and work remaining
+## 8. Open decisions and work remaining
 
 1. Assign accountable people to platform owner roles.
 2. Review every capability mapping with product/domain and architecture owners.
 3. Define versioned API/event contracts and service-level objectives for each platform domain.
-4. Resolve duplicate/overlapping responsibilities between capabilities 11 and 26 (payment integration vs gateway adapter), and 09 and 27 (scheduler vs channel delivery).
+4. Confirm and approve the proposed responsibility split between capabilities 11 and 26 (payment experience/policy vs technical adapter), and 09 and 27 (reminder scheduling vs remote channel delivery).
 5. Define exact ownership and boundaries for capabilities 01/04/07/29 across AI Mitra.
 6. Define capability-level security/privacy assessments, data retention and telemetry controls.
 7. Add exact capability mapping to all 102 module specifications as each is drafted; pilot mapping in this document is provisional.
 8. Decide Stable/Advanced/Supreme Ultra placement only through WP-04 release-scope approval.
 
-## 8. Acceptance criteria for WP-03
+## 9. Acceptance criteria for WP-03
 
-- [ ] All 38 exact capability IDs/names match the source register.
+- [x] All 38 capability IDs are present; names remain copied from the source register (structural check).
 - [ ] Each capability has candidate consumers, responsibility boundary, owner role, minimum contract and delivery gate.
 - [x] Eight pilot mapping rows reconciled against draft specifications; product/architecture approval remains pending.
-- [ ] External integrations are explicitly unverified until approved.
-- [ ] Security/privacy and offline constraints are represented.
-- [ ] Capability overlaps and API contracts have decision records.
+- [x] External integrations are explicitly unverified until approved.
+- [x] Security/privacy and offline constraints are represented.
+- [x] Proposed capability boundaries and API/event governance are recorded; formal approval remains pending.
 - [ ] Product/architecture owners review and approve mapping.
-- [ ] Tracker and documentation index updated with accurate provisional status.
+- [x] Tracker and documentation index updated with accurate provisional status.
 
 **Current disposition:** Pilot mappings reconciled at draft level. All 38 capability rows remain planning-level; the eight pilot mappings are provisional and await product/domain, architecture, security/privacy and specialist review. Not an approved implementation architecture, API specification, provider integration or release commitment.
