@@ -4,6 +4,8 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [WP-05 Module Specification Batch 11 Review](governance/31-wp-05-module-specification-batch-11-review.md) | Review of family health, vaccination, health insurance, wellness, farm planning, irrigation, labour and agricultural insurance specifications | Seven new drafts; mod_83 pilot reused; specialist review pending |
+
 | [WP-05 Module Specification Batch 10 Review](governance/30-wp-05-module-specification-batch-10-review.md) | Review of CRM, sales analytics, learning, exam preparation, interview, career, student records and healthcare appointments | Eight new drafts; specialist review pending |
 
 | [WP-05 Module Specification Batch 09 Review](governance/29-wp-05-module-specification-batch-09-review.md) | Review of travel, personal goals, occasions, personal debt, tax records and business stock/supplier specifications | Seven new drafts; mod_71 pilot reused; specialist review pending |
@@ -23,7 +25,7 @@ This index tracks the approved planning documents and the next documentation wor
 | [WP-05 Module Specification Batch 02 Review](governance/22-wp-05-module-specification-batch-02-review.md) | Review of eight new drafts covering banking safety, legal drafting, employment and finance | Drafts created; formal review pending |
 
 | [WP-05 Module Specification Batch 01 Review](governance/21-wp-05-module-specification-batch-01-review.md) | Review of eight new module specifications and specialist risks | Drafts created; formal review pending |
-| [Module Specification Tracker](modules/module-specification-tracker.md) | Master status for all 102 modules; fifty-six drafts now recorded | Eighty-six Drafting; owners/reviews/release decisions pending |
+| [Module Specification Tracker](modules/module-specification-tracker.md) | Master status for all 102 modules; fifty-six drafts now recorded | Ninety-three Drafting; owners/reviews/release decisions pending |
 
 | [WP-04 Final POC Handoff Review](governance/19-wp-04-final-poc-handoff-review.md) | Consolidated assessment of Batches 01–08, handoff boundary and remaining blockers | Documentation prepared; formal approval pending |
 | [Core POC Backlog-to-Acceptance Traceability](delivery/17-core-poc-backlog-acceptance-traceability.md) | Maps ten proposed issues to acceptance evidence, tests, dependencies and end-to-end quality threads | Proposed; issue creation and execution not authorised |
@@ -104,7 +106,7 @@ This index tracks the approved planning documents and the next documentation wor
 | [Stable, Advanced and Supreme Ultra Roadmap](delivery/09-stable-advanced-and-supreme-ultra-roadmap.md) | Release tier definitions and readiness criteria | Proposed; exact scope open |
 
 | [Module Specification Template](modules/module-specification-template.md) | Canonical detailed specification structure for each of the 102 modules | Draft baseline; pilot and review required |
-| [Module Specification Tracker](modules/module-specification-tracker.md) | Status, owner, risk, capability mapping and release decision tracker for mod_01–mod_102 | Eighty-six drafts tracked; remaining 16 not started |
+| [Module Specification Tracker](modules/module-specification-tracker.md) | Status, owner, risk, capability mapping and release decision tracker for mod_01–mod_102 | Ninety-three drafts tracked; remaining 9 not started |
 | [Module Specification Governance and Risk Rubric](governance/08-module-specification-governance-and-risk-rubric.md) | Risk tiers, reviewer roles, specification gates and representative pilot set | Proposed governance baseline |
 
 ## WP-03 capability traceability
