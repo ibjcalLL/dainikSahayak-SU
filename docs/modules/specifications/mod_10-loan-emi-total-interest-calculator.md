@@ -1,6 +1,7 @@
 # Loan EMI & Total Interest Calculator — Detailed Module Specification
 
 - Module ID: `mod_10`
+- Exact catalogue name: Loan EMI & Total Interest Calculator
 - Specification version: 0.1
 - Status: Draft — pilot specification; formal review not started
 - Product/domain owner: Unassigned
