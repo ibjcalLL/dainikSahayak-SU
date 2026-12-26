@@ -4,6 +4,10 @@ This index tracks the approved planning documents and the next documentation wor
 
 ## Current baseline documents
 
+| [WP-04 Technical POC Architecture Review](governance/15-wp-04-technical-poc-architecture-review.md) | Cross-batch scope reconciliation, 12 findings and architecture invariants | Draft review; sign-off pending |
+| [WP-04 POC Architecture Decision Checklist](governance/16-wp-04-poc-architecture-decision-checklist.md) | 30 decisions covering scope, contracts, security, experience and technology | All decisions pending |
+| [POC Execution Authorisation Template](governance/17-poc-execution-authorisation-template.md) | Formal scope, owners, preconditions, stop conditions and approvals | Not authorised; template only |
+
 | [POC Test Environment and Synthetic Data Readiness](delivery/14-poc-test-environment-and-synthetic-data-readiness.md) | Environment tiers, synthetic fixtures, reset controls and network fault profiles | Draft; environments and data fixtures not created |
 | [POC Test Matrix, Evidence and Sign-off](architecture/13-poc-test-matrix-evidence-and-signoff.md) | Test scenarios, evidence dossier, stop conditions and execution gates | Draft; all tests not run |
 | [WP-04 POC Environment and Execution Readiness Register](governance/14-wp-04-poc-environment-and-execution-readiness-register.md) | Owners, target matrix, entry criteria and readiness status | Draft; execution approval pending |
