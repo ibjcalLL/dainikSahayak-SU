@@ -3,7 +3,7 @@
 - Module ID: mod_61
 - Exact catalogue name: Fisheries & Poultry Manager
 - Specification version: 0.1
-- Status: Draft — WP-05 Batch 08; formal review not started
+- Status: Draft — WP-07 R3 High Wave H first-pass semantic review complete; independent specialist/domain/security/privacy approval pending
 - Product/domain owner: Unassigned
 - Engineering owner: Unassigned
 - Specialist reviewers: Pending assignment
@@ -86,7 +86,7 @@ No external provider, payment, logistics, emergency, veterinary or government in
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include authentication/roles, family profiles, consent, secure storage, offline sync, notifications, audit, backup/recovery, data export/deletion, localisation, accessibility, fraud detection, marketplace moderation and AI Mitra. Exact capability IDs and required/conditional status remain pending module-specific WP-03 reconciliation.
+Wave H first-pass semantic mapping: capability 09 remains Required for local husbandry schedules; capability 12 is Optional for user-selected regional context rather than mandatory precise location. Capabilities 27 and 33 remain Conditional for separately enabled remote delivery and structured import/export. Capabilities 06 (OCR) and 35 (advanced fraud/risk detection) are Not applicable to the current recordkeeping workflow. No veterinary diagnosis, medication advice or unsafe chemical instructions.
 
 ## 11. AI Mitra boundaries
 
