@@ -75,7 +75,27 @@ import { useState } from "react";` },
     0,
     /byte-identical source\/configuration files/
   );
-  console.log("PASS repository conflict audit fixtures: 8/8");
+  runFixture(
+    "duplicate-python-imports",
+    { "src/api.py": "from fastapi import FastAPI\\nfrom fastapi import FastAPI\\n" },
+    1,
+    /duplicate import declaration/
+  );
+  runFixture(
+    "valid-distinct-route-methods",
+    { "src/api.py": String.raw`@app.get("/health")
+@app.post("/health")` },
+    0,
+    /PASS no exact duplicate route registrations detected/
+  );
+  runFixture(
+    "valid-distinct-import-bindings",
+    { "src/app.ts": String.raw`import { useState } from "react";
+import { useEffect } from "react";` },
+    0,
+    /PASS no exact duplicate import declarations detected/
+  );
+  console.log("PASS repository conflict audit fixtures: 11/11");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
