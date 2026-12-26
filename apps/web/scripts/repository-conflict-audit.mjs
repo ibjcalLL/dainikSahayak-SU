@@ -51,7 +51,7 @@ function inspectFile(path) {
         imports.set(normalized, index + 1);
       }
     }
-    if (/^(?:@(?:app|router)\.(?:get|post|put|patch|delete)\(|app\.include_router\()/.test(normalized)) {
+    if (/^@?[A-Za-z_][A-Za-z0-9_]*\.(?:get|post|put|patch|delete|include_router)\(/.test(normalized)) {
       const previous = registrations.get(normalized);
       if (previous !== undefined) {
         duplicateRouteFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate route registration`);
