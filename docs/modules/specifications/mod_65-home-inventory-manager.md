@@ -1,6 +1,7 @@
 # Home Inventory Manager — Detailed Module Specification
 
 - Module ID: mod_65
+- Exact catalogue name: Home Inventory Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 08; formal review not started
 - Product/domain owner: Unassigned
