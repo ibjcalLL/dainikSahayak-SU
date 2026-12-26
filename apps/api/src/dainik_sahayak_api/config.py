@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     )
     database_ssl: bool = False
     allowed_hosts: list[str] = ["localhost", "127.0.0.1", "testserver"]
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     log_level: str = "INFO"
 
     @model_validator(mode="after")
@@ -27,6 +28,10 @@ class Settings(BaseSettings):
         local_hosts = {"localhost", "127.0.0.1", "testserver"}
         if self.app_env == "production" and set(self.allowed_hosts).issubset(local_hosts):
             raise ValueError("Production ALLOWED_HOSTS must contain the approved service hostname")
+        if self.app_env == "production" and not self.cors_origins:
+            raise ValueError("Production CORS_ORIGINS must contain explicitly approved web origins")
+        if self.app_env == "production" and any(origin == "*" for origin in self.cors_origins):
+            raise ValueError("Wildcard CORS origins are not permitted in production")
         return self
 
 
