@@ -1,6 +1,7 @@
 # Farm Land & Crop Planning Manager — Detailed Module Specification
 
 - Module ID: mod_87
+- Exact catalogue name: Farm Land & Crop Planning Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 11; formal review not started
 - Product/domain owner: Unassigned
