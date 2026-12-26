@@ -1,6 +1,10 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+## Prototype implementation scaffold
+
+- [Web prototype source](../apps/web/README.md) — first responsive React/TypeScript prototype shell, multilingual demo dashboard, synthetic in-memory task interaction and Capacitor configuration. Source is committed; dependency install, lockfile generation, typecheck, production build, Android generation and device/browser tests remain pending.
+
 | [WP-08 Owner Authorisation — Android 12+ Lightweight Prototype Bootstrap](governance/74-wp-08-owner-authorization-android12-lightweight-prototype-bootstrap.md) | Records owner permission to proceed, Android 12/API 31+ floor, Redmi 13C 5G, four browser families, lightweight/smooth UX and remaining independent approvals | Owner authorisation recorded; specialist gates and exact environment evidence remain pending |
 | [WP-08 Security-First Stable Version Prototype Hardening Baseline](security/10-wp-08-security-first-stable-prototype-architecture-and-hardening-baseline.md) | Defence-in-depth baseline for Android, four browser families, backend, identity, offline sync, AI Mitra, malware/file handling and software supply-chain security | Proposed controls; implementation, independent assessment and P-05/P-06 approvals remain pending |
 | [WP-08 Owner Direction — Prototype-Led Stable Version Progression](governance/73-wp-08-owner-direction-prototype-led-stable-version-progression.md) | Records the owner-directed path from a functional Stable Version prototype to a formal Stable development decision, and selected Redmi 13C 5G / Chrome / Firefox / Edge / Safari test targets | Direction and target families recorded; exact versions, representative Stable workflow, governance approvals and execution evidence remain pending |
