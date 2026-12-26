@@ -86,7 +86,14 @@ No provider or government integration is approved. Any official rule, conversion
 
 ## 10. Shared platform capabilities
 
-Candidate dependencies include multilingual UI, identity/access control, consent, offline/online operation, document/image generation where relevant, source registry, notifications, secure storage, audit, data export/deletion and backup. Exact capability IDs and mandatory/conditional status remain pending module-specific WP-03 reconciliation.
+WP-07 Batch 04 records the following proposed mapping for the current scheme-guidance and user-reviewed application-preparation scope:
+
+- **Required:** 02, 03, 05, 10, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 04, 07, 13, 19, 29, 31, 32.
+- **Conditional:** 09, 27.
+- **Not applicable:** 06, 08, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 28, 30, 33, 35, 38.
+
+Capability 09 is conditional on user-enabled reminders; capability 27 is conditional on an approved delivery channel and explicit notification preferences. OCR, universal autofill, document-authenticity verification, eSign, government gateway and DigiLocker are not part of the current preparation-only workflow. Capability 35 is not applicable until a concrete fraud/risk-detection workflow is specified. No pension submission, entitlement adjudication or provider integration is approved.
 
 ## 11. AI Mitra boundaries
 
@@ -126,7 +133,7 @@ Use synthetic fixtures only. Add jurisdiction/provider-specific examples, edge c
 ## 16. Dependencies and open decisions
 
 - **Primary risks:** No inference of widowhood/disability/category; no guaranteed eligibility/benefit; never collect OTP/PIN/password; distinguish user-entered from verified status.
-- **Shared capability mapping:** Pending module-specific WP-03 reconciliation.
+- **Shared capability mapping:** WP-07 Batch 04 proposed R/O/C/N mapping recorded; semantic review refinements are documented in the corresponding WP-07 Wave B report. Independent approval remains pending.
 - **Open decisions:** owners/reviewers; final risk tier; source/provider eligibility; schema/API; retention/legal basis; jurisdictional content; UX/language review; test vectors; release tier.
 - **Blockers:** specialist review, privacy/security review, capability/API reconciliation and accountable owners.
 - **Risk acceptance:** none recorded.
