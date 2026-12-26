@@ -116,7 +116,14 @@ No provider/model is approved or connected. Require provenance, retrieval date, 
 
 ## 10. Shared platform capabilities and dependencies
 
-Candidate dependencies: multilingual UI/localisation, OCR/image processing where separately authorised, secure storage, consent and permissions, offline database/sync, notifications, search, AI Mitra, audit and monitoring. Exact capability IDs and Required/Optional/Conditional classification remain pending WP-03 reconciliation. Dependencies include farm/crop catalogue and possible handoff to crop planning; no circular ownership of farm records.
+WP-07 Batch 06 records the following proposed mapping for the current image-assisted, evidence-labelled crop-symptom assessment scope:
+
+- **Required:** 02, 03, 04, 10, 16, 17, 18, 34, 36, 37.
+- **Optional:** 01, 07, 13, 19, 29, 31, 32.
+- **Conditional:** 05, 33.
+- **Not applicable:** 06, 08, 09, 11, 12, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 35, 38.
+
+Capability 05 is conditional for user-requested exportable assessment records; capability 33 is conditional on a defined import/export contract. Capability 06 (OCR/document scanning) is not the image-assessment model: image inference is a separate, unapproved provider/model dependency and must not be represented as OCR. Capability 27 is not mapped until a notification workflow and delivery preference are specified. Capability 35 is not applicable because fraud/risk detection is outside the crop assessment domain. No model/provider is approved or connected; agronomist/plant-pathologist review and crop-region validation remain mandatory.
 
 ## 11. AI Mitra assistance and tool contract
 
