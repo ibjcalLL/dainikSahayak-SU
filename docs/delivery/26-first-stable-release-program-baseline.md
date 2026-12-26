@@ -143,3 +143,20 @@ WP-SR-01: complete the catalogue/API foundation and CI proof:
 - Verify module and capability API responses.
 - Add schema/contract tests and record CI evidence.
 Then WP-SR-02 starts identity, account lifecycle, authentication and resource-level authorisation design/implementation.
+
+## 9. SR-02 identity and session security foundation — in progress
+
+Committed:
+- Migration `0004_identity_session_security.sql` adds account email/verification metadata, password credential storage, revocable server-side sessions and hashed one-time identity challenges.
+- Password credentials are designed for Argon2id hashing; opaque session tokens are generated with a cryptographically secure random source and stored as SHA-256 digests only.
+- Added unit tests for password hashing/verification, minimum password length and opaque session-token handling.
+- Added the Argon2 password-hashing dependency to the source requirements.
+- API CI schema assertion now expects 13 core tables, including credentials, sessions and identity challenges.
+
+Security boundary:
+- Public registration/login/recovery routes are intentionally not exposed yet. They must not be enabled until the project selects and configures an approved email/phone verification and recovery delivery provider, defines account proofing and abuse controls, and completes independent security review.
+- No passwords, raw session tokens, identity documents or production credentials are committed.
+- This is identity/session infrastructure, not a claim that user sign-in or account recovery is complete.
+
+CI evidence for this increment:
+- Bootstrap run `51934835799` and API verification run `51934867935` were pending/running at the time of this record update. Treat SR-02 code as committed but not yet CI-verified until those runs pass.
