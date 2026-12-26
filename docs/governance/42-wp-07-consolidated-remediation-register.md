@@ -625,3 +625,11 @@ The proposed 38-capability classification for mod_31–mod_40 is recorded in [10
 - Defines 20 proposed measurable QA criteria, test coverage/sample rules, evidence dossier manifest, proposed retention/access matrix, critical stop conditions and P-06 closure checklist.
 - Performance targets, WCAG 2.2 AA review target, sample sizes and retention periods are proposals requiring approval before execution; they are not approved SLAs or test results.
 - P-06 remains Open pending named QA/security reviewers, target selection, threshold approval and evidence policy decision. All tests remain Not run; no implementation authorisation is implied.
+
+
+## 47. WP-08 final POC readiness evidence reconciliation
+
+- Evidence: `docs/governance/72-wp-08-final-poc-readiness-evidence-reconciliation.md`.
+- Reconciles all seven POC entry gates against the prepared scope, target, toolchain, security and QA documents; distinguishes drafted evidence from approvals and executed results.
+- P-01–P-07 remain Open. Candidate toolchain compatibility tests, independent security review, QA threshold/retention approval, named role acceptance and multi-role execution authorisation remain outstanding.
+- Repository audit at this revision: no Android source, Gradle wrapper/build files, GitHub Actions workflow YAML or APK artifacts detected. Local debug build must precede CI YAML creation.
