@@ -1,6 +1,7 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
 ## Current quality-review work
+| [WP-07 R3 High Semantic Review — Wave A](governance/56-wp-07-r3-high-semantic-review-wave-a.md) | First-pass review of mod_87, mod_91, mod_92, mod_94 and mod_95; removed unsupported OCR, payment, verification, gateway, eSign, DigiLocker and fraud dependencies | 5 modules reviewed; independent domain, legal, agronomy and security/privacy approval pending |
 | [WP-07 R4 Critical Semantic Review — Wave C](governance/55-wp-07-r4-critical-semantic-review-wave-c.md) | First-pass review of the ten remaining R4 Critical modules; refined capability scope and child/health/finance/marketplace safeguards | 10 modules reviewed; independent specialist and security/privacy approval pending |
 | [WP-07 R4 Critical Semantic Review — Wave B](governance/54-wp-07-r4-critical-semantic-review-wave-b.md) | First-pass review of mod_29, mod_32, mod_36, mod_55 and mod_63; refined unsupported capability assignments and documented safety gates | 5 modules reviewed; independent specialist and security/privacy approval pending |
 | [WP-07 R4 Critical Semantic Review — Wave A](governance/53-wp-07-r4-critical-semantic-review-wave-a.md) | First-pass review of mod_02, mod_03, mod_16, mod_19 and mod_28; refined unsupported conditional/optional capability assignments | 5 modules reviewed; independent specialist and security/privacy approval pending |
