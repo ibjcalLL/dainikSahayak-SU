@@ -174,7 +174,7 @@ function isLocalTask(value: unknown): value is LocalTask {
   const task = value as Record<string, unknown>;
   return Number.isSafeInteger(task.id)
     && Number(task.id) >= 0
-    && typeof task.title === "string
+    && typeof task.title === "string"
     && task.title.trim().length > 0
     && task.title.length <= MAX_TITLE_LENGTH
     && typeof task.completed === "boolean";
