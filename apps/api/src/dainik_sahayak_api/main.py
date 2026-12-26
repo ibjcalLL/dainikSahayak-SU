@@ -1,0 +1,53 @@
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from .config import settings
+from .database import check_database_connection, engine
+
+logger = logging.getLogger("dainik_sahayak.api")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    yield
+    engine.dispose()
+
+
+app = FastAPI(
+    title="Dainik Sahayak API",
+    version="0.1.0",
+    description="Initial health and metadata API; module business routes remain gated.",
+    docs_url=None if settings.app_env == "production" else "/docs",
+    redoc_url=None if settings.app_env == "production" else "/redoc",
+    lifespan=lifespan,
+)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
+
+
+@app.get("/health/live", tags=["health"])
+def get_liveness() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/health/ready", tags=["health"])
+def get_readiness():
+    try:
+        check_database_connection()
+    except SQLAlchemyError as error:
+        logger.warning("Database readiness check failed: %s", type(error).__name__)
+        return JSONResponse(status_code=503, content={"status": "not_ready"})
+    return {"status": "ready", "database": "reachable"}
+
+
+@app.get("/api/v1/meta", tags=["metadata"])
+def get_api_metadata() -> dict[str, str]:
+    return {
+        "service": "dainik-sahayak-api",
+        "apiVersion": "v1",
+        "environment": settings.app_env,
+    }
