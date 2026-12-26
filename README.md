@@ -58,3 +58,8 @@ Key documents:
 ## Working agreements
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for documentation, review, security and pull-request conventions.
+
+## Repository participation
+
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Pull request checklist](.github/PULL_REQUEST_TEMPLATE.md)
