@@ -1,6 +1,7 @@
 # Personal Income & Tax Record Manager — Detailed Module Specification
 
 - Module ID: mod_72
+- Exact catalogue name: Personal Income & Tax Record Manager
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 09; formal review not started
 - Product/domain owner: Unassigned
