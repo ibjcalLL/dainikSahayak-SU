@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import LeaveApplication from "./LeaveApplication";
 import LoanEmiCalculator from "./LoanEmiCalculator";
+import ServiceSearch from "./ServiceSearch";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -205,6 +206,7 @@ export default function App() {
 
       <LeaveApplication language={language} />
       <LoanEmiCalculator />
+      <ServiceSearch />
 
       <section className="panel admin-panel" aria-labelledby="admin-panel-title">
         <div className="panel-heading">
