@@ -32,19 +32,16 @@ function inspectFile(path) {
   scannedFiles += 1;
   const lines = content.split(/\r?\n/);
   let inConflict = false;
-  let hasSeparator = false;
   let startLine = 0;
 
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     if (!inConflict && conflictStart.test(line)) {
       inConflict = true;
-      hasSeparator = false;
       startLine = index + 1;
       continue;
     }
     if (inConflict && (conflictBase.test(line) || conflictSeparator.test(line))) {
-      if (conflictSeparator.test(line)) hasSeparator = true;
       continue;
     }
     if (inConflict && conflictEnd.test(line)) {
