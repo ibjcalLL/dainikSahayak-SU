@@ -173,3 +173,10 @@ The identity/session security verification run initially used the pre-authentica
 - This is a client-shell localisation increment, not proof that all 102 modules, all service-generated content, speech recognition, or backend messages are translated.
 - The dashboard remains a synthetic prototype: task data is still in-memory and resets on reload; no account or production service has been added.
 - CI runs `51935429972` (web verification) and `51935429992` (Android debug APK) were triggered by commit `c7c7ff8f6ed09e57be0e363bfeb8343c6ffb48c8`; results must be checked before this increment is marked verified.
+
+## 11. Catalogue API regression coverage — implementation in progress
+
+- Added `apps/api/tests/test_catalog.py` with isolated route tests for the complete 102-row module catalogue and 38-row shared capability catalogue.
+- Tests assert stable first/last identifiers and that seeded catalogue rows remain in the `planned` lifecycle state until implementation evidence exists.
+- Commit: `86c7c32f3ac149fd4b92e54677abb4928bc39b28`.
+- API verification run `51935545427` and dependency bootstrap run `51935545391` were queued after this commit; wait for the API verification result before marking the regression tests passed.
