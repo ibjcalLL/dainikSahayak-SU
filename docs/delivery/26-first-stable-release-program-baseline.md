@@ -160,3 +160,7 @@ Security boundary:
 
 CI evidence for this increment:
 - Bootstrap run `51934835799` and API verification run `51934867935` were pending/running at the time of this record update. Treat SR-02 code as committed but not yet CI-verified until those runs pass.
+
+### CI follow-up — dependency lock sequencing
+
+The identity/session security verification run initially used the pre-authentication dependency lock and failed during test collection because `pwdlib` was not installed. The dependency-lock bootstrap subsequently completed successfully, regenerated the hash-pinned runtime and development locks with `pwdlib` and Argon2 dependencies, and passed its tests, migration, Docker build, and API readiness checks. A fresh verification run against the regenerated locks is required before SR-02 is marked CI-verified.
