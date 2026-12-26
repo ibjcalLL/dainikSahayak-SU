@@ -144,7 +144,15 @@ A generic "uses AI" or "uses notifications" label is not sufficient. Map only th
 - Current proposed coverage: 20/102 modules; all 38 capability IDs are classified once per module in each completed batch.
 - Remaining scope: mod_21–mod_102. Product/domain, architecture, security/privacy and specialist approvals remain pending.
 
-## 11. Acceptance criteria for WP-03
+## 11. WP-07 module-level mapping progress
+
+- [Batch 01 — mod_01–mod_10](07-module-to-capability-traceability-batch-01.md): 10 modules × 38 classifications.
+- [Batch 02 — mod_11–mod_20](08-module-to-capability-traceability-batch-02.md): 10 modules × 38 classifications.
+- [Batch 03 — mod_21–mod_30](09-module-to-capability-traceability-batch-03.md): 10 modules × 38 classifications.
+- Current proposed coverage: 30/102 modules; all 38 capability IDs are classified once per module in each completed batch.
+- Remaining scope: mod_31–mod_102. Product/domain, architecture, security/privacy and specialist approvals remain pending.
+
+## 12. Acceptance criteria for WP-03
 
 - [x] All 38 capability IDs are present; names remain copied from the source register (structural check).
 - [ ] Each capability has candidate consumers, responsibility boundary, owner role, minimum contract and delivery gate.
