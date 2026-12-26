@@ -95,6 +95,21 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100)) -> dict
     return {"results": matches}
 
 
+@app.get("/api/v1/search/capabilities", tags=["platform"])
+def search_shared_capabilities(q: str = Query(min_length=2, max_length=100)) -> dict[str, list[dict[str, str]]]:
+    """Search approved shared capability IDs and display names only."""
+    needle = q.strip().casefold()
+    if len(needle) < 2:
+        return {"results": []}
+    capabilities = list_shared_capabilities()["capabilities"]
+    matches = [
+        item for item in capabilities
+        if needle in item["capability_id"].casefold()
+        or needle in item["display_name"].casefold()
+    ]
+    return {"results": matches}
+
+
 @app.get("/api/v1/capabilities", tags=["platform"])
 def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
     with engine.connect() as connection:
