@@ -1,51 +1,43 @@
 # Dainik Sahayak API foundation
 
-This is the first deployable backend foundation for the Supreme Ultra programme, using Node.js 24, TypeScript, Fastify and PostgreSQL.
+This backend follows the approved **FastAPI + PostgreSQL** direction. It uses Python 3.12, FastAPI, SQLAlchemy and psycopg. The web prototype remains a separate Vite/React application.
 
 ## Current implementation boundary
 
 Implemented:
-- Environment validation with Zod.
-- Security headers and conservative request rate limiting.
-- Redacted request logging.
-- Liveness and PostgreSQL readiness endpoints.
-- Versioned API metadata endpoint.
-- PostgreSQL connection pool with TLS verification when enabled.
+- Environment validation using Pydantic Settings.
+- FastAPI liveness, database-readiness and versioned metadata routes.
+- PostgreSQL connectivity through SQLAlchemy/psycopg.
+- Trusted-host validation and production-only suppression of interactive API documentation.
+- Core SQL migration for account references, language/accessibility preferences, consent history, role assignments, minimised audit events and offline-sync receipts.
+- OpenAPI contract, test suite, container and local Compose foundation.
 
 Not implemented and not production-ready:
-- User authentication, identity-provider integration, sessions, RBAC and account recovery.
-- Service-module business APIs for the 102 planned modules.
+- User authentication, identity-provider integration, sessions, MFA, RBAC enforcement and account recovery.
+- Service-module business APIs for all approved modules.
 - Consent lifecycle workflows, encrypted personal-data storage, offline conflict resolution, payments or external provider integrations.
-- Production secrets management, migrations runner, backup/restore, monitoring and deployment.
+- Production secrets management, migration automation, backup/restore, monitoring and deployment.
 
 Do not expose this service publicly or connect real user data until the missing controls have been designed, implemented and independently reviewed.
 
 ## Local development
 
-1. Install Node.js 24.x and PostgreSQL 16+.
-2. Copy `.env.example` to `.env` and set a local-only database URL.
-3. Install dependencies with `npm install` once; commit the generated `package-lock.json`.
-4. Run `npm run typecheck`, `npm run build`, then `npm start`.
+1. Install Python 3.12 and PostgreSQL 16+.
+2. Create a virtual environment.
+3. Install the generated, hash-pinned development requirements with `pip install --require-hashes -r requirements-dev.txt`.
+4. Apply `db/migrations/0001_core_foundation.sql` using a dedicated migration identity.
+5. Run `uvicorn dainik_sahayak_api.main:app --app-dir src --reload`.
+6. Run tests with `pytest`.
 
 Endpoints:
 - `GET /health/live`
 - `GET /health/ready`
 - `GET /api/v1/meta`
 
+## Local containers
+
+`compose.yaml` is local-only and binds services to loopback. Start it with `docker compose up --build -d`, apply the migration using the command in [DB operations](DB_OPERATIONS.md), then check `http://127.0.0.1:8080/health/ready`. Never reuse its placeholder password.
+
 ## Database
 
 Apply reviewed SQL migrations in ascending order using a dedicated migration identity. The runtime API role should not own the database or have DDL privileges. Never commit production credentials or real personal data.
-
-## Container development
-
-The supplied `Dockerfile` builds a multi-stage Node 24 image and runs the compiled service as the unprivileged `node` user. `compose.yaml` is a loopback-bound local development stack only.
-
-From this directory:
-
-```sh
-docker compose up --build -d
-docker compose exec -T postgres psql -U dainik_sahayak -d dainik_sahayak -v ON_ERROR_STOP=1 < db/migrations/0001_core_foundation.sql
-curl http://127.0.0.1:8080/health/ready
-```
-
-The Compose password is a local-only placeholder. Never reuse it or expose this stack in production. See [deployment readiness](DEPLOYMENT_READINESS.md) before any hosted deployment.
