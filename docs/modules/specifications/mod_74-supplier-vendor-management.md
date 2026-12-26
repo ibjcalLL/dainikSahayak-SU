@@ -1,6 +1,7 @@
 # Supplier & Vendor Management — Detailed Module Specification
 
 - Module ID: mod_74
+- Exact catalogue name: Supplier & Vendor Management
 - Specification version: 0.1
 - Status: Draft — WP-05 Batch 09; formal review not started
 - Product/domain owner: Unassigned
