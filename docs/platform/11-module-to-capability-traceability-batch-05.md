@@ -38,7 +38,7 @@ Capability 05 (document creation/export) is distinct from capability 33 (structu
 Local bill records and reminder schedules are core. Remote delivery, family sharing, structured import/export, location-based biller discovery and payment-adjacent UPI features are conditional and require separate consent/provider gates. No payment initiation, provider account access or paid-status assertion is implied.
 
 ### mod_42 — Government Scheme Discovery Assistant
-The core is source-aware scheme discovery, jurisdiction filtering and cautious possible-relevance explanations. Location search, OCR, form mapping, authenticity checks, authorised government/DigiLocker adapters, remote notifications, structured exports and explainable risk signals are conditional. No eligibility adjudication, application submission or benefit guarantee.
+The core is source-aware scheme discovery, jurisdiction filtering and cautious possible-relevance explanations. Capability 12 remains conditional for location-aware discovery. OCR, form autofill, authenticity checks, government/DigiLocker adapters, remote notifications, structured data import/export and fraud/risk detection are Not applicable to the current discovery, comparison and checklist scope. Official source links are not gateway calls; no eligibility adjudication, application submission or benefit guarantee.
 
 ### mod_43 — Document Expiry & Renewal Reminder
 Metadata-first expiry tracking and local reminders are core. OCR, controlled family access, form mapping, authenticity/DigiLocker checks, remote delivery and structured export are conditional. Reminder scheduling does not authenticate a document, establish legal validity or complete renewal.
