@@ -52,7 +52,7 @@ const checks = [
   ["AI Mitra resets localized conversation status and aborts work on language change", aiMitra.includes("}, [language]);") && aiMitra.includes("setReply(messages[language].intro)") && aiMitra.includes('setResults([]);\n    setReply(messages[language].intro)') && aiMitra.includes("activeRequest.current?.abort()")],
   ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isValidLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
-  ["local task records reject control characters before storage or display", taskStore.includes("!/[\\p{Cc}\\p{Cf}]/u.test(task.title)")],
+  ["local task records reject control characters before storage or display", taskStore.includes('"value" in title && title.enumerable') && taskStore.includes("!/[\\p{Cc}\\p{Cf}]/u.test(title.value)")],
   ["persisted sync failure messages reject control characters", taskStore.includes("item.lastError.length <= 240 && !/[\\p{Cc}\\p{Cf}]/u.test(item.lastError)")],
   ["offline task and outbox validators have direct regression coverage", taskStoreTest.includes("isValidLocalTask") && taskStoreTest.includes("isValidSyncQueue") && taskStoreTest.includes("control characters are rejected")],
   ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
