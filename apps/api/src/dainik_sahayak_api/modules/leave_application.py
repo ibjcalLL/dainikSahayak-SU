@@ -3,7 +3,7 @@ import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, ValidationInfo, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_01", tags=["mod_01-leave-application"])
 
@@ -110,13 +110,13 @@ class LeaveApplicationRequest(BaseModel):
 
     @field_validator("reason", "additional_details")
     @classmethod
-    def clean_optional_details(cls, value: str | None) -> str | None:
+    def clean_optional_details(cls, value: str | None, info: ValidationInfo) -> str | None:
         if value is None:
             return None
         if any(unicodedata.category(character) == "Cc" for character in value):
             raise ValueError("Control characters are not allowed.")
         cleaned = value.strip()
-        if cleaned and len(cleaned) < 3 and value is not None:
+        if info.field_name == "reason" and cleaned and len(cleaned) < 3:
             raise ValueError("Reason explanation must contain at least 3 characters.")
         return cleaned or None
 
