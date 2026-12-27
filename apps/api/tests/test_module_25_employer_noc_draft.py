@@ -74,7 +74,7 @@ def test_noc_rejects_unknown_fields_and_invisible_format_controls():
         )
         control = client.post(
             "/api/v1/modules/mod_25/draft",
-            json={**BASE, "employee_name": "Rina\\u202eSen"},
+            json={**BASE, "employee_name": "Rina\u202eSen"},
         )
     assert unknown.status_code == 422
     assert control.status_code == 422
