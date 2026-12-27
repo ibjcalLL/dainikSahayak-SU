@@ -65,3 +65,17 @@ def test_single_integration_lookup_is_exact_and_returns_a_defensive_copy():
     assert get_integration_readiness("int-01") is None
     assert get_integration_readiness("../01") is None
     assert get_integration_readiness(None) is None
+
+
+def test_single_integration_status_endpoint_returns_only_requested_fail_closed_record():
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/integrations/status/INT-01")
+        missing = client.get("/api/v1/integrations/status/INT-99")
+        malformed = client.get("/api/v1/integrations/status/not-an-id")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["integration_id"] == "INT-01"
+    assert payload["external_calls_enabled"] is False
+    assert "integrations" not in payload
+    assert missing.status_code == 404
+    assert malformed.status_code == 422
