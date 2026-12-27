@@ -10,8 +10,7 @@ establish catalogue identity and names; they do not implement module workflows.
 
 - 102 stable module IDs and 102 exact catalogue names are represented in the database seed.
 - 102 detailed specification files exist under `docs/modules/specifications/`.
-- The specification tracker currently records all 102 modules as `Drafting`, with
-  owners unassigned, risk tiers provisional, and specialist/formal approvals pending.
+- The specification tracker records 94 modules as `Drafting` and 8 as `Functional prototype slice`; all 102 still have unassigned owners, provisional risk tiers, and pending specialist/formal approvals.
 - The API currently contains 31 module-domain source files and 31 dedicated
   module test files. These are partial implementation evidence, not 31 fully
   accepted modules.
