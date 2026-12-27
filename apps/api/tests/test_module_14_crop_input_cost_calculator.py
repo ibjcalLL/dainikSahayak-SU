@@ -125,3 +125,38 @@ def test_crop_input_estimator_enforces_documented_upper_bounds():
         response = client.post("/api/v1/modules/mod_14/estimate", json=payload)
     assert response.status_code == 422
 
+
+ 
+def test_crop_input_estimator_uses_decimal_money_rounding():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_14/estimate",
+            json={
+                "land_area_acres": "0.1",
+                "seed_rate_kg_per_acre": "1",
+                "seed_price_per_kg": "0.15",
+                "fertilizer_rate_kg_per_acre": "0",
+                "fertilizer_price_per_kg": "0",
+                "other_cost_per_acre": "0.05",
+            },
+        )
+    assert response.status_code == 200
+    result = response.json()
+    assert result["estimated_seed_cost"] == 0.02
+    assert result["other_cost"] == 0.01
+    assert result["estimated_total_input_cost"] == 0.02
+
+
+def test_crop_input_estimator_rejects_excess_decimal_precision():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_14/estimate",
+            json={
+                "land_area_acres": "1.00001",
+                "seed_rate_kg_per_acre": 5,
+                "seed_price_per_kg": 100,
+                "fertilizer_rate_kg_per_acre": 0,
+                "fertilizer_price_per_kg": 0,
+            },
+        )
+    assert response.status_code == 422
