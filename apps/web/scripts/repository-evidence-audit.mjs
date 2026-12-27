@@ -60,11 +60,11 @@ const android = {
 android.checks = {
   node_major_matches: android.node_engine === ">=24 <25" && android.node_ci === "24",
   capacitor_major_matches: [android.capacitor_core, android.capacitor_android, android.capacitor_cli].every((version) => version?.startsWith("9.")),
-  min_sdk_matches_document: android.min_sdk === 31 && androidDoc.includes("Minimum supported Android version: API 31") && androidDoc.includes("compile SDK 36") && androidDoc.includes("target SDK 36"),
+  min_sdk_matches_document: android.min_sdk === 31 && androidDoc.includes("Minimum supported Android version: API 31") && androidDoc.includes("Compile SDK 36") && androidDoc.includes("target SDK 36"),
   sdk_ci_alignment: android.compile_sdk === android.ci_platform && android.compile_sdk === 36 && android.target_sdk === 36,
   build_tools_match: android.ci_build_tools === "36.0.0", wrapper_present: Boolean(android.gradle_wrapper),
   app_id_namespace_match: android.app_id === android.namespace, jdk_ci_21: workflow.includes('java-version: "21"'),
-  debug_only_boundary: androidDoc.includes("unsigned debug APK") && androidDoc.includes("not a signed Stable Release package")
+  debug_only_boundary: androidDoc.includes("unsigned debug APK") && androidDoc.includes("does not configure or verify a signed Stable Release package")
 };
 const treeInventory = {
   specification_files: modules.filter((module) => module.repository_evidence.specification_present).length,
