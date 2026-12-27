@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+const checklistPath = fileURLToPath(new URL("../../../docs/governance/16-wp-04-poc-architecture-decision-checklist.md", import.meta.url));
+const reviewPath = fileURLToPath(new URL("../../../docs/governance/15-wp-04-technical-poc-architecture-review.md", import.meta.url));
+const checklist = await readFile(checklistPath, "utf8");
+const review = await readFile(reviewPath, "utf8");
+const rows = checklist.split("\n").filter((line) => /^\| D-\d{2} \|/.test(line));
+const expected = Array.from({ length: 30 }, (_, index) => "D-" + String(index + 1).padStart(2, "0"));
+assert.deepEqual(rows.map((line) => line.split("|")[1].trim()), expected, "Decision checklist must contain D-01 through D-30 exactly once and in order");
+for (const row of rows) assert.equal(row.split("|").map((cell) => cell.trim())[4], "Pending", "All undecided checklist entries must remain Pending");
+assert.match(checklist, /All D-01 through D-30 are Pending/);
+assert.match(checklist, /This checklist is not itself an execution authorisation/);
+assert.match(review, /Ready for formal design review, not ready for POC execution/);
+assert.match(review, /ADR-008 technology decision \| Proposed; not locked/);
+assert.match(review, /No implementation, test pass, formal approval or technology selection is asserted/);
+console.log("POC authorization test passed: 30 decisions remain pending and no execution or stack approval is implied.");
