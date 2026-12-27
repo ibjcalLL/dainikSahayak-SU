@@ -105,3 +105,14 @@ def test_offer_draft_rejects_control_characters_in_copy_fields():
             )
             assert response.status_code == 422, next(iter(override))
 
+
+
+def test_offer_draft_rejects_c1_unicode_control_characters():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_34/draft",
+            json=_valid_offer(offer_description="Selected\u0085items"),
+        )
+
+    assert response.status_code == 422
+    assert "Selected" not in response.text
