@@ -1,0 +1,98 @@
+from datetime import date, timedelta
+
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+BASE = {
+    "applicant_name": "Asha Das",
+    "current_name_as_recorded": "Asha Doss",
+    "desired_name_spelling": "Asha Das",
+    "correction_type": "spelling",
+    "purpose": "education",
+    "issuing_institution": "University Records Office",
+    "document_categories": ["education_record", "identity_document"],
+    "correction_date": "2024-05-01",
+}
+
+
+def test_name_correction_draft_preserves_user_spellings_and_limits():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_21/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["module_code"] == "mod_21"
+    assert "Asha Doss" in result["draft"]
+    assert "Asha Das" in result["draft"]
+    assert "NOT A SWORN AFFIDAVIT" in result["draft"]
+    assert result["persistence"] == "not_saved"
+    assert result["submission"] == "not_submitted"
+    assert "not verified" in result["source_status"]
+
+
+def test_name_order_and_expanded_name_variants_are_supported():
+    with TestClient(app) as client:
+        for correction_type in ["name_order", "expanded_name", "other"]:
+            response = client.post(
+                "/api/v1/modules/mod_21/draft",
+                json={**BASE, "correction_type": correction_type, "issuing_institution": None},
+            )
+            assert response.status_code == 200
+
+
+def test_same_name_and_future_correction_date_are_rejected():
+    future = (date.today() + timedelta(days=1)).isoformat()
+    with TestClient(app) as client:
+        same = client.post(
+            "/api/v1/modules/mod_21/draft",
+            json={**BASE, "desired_name_spelling": "asha doss"},
+        )
+        later = client.post(
+            "/api/v1/modules/mod_21/draft",
+            json={**BASE, "correction_date": future},
+        )
+    assert same.status_code == 422
+    assert later.status_code == 422
+
+
+def test_duplicate_document_categories_and_unknown_sensitive_fields_rejected():
+    cases = [
+        {**BASE, "document_categories": ["identity_document", "identity_document"]},
+        {**BASE, "aadhaar_number": "123456789012"},
+        {**BASE, "document_image_base64": "synthetic-placeholder"},
+        {**BASE, "signature": "Asha Das"},
+    ]
+    with TestClient(app) as client:
+        for payload in cases:
+            response = client.post("/api/v1/modules/mod_21/draft", json=payload)
+            assert response.status_code == 422
+
+
+def test_optional_institution_and_categories_can_be_omitted():
+    payload = {**BASE, "issuing_institution": "  ", "document_categories": []}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_21/draft", json=payload)
+    assert response.status_code == 200
+    assert "Competent record-holding institution" in response.json()["draft"]
+    assert "No supporting document categories listed" in response.json()["draft"]
+
+
+def test_blank_names_and_unsupported_values_are_rejected():
+    cases = [
+        {**BASE, "applicant_name": "   "},
+        {**BASE, "current_name_as_recorded": " "},
+        {**BASE, "correction_type": "legal_name_change"},
+        {**BASE, "purpose": "passport"},
+    ]
+    with TestClient(app) as client:
+        for payload in cases:
+            response = client.post("/api/v1/modules/mod_21/draft", json=payload)
+            assert response.status_code == 422
+
+
+def test_generation_date_is_reported():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_21/draft", json=BASE)
+    assert response.status_code == 200
+    assert response.json()["generated_on"] == date.today().isoformat()
