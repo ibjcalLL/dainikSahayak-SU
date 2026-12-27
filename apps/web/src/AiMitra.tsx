@@ -5,6 +5,7 @@ import { collectSpeechTranscript } from "./speechTranscript";
 import { readBoundedResponseText } from "./boundedResponse";
 import { normalizeAssistantQuery } from "./assistantQuery";
 import { getNetworkProfile, lowDataRequestInit } from "./networkProfile";
+import { resolveOfflineAssistantReply } from "./offlineAssistant";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
@@ -132,7 +133,7 @@ export default function AiMitra({ language }: { language: Language }) {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
       const networkProfile = getNetworkProfile();
       if (networkProfile.label === "offline") {
-        setReply(copy.unavailable);
+        setReply(resolveOfflineAssistantReply(term, language));
         return;
       }
       const controller = new AbortController();
