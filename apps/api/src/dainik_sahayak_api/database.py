@@ -1,11 +1,21 @@
+from urllib.parse import parse_qs, urlsplit
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
 from .config import settings
 
 
+def database_connect_args(database_url: str, database_ssl: bool) -> dict[str, str]:
+    if not database_ssl:
+        return {}
+    query = parse_qs(urlsplit(database_url).query, keep_blank_values=True)
+    # Preserve an explicitly configured secure mode such as verify-ca or verify-full.
+    return {} if "sslmode" in query else {"sslmode": "require"}
+
+
 def create_database_engine() -> Engine:
-    connect_args = {"sslmode": "require"} if settings.database_ssl else {}
+    connect_args = database_connect_args(settings.database_url, settings.database_ssl)
     return create_engine(
         settings.database_url,
         pool_pre_ping=True,
