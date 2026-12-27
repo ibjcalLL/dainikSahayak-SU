@@ -14,7 +14,15 @@ export type CapabilitySearchResult = {
 export function normalizeCatalogueSearchTerm(value: string): string {
   if (typeof value !== "string") throw new Error("Search query must be text.");
   const normalized = value.normalize("NFC").replace(/\s+/gu, " ").trim();
-  if (/[\p{Cc}\p{Cf}\p{Cs}]/u.test(normalized)) {
+  const hasUnsafeControl = Array.from(normalized).some(character => {
+    const category = /\p{Cc}/u.test(character) ? "Cc"
+      : /\p{Cf}/u.test(character) ? "Cf"
+      : /\p{Cs}/u.test(character) ? "Cs" : "";
+    // Preserve joiners needed by Indic shaping; reject other invisible controls.
+    return category === "Cc" || category === "Cs"
+      || (category === "Cf" && character !== "\u200c" && character !== "\u200d");
+  });
+  if (hasUnsafeControl) {
     throw new Error("Search query contains unsupported control characters.");
   }
   const length = Array.from(normalized).length;
