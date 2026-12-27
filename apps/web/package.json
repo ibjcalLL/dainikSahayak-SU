@@ -20,7 +20,7 @@
     "security:client-scan": "node scripts/client-secret-scan.mjs",
     "test:indic-smoke": "node scripts/indic-text-smoke-test.mjs",
     "test:prototype-integrity": "node scripts/prototype-integrity-check.mjs",
-    "verify:source": "npm run audit:repository-conflicts && npm run test:repository-conflict-audit && npm run typecheck && npm run test:indic-smoke && npm run test:indic-speech && npm run test:speech-transcript && npm run test:bounded-response && npm run test:indic-phonetics && npm run test:network-profile && npm run test:task-store && npm run test:local-task-export && npm run test:local-task-import && npm run test:assistant-query && npm run test:catalogue-payload && npm run test:directory-payload && npm run test:prototype-integrity && npm run test:client-secret-scan && npm run security:client-scan",
+    "verify:source": "npm run audit:repository-conflicts && npm run test:repository-conflict-audit && npm run typecheck && npm run test:indic-smoke && npm run test:indic-speech && npm run test:speech-transcript && npm run test:bounded-response && npm run test:indic-phonetics && npm run test:network-profile && npm run test:task-store && npm run test:local-task-export && npm run test:local-task-import && npm run test:assistant-query && npm run test:catalogue-payload && npm run test:directory-payload && npm run test:directory-cache && npm run test:prototype-integrity && npm run test:client-secret-scan && npm run security:client-scan",
     "test:client-secret-scan": "node scripts/client-secret-scan-test.mjs",
     "test:network-profile": "node --experimental-strip-types scripts/network-profile-test.mjs",
     "test:task-store": "node --experimental-strip-types scripts/task-store-validation-test.mjs",
@@ -34,7 +34,8 @@
     "test:indic-speech": "node --experimental-strip-types scripts/indic-speech-test.mjs",
     "test:speech-transcript": "node --experimental-strip-types scripts/speech-transcript-test.mjs",
     "test:bounded-response": "node --experimental-strip-types scripts/bounded-response-test.mjs",
-    "test:assistant-query": "node --experimental-strip-types scripts/assistant-query-test.mjs"
+    "test:assistant-query": "node --experimental-strip-types scripts/assistant-query-test.mjs",
+    "test:directory-cache": "node --experimental-strip-types scripts/directory-cache-test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
