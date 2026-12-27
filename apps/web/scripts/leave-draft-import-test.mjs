@@ -6,7 +6,7 @@ const file = (value, type = "text/plain", size = new TextEncoder().encode(value)
 });
 assert.equal(await readLeaveDraftImport(file("বাংলা আবেদন\\nOffice leave")), "বাংলা আবেদন\\nOffice leave");
 assert.equal(await readLeaveDraftImport(file("Draft", "")), "Draft");
-assert.equal(await readLeaveDraftImport(file("line one\\r\\nline two")), "line one\\r\\nline two", "Windows line endings remain importable");
+assert.equal(await readLeaveDraftImport(file("line one\\r\\nline two")), "line one\\r\\nline two");
 await assert.rejects(readLeaveDraftImport(file(" ")), /empty|unsupported/);
 await assert.rejects(readLeaveDraftImport(file("draft", "application/octet-stream")), /plain-text/);
 await assert.rejects(readLeaveDraftImport(file("draft", "text/plain", 100001)), /plain-text/);

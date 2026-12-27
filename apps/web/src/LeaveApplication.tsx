@@ -2,6 +2,10 @@ import { useState, type FormEvent } from "react";
 import { buildLeaveDraftExport } from "./leaveDraftExport.ts";
 import { buildLeaveDraftFilename } from "./leaveDraftFilename.ts";
 import { readLeaveDraftImport } from "./leaveDraftImport.ts";
+import { buildLeaveDraftPrintDocument } from "./leaveDraftPrint.ts";
+import { countLeaveDraftCodePoints, isLeaveDraftWithinLimit, LEAVE_DRAFT_MAX_CODE_POINTS } from "./leaveDraftLength.ts";
+import { parseLeaveDraftResponse, type LeaveDraftResponse } from "./leaveDraftResponse.ts";
+import { calculateInclusiveLeaveDays } from "./leaveDraftDates.ts";
 import {
   createLeaveDraftHistory,
   redoLeaveDraftHistory,
@@ -19,19 +23,6 @@ const languageCodes: Record<string, DraftLanguage> = {
   Hinglish: "hi-Latn"
 };
 
-type DraftResponse = {
-  module_code: string;
-  module_name: string;
-  draft_language: DraftLanguage;
-  context: "school" | "office";
-  reason_category: "personal" | "family" | "health" | "academic" | "other";
-  inclusive_days: number;
-  date_counting: "inclusive";
-  draft: string;
-  persistence: "not_saved";
-  notice: string;
-};
-
 export default function LeaveApplication({ language }: { language: string }) {
   const [context, setContext] = useState<"school" | "office">("school");
   const [reasonCategory, setReasonCategory] = useState<"personal" | "family" | "health" | "academic" | "other">("personal");
@@ -42,7 +33,7 @@ export default function LeaveApplication({ language }: { language: string }) {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [additionalDetails, setAdditionalDetails] = useState("");
-  const [result, setResult] = useState<DraftResponse | null>(null);
+  const [result, setResult] = useState<LeaveDraftResponse | null>(null);
   const [draftHistory, setDraftHistory] = useState(() => createLeaveDraftHistory(""));
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -51,7 +42,6 @@ export default function LeaveApplication({ language }: { language: string }) {
   async function createDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    setResult(null);
     setLoading(true);
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
@@ -78,7 +68,7 @@ export default function LeaveApplication({ language }: { language: string }) {
           : typeof payload.detail === "string" ? payload.detail : "Unable to create the draft.";
         throw new Error(detail);
       }
-      const draftResponse = payload as DraftResponse;
+      const draftResponse = parseLeaveDraftResponse(payload);
       setResult(draftResponse);
       setDraftHistory(createLeaveDraftHistory(draftResponse.draft));
     } catch (caught) {
@@ -128,7 +118,7 @@ export default function LeaveApplication({ language }: { language: string }) {
           } catch (caught) {
             setError(caught instanceof Error ? caught.message : "Unable to export this draft.");
           }
-        }}>Export .txt</button></div></div>
+        }}>Export .txt</button><button type="button" className="copy-draft" onClick={() => { try { const url = URL.createObjectURL(buildLeaveDraftPrintDocument(editableDraft)); const anchor = document.createElement("a"); anchor.href = url; anchor.download = buildLeaveDraftFilename(institutionName).replace(/\.txt$/, ".html"); anchor.hidden = true; document.body.appendChild(anchor); anchor.click(); anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 0); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to create a printable export."); } }}>Export printable .html</button></div></div>
         <label htmlFor="leave-draft-import">Import a previously exported .txt draft<input id="leave-draft-import" type="file" accept=".txt,text/plain" onChange={async (event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (!file) return; try { const imported = await readLeaveDraftImport(file); setDraftHistory(createLeaveDraftHistory(imported)); setError(""); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to import this draft."); } }} /></label>
         <label htmlFor="leave-draft-editor">Review and edit your draft</label>
         <textarea
@@ -136,9 +126,11 @@ export default function LeaveApplication({ language }: { language: string }) {
           aria-label="Editable leave application draft"
           rows={14}
           value={editableDraft}
-          onChange={(event) => setDraftHistory((current) => updateLeaveDraftHistory(current, event.target.value))}
+          onChange={(event) => { if (!isLeaveDraftWithinLimit(event.target.value)) { setError(`Draft limit is ${LEAVE_DRAFT_MAX_CODE_POINTS.toLocaleString()} characters.`); return; } setError(""); setDraftHistory((current) => updateLeaveDraftHistory(current, event.target.value)); }}
         />
+        <p id="leave-draft-character-count" aria-live="polite">{countLeaveDraftCodePoints(editableDraft).toLocaleString()} / {LEAVE_DRAFT_MAX_CODE_POINTS.toLocaleString()} characters</p>
         <p className="demo-note">{result.inclusive_days} day(s), counted inclusively. {result.notice} This draft has not been saved or sent.</p>
+        {(() => { try { const calculated = calculateInclusiveLeaveDays(startDate, endDate); return calculated !== result.inclusive_days ? <p className="leave-error" role="status">Date check: the current form dates calculate to {calculated} inclusive day(s), but this draft reports {result.inclusive_days}. Regenerate and review before use.</p> : null; } catch { return null; } })()}
       </section>}
     </section>
   );
