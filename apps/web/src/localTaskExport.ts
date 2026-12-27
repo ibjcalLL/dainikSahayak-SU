@@ -6,7 +6,7 @@ import {
   LOCAL_TASK_EXPORT_VERSION,
   MAX_LOCAL_TASKS,
   MAX_LOCAL_TASK_EXPORT_BYTES,
-} from "./localTaskContract";
+} from "./localTaskContract.ts";
 
 export type LocalTaskExportInput = {
   id: number;
