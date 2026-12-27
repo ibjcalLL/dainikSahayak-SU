@@ -110,7 +110,7 @@ def test_leave_application_draft_uses_real_line_breaks_and_optional_details():
     assert response.status_code == 200
     draft = response.json()["draft"]
     assert chr(92) + "n" not in draft
-    assert chr(10) + "To," in draft
+    assert chr(10) + "Subject: Request for leave" in draft
     assert "To," + chr(10) + "The Head Teacher" + chr(10) + "Example School" in draft
     assert "Additional details: Please contact my guardian" in draft
 
