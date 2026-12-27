@@ -17,7 +17,7 @@ export default function ModuleDirectory() {
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
-    let cached = null;
+    let cached: ReturnType<typeof readDirectoryCache> = null;
     try {
       if (typeof window !== "undefined") cached = readDirectoryCache(window.localStorage);
     } catch { /* Private browsing or storage policy may block localStorage. */ }
