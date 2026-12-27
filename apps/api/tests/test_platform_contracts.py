@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from dainik_sahayak_api.main import (
+import dainik_sahayak_api.main as api
     SharedCapability,
     SharedCapabilitySummary,
     app,
@@ -211,7 +212,6 @@ def test_capability_search_openapi_publishes_bounded_pagination_parameters():
 
 
 def test_capability_search_matches_canonically_equivalent_unicode(monkeypatch):
-    import dainik_sahayak_api.main as api
 
     monkeypatch.setattr(
         api,
@@ -235,7 +235,6 @@ def test_capability_search_matches_canonically_equivalent_unicode(monkeypatch):
 
 
 def test_capability_search_rejects_invisible_unicode_format_controls(monkeypatch):
-    import dainik_sahayak_api.main as api
 
     monkeypatch.setattr(api, "list_shared_capabilities", lambda: {"capabilities": []})
 
@@ -251,7 +250,6 @@ def test_capability_search_rejects_invisible_unicode_format_controls(monkeypatch
 
 
 def test_capability_search_preserves_indic_join_controls(monkeypatch):
-    import dainik_sahayak_api.main as api
 
     label = "কর্মী\u200dসহায়তা"
     monkeypatch.setattr(
@@ -276,7 +274,6 @@ def test_capability_search_preserves_indic_join_controls(monkeypatch):
 
 
 def test_capability_search_applies_pagination_after_matching(monkeypatch):
-    import dainik_sahayak_api.main as api
 
     monkeypatch.setattr(
         api,
