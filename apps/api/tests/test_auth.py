@@ -1,3 +1,5 @@
+import pytest
+
 from dainik_sahayak_api.auth import (
     hash_password,
     hash_session_token,
@@ -16,10 +18,21 @@ def test_password_hash_verifies_without_storing_plaintext():
 
 
 def test_password_policy_rejects_short_passwords():
-    import pytest
-
     with pytest.raises(ValueError):
         hash_password("short")
+
+
+def test_password_policy_rejects_oversized_and_non_string_values():
+    with pytest.raises(ValueError):
+        hash_password("x" * 1025)
+    with pytest.raises(ValueError):
+        hash_password(None)
+
+
+def test_malformed_password_hashes_fail_closed():
+    assert not verify_password("Correct-Horse-Battery-42!", "not-an-argon2-hash")
+    assert not verify_password(None, "$argon2id$invalid")
+    assert not verify_password("password", None)
 
 
 def test_session_tokens_are_random_and_only_digest_is_persisted():
@@ -28,3 +41,9 @@ def test_session_tokens_are_random_and_only_digest_is_persisted():
     assert first != second
     assert len(hash_session_token(first)) == 64
     assert hash_session_token(first) != first
+
+
+@pytest.mark.parametrize("token", ["", None, "x" * 513])
+def test_invalid_session_tokens_are_rejected(token):
+    with pytest.raises(ValueError):
+        hash_session_token(token)
