@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
 from dainik_sahayak_api import main
-from dainik_sahayak_api.integration_registry import list_integration_readiness
+from dainik_sahayak_api.integration_registry import get_integration_readiness, list_integration_readiness
 
 
 def test_registry_is_fail_closed_and_lists_all_integration_families():
@@ -52,3 +52,16 @@ def test_integration_status_endpoint_is_non_cacheable_and_security_hardened():
     assert response.headers["cache-control"] == "no-store"
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["x-frame-options"] == "DENY"
+
+
+def test_single_integration_lookup_is_exact_and_returns_a_defensive_copy():
+    first = get_integration_readiness("INT-01")
+    assert first is not None
+    assert first["integration_id"] == "INT-01"
+    assert first["external_calls_enabled"] is False
+    first["status"] = "enabled"
+    assert get_integration_readiness("INT-01")["status"] == "unidentified"
+    assert get_integration_readiness("INT-99") is None
+    assert get_integration_readiness("int-01") is None
+    assert get_integration_readiness("../01") is None
+    assert get_integration_readiness(None) is None
