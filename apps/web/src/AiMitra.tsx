@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { parseServiceSearchPayload, type ServiceSearchResult } from "./cataloguePayload";
 import { detectIndicScript, graphemeToPhoneme, phonemeToGrapheme } from "./indicPhonetics";
 import { collectSpeechTranscript } from "./speechTranscript";
+import { readBoundedResponseText } from "./boundedResponse";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
@@ -132,8 +133,7 @@ export default function AiMitra({ language }: { language: Language }) {
       if (!response.ok) throw new Error(copy.unavailable);
       const declaredLength = Number(response.headers.get("content-length"));
       if (Number.isFinite(declaredLength) && declaredLength > 65536) throw new Error("Catalogue response exceeded its safety limit.");
-      const responseBody = await response.text();
-      if (responseBody.length > 65536) throw new Error("Catalogue response exceeded its safety limit.");
+      const responseBody = await readBoundedResponseText(response, 65536);
       let payload: unknown;
       try { payload = JSON.parse(responseBody); } catch { throw new Error("Catalogue response was not valid JSON."); }
       const matches = parseServiceSearchPayload(payload);
