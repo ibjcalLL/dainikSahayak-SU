@@ -22,6 +22,9 @@ assert.deepEqual(parseCapabilitySearchPayload({ results: [capability] }), [capab
 assert.deepEqual(parseCapabilitySearchPayload({ results: [] }), []);
 assert.equal(normalizeCatalogueSearchTerm("  Cafe\u0301   Service  "), "Café Service", "search input is NFC-normalized and whitespace-collapsed");
 assert.equal(normalizeCatalogueSearchTerm("বাংলা   সহায়তা"), "বাংলা সহায়তা", "Bengali catalogue queries are preserved");
+assert.equal(normalizeCatalogueSearchTerm("ক্‌ষ"), "ক্‌ষ", "Bengali ZWNJ shaping control is preserved");
+assert.equal(normalizeCatalogueSearchTerm("👨‍👩‍👧‍👦 help"), "👨‍👩‍👧‍👦 help", "emoji ZWJ sequences are preserved");
+assert.throws(() => normalizeCatalogueSearchTerm("safe" + String.fromCharCode(0x202e) + "query"), /control characters/, "bidi override controls are rejected");
 assert.throws(() => normalizeCatalogueSearchTerm("a"), /at least two/);
 assert.throws(() => normalizeCatalogueSearchTerm("safe" + String.fromCharCode(0x202e) + "query"), /control characters/);
 assert.throws(() => normalizeCatalogueSearchTerm("x".repeat(101)), /100 characters/);
@@ -40,4 +43,4 @@ assert.throws(() => parseServiceSearchPayload({ results: [{ ...service, display_
 assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, capability_id: "3" }] }), /invalid capability record/);
 assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, display_name: "Unsafe" + String.fromCharCode(0) + "label" }] }), /invalid capability record/);
 
-console.log("PASS: 20 catalogue payload and search normalization checks");
+console.log("PASS: 23 catalogue payload and search normalization checks");
