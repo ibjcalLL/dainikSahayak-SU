@@ -1,0 +1,60 @@
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+def _payload():
+    return {
+        "applicant_name": "Ananya Das",
+        "parent_or_spouse_name": "Sanjay Das",
+        "mobile_number": "9876543210",
+        "village": "Sonarpur",
+        "district": "South 24 Parganas",
+        "state": "West Bengal",
+        "landholding_acres": 1.5,
+        "crop_and_season": "Paddy, Kharif",
+        "requested_credit_limit_inr": 75000,
+        "purpose": "crop_cultivation",
+        "bank_branch": "Example Bank, Sonarpur",
+    }
+
+
+def test_kcc_draft_contains_declared_details_and_no_submission_claim():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=_payload())
+    assert response.status_code == 200
+    result = response.json()
+    assert result["module_code"] == "mod_16"
+    assert "Ananya Das" in result["draft"]
+    assert "75,000.00" in result["draft"]
+    assert result["persistence"] == "not_saved"
+    assert result["submission"] == "not_submitted"
+    assert "not a KCC application" in result["notice"]
+
+
+def test_kcc_draft_rejects_invalid_mobile_and_unknown_fields():
+    payload = _payload()
+    payload["mobile_number"] = "12345"
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 422
+
+    payload = _payload()
+    payload["bank_account_password"] = "never-accepted"
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 422
+
+
+def test_kcc_draft_rejects_invalid_credit_and_non_finite_landholding():
+    payload = _payload()
+    payload["requested_credit_limit_inr"] = 0
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 422
+
+    payload = _payload()
+    payload["landholding_acres"] = float("nan")
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 422
