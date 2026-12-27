@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { buildLeaveDraftExport } from "./leaveDraftExport.ts";
 import { buildLeaveDraftFilename } from "./leaveDraftFilename.ts";
+import { readLeaveDraftImport } from "./leaveDraftImport.ts";
 import {
   createLeaveDraftHistory,
   redoLeaveDraftHistory,
@@ -128,6 +129,7 @@ export default function LeaveApplication({ language }: { language: string }) {
             setError(caught instanceof Error ? caught.message : "Unable to export this draft.");
           }
         }}>Export .txt</button></div></div>
+        <label htmlFor="leave-draft-import">Import a previously exported .txt draft<input id="leave-draft-import" type="file" accept=".txt,text/plain" onChange={async (event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (!file) return; try { const imported = await readLeaveDraftImport(file); setDraftHistory(createLeaveDraftHistory(imported)); setError(""); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to import this draft."); } }} /></label>
         <label htmlFor="leave-draft-editor">Review and edit your draft</label>
         <textarea
           id="leave-draft-editor"
