@@ -180,6 +180,9 @@ def test_leave_application_rejects_c1_unicode_controls_in_required_and_optional_
     with TestClient(app) as client:
         for field, value in (
             ("applicant_name", "Asha" + chr(0x85) + "Das"),
+            ("recipient_name", "Head" + chr(0x9f) + "Teacher"),
+            ("institution_name", "Example" + chr(0x85) + "School"),
+            ("reason", "Family" + chr(0x9f) + "commitment"),
             ("additional_details", "Contact" + chr(0x9f) + "guardian"),
         ):
             payload = {
