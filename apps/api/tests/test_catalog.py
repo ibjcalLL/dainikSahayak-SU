@@ -317,3 +317,60 @@ def test_shared_capability_detail_endpoint_validates_id_and_returns_payload(monk
     assert valid.json()["lifecycle_status"] == "planned"
     assert below_range.status_code == 422
     assert above_range.status_code == 422
+
+
+def test_shared_capability_summary_reports_lifecycle_counts_without_claiming_verification(monkeypatch):
+    row = SimpleNamespace(
+        total=38,
+        planned=20,
+        in_development=9,
+        implemented=7,
+        deprecated=2,
+    )
+
+    class SummaryConnection:
+        def execute(self, statement, params=None):
+            assert "COUNT(*) FILTER" in str(statement)
+            return FakeResult([row])
+
+    class SummaryEngine:
+        @contextmanager
+        def connect(self):
+            yield SummaryConnection()
+
+    monkeypatch.setattr(main, "engine", SummaryEngine())
+
+    payload = main.get_shared_capability_summary()
+
+    assert payload == {
+        "total": 38,
+        "planned": 20,
+        "in_development": 9,
+        "implemented": 7,
+        "deprecated": 2,
+        "implementation_percent": 18.42,
+        "measurement": "catalogue_lifecycle_only",
+        "verification_claim": "not_assessed",
+    }
+
+
+def test_shared_capability_summary_endpoint_returns_zero_percent_for_empty_catalogue(monkeypatch):
+    row = SimpleNamespace(total=0, planned=0, in_development=0, implemented=0, deprecated=0)
+
+    class SummaryConnection:
+        def execute(self, statement, params=None):
+            return FakeResult([row])
+
+    class SummaryEngine:
+        @contextmanager
+        def connect(self):
+            yield SummaryConnection()
+
+    monkeypatch.setattr(main, "engine", SummaryEngine())
+
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/capabilities/summary")
+
+    assert response.status_code == 200
+    assert response.json()["implementation_percent"] == 0.0
+    assert response.json()["verification_claim"] == "not_assessed"
