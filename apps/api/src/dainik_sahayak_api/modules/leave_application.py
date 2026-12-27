@@ -1,4 +1,5 @@
 from datetime import date
+import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
@@ -83,7 +84,7 @@ class LeaveApplicationRequest(BaseModel):
         cleaned = value.strip()
         if not cleaned:
             raise ValueError("This field must contain non-whitespace text.")
-        if any(ord(character) < 32 or ord(character) == 127 for character in value):
+        if any(unicodedata.category(character) == "Cc" for character in value):
             raise ValueError("Control characters are not allowed.")
         return cleaned
 
