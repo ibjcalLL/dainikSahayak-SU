@@ -297,6 +297,38 @@ def test_shared_capability_list_endpoint_rejects_invalid_pagination(monkeypatch)
     assert excessive_offset.status_code == 422
 
 
+def test_service_catalog_search_supports_bounded_pagination(monkeypatch):
+    rows = [
+        {"module_code": f"mod_{number:03d}", "display_name": f"Common service {number}", "lifecycle_status": "planned"}
+        for number in range(1, 6)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    payload = main.search_service_catalog("common", limit=2, offset=2)
+
+    assert [item["module_code"] for item in payload["results"]] == ["mod_003", "mod_004"]
+
+
+def test_service_catalog_search_endpoint_paginates_and_rejects_out_of_range(monkeypatch):
+    rows = [
+        {"module_code": f"mod_{number:03d}", "display_name": f"Common service {number}", "lifecycle_status": "planned"}
+        for number in range(1, 6)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    with TestClient(main.app) as client:
+        page = client.get("/api/v1/search", params={"q": "common", "limit": 2, "offset": 1})
+        invalid_low = client.get("/api/v1/search", params={"q": "common", "limit": 0})
+        invalid_high = client.get("/api/v1/search", params={"q": "common", "limit": 103})
+        invalid_offset = client.get("/api/v1/search", params={"q": "common", "offset": 1001})
+
+    assert page.status_code == 200
+    assert [item["module_code"] for item in page.json()["results"]] == ["mod_002", "mod_003"]
+    assert invalid_low.status_code == 422
+    assert invalid_high.status_code == 422
+    assert invalid_offset.status_code == 422
+
+
 def test_catalogue_search_endpoints_reject_control_characters(monkeypatch):
     monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": []}))
     with TestClient(main.app) as client:

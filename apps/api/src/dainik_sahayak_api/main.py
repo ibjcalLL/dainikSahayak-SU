@@ -251,8 +251,12 @@ def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
         modules = [dict(row._mapping) for row in rows]
     return {"modules": modules}
 @app.get("/api/v1/search", tags=["platform"])
-def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$")) -> dict[str, list[dict[str, str | None]]]:
-    """Search the approved service catalogue by module ID or exact display-name text."""
+def search_service_catalog(
+    q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$"),
+    limit: Annotated[int, Query(ge=1, le=102)] = 102,
+    offset: Annotated[int, Query(ge=0, le=1000)] = 0,
+) -> dict[str, list[dict[str, str | None]]]:
+    """Search the approved service catalogue with bounded, backwards-compatible pagination."""
     reject_unicode_control_characters(q)
     needle = normalize_catalogue_term(q)
     if len(needle) < 2:
@@ -268,7 +272,7 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=
         if needle in normalize_catalogue_term(module["module_code"])
         or needle in normalize_catalogue_term(module["display_name"] or "")
     ][:102]
-    return {"results": matches}
+    return {"results": matches[offset:offset + limit]}
 
 
 @app.get("/api/v1/search/capabilities", tags=["platform"], response_model=SharedCapabilitySearchResults)
