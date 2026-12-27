@@ -1,31 +1,65 @@
-"""Safe idempotency-key validation and scope-separated fingerprints."""
+"""Safe idempotency-key validation and request-bound fingerprints."""
 from __future__ import annotations
-
-import hashlib
-import re
-
+import hashlib, json, math, re
+from collections.abc import Mapping
 _KEY_PATTERN = re.compile(r"^[A-Za-z0-9._~-]{16,128}$", re.ASCII)
 _OPERATION_PATTERN = re.compile(r"^[a-z][a-z0-9_.:-]{1,95}$", re.ASCII)
-
+_MAX_PAYLOAD = 1_048_576
 
 def validate_idempotency_key(value: str) -> str:
-    """Return a validated opaque key; never normalize or silently repair it."""
     if not isinstance(value, str) or not _KEY_PATTERN.fullmatch(value):
         raise ValueError("Idempotency key must be 16–128 safe ASCII characters")
     return value
 
-
 def idempotency_fingerprint(principal_id: str, operation: str, key: str) -> str:
-    """Return a deterministic digest isolated to one principal and operation."""
     if not isinstance(principal_id, str) or not principal_id or len(principal_id) > 128:
         raise ValueError("principal_id must be a non-empty bounded string")
-    if not _OPERATION_PATTERN.fullmatch(operation) if isinstance(operation, str) else True:
+    if not isinstance(operation, str) or not _OPERATION_PATTERN.fullmatch(operation):
         raise ValueError("operation must be a bounded lowercase operation code")
     validated_key = validate_idempotency_key(key)
     digest = hashlib.sha256()
-    digest.update(b"dainik-sahayak:idempotency:v1\0")
+    digest.update(b"dainik-sahayak:idempotency:v1\\0")
     for component in (principal_id, operation, validated_key):
         encoded = component.encode("utf-8")
         digest.update(len(encoded).to_bytes(4, "big"))
         digest.update(encoded)
+    return digest.hexdigest()
+
+def _validate_json(value: object, depth: int = 0) -> None:
+    if depth > 16:
+        raise ValueError("request payload nesting exceeds the permitted depth")
+    if value is None or isinstance(value, (str, bool, int)):
+        return
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError("request payload numbers must be finite")
+        return
+    if isinstance(value, list):
+        if len(value) > 10000:
+            raise ValueError("request payload array is too large")
+        for item in value: _validate_json(item, depth + 1)
+        return
+    if isinstance(value, Mapping):
+        if len(value) > 10000 or any(not isinstance(key, str) for key in value):
+            raise ValueError("request payload object keys must be bounded strings")
+        for item in value.values(): _validate_json(item, depth + 1)
+        return
+    raise ValueError("request payload must contain only JSON values")
+
+def idempotency_request_fingerprint(principal_id: str, operation: str, key: str,
+                                    request_payload: object) -> str:
+    _validate_json(request_payload)
+    try:
+        canonical = json.dumps(request_payload, ensure_ascii=False, allow_nan=False,
+                               sort_keys=True, separators=(",", ":")).encode("utf-8")
+    except (TypeError, ValueError, UnicodeEncodeError) as error:
+        raise ValueError("request payload cannot be canonically encoded") from error
+    if len(canonical) > _MAX_PAYLOAD:
+        raise ValueError("request payload exceeds the permitted size")
+    scope = bytes.fromhex(idempotency_fingerprint(principal_id, operation, key))
+    digest = hashlib.sha256()
+    digest.update(b"dainik-sahayak:idempotency-request:v1\\0")
+    digest.update(scope)
+    digest.update(len(canonical).to_bytes(8, "big"))
+    digest.update(canonical)
     return digest.hexdigest()
