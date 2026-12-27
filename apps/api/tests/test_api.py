@@ -197,6 +197,12 @@ def test_production_configuration_requires_explicit_cors_origins():
         "https://app.example.invalid/path",
         "https://app.example.invalid?mode=unsafe",
         "https://app.example.invalid#fragment",
+        "https://app.example.invalid/",
+        "https://app.example.invalid:99999",
+        "https://app.example.invalid:bad",
+        " https://app.example.invalid",
+        "https://app.example.invalid ",
+        "https://[invalid-ipv6",
     ],
 )
 def test_production_configuration_rejects_non_origin_cors_urls(origin):
