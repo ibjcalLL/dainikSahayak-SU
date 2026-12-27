@@ -14,8 +14,11 @@ assert.deepEqual(exported.tasks, [
 ]);
 assert.equal(JSON.stringify(exported).includes("must-not-leak"), false, "unapproved task fields are not exported");
 assert.throws(() => buildLocalTaskExport([], "not-a-date"), /timestamp/);
+assert.throws(() => buildLocalTaskExport([], "2026-01-01"), /timestamp/, "timestamps must use canonical ISO format");
+assert.throws(() => buildLocalTaskExport([{ id: 1, title: "same", completed: false }, { id: 1, title: "duplicate", completed: true }]), /invalid task/, "duplicate task IDs are rejected");
+assert.throws(() => buildLocalTaskExport([{ id: 1, title: "unsafe" + String.fromCharCode(0x202e), completed: false }]), /invalid task/, "bidi override controls are rejected");
 assert.throws(() => buildLocalTaskExport([{ id: -1, title: "Bad ID", completed: false }]), /invalid task/);
 assert.throws(() => buildLocalTaskExport([{ id: 1, title: "x".repeat(241), completed: false }]), /invalid task/);
 assert.throws(() => buildLocalTaskExport([{ id: 1, title: "Bad state", completed: "yes" }]), /invalid task/);
 assert.throws(() => buildLocalTaskExport(Array.from({ length: 501 }, (_, id) => ({ id, title: "Task", completed: false }))), /limit/);
-console.log("PASS: 8 scoped local-task export checks");
+console.log("PASS: 11 scoped local-task export checks");
