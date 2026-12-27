@@ -47,7 +47,15 @@ def normalize_catalogue_term(value: str) -> str:
 logger = logging.getLogger("dainik_sahayak.api")
 
 def reject_unicode_control_characters(value: str) -> None:
-    if any(unicodedata.category(character) in {"Cc", "Cf"} for character in value):
+    if any(
+        unicodedata.category(character) == "Cc"
+        or unicodedata.category(character) == "Cs"
+        or (
+            unicodedata.category(character) == "Cf"
+            and character not in {"\\u200c", "\\u200d"}
+        )
+        for character in value
+    ):
         raise HTTPException(status_code=422, detail="Control characters are not allowed.")
 
 def validation_error_response(request: Request, error: RequestValidationError) -> JSONResponse:
