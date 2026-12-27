@@ -73,7 +73,7 @@ function normalizeTasks(value: unknown): AutomationTask[] {
     if (new Set(tasks.map((task) => task.id)).size !== tasks.length) throw new Error("Duplicate automation task ID.");
     return tasks;
   } catch (error) {
-    if (error instanceof Error && error.message.startsWith("Invalid automation")) throw error;
+    if (error instanceof Error && (error.message.startsWith("Invalid automation") || error.message.startsWith("Duplicate automation"))) throw error;
     throw new Error("Invalid automation task collection.");
   }
 }
