@@ -34,6 +34,7 @@ export default function LeaveApplication({ language }: { language: string }) {
   const [endDate, setEndDate] = useState("");
   const [additionalDetails, setAdditionalDetails] = useState("");
   const [result, setResult] = useState<DraftResponse | null>(null);
+  const [editableDraft, setEditableDraft] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -67,7 +68,9 @@ export default function LeaveApplication({ language }: { language: string }) {
           : typeof payload.detail === "string" ? payload.detail : "Unable to create the draft.";
         throw new Error(detail);
       }
-      setResult(payload as DraftResponse);
+      const draftResponse = payload as DraftResponse;
+      setResult(draftResponse);
+      setEditableDraft(draftResponse.draft);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Network error. Check the API connection and try again.");
     } finally {
@@ -97,8 +100,19 @@ export default function LeaveApplication({ language }: { language: string }) {
       </form>
       {error && <p className="leave-error" role="alert">{error}</p>}
       {result && <section className="leave-result" aria-live="polite">
-        <div className="panel-heading"><h3>Editable draft</h3><button type="button" className="copy-draft" onClick={() => void navigator.clipboard?.writeText(result.draft)}>Copy draft</button></div>
-        <pre>{result.draft}</pre>
+        <div className="panel-heading"><h3>Editable draft</h3><button type="button" className="copy-draft" onClick={() => {
+          void navigator.clipboard?.writeText(editableDraft).catch(() => {
+            setError("Clipboard access is unavailable. Select and copy the draft text manually.");
+          });
+        }}>Copy draft</button></div>
+        <label htmlFor="leave-draft-editor">Review and edit your draft</label>
+        <textarea
+          id="leave-draft-editor"
+          aria-label="Editable leave application draft"
+          rows={14}
+          value={editableDraft}
+          onChange={(event) => setEditableDraft(event.target.value)}
+        />
         <p className="demo-note">{result.inclusive_days} day(s), counted inclusively. {result.notice} This draft has not been saved or sent.</p>
       </section>}
     </section>
