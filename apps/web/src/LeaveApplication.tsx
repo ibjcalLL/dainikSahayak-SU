@@ -127,6 +127,7 @@ export default function LeaveApplication({ language }: { language: string }) {
           value={editableDraft}
           onChange={(event) => { if (!isLeaveDraftWithinLimit(event.target.value)) { setError(`Draft limit is ${LEAVE_DRAFT_MAX_CODE_POINTS.toLocaleString()} characters.`); return; } setError(""); setDraftHistory((current) => updateLeaveDraftHistory(current, event.target.value)); }}
         />
+        <p id="leave-draft-character-count" aria-live="polite">{countLeaveDraftCodePoints(editableDraft).toLocaleString()} / {LEAVE_DRAFT_MAX_CODE_POINTS.toLocaleString()} characters</p>
         <p className="demo-note">{result.inclusive_days} day(s), counted inclusively. {result.notice} This draft has not been saved or sent.</p>
       </section>}
     </section>
