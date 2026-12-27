@@ -100,3 +100,37 @@ def test_capability_search_matches_id_and_name(monkeypatch):
     assert [item["capability_id"] for item in by_name["results"]] == ["09"]
     assert [item["capability_id"] for item in by_id["results"]] == ["13"]
     assert by_name["results"][0]["lifecycle_status"] == "planned"
+
+
+
+def test_service_catalog_search_trims_whitespace_and_ignores_case(monkeypatch):
+    rows = [
+        {"module_code": "mod_01", "display_name": "Leave Application", "lifecycle_status": "in_development"},
+        {"module_code": "mod_10", "display_name": "Loan EMI Calculator", "lifecycle_status": "planned"},
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    payload = main.search_service_catalog("  lOaN  ")
+
+    assert [item["module_code"] for item in payload["results"]] == ["mod_10"]
+
+
+def test_service_catalog_search_returns_empty_for_whitespace_only(monkeypatch):
+    rows = [
+        {"module_code": "mod_01", "display_name": "Leave Application", "lifecycle_status": "planned"},
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    assert main.search_service_catalog("   ") == {"results": []}
+
+
+def test_capability_search_trims_whitespace_and_ignores_case(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=34, display_name="Low-bandwidth Optimisation Engine", lifecycle_status="in_development"),
+        SimpleNamespace(capability_id=13, display_name="Search across all services", lifecycle_status="planned"),
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    payload = main.search_shared_capabilities("  LOW-BANDWIDTH ")
+
+    assert [item["capability_id"] for item in payload["results"]] == ["34"]
