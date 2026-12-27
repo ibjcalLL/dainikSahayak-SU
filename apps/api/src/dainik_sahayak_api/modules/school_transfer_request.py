@@ -31,6 +31,8 @@ class SchoolTransferRequest(BaseModel):
     def non_blank_text(cls, value: str) -> str:
         if not value.strip():
             raise ValueError("This field cannot be blank.")
+        if any(ord(character) < 32 or ord(character) == 127 for character in value):
+            raise ValueError("Control characters are not allowed.")
         return value.strip()
 
     @field_validator("destination_school", mode="before")
@@ -38,6 +40,8 @@ class SchoolTransferRequest(BaseModel):
     def optional_destination(cls, value: str | None) -> str | None:
         if value is not None and not value.strip():
             return None
+        if value is not None and any(ord(character) < 32 or ord(character) == 127 for character in value):
+            raise ValueError("Control characters are not allowed.")
         return value.strip() if value is not None else None
 
     @field_validator("document_categories")
