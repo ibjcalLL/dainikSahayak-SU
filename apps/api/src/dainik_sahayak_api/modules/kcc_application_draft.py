@@ -39,7 +39,7 @@ class KccApplicationDraftRequest(BaseModel):
             unicodedata.category(character) in {"Cc", "Cs"}
             or (
                 unicodedata.category(character) == "Cf"
-                and character not in {"\\u200c", "\\u200d"}
+                and character not in {"\u200c", "\u200d"}
             )
             for character in cleaned
         ):
