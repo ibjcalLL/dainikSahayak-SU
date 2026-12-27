@@ -96,3 +96,36 @@ def test_generation_date_is_reported():
         response = client.post("/api/v1/modules/mod_21/draft", json=BASE)
     assert response.status_code == 200
     assert response.json()["generated_on"] == date.today().isoformat()
+
+
+
+def test_case_only_spelling_correction_is_allowed():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_21/draft",
+            json={**BASE, "current_name_as_recorded": "ASHA DAS", "desired_name_spelling": "Asha Das"},
+        )
+    assert response.status_code == 200
+    assert "ASHA DAS" in response.json()["draft"]
+    assert "Asha Das" in response.json()["draft"]
+
+
+def test_validation_response_does_not_echo_supplied_identifier():
+    secret_like_value = "987654321098"
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_21/draft",
+            json={**BASE, "aadhaar_number": secret_like_value},
+        )
+    assert response.status_code == 422
+    assert secret_like_value not in response.text
+
+
+def test_draft_does_not_claim_notarisation_or_record_change():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_21/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert "notarisation" in result["notice"]
+    assert "record change" in result["notice"]
+    assert "not_submitted" == result["submission"]
