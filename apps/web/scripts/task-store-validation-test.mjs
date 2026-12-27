@@ -241,3 +241,10 @@ const dueSelection = selectDueSyncOperations([
 assert.deepEqual(dueSelection.map(item => item.taskId), [8, 9]);
 assert.throws(() => selectDueSyncOperations([], -1), /Invalid offline sync selection/);
 assert.throws(() => selectDueSyncOperations([], 0, 0), /Invalid offline sync selection/);
+
+const snapshotSource = [{ ...validOperation, payload: { ...validTask }, taskId: 7 }];
+const snapshotResult = selectDueSyncOperations(snapshotSource, 300, 1);
+snapshotResult[0].payload.title = "mutated result";
+snapshotResult[0].attempts = 99;
+assert.equal(snapshotSource[0].payload.title, validTask.title, "selected payload is detached from source queue");
+assert.notEqual(snapshotSource[0].attempts, 99, "selected operation metadata is detached from source queue");
