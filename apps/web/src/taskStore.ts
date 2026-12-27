@@ -104,7 +104,7 @@ export async function readPendingSyncOperations(): Promise<SyncOperation[]> {
 }
 
 export async function readDueSyncOperations(now = Date.now(), limit = 100): Promise<SyncOperation[]> {
-  if (!Number.isFinite(now) || now < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) {
+  if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000 || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) {
     throw new Error("Invalid offline sync replay window.");
   }
   const pending = await readPendingSyncOperations();
