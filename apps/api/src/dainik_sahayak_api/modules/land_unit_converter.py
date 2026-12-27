@@ -10,7 +10,7 @@ router = APIRouter(
     tags=["mod_30-land-unit-converter-mutation-draft"],
 )
 
-AreaUnit = Literal["square_metre", "square_foot", "acre", "hectare", "square_yard"]
+AreaUnit = Literal["square_metre", "square_foot", "acre", "hectare", "square_yard", "square_kilometre", "square_mile"]
 
 # Exact definitions for the listed units. Region-dependent units such as bigha,
 # katha, and kanal are intentionally excluded because their values vary.
@@ -20,6 +20,8 @@ _SQUARE_METRES_PER_UNIT: dict[str, Decimal] = {
     "acre": Decimal("4046.8564224"),
     "hectare": Decimal("10000"),
     "square_yard": Decimal("0.83612736"),
+    "square_kilometre": Decimal("1000000"),
+    "square_mile": Decimal("2589988.110336"),
 }
 
 
