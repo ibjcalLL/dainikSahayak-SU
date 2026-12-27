@@ -37,9 +37,9 @@ function isSyncOperation(value: unknown): value is SyncOperation {
     : item.kind === "task-delete" && item.payload === null;
   return validKey && validKind
     && Number.isSafeInteger(item.taskId) && Number(item.taskId) >= 0
-    && Number.isFinite(item.createdAt) && Number(item.createdAt) >= 0
+    && Number.isSafeInteger(item.createdAt) && Number(item.createdAt) >= 0 && Number(item.createdAt) <= 8640000000000000
     && Number.isSafeInteger(item.attempts) && Number(item.attempts) >= 0 && Number(item.attempts) <= 30
-    && Number.isFinite(item.nextAttemptAt) && Number(item.nextAttemptAt) >= 0
+    && Number.isSafeInteger(item.nextAttemptAt) && Number(item.nextAttemptAt) >= 0 && Number(item.nextAttemptAt) <= 8640000000000000
     && validPayload
     && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\u0000-\u001f\u007f]/.test(item.lastError)));
 }
@@ -70,7 +70,7 @@ export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: numbe
           return;
         }
         const safePayload = payload === null ? null : { ...payload, title: payload.title.trim() };
-        operation = { idempotencyKey: crypto.randomUUID(), kind, taskId, payload: safePayload, createdAt: Date.now(), attempts: 0, nextAttemptAt: 0, lastError: null };
+        operation = { idempotencyKey: globalThis.crypto.randomUUID(), kind, taskId, payload: safePayload, createdAt: Date.now(), attempts: 0, nextAttemptAt: 0, lastError: null };
         // Keep only the newest desired state per task. A delete supersedes an older
         // upsert, and a later upsert supersedes an older delete.
         const compacted = existing.filter(item => item.taskId !== taskId);
