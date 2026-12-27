@@ -22,6 +22,8 @@ const validOperation = {
   lastError: null
 };
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+assert.equal(isValidSyncQueue([{ ...validOperation, createdAt: Number.MAX_SAFE_INTEGER + 1 }]), false, "unsafe creation timestamps are rejected");
+assert.equal(isValidSyncQueue([{ ...validOperation, nextAttemptAt: Number.MAX_SAFE_INTEGER + 1 }]), false, "unsafe retry timestamps are rejected");
 assert.equal(isValidSyncQueue([{ ...validOperation, lastError: "retry\nforged" }]), false, "persisted retry errors reject control characters");
 assert.equal(isValidSyncQueue([{ ...validOperation, idempotencyKey: "not-a-uuid" }]), false, "invalid idempotency keys are rejected");
 assert.equal(isValidSyncQueue([validOperation, { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001" }]), false, "duplicate task operations are rejected");
@@ -32,4 +34,4 @@ assert.equal(isValidSyncQueue(Array.from({ length: 1001 }, (_, index) => ({
   idempotencyKey: `123e4567-e89b-42d3-a456-${String(index + 1).padStart(12, "0")}`
 }))), false, "oversized outbox queues are rejected");
 
-console.log("PASS: 14 offline task and sync queue validation checks");
+console.log("PASS: 16 offline task and sync queue validation checks");
