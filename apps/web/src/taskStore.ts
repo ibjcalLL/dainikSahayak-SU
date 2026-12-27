@@ -163,7 +163,7 @@ function normalizeTaskSyncChanges(value: unknown): TaskSyncChange[] {
     const arrayKeys = Reflect.ownKeys(value);
     if (arrayKeys.length !== value.length + 1
       || arrayKeys.some(key => key !== "length"
-        && (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length))) {
+        && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length))) {
       throw new Error("Invalid offline task sync batch.");
     }
 
