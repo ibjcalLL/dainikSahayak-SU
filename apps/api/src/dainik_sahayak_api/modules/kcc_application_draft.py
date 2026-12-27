@@ -1,3 +1,4 @@
+import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
@@ -23,12 +24,27 @@ class KccApplicationDraftRequest(BaseModel):
     purpose: KccPurpose
     bank_branch: str | None = Field(default=None, max_length=180)
 
-    @field_validator("applicant_name", "parent_or_spouse_name", "village", "district", "state", "crop_and_season")
+    @field_validator(
+        "applicant_name", "parent_or_spouse_name", "village", "district",
+        "state", "crop_and_season", "bank_branch",
+    )
     @classmethod
-    def require_meaningful_text(cls, value: str) -> str:
-        if not value.strip():
+    def require_safe_meaningful_text(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
             raise ValueError("This field must contain meaningful text.")
-        return value.strip()
+        if any(
+            unicodedata.category(character) in {"Cc", "Cs"}
+            or (
+                unicodedata.category(character) == "Cf"
+                and character not in {"\u200c", "\u200d"}
+            )
+            for character in cleaned
+        ):
+            raise ValueError("Control and directional formatting characters are not allowed.")
+        return cleaned
 
 
 @router.post("/draft")

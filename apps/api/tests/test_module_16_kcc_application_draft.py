@@ -93,3 +93,49 @@ def test_kcc_draft_maps_supported_credit_purposes():
             response = client.post("/api/v1/modules/mod_16/draft", json=payload)
         assert response.status_code == 200
         assert label in response.json()["draft"]
+
+
+def test_kcc_draft_rejects_control_and_directional_formatting_characters():
+    unsafe_values = (
+        ("applicant_name", "Ananya\nInjected instruction"),
+        ("village", "Sonarpur\x00North"),
+        ("bank_branch", "Example Bank\u202e"),
+        ("crop_and_season", "Paddy\u2066Kharif"),
+    )
+    for field, value in unsafe_values:
+        payload = _payload()
+        payload[field] = value
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+        assert response.status_code == 422, field
+
+
+def test_kcc_draft_preserves_indic_joiner_characters_in_names():
+    payload = _payload()
+    payload["applicant_name"] = "অঞ্জনা\u200d দাস"
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+
+    assert response.status_code == 200
+    assert "অঞ্জনা\u200d দাস" in response.json()["draft"]
+
+
+def test_kcc_draft_accepts_documented_numeric_maxima_and_rejects_values_above():
+    payload = _payload()
+    payload["landholding_acres"] = 100_000
+    payload["requested_credit_limit_inr"] = 100_000_000
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 200
+    assert "100000 acres" in response.json()["draft"]
+    assert "100,000,000.00" in response.json()["draft"]
+
+    for field, value in (
+        ("landholding_acres", 100_001),
+        ("requested_credit_limit_inr", 100_000_001),
+    ):
+        payload = _payload()
+        payload[field] = value
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+        assert response.status_code == 422, field
