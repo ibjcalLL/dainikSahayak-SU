@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import type { NetworkProfile } from "./networkProfile";
+import { lowDataRequestInit, type NetworkProfile } from "./networkProfile";
 
 type SearchResult = {
   module_code: string;
@@ -38,7 +38,7 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
       if (networkProfile.label === "offline") {
         throw new Error("You are offline. Reconnect to search the live service catalogue.");
       }
-      const requestInit: RequestInit = { credentials: "same-origin", headers: { Accept: "application/json" }, cache: "default" };
+      const requestInit = lowDataRequestInit(networkProfile);
       let serviceResponse: Response;
       let capabilityResponse: Response;
       if (networkProfile.constrained) {
