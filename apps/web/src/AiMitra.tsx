@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { parseServiceSearchPayload, type ServiceSearchResult } from "./cataloguePayload";
 import { detectIndicScript, graphemeToPhoneme, phonemeToGrapheme } from "./indicPhonetics";
+import { collectSpeechTranscript } from "./speechTranscript";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
@@ -84,11 +85,10 @@ export default function AiMitra({ language }: { language: Language }) {
       instance.interimResults = true;
       instance.maxAlternatives = 1;
       instance.onresult = event => {
-        const latest = event.results[event.results.length - 1];
-        const transcript = latest?.[0]?.transcript?.trim() ?? "";
-        if (!transcript) return;
-        setVoicePreview(transcript);
-        if (latest.isFinal) { updateQuery(transcript); setVoicePreview(""); }
+        const { preview, final } = collectSpeechTranscript(event.results);
+        if (!preview) return;
+        setVoicePreview(preview);
+        if (final) { updateQuery(final); setVoicePreview(""); }
       };
       instance.onerror = () => { setListening(false); setVoicePreview(""); recognition.current = null; setError(messages[language].voiceError); };
       instance.onend = () => { setListening(false); setVoicePreview(""); recognition.current = null; };
