@@ -31,7 +31,7 @@ const capabilities = capabilityEvidence.map((item) => {
 });
 const androidDoc = read("apps/web/ANDROID_BUILD.md");
 const capabilityRegister = read("docs/platform/01-shared-platform-capability-register.md");
-const registerRows = [...capabilityRegister.matchAll(/^\\|\\s*(\\d{2})\\s*\\|\\s*([^|]+)\\|/gm)];
+const registerRows = [...capabilityRegister.matchAll(/^\|\s*(\d{2})\s*\|\s*([^|]+)\|/gm)];
 const capabilityRegisterMatches = registerRows.length === 38 && capabilityEvidence.every((item, index) => item.capability_id === String(index + 1).padStart(2, "0") && registerRows[index]?.[1] === item.capability_id && registerRows[index]?.[2].trim() === item.name);
 const pkg = JSON.parse(read("apps/web/package.json"));
 const variables = read("apps/web/android/variables.gradle");
@@ -60,7 +60,7 @@ const android = {
 android.checks = {
   node_major_matches: android.node_engine === ">=24 <25" && android.node_ci === "24",
   capacitor_major_matches: [android.capacitor_core, android.capacitor_android, android.capacitor_cli].every((version) => version?.startsWith("9.")),
-  min_sdk_matches_document: android.min_sdk === 31 && androidDoc.includes("minimum target policy") && androidDoc.includes("API 31"),
+  min_sdk_matches_document: android.min_sdk === 31 && androidDoc.includes("Minimum supported Android version: API 31") && androidDoc.includes("compile SDK 36") && androidDoc.includes("target SDK 36"),
   sdk_ci_alignment: android.compile_sdk === android.ci_platform && android.compile_sdk === 36 && android.target_sdk === 36,
   build_tools_match: android.ci_build_tools === "36.0.0", wrapper_present: Boolean(android.gradle_wrapper),
   app_id_namespace_match: android.app_id === android.namespace, jdk_ci_21: workflow.includes('java-version: "21"'),
