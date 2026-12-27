@@ -59,12 +59,12 @@ def authorize_resource_action(
         return False
     if action not in _ALLOWED_ACTIONS:
         return False
+    if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
+        return False
     if not resource.resource_type or not resource.resource_id or not resource.owner_id:
         return False
     if principal.user_id == resource.owner_id:
         return True
-    if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
-        return False
     if not isinstance(grant, ResourceGrant):
         return False
     if grant.subject_id != principal.user_id:
