@@ -14,7 +14,11 @@ const brandMark = readFileSync("public/brand/dainik-sahayak-mark.svg", "utf8");
 const brandWordmark = readFileSync("public/brand/dainik-sahayak-wordmark.svg", "utf8");
 const taskStore = readFileSync("src/taskStore.ts", "utf8");
 const taskStoreTest = readFileSync("scripts/task-store-validation-test.mjs", "utf8");
+const dashboardPreferences = readFileSync("src/dashboardPreferences.ts", "utf8");
+const dashboardPreferencesTest = readFileSync("scripts/dashboard-preferences-test.mjs", "utf8");
 const checks = [
+  ["dashboard preference validation uses own data descriptors and rejects accessors", dashboardPreferences.includes("Reflect.ownKeys(value)") && dashboardPreferences.includes("Object.getOwnPropertyDescriptor(value, key)") && dashboardPreferences.includes('!("value" in descriptor)')],
+  ["dashboard preference validation has hostile-input and persistence regression coverage", dashboardPreferencesTest.includes("getterCalls") && dashboardPreferencesTest.includes("throwingProxy") && dashboardPreferencesTest.includes("readDashboardPreferences")],
   ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
   ["accessible text scaling has bounded increase and decrease controls", app.includes("setTextScale") && app.includes("Math.max(0.9") && app.includes("Math.min(1.3")],
