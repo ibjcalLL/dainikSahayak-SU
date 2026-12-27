@@ -56,6 +56,8 @@ export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
 function isSyncOperation(value: unknown): value is SyncOperation {
   if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
+  const allowedKeys = new Set(["idempotencyKey", "kind", "taskId", "payload", "createdAt", "attempts", "nextAttemptAt", "lastError"]);
+  if (Object.keys(item).some(key => !allowedKeys.has(key))) return false;
   const validKey = typeof item.idempotencyKey === "string"
     && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.idempotencyKey);
   const validKind = item.kind === "task-upsert" || item.kind === "task-delete";
@@ -218,6 +220,7 @@ export async function acknowledgeSyncOperation(idempotencyKey: string): Promise<
 export function isValidLocalTask(value: unknown): value is LocalTask {
   if (!value || typeof value !== "object") return false;
   const task = value as Record<string, unknown>;
+  if (Object.keys(task).some(key => !["id", "title", "completed"].includes(key))) return false;
   return Number.isSafeInteger(task.id)
     && Number(task.id) >= 0
     && typeof task.title === "string"
