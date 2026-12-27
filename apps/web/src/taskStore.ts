@@ -19,7 +19,7 @@ export type SyncOperation = {
   lastError: string | null;
 };
 
-function isValidSyncQueue(value: unknown): value is SyncOperation[] {
+export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
   if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS || !value.every(isSyncOperation)) return false;
   const keys = new Set(value.map(item => item.idempotencyKey));
   const taskIds = new Set(value.map(item => item.taskId));
