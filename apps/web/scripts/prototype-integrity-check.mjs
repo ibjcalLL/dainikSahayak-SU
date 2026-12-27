@@ -57,7 +57,7 @@ const checks = [
   ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
   ["IndexedDB blocked upgrades expose a recoverable error", taskStore.includes("request.onblocked")],
   ["offline sync outbox persists idempotency keys and bounded operations", taskStore.includes("OUTBOX_KEY") && taskStore.includes("crypto.randomUUID") && taskStore.includes("MAX_OUTBOX_ITEMS = 1000")],
-  ["offline sync retries use capped exponential backoff", taskStore.includes("const delay = Math.min(3600000") && taskStore.includes("2 ** Math.min(attempts - 1, 12)") && taskStore.includes("recordSyncFailure")],
+  ["offline sync retries use capped exponential backoff", taskStore.includes("calculateSyncRetryDelay(attempts)") && taskStore.includes("export function calculateSyncRetryDelay") && taskStore.includes("2 ** Math.min(attempts - 1, 12)") && taskStore.includes("recordSyncFailure")],
   ["offline replay selects only due operations in stable order with a bounded batch", taskStore.includes("readDueSyncOperations") && taskStore.includes(".filter(operation => operation.nextAttemptAt <= now)") && taskStore.includes(".sort((left, right) => left.createdAt - right.createdAt") && taskStore.includes("left.idempotencyKey.localeCompare(right.idempotencyKey)") && taskStore.includes("limit > 1000")],
   ["sync operations are acknowledged only by explicit idempotency key", taskStore.includes("acknowledgeSyncOperation") && taskStore.includes("item.idempotencyKey !== idempotencyKey")],
   ["offline sync queue validates records before replay", taskStore.includes("readPendingSyncOperations") && taskStore.includes("isValidSyncQueue(saved)") && taskStore.includes("value.every(isSyncOperation)")],
