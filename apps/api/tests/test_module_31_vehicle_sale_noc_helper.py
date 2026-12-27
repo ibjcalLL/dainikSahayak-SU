@@ -111,3 +111,18 @@ def test_vehicle_sale_draft_preserves_indic_join_controls_and_normalizes_unicode
         )
     assert response.status_code == 200
     assert response.json()["seller_name_user_entered"] == "কর্মী\u200dপরীক্ষা"
+
+
+def test_vehicle_sale_consideration_requires_string_decimal_input():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_31/draft",
+            json={
+                "seller_name": "A Seller",
+                "buyer_name": "B Buyer",
+                "vehicle_description": "Blue hatchback",
+                "sale_date": "2026-12-27",
+                "consideration_amount": 250000.50,
+            },
+        )
+    assert response.status_code == 422
