@@ -7,7 +7,7 @@ function readDenseTaskArray(value: unknown): LocalTaskExportInput[] {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new Error();
     const keys = Reflect.ownKeys(value);
     if (keys.length !== value.length + 1 || keys.some(key => key !== "length"
-      && (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length))) throw new Error();
+      && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length))) throw new Error();
     const result: LocalTaskExportInput[] = [];
     for (let index = 0; index < value.length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
