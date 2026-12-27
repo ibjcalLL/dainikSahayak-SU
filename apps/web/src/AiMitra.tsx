@@ -5,7 +5,7 @@ import { detectIndicScript, graphemeToPhoneme, phonemeToGrapheme } from "./indic
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
 type SpeechRecognitionAlternativeLike = { transcript: string };
-type SpeechRecognitionResultLike = { 0: SpeechRecognitionAlternativeLike };
+type SpeechRecognitionResultLike = { 0: SpeechRecognitionAlternativeLike; isFinal: boolean };
 type SpeechRecognitionEventLike = { results: ArrayLike<SpeechRecognitionResultLike> };
 type SpeechRecognitionLike = {
   lang: string; interimResults: boolean; maxAlternatives: number;
@@ -32,7 +32,7 @@ export default function AiMitra({ language }: { language: Language }) {
   const [results, setResults] = useState<Result[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [listening, setListening] = useState(false);
+  const [listening, setListening] = useState(false);\n  const [voicePreview, setVoicePreview] = useState("");
   const [phoneticVisible, setPhoneticVisible] = useState(false);
   const [phonemeInput, setPhonemeInput] = useState("");
   const activeRequest = useRef<AbortController | null>(null);
@@ -79,7 +79,7 @@ export default function AiMitra({ language }: { language: Language }) {
     try {
       const instance = new Recognition();
       instance.lang = recognitionLocale[language];
-      instance.interimResults = false;
+      instance.interimResults = true;
       instance.maxAlternatives = 1;
       instance.onresult = event => {
         const transcript = event.results[0]?.[0]?.transcript?.trim();
@@ -88,7 +88,7 @@ export default function AiMitra({ language }: { language: Language }) {
         recognition.current = null;
       };
       instance.onerror = () => { setListening(false); recognition.current = null; setError(messages[language].voiceError); };
-      instance.onend = () => { setListening(false); recognition.current = null; };
+      instance.onend = () => { setListening(false); setVoicePreview(""); recognition.current = null; };
       recognition.current = instance;
       setError("");
       instance.start();
@@ -160,7 +160,7 @@ export default function AiMitra({ language }: { language: Language }) {
       <button type="button" onClick={speakReply}> {messages[language].speak}</button>
       <button type="button" onClick={() => setPhoneticVisible(value => !value)} aria-pressed={phoneticVisible} disabled={query.trim().length === 0}>{messages[language].phonetic}</button>
     </div>
-    {listening && <p className="voice-hint" role="status">{messages[language].listening}</p>}
+    {listening && <p className="voice-hint" role="status" aria-live="polite">{messages[language].listening}{voicePreview ? ` “${voicePreview}”` : ""}</p>}
     {phoneticVisible && <div className="phonetic-guide"><strong>{detectedScript}</strong><p className="indic-text" lang={sectionLocale}>{query}</p><p>{phonetic || "—"}</p><small>{messages[language].phoneticNote}</small><label className="phoneme-label" htmlFor="ai-mitra-phoneme-input">Phoneme sequence → script graphemes</label><input id="ai-mitra-phoneme-input" value={phonemeInput} onChange={event => setPhonemeInput(event.target.value)} placeholder="Example: k tʃ" autoComplete="off" /><p className="indic-text" lang={sectionLocale}>{reconstructedText || "—"}</p></div>}
     <form className="task-form" onSubmit={ask}>
       <label className="sr-only" htmlFor="ai-mitra-query">{messages[language].placeholder}</label>
