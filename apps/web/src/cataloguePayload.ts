@@ -15,7 +15,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function boundedString(value: unknown, maxLength: number): value is string {
-  return typeof value === "string" && value.trim().length > 0 && value.length <= maxLength;
+  return typeof value === "string"
+    && value.trim().length > 0
+    && value.length <= maxLength
+    && !/[\\u0000-\\u001f\\u007f]/.test(value);
 }
 
 /** Validate untrusted service-catalogue JSON before it reaches React rendering. */
@@ -28,6 +31,7 @@ export function parseServiceSearchPayload(payload: unknown): ServiceSearchResult
     if (
       !isRecord(item)
       || !boundedString(item.module_code, 32)
+      || !/^mod_\\d{2,3}$/i.test(item.module_code)
       || !boundedString(item.display_name, 160)
       || !(item.lifecycle_status === null || boundedString(item.lifecycle_status, 64))
     ) {
@@ -51,6 +55,7 @@ export function parseCapabilitySearchPayload(payload: unknown): CapabilitySearch
     if (
       !isRecord(item)
       || !boundedString(item.capability_id, 8)
+      || !/^\\d{2}$/.test(item.capability_id)
       || !boundedString(item.display_name, 160)
       || !boundedString(item.lifecycle_status, 64)
     ) {
