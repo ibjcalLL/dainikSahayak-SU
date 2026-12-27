@@ -34,7 +34,7 @@ class MarriageBiodataRequest(BaseModel):
             unicodedata.category(ch) in {"Cc", "Cs"}
             or (
                 unicodedata.category(ch) == "Cf"
-                and ch not in {"\u200c", "\u200d"}
+                and ch not in {"\\u200c", "\\u200d"}
             )
             for ch in value
         ):
@@ -70,14 +70,14 @@ def create_marriage_biodata_draft(payload: MarriageBiodataRequest) -> dict[str, 
         "",
         "All details above are statements supplied by the profile owner; none have been independently verified.",
         "Review and remove any information you do not wish to include before exporting or sharing.",
-        "This formatter does not assess compatibility, rank people, infer caste, religion, health or other sensitive traits, "
-        "or contact/share with anyone.",
+        "This formatter does not assess compatibility, rank people, perform sensitive-trait inference, "
+        "infer caste, religion, health or other sensitive traits, or contact/share with anyone.",
     ])
     return {
         "module_code": "mod_27",
         "module_name": "Traditional Marriage Biodata Formatter",
         "generated_on": date.today().isoformat(),
-        "draft": "\n".join(paragraphs),
+        "draft": "\\n".join(paragraphs),
         "data_provenance": "user_reported_unverified",
         "persistence": "not_saved",
         "export": "not_available",
