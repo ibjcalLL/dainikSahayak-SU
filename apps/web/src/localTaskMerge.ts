@@ -1,6 +1,6 @@
-import { createUniqueTaskId } from "./taskStore";
+import { createUniqueTaskId } from "./taskStore.ts";
 import type { LocalTaskExportInput } from "./localTaskExport";
-import { isValidLocalTaskRecord, MAX_LOCAL_TASKS } from "./localTaskContract";
+import { isValidLocalTaskRecord, MAX_LOCAL_TASKS } from "./localTaskContract.ts";
 
 /** Add imported tasks without replacing existing tasks or creating ID collisions. */
 export function mergeImportedTasks(
