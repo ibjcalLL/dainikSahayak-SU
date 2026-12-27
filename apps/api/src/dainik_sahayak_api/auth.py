@@ -9,6 +9,7 @@ import hashlib
 import secrets
 
 from pwdlib import PasswordHash
+from pwdlib.exceptions import UnknownHashError
 
 _password_hasher = PasswordHash.recommended()
 
@@ -28,7 +29,7 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
     try:
         return _password_hasher.verify(password, password_hash)
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, UnknownHashError):
         return False
 
 
