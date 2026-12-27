@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { createUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError } from "../src/taskStore.ts";
 
-import { createUniqueTaskId } from "../src/taskStore.ts";
-
 assert.equal(createUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(createUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
 assert.equal(createUniqueTaskId([10, 11, 12], 10), 13, "colliding timestamp IDs advance until an unused value is found");
