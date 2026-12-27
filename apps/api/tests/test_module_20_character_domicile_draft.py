@@ -111,3 +111,28 @@ def test_generation_date_is_explicit():
         response = client.post("/api/v1/modules/mod_20/draft", json=BASE)
     assert response.status_code == 200
     assert response.json()["generated_on"] == date.today().isoformat()
+
+ 
+def test_certificate_draft_rejects_control_and_directional_formatting_text():
+    unsafe_values = (
+        "Asha\nInjected instruction",
+        "Kolkata\x00North",
+        "Salt Lake\u202eHidden",
+        "Kolkata\u2066North",
+    )
+    for field in ("applicant_name", "locality", "district", "state_or_union_territory"):
+        for value in unsafe_values:
+            with TestClient(app) as client:
+                response = client.post(
+                    "/api/v1/modules/mod_20/draft",
+                    json={**BASE, field: value},
+                )
+            assert response.status_code == 422, (field, value)
+
+
+def test_certificate_draft_preserves_indic_joiner_characters():
+    payload = {**BASE, "applicant_name": "অঞ্জনা\u200d দাস"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_20/draft", json=payload)
+    assert response.status_code == 200
+    assert "অঞ্জনা\u200d দাস" in response.json()["draft"]
