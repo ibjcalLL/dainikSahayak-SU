@@ -1,4 +1,5 @@
 import unicodedata
+from decimal import Decimal
 from typing import Literal
 
 from fastapi import APIRouter
@@ -18,9 +19,9 @@ class KccApplicationDraftRequest(BaseModel):
     village: str = Field(min_length=2, max_length=120)
     district: str = Field(min_length=2, max_length=120)
     state: str = Field(min_length=2, max_length=100)
-    landholding_acres: float = Field(gt=0, le=100_000, allow_inf_nan=False)
+    landholding_acres: Decimal = Field(gt=Decimal("0"), le=Decimal("100000"), max_digits=9, decimal_places=3)
     crop_and_season: str = Field(min_length=2, max_length=240)
-    requested_credit_limit_inr: float = Field(gt=0, le=100_000_000, allow_inf_nan=False)
+    requested_credit_limit_inr: Decimal = Field(gt=Decimal("0"), le=Decimal("100000000"), max_digits=11, decimal_places=2)
     purpose: KccPurpose
     bank_branch: str | None = Field(default=None, max_length=180)
 

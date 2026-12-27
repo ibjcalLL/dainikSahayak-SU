@@ -139,3 +139,26 @@ def test_kcc_draft_accepts_documented_numeric_maxima_and_rejects_values_above():
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_16/draft", json=payload)
         assert response.status_code == 422, field
+
+
+def test_kcc_draft_preserves_exact_decimal_precision_for_land_and_credit():
+    payload = _payload()
+    payload["landholding_acres"] = "1.125"
+    payload["requested_credit_limit_inr"] = "75000.10"
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 200
+    assert "1.125 acres" in response.json()["draft"]
+    assert "75,000.10" in response.json()["draft"]
+
+
+def test_kcc_draft_rejects_excess_decimal_places():
+    for field, value in (
+        ("landholding_acres", "1.1234"),
+        ("requested_credit_limit_inr", "75000.001"),
+    ):
+        payload = _payload()
+        payload[field] = value
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+        assert response.status_code == 422, field
