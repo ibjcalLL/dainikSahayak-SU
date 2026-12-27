@@ -33,7 +33,8 @@ export default function AiMitra({ language }: { language: Language }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [listening, setListening] = useState(false);
-  const [phoneticVisible, setPhoneticVisible] = useState(false);\n  const [phonemeInput, setPhonemeInput] = useState("");
+  const [phoneticVisible, setPhoneticVisible] = useState(false);
+  const [phonemeInput, setPhonemeInput] = useState("");
   const activeRequest = useRef<AbortController | null>(null);
   const requestSequence = useRef(0);
   const recognition = useRef<SpeechRecognitionLike | null>(null);
@@ -66,7 +67,8 @@ export default function AiMitra({ language }: { language: Language }) {
     setError("");
     setResults([]);
     setQuery(value);
-    setPhoneticVisible(false);\n    setPhonemeInput("");
+    setPhoneticVisible(false);
+    setPhonemeInput("");
   }
 
   function toggleVoiceInput() {
@@ -146,7 +148,9 @@ export default function AiMitra({ language }: { language: Language }) {
   }
 
   const detectedScript = detectIndicScript(query);
-  const phonetic = graphemeToPhoneme(query, detectedScript);\n  const reconstructedText = phonemeToGrapheme(phonemeInput, detectedScript);\n  const sectionLocale = language === "বাংলা" ? "bn" : language === "हिन्दी" ? "hi" : "en";
+  const phonetic = graphemeToPhoneme(query, detectedScript);
+  const reconstructedText = phonemeToGrapheme(phonemeInput, detectedScript);
+  const sectionLocale = language === "বাংলা" ? "bn" : language === "हिन्दी" ? "hi" : "en";
 
   return <section id="ai-mitra" lang={sectionLocale} className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title" aria-busy={busy}>
     <div className="panel-heading"><div><p className="eyebrow">DAINIK SAHAYAK AI MITRA</p><h2 id="ai-mitra-title">AI Mitra · {language}</h2></div><span className="count-pill">Voice + text</span></div>
