@@ -5,7 +5,7 @@ import {
 } from "../src/cataloguePayload.ts";
 
 const service = {
-  module_code: "MOD-21",
+  module_code: "mod_21",
   display_name: "Name correction draft",
   lifecycle_status: null,
 };
@@ -27,4 +27,10 @@ assert.throws(() => parseServiceSearchPayload({ results: Array.from({ length: 10
 assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, capability_id: "" }] }), /invalid capability record/);
 assert.throws(() => parseCapabilitySearchPayload({ results: Array.from({ length: 39 }, () => capability) }), /invalid response/);
 
-console.log("PASS: 10 catalogue payload validation checks");
+
+assert.throws(() => parseServiceSearchPayload({ results: [{ ...service, module_code: "mod_9999" }] }), /invalid service record/);
+assert.throws(() => parseServiceSearchPayload({ results: [{ ...service, display_name: "Unsafe\\nlabel" }] }), /invalid service record/);
+assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, capability_id: "3" }] }), /invalid capability record/);
+assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, display_name: "Unsafe\\u0000label" }] }), /invalid capability record/);
+
+console.log("PASS: 14 catalogue payload validation checks");
