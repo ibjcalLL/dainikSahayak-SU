@@ -1,0 +1,62 @@
+"""Deterministic account lockout policy for authentication adapters."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+
+
+@dataclass(frozen=True)
+class LockoutPolicy:
+    max_failed_attempts: int = 5
+    lock_duration: timedelta = timedelta(minutes=15)
+
+    def __post_init__(self) -> None:
+        if not 1 <= self.max_failed_attempts <= 20:
+            raise ValueError("max_failed_attempts must be between 1 and 20")
+        if not timedelta(seconds=1) <= self.lock_duration <= timedelta(hours=24):
+            raise ValueError("lock_duration must be between one second and 24 hours")
+
+
+@dataclass(frozen=True)
+class CredentialState:
+    failed_attempts: int = 0
+    locked_until: datetime | None = None
+
+    def __post_init__(self) -> None:
+        if self.failed_attempts < 0:
+            raise ValueError("failed_attempts cannot be negative")
+        if self.locked_until is not None:
+            _require_aware(self.locked_until)
+
+
+def is_login_allowed(state: CredentialState, *, now: datetime) -> bool:
+    try:
+        _require_aware(now)
+    except ValueError:
+        return False
+    return state.locked_until is None or now >= state.locked_until
+
+
+def record_failed_login(
+    state: CredentialState,
+    *,
+    now: datetime,
+    policy: LockoutPolicy = LockoutPolicy(),
+) -> CredentialState:
+    _require_aware(now)
+    if not is_login_allowed(state, now=now):
+        return state
+    attempts = state.failed_attempts + 1
+    if attempts >= policy.max_failed_attempts:
+        return CredentialState(attempts, now + policy.lock_duration)
+    return CredentialState(attempts, None)
+
+
+def record_successful_login(state: CredentialState) -> CredentialState:
+    """Reset counters only after the password and all required factors verify."""
+    return CredentialState()
+
+
+def _require_aware(value: datetime) -> None:
+    if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("Authentication timestamps must be timezone-aware")
