@@ -78,3 +78,25 @@ def test_electricity_complaint_rejects_unknown_fields():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_17/draft", json=payload)
     assert response.status_code == 422
+
+
+
+def test_electricity_complaint_allows_omitting_readings_and_account_reference():
+    payload = {
+        **BASE,
+        "consumer_number_last_four": None,
+        "meter_reading_previous": None,
+        "meter_reading_current": None,
+    }
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 200
+    assert "Consumer number: [add through the provider's secure channel if required]" in response.json()["draft"]
+    assert "Meter readings: not provided" in response.json()["draft"]
+
+
+def test_electricity_complaint_rejects_blank_description():
+    payload = {**BASE, "issue_description": "          "}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 422
