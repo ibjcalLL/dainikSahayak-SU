@@ -15,7 +15,7 @@ export default function CivilRegistrationLateRequest() {
     event_type: "birth", event_date: "", event_locality: "", district: "",
     state_or_union_territory: "West Bengal", applicant_name: "", applicant_relationship: "",
     reason_for_late_request: "", registration_search_status: "not_checked",
-    supporting_document_categories: [] as string[], additional_context: ""
+    supporting_document_categories: [] as string[]
   });
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
@@ -39,7 +39,6 @@ export default function CivilRegistrationLateRequest() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          additional_context: form.additional_context || null
         })
       });
       const payload = await response.json();
@@ -78,7 +77,6 @@ export default function CivilRegistrationLateRequest() {
         <fieldset className="leave-form"><legend>Supporting document categories (optional)</legend>
           {documentOptions.map(([value, label]) => <label className="checkbox-label" key={value}><input type="checkbox" checked={form.supporting_document_categories.includes(value)} onChange={() => toggleDocument(value)} />{label}</label>)}
         </fieldset>
-        <label>Additional context (optional)<textarea maxLength={600} rows={2} value={form.additional_context} onChange={e => change("additional_context", e.target.value)} /></label>
         <button type="submit" disabled={loading}>{loading ? "Preparing draft…" : "Generate request draft"}</button>
       </form>
       {error && <p className="leave-error" role="alert">{error}</p>}
