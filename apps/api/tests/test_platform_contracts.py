@@ -208,3 +208,96 @@ def test_capability_search_openapi_publishes_bounded_pagination_parameters():
     assert parameters["offset"]["schema"]["minimum"] == 0
     assert parameters["offset"]["schema"]["maximum"] == 1000
     assert parameters["offset"]["schema"]["default"] == 0
+
+
+def test_capability_search_matches_canonically_equivalent_unicode(monkeypatch):
+    import dainik_sahayak_api.main as api
+
+    monkeypatch.setattr(
+        api,
+        "list_shared_capabilities",
+        lambda: {
+            "capabilities": [
+                {
+                    "capability_id": "01",
+                    "display_name": "Café Service",
+                    "lifecycle_status": "implemented",
+                }
+            ]
+        },
+    )
+
+    with TestClient(app) as client:
+        response = client.get("/api/v1/search/capabilities", params={"q": "Cafe\u0301"})
+
+    assert response.status_code == 200
+    assert response.json()["results"][0]["display_name"] == "Café Service"
+
+
+def test_capability_search_rejects_invisible_unicode_format_controls(monkeypatch):
+    import dainik_sahayak_api.main as api
+
+    monkeypatch.setattr(api, "list_shared_capabilities", lambda: {"capabilities": []})
+
+    with TestClient(app) as client:
+        response = client.get(
+            "/api/v1/search/capabilities",
+            params={"q": "capability\u202e"},
+        )
+
+    assert response.status_code == 422
+    assert "\u202e" not in response.text
+    assert "capability" not in response.text
+
+
+def test_capability_search_preserves_indic_join_controls(monkeypatch):
+    import dainik_sahayak_api.main as api
+
+    label = "কর্মী\u200dসহায়তা"
+    monkeypatch.setattr(
+        api,
+        "list_shared_capabilities",
+        lambda: {
+            "capabilities": [
+                {
+                    "capability_id": "01",
+                    "display_name": label,
+                    "lifecycle_status": "in_development",
+                }
+            ]
+        },
+    )
+
+    with TestClient(app) as client:
+        response = client.get("/api/v1/search/capabilities", params={"q": label})
+
+    assert response.status_code == 200
+    assert response.json()["results"][0]["display_name"] == label
+
+
+def test_capability_search_applies_pagination_after_matching(monkeypatch):
+    import dainik_sahayak_api.main as api
+
+    monkeypatch.setattr(
+        api,
+        "list_shared_capabilities",
+        lambda: {
+            "capabilities": [
+                {
+                    "capability_id": f"{number:02d}",
+                    "display_name": f"Capability {number}",
+                    "lifecycle_status": "planned",
+                }
+                for number in range(1, 4)
+            ]
+        },
+    )
+
+    with TestClient(app) as client:
+        response = client.get(
+            "/api/v1/search/capabilities",
+            params={"q": "capability", "limit": 1, "offset": 1},
+        )
+
+    assert response.status_code == 200
+    assert [item["capability_id"] for item in response.json()["results"]] == ["02"]
