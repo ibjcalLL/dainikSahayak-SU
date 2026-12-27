@@ -17,7 +17,10 @@ export default function ModuleDirectory() {
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
-    const cached = typeof window !== "undefined" ? readDirectoryCache(window.localStorage) : null;
+    let cached = null;
+    try {
+      if (typeof window !== "undefined") cached = readDirectoryCache(window.localStorage);
+    } catch { /* Private browsing or storage policy may block localStorage. */ }
     if (cached) {
       setModules(cached.modules);
       setCapabilities(cached.capabilities);
@@ -46,9 +49,9 @@ export default function ModuleDirectory() {
         setModules(nextModules);
         setCapabilities(nextCapabilities);
         setCacheNotice("");
-        if (typeof window !== "undefined") {
-          writeDirectoryCache(window.localStorage, nextModules, nextCapabilities);
-        }
+        try {
+          if (typeof window !== "undefined") writeDirectoryCache(window.localStorage, nextModules, nextCapabilities);
+        } catch { /* The live catalogue remains usable when browser storage is unavailable. */ }
       }).catch(() => {
         if (!active) return;
         if (cached) {
