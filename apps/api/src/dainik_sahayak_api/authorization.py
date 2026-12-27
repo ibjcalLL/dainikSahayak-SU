@@ -1,0 +1,80 @@
+"""Deny-by-default resource authorization primitives.
+
+Callers must supply server-derived principal/resource data. Client role and owner
+claims must never be passed through as trusted values.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime
+
+
+_ALLOWED_ACTIONS = frozenset({"read", "update", "delete", "share"})
+
+
+@dataclass(frozen=True)
+class Principal:
+    user_id: str
+    roles: frozenset[str]
+    authenticated: bool
+    session_active: bool
+
+
+@dataclass(frozen=True)
+class ProtectedResource:
+    resource_type: str
+    resource_id: str
+    owner_id: str
+
+
+@dataclass(frozen=True)
+class ResourceGrant:
+    subject_id: str
+    resource_type: str
+    resource_id: str
+    actions: frozenset[str]
+    purpose_code: str
+    expires_at: datetime
+    revoked_at: datetime | None = None
+
+
+def authorize_resource_action(
+    principal: Principal,
+    resource: ProtectedResource,
+    action: str,
+    *,
+    now: datetime,
+    grant: ResourceGrant | None = None,
+    purpose_code: str | None = None,
+) -> bool:
+    """Return whether one authenticated principal may perform one exact action.
+
+    Resource ownership is authoritative. Elevated platform roles intentionally
+    do not imply access to user content. Delegated access is narrow, purpose
+    bound, expiring and revocable.
+    """
+    if not isinstance(principal, Principal) or not isinstance(resource, ProtectedResource):
+        return False
+    if not principal.user_id or not principal.authenticated or not principal.session_active:
+        return False
+    if action not in _ALLOWED_ACTIONS:
+        return False
+    if not resource.resource_type or not resource.resource_id or not resource.owner_id:
+        return False
+    if principal.user_id == resource.owner_id:
+        return True
+    if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
+        return False
+    if not isinstance(grant, ResourceGrant):
+        return False
+    if grant.subject_id != principal.user_id:
+        return False
+    if grant.resource_type != resource.resource_type or grant.resource_id != resource.resource_id:
+        return False
+    if action not in grant.actions or not grant.purpose_code or purpose_code != grant.purpose_code:
+        return False
+    if grant.revoked_at is not None:
+        return False
+    if grant.expires_at.tzinfo is None or grant.expires_at.utcoffset() is None:
+        return False
+    return now < grant.expires_at
