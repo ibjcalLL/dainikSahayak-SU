@@ -25,12 +25,14 @@ const validOperation = {
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
 assert.equal(sanitizeSyncError("retry\u0085forged"), "retry forged", "C1 controls are neutralized before persistence");
 assert.equal(sanitizeSyncError("retry\u009ffailed"), "retry failed", "C1 application controls are neutralized before persistence");
+assert.equal(sanitizeSyncError("safe\u202Eforged"), "safe forged", "bidirectional formatting controls are neutralized before persistence");
 assert.equal(sanitizeSyncError("retry\nforged"), "retry forged", "line breaks are neutralized before persistence");
 assert.equal(sanitizeSyncError(""), "Sync attempt failed.", "empty sync errors receive a safe fallback");
 assert.equal(sanitizeSyncError("x".repeat(300)).length, 240, "persisted sync errors are bounded");
 assert.equal(isValidSyncQueue([{ ...validOperation, createdAt: Number.MAX_SAFE_INTEGER + 1 }]), false, "unsafe creation timestamps are rejected");
 assert.equal(isValidSyncQueue([{ ...validOperation, nextAttemptAt: Number.MAX_SAFE_INTEGER + 1 }]), false, "unsafe retry timestamps are rejected");
 assert.equal(isValidSyncQueue([{ ...validOperation, lastError: "retry\nforged" }]), false, "persisted retry errors reject control characters");
+assert.equal(isValidSyncQueue([{ ...validOperation, lastError: "safe\u202Eforged" }]), false, "persisted retry errors reject invisible bidirectional formatting controls");
 assert.equal(isValidSyncQueue([{ ...validOperation, idempotencyKey: "not-a-uuid" }]), false, "invalid idempotency keys are rejected");
 assert.equal(isValidSyncQueue([validOperation, { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001" }]), false, "duplicate task operations are rejected");
 assert.equal(isValidSyncQueue(Array.from({ length: 1001 }, (_, index) => ({
