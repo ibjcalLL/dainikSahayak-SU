@@ -74,7 +74,7 @@ def create_character_domicile_draft(payload: CharacterDomicileDraftRequest) -> d
         "other": "Other supporting document category",
     }
     docs = (
-        "\\n".join(f"- {document_labels[item]}" for item in payload.supporting_document_categories)
+        "\n".join(f"- {document_labels[item]}" for item in payload.supporting_document_categories)
         if payload.supporting_document_categories
         else "- No supporting document categories listed"
     )
@@ -86,20 +86,20 @@ def create_character_domicile_draft(payload: CharacterDomicileDraftRequest) -> d
         if payload.residence_history_note else "No additional residence-history note supplied."
     )
     draft = (
-        "To,\\nThe Competent Issuing Authority\\n"
-        f"{payload.locality}, {payload.district}, {payload.state_or_union_territory}\\n\\n"
-        f"Subject: Request for guidance regarding {certificate_label} certificate application\\n\\n"
-        "Respected Sir/Madam,\\n\\n"
+        "To,\nThe Competent Issuing Authority\n"
+        f"{payload.locality}, {payload.district}, {payload.state_or_union_territory}\n\n"
+        f"Subject: Request for guidance regarding {certificate_label} certificate application\n\n"
+        "Respected Sir/Madam,\n\n"
         f"I, {payload.applicant_name}, request guidance on the current process for applying for a "
-        f"{certificate_label} certificate for the stated purpose of {purpose_labels[payload.purpose]}.\\n"
-        f"Applicant-reported locality: {payload.locality}, {payload.district}, {payload.state_or_union_territory}.\\n"
-        f"Residence since (if supplied): {residence_date}.\\n{history}\\n"
-        f"Supporting document categories I may be able to provide:\\n{docs}\\n\\n"
+        f"{certificate_label} certificate for the stated purpose of {purpose_labels[payload.purpose]}.\n"
+        f"Applicant-reported locality: {payload.locality}, {payload.district}, {payload.state_or_union_territory}.\n"
+        f"Residence since (if supplied): {residence_date}.\n{history}\n"
+        f"Supporting document categories I may be able to provide:\n{docs}\n\n"
         "Please advise the competent office, current applicable requirements, accepted evidence, "
         "appointment process and any official fee, if applicable. I understand that the authority "
         "must independently verify all facts and determine eligibility and issuance. This request "
-        "does not assert that I have passed any character/background check or meet any domicile test.\\n\\n"
-        "Yours faithfully,\\n"
+        "does not assert that I have passed any character/background check or meet any domicile test.\n\n"
+        "Yours faithfully,\n"
         f"{payload.applicant_name}"
     )
     return {
