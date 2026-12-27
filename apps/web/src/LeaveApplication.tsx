@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { buildLeaveDraftExport } from "./leaveDraftExport.ts";
 import { buildLeaveDraftFilename } from "./leaveDraftFilename.ts";
 import { readLeaveDraftImport } from "./leaveDraftImport.ts";
+import { buildLeaveDraftPrintDocument } from "./leaveDraftPrint.ts";
 import {
   createLeaveDraftHistory,
   redoLeaveDraftHistory,
@@ -128,7 +129,7 @@ export default function LeaveApplication({ language }: { language: string }) {
           } catch (caught) {
             setError(caught instanceof Error ? caught.message : "Unable to export this draft.");
           }
-        }}>Export .txt</button></div></div>
+        }}>Export .txt</button><button type="button" className="copy-draft" onClick={() => { try { const url = URL.createObjectURL(buildLeaveDraftPrintDocument(editableDraft)); const anchor = document.createElement("a"); anchor.href = url; anchor.download = buildLeaveDraftFilename(institutionName).replace(/\\.txt$/, ".html"); anchor.hidden = true; document.body.appendChild(anchor); anchor.click(); anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 0); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to create a printable export."); } }}>Export printable .html</button></div></div>
         <label htmlFor="leave-draft-import">Import a previously exported .txt draft<input id="leave-draft-import" type="file" accept=".txt,text/plain" onChange={async (event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (!file) return; try { const imported = await readLeaveDraftImport(file); setDraftHistory(createLeaveDraftHistory(imported)); setError(""); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to import this draft."); } }} /></label>
         <label htmlFor="leave-draft-editor">Review and edit your draft</label>
         <textarea
