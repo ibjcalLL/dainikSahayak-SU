@@ -371,7 +371,7 @@ export default function App() {
       <CharacterDomicileDraft />
       <NameSpellingCorrectionDraft />
       <SchoolTransferRequest />
-      <ServiceSearch networkProfile={networkProfile} />
+      <ServiceSearch networkProfile={networkProfile} language={languageTag[language] as "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn"} />
       <ShopOfferBanner />
 
       <section className="panel admin-panel" aria-labelledby="admin-panel-title">
