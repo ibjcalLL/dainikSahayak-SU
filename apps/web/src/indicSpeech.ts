@@ -55,22 +55,39 @@ export function segmentGraphemes(text: string): string[] {
     return Array.from(new Intl.Segmenter("und", { granularity: "grapheme" }).segment(text), item => item.segment);
   }
 
-  // Conservative fallback for older embedded WebViews: keep combining marks,
-  // variation selectors, joiner sequences and Indic virama conjuncts attached.
+  // Conservative fallback for older embedded WebViews. This covers the
+  // combining/virama/joiner cases needed by Indic scripts plus common emoji
+  // sequences; it is not a complete replacement for UAX #29 segmentation.
   const clusters: string[] = [];
-  const isMark = (character: string) => { const point = character.codePointAt(0) ?? 0; return /\p{Mark}/u.test(character) || (point >= 0xfe00 && point <= 0xfe0f) || (point >= 0xe0100 && point <= 0xe01ef); };
+  const isExtend = (character: string) => {
+    const point = character.codePointAt(0) ?? 0;
+    return /\p{Mark}/u.test(character)
+      || (point >= 0xfe00 && point <= 0xfe0f)
+      || (point >= 0xe0100 && point <= 0xe01ef)
+      || (point >= 0x1f3fb && point <= 0x1f3ff)
+      || (point >= 0xe0020 && point <= 0xe007f);
+  };
+  const isRegionalIndicator = (point: number) => point >= 0x1f1e6 && point <= 0x1f1ff;
   const isVirama = (point: number) => [
     0x094d,0x09cd,0x0a4d,0x0acd,0x0b4d,0x0bcd,0x0c4d,0x0ccd,
     0x0d3b,0x0d3c,0x0d4d,0x0dca,0x1039,0x17d2,0xa806,0xa8c4
   ].includes(point);
   let previousPoint = -1;
+  let regionalIndicatorRun = 0;
   for (const character of text) {
     const point = character.codePointAt(0) ?? 0;
     const joinsPrevious = clusters.length > 0 && (
-      isMark(character) || character === "\u200d" || previousPoint === 0x200d || isVirama(previousPoint)
+      isExtend(character)
+      || character === "\u200d"
+      || previousPoint === 0x200d
+      || isVirama(previousPoint)
+      || (previousPoint === 0x000d && point === 0x000a)
+      || (isRegionalIndicator(point) && isRegionalIndicator(previousPoint) && regionalIndicatorRun % 2 === 1)
     );
     if (joinsPrevious) clusters[clusters.length - 1] += character;
     else clusters.push(character);
+    if (isRegionalIndicator(point)) regionalIndicatorRun = isRegionalIndicator(previousPoint) ? regionalIndicatorRun + 1 : 1;
+    else if (!isExtend(character)) regionalIndicatorRun = 0;
     previousPoint = point;
   }
   return clusters;
