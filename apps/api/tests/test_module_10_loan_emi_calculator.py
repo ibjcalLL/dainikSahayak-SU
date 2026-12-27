@@ -1,3 +1,5 @@
+import json
+
 from fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
@@ -60,19 +62,13 @@ def test_loan_emi_calculator_rejects_non_finite_numeric_inputs():
     with TestClient(app) as client:
         nan_response = client.post(
             "/api/v1/modules/mod_10/calculate",
-            json={
-                "principal_amount": float("nan"),
-                "annual_interest_rate_percent": 12,
-                "tenure_months": 12,
-            },
+            content=json.dumps({"principal_amount": float("nan"), "annual_interest_rate_percent": 12, "tenure_months": 12}),
+            headers={"Content-Type": "application/json"},
         )
         infinite_rate_response = client.post(
             "/api/v1/modules/mod_10/calculate",
-            json={
-                "principal_amount": 100000,
-                "annual_interest_rate_percent": float("inf"),
-                "tenure_months": 12,
-            },
+            content=json.dumps({"principal_amount": 100000, "annual_interest_rate_percent": float("inf"), "tenure_months": 12}),
+            headers={"Content-Type": "application/json"},
         )
 
     assert nan_response.status_code == 422
