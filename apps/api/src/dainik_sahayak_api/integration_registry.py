@@ -38,3 +38,15 @@ def list_integration_readiness() -> dict[str, object]:
             "No external provider calls are enabled by this registry."
         ),
     }
+
+
+def get_integration_readiness(integration_id: str) -> dict[str, object] | None:
+    """Return one exact integration record as a defensive copy, or None."""
+    if not isinstance(integration_id, str) or len(integration_id) != 6:
+        return None
+    if not integration_id.startswith("INT-") or not integration_id[4:].isdigit():
+        return None
+    for item in _INTEGRATIONS:
+        if item["integration_id"] == integration_id:
+            return deepcopy(item)
+    return None
