@@ -22,6 +22,13 @@ class PaymentReminderRequest(BaseModel):
     reference_note: str | None = Field(default=None, max_length=100)
     additional_message: str | None = Field(default=None, max_length=300)
 
+    @field_validator("amount_inr", mode="before")
+    @classmethod
+    def require_decimal_string(cls, value):
+        if not isinstance(value, str):
+            raise ValueError("Enter the payment amount as a decimal string.")
+        return value
+
     @field_validator(
         "sender_name",
         "recipient_name",
