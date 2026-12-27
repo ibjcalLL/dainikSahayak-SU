@@ -1,5 +1,6 @@
 import logging
 import unicodedata
+from typing import Annotated
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Path, Query, Request
@@ -205,10 +206,10 @@ def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, patt
 
 @app.get("/api/v1/capabilities", tags=["platform"])
 def list_shared_capabilities(
-    lifecycle_status: str | None = Query(
-        default=None,
-        pattern=r"^(planned|in_development|implemented|deprecated)$",
-    ),
+    lifecycle_status: Annotated[
+        str | None,
+        Query(pattern=r"^(planned|in_development|implemented|deprecated)$"),
+    ] = None,
 ) -> dict[str, list[dict[str, str]]]:
     """List shared capabilities, optionally filtered by governed lifecycle state."""
     query = (
