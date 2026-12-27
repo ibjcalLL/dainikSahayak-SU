@@ -113,18 +113,18 @@ def create_leave_application_draft(payload: LeaveApplicationRequest) -> dict[str
         else f"{payload.start_date.isoformat()} to {payload.end_date.isoformat()}"
     )
     details = (
-        f"\\n{template['details']}: {payload.additional_details}"
+        f"\n{template['details']}: {payload.additional_details}"
         if payload.additional_details
         else ""
     )
     draft = (
-        f"To,\\n{payload.recipient_name}\\n{payload.institution_name}\\n\\n"
-        f"{template['subject']}\\n\\n"
-        f"{template['salutation']}\\n\\n"
+        f"To,\n{payload.recipient_name}\n{payload.institution_name}\n\n"
+        f"{template['subject']}\n\n"
+        f"{template['salutation']}\n\n"
         f"{template['opening'].format(name=payload.applicant_name, dates=date_range)} "
-        f"{template['reason']}: {payload.reason}.{details}\\n\\n"
-        f"{template['closing']}\\n\\n"
-        f"{template['thanks']}\\n\\n{template['signature']}\\n"
+        f"{template['reason']}: {payload.reason}.{details}\n\n"
+        f"{template['closing']}\n\n"
+        f"{template['thanks']}\n\n{template['signature']}\n"
         f"{payload.applicant_name}"
     )
     return {
