@@ -1,5 +1,6 @@
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Decimal, localcontext
 from typing import Literal
+import unicodedata
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -46,7 +47,7 @@ class MutationChecklistRequest(BaseModel):
     @field_validator("jurisdiction")
     @classmethod
     def validate_jurisdiction(cls, value: str) -> str:
-        if any(ord(character) < 32 or ord(character) == 127 for character in value):
+        if any(unicodedata.category(character) in {"Cc", "Cf"} for character in value):
             raise ValueError("Jurisdiction must not contain control characters.")
         return value
 
