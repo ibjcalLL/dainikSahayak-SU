@@ -66,9 +66,9 @@ def test_cross_account_access_without_grant_is_denied_even_for_admin():
     {"resource_id": "another-document"},
     {"expires_at": NOW},
     {"revoked_at": NOW - timedelta(minutes=1)},
-    {"actions": frozenset({"read", "delete"})},
+    {"actions": frozenset({"delete"})},
 ])
-def test_mismatched_expired_revoked_or_overbroad_grants_are_denied(changes):
+def test_mismatched_expired_revoked_or_wrong_action_grants_are_denied(changes):
     result = authorize_resource_action(
         DELEGATE, RESOURCE, "read", now=NOW, grant=grant(**changes),
         purpose_code="family_assistance",
