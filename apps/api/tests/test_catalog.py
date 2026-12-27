@@ -213,3 +213,32 @@ def test_catalogue_search_endpoints_reject_control_characters(monkeypatch):
     assert capability_response.status_code == 422
     assert "ab" not in module_response.text
     assert "ab" not in capability_response.text
+
+
+
+def test_service_catalog_search_caps_results_to_registered_module_limit(monkeypatch):
+    rows = [
+        {"module_code": f"mod_{number:03d}", "display_name": f"Common service {number}", "lifecycle_status": "planned"}
+        for number in range(1, 111)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    payload = main.search_service_catalog("common")
+
+    assert len(payload["results"]) == 102
+    assert payload["results"][0]["module_code"] == "mod_001"
+    assert payload["results"][-1]["module_code"] == "mod_102"
+
+
+def test_capability_search_caps_results_to_registered_capability_limit(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=number, display_name=f"Common capability {number}", lifecycle_status="planned")
+        for number in range(1, 45)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    payload = main.search_shared_capabilities("common")
+
+    assert len(payload["results"]) == 38
+    assert payload["results"][0]["capability_id"] == "01"
+    assert payload["results"][-1]["capability_id"] == "38"
