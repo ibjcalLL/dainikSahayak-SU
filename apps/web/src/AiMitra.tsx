@@ -3,7 +3,7 @@ import { parseServiceSearchPayload, type ServiceSearchResult } from "./catalogue
 import { detectIndicScript, graphemeToPhoneme, phonemeToGrapheme } from "./indicPhonetics";
 import { collectSpeechTranscript } from "./speechTranscript";
 import { readBoundedResponseText } from "./boundedResponse";
-import { normalizeAssistantQuery } from "./assistantQuery";
+import { detectSensitiveDisclosure, normalizeAssistantQuery } from "./assistantQuery";
 import { getNetworkProfile, lowDataRequestInit } from "./networkProfile";
 import { resolveOfflineAssistantReply } from "./offlineAssistant";
 
@@ -123,6 +123,13 @@ export default function AiMitra({ language }: { language: Language }) {
     let term: string;
     try { term = normalizeAssistantQuery(query); }
     catch (caught) { setError(caught instanceof Error ? caught.message : copy.empty); return; }
+    if (detectSensitiveDisclosure(term)) {
+      const warning = {"English":"For your safety, do not share passwords, PINs, OTPs or card security codes. Remove the secret and ask again.","বাংলা":"আপনার নিরাপত্তার জন্য পাসওয়ার্ড, PIN, OTP বা কার্ডের নিরাপত্তা কোড দেবেন না। গোপন তথ্য মুছে আবার জিজ্ঞাসা করুন।","Banglish":"Safety-r jonno password, PIN, OTP ba card security code share korben na. Secret muche abar jiggesh korun.","हिन्दी":"आपकी सुरक्षा के लिए पासवर्ड, PIN, OTP या कार्ड सुरक्षा कोड साझा न करें। गोपनीय जानकारी हटाकर फिर पूछें।","Hinglish":"Safety ke liye password, PIN, OTP ya card security code share na karein. Secret hata kar phir poochhein."};
+      setError(warning[language]);
+      setReply(warning[language]);
+      setResults([]);
+      return;
+    }
     activeRequest.current?.abort();
     activeRequest.current = null;
     const sequence = ++requestSequence.current;
