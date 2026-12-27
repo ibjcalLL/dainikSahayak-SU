@@ -261,6 +261,63 @@ def test_leave_application_rejects_unknown_context_and_reason_category():
             assert response.status_code == 422, field
 
 
+def test_leave_application_accepts_blank_optional_reason_from_web_form():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "personal",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "reason": "",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-28",
+            },
+        )
+    assert response.status_code == 200
+    assert "Personal reasons." in response.json()["draft"]
+
+
+def test_leave_application_rejects_too_short_nonblank_reason():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "personal",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "reason": "x",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-28",
+            },
+        )
+    assert response.status_code == 422
+
+
+def test_leave_application_allows_short_optional_additional_details():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "personal",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "reason": "",
+                "additional_details": "x",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-28",
+            },
+        )
+    assert response.status_code == 200
+    assert "Additional details: x" in response.json()["draft"]
+
+
 def test_leave_application_returns_one_inclusive_day_for_same_day_request():
     with TestClient(app) as client:
         response = client.post(
