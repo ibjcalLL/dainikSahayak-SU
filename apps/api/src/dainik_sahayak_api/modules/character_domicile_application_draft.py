@@ -30,7 +30,7 @@ class CharacterDomicileDraftRequest(BaseModel):
     @field_validator("applicant_name", "locality", "district", "state_or_union_territory")
     @classmethod
     def validate_required_text(cls, value: str) -> str:
-        cleaned = value.strip()
+        cleaned = unicodedata.normalize("NFC", value).strip()
         if not cleaned:
             raise ValueError("This field cannot be blank.")
         if any(
