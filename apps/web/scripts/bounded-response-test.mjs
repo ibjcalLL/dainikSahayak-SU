@@ -20,9 +20,25 @@ const oversized = new ReadableStream({
     controller.enqueue(new Uint8Array(4));
   }
 });
-await assert.rejects(() => readBoundedResponseText(new Response(oversized), 7),
+let oversizedCancelled = false;
+const oversizedWithCancel = new ReadableStream({
+  start(controller) {
+    controller.enqueue(new Uint8Array(4));
+    controller.enqueue(new Uint8Array(4));
+  },
+  cancel() { oversizedCancelled = true; }
+});
+await assert.rejects(() => readBoundedResponseText(new Response(oversizedWithCancel), 7),
   /exceeded its safety limit/, "chunked bodies without Content-Length are stopped at the byte ceiling");
+assert.equal(oversizedCancelled, true, "oversized response streams are cancelled immediately");
+
+const refusingStream = new ReadableStream({
+  start(controller) { controller.enqueue(new Uint8Array(8)); },
+  cancel() { throw new Error("stream cancellation failed"); }
+});
+await assert.rejects(() => readBoundedResponseText(new Response(refusingStream), 7),
+  /exceeded its safety limit/, "stream cancellation errors do not mask the response size-limit failure");
 await assert.rejects(() => readBoundedResponseText(new Response("x"), 0),
   /Invalid response size limit/, "invalid byte ceilings are rejected");
 assert.equal(await readBoundedResponseText(new Response(null), 10), "", "empty response bodies are supported");
-console.log("PASS: bounded response streaming, UTF-8 chunking and oversized-body rejection");
+console.log("PASS: bounded response streaming, UTF-8 chunking, immediate cancellation and stable oversized-body errors");
