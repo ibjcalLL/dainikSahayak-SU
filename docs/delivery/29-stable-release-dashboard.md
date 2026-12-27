@@ -1,6 +1,6 @@
 # Stable Release live dashboard — Batch 1
 
-- Audit source: `main@28b66ce21dc91fe44b8b5c3218a5be6f77ef7217`
+- Audit source: `main@0760da9f964ced638a484bb0a703e3a4a626df95`
 - Audit date: 2026-12-27
 - Programme: 102 service modules, 38 shared capabilities, SR-01–SR-08
 - Overall release status: **NOT STABLE RELEASE READY**
@@ -9,8 +9,8 @@
 
 | Step | Deliverable | Status | Verified result |
 |---|---|---|---|
-| 1 | Refresh repository baseline, merged changes, CI and blockers | Complete | main SHA verified; 5/5 latest push workflows successful; PR inventory 104 created / 99 merged / 5 closed unmerged / 0 open; Android reconciliation 9/9 |
-| 2 | Audit all 102 modules | Inventory complete; structural CI gate pending | 102/102 spec files, tracker rows and catalogue rows; 31 API source/test pairs; 16 module UI components; 0/102 accepted. Individual dependency edges remain unverified. |
+| 1 | Refresh repository baseline, merged changes, CI and blockers | Complete | main SHA verified; 4/4 latest push workflows successful; PR inventory 106 created / 100 merged / 5 closed unmerged / 1 open; Android reconciliation 9/9 |
+| 2 | Audit all 102 modules | Inventory complete; structural CI gate pending | 102/102 spec files, tracker rows and catalogue rows; 31 API source/test pairs; 16 module UI components; 0/102 accepted. All 102 specifications reviewed in dependency sections 10 and 16; 27 candidate cross-module references across 13 modules extracted; 0 edges verified and 102 module contracts still pending owner/architecture validation. |
 | 3 | Audit all 38 shared capabilities | Evidence inventory complete | 14/38 source+test path pairs; 0 source-only; 24/38 with no mapped paths; all mapped paths exist; 0/38 accepted. Dedicated feature tests/runtime acceptance not implied. |
 | 4 | Generate machine-readable master matrix | Published in this audit branch; PR verification pending | 102 module rows, 38 capability rows, dependency status and eight release gates in `29-stable-release-master-acceptance-matrix.json`. |
 | 5 | Publish corrected dashboard | Published in this audit branch; PR verification pending | This dashboard; corrected 14/0/24 capability evidence discrepancy; baseline and source refs refreshed. |
@@ -30,7 +30,7 @@
 
 ## Dependency status
 
-The current architecture matrix is group-level planning guidance. It explicitly leaves direct module-to-module dependencies, capability dependencies, API/event contracts, owned data, permissions, offline strategy, provider fallbacks and release prerequisites to a per-module specification audit. The master matrix records these as pending rather than inventing edges.
+The group-level architecture matrix remains planning guidance. A bounded first-pass audit reviewed sections 10 and 16 in all 102 module specifications and extracted 27 candidate cross-module references across 13 modules. These references may describe optional handoffs or adjacent workflows; they do not establish prerequisite direction or runtime contracts. **Verified dependency edges: 0.** All 102 module dependency contracts remain pending owner/architecture validation. See `30-module-dependency-evidence-audit.json`.
 
 ## Highest-priority release blockers
 
@@ -51,4 +51,4 @@ Do not mark a module or capability complete because a catalogue row, source file
 
 ## Verification gate
 
-This PR expands the web-verification path filters to include stable-release audit inputs. Its CI must run `npm run verify:source`, including the 102-spec structural audit and repository-evidence consistency checks, before the audit is considered CI-verified.
+The merged audit workflow includes stable-release audit inputs. This PR adds a regression test for the 102-row dependency evidence inventory and its candidate-reference integrity.
