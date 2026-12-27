@@ -9,6 +9,7 @@ for (const control of ["\u0000", "\n", "\r", "\u007f"]) {
   assert.equal(isValidLocalTask({ ...validTask, title: `safe${control}text` }), false, "control characters are rejected");
 }
 assert.equal(isValidLocalTask({ ...validTask, id: -1 }), false, "negative task IDs are rejected");
+assert.equal(isValidLocalTask({ ...validTask, id: Number.MAX_SAFE_INTEGER + 1 }), false, "unsafe task IDs are rejected");
 assert.equal(isValidLocalTask({ ...validTask, completed: "false" }), false, "non-boolean completion values are rejected");
 
 const validOperation = {
@@ -34,4 +35,4 @@ assert.equal(isValidSyncQueue(Array.from({ length: 1001 }, (_, index) => ({
   idempotencyKey: `123e4567-e89b-42d3-a456-${String(index + 1).padStart(12, "0")}`
 }))), false, "oversized outbox queues are rejected");
 
-console.log("PASS: 16 offline task and sync queue validation checks");
+console.log("PASS: 17 offline task and sync queue validation checks");
