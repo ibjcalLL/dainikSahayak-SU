@@ -4,12 +4,14 @@ on:
   push:
     branches: [main]
     paths:
+      - "apps/api/requirements*.in"
       - "apps/api/requirements*.txt"
       - "apps/web/package.json"
       - "apps/web/package-lock.json"
       - ".github/workflows/dependency-audit.yml"
   pull_request:
     paths:
+      - "apps/api/requirements*.in"
       - "apps/api/requirements*.txt"
       - "apps/web/package.json"
       - "apps/web/package-lock.json"
