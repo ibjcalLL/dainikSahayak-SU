@@ -47,3 +47,26 @@ def test_validation_error_does_not_echo_personal_input():
     assert response.status_code == 422
     assert "Private Applicant Name" not in response.text
     assert "input" not in response.json()["detail"][0]
+
+
+def test_validation_error_details_are_bounded_and_control_free():
+    payload = {
+        "applicant_name": "A" * 500,
+        "parent_or_spouse_name": "Parent Name",
+        "mobile_number": "123",
+        "village": "Village",
+        "district": "District",
+        "state": "State",
+        "landholding_acres": 1,
+        "crop_and_season": "Paddy",
+        "requested_credit_limit_inr": 10000,
+        "purpose": "crop_cultivation",
+    }
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert len(detail) <= 50
+    assert all(len(item["msg"]) <= 200 for item in detail)
+    assert all(not any(ord(character) < 32 or ord(character) == 127 for character in item["msg"]) for item in detail)
+    assert "A" * 500 not in response.text
