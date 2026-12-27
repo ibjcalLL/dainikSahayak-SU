@@ -40,6 +40,7 @@ const checks = [
   ["service search supports all five approved interface languages", serviceSearch.includes('"bn-Latn"') && serviceSearch.includes('"hi-Latn"') && serviceSearch.includes("searchCopy[language]") && app.includes('language={languageTag[language] as "en" | "bn"')],
   ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes("role=\"status\" aria-live=\"polite\">{copy.progress}")],
   ["AI Mitra validates catalogue responses before rendering", aiMitra.includes("parseServiceSearchPayload(payload)")],
+  ["AI Mitra bounds response bytes and handles malformed JSON safely", aiMitra.includes("responseBody.length > 65536") && aiMitra.includes("JSON.parse(responseBody)") && aiMitra.includes("Catalogue response was not valid JSON")],
   ["AI Mitra cancels previous catalogue requests and on unmount", aiMitra.includes("activeRequest.current?.abort()") && aiMitra.includes("useEffect(() => () =>")],
   ["AI Mitra suppresses stale and aborted request results", aiMitra.includes("sequence !== requestSequence.current") && aiMitra.includes('caught.name === "AbortError"')],
   ["AI Mitra query edits cancel pending requests and clear stale state", aiMitra.includes("function updateQuery(value: string)") && aiMitra.includes("setResults([])") && aiMitra.includes("onChange={event => updateQuery(event.target.value)}")],
