@@ -68,3 +68,17 @@ def test_ration_card_draft_rejects_non_finite_or_missing_required_fields():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_18/draft", json=payload)
     assert response.status_code == 422
+
+
+
+def test_ration_card_draft_never_claims_eligibility_or_official_record_change():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_18/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["submission"] == "not_submitted"
+    assert "No eligibility decision" in result["notice"]
+    assert "official record change" in result["notice"]
+    assert "Aadhaar numbers" in result["notice"]
+    assert "4821" in result["draft"]
+    assert "9876543210" not in result["draft"]
