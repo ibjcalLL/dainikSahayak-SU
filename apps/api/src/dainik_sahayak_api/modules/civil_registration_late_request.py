@@ -43,6 +43,13 @@ class CivilRegistrationLateRequest(BaseModel):
             raise ValueError("This field cannot be blank.")
         return value.strip()
 
+    @field_validator("supporting_document_categories")
+    @classmethod
+    def reject_duplicate_document_categories(cls, value: list[DocumentCategory]) -> list[DocumentCategory]:
+        if len(value) != len(set(value)):
+            raise ValueError("Supporting document categories must not be repeated.")
+        return value
+
     @field_validator("additional_context")
     @classmethod
     def clean_optional_context(cls, value: str | None) -> str | None:
@@ -102,6 +109,7 @@ def create_civil_registration_late_request(payload: CivilRegistrationLateRequest
     )
     return {
         "module_code": "mod_19",
+        "generated_on": date.today().isoformat(),
         "module_name": "Birth / Death Certificate Late Registration Request",
         "draft": draft,
         "persistence": "not_saved",
