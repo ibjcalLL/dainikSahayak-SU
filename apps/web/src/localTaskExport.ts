@@ -37,8 +37,8 @@ export function buildLocalTaskExport(
       || typeof task.title !== "string" || task.title.trim().length === 0
       || task.title.length > 240
       || typeof task.completed !== "boolean"
-      || /[\\p{Cc}\\p{Cs}]/u.test(task.title)
-      || /[\\p{Cf}]/u.test(task.title.replace(/[\\u200c\\u200d]/gu, ""))
+      || /[\p{Cc}\p{Cs}]/u.test(task.title)
+      || /[\p{Cf}]/u.test(task.title.replace(/[\u200c\u200d]/gu, ""))
       || seenIds.has(task.id)
     ) {
       throw new Error("Local task export contains an invalid task.");
