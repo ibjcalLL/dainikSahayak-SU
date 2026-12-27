@@ -1,5 +1,4 @@
 from enum import Enum
-import re
 import unicodedata
 from typing import Literal
 
