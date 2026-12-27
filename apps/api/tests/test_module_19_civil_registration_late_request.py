@@ -70,8 +70,8 @@ def test_sensitive_unneeded_fields_and_unknown_document_categories_are_rejected(
             assert response.status_code == 422
 
 
-def test_optional_supporting_categories_and_context_can_be_omitted():
-    payload = {**BASE, "supporting_document_categories": [], "additional_context": None}
+def test_optional_supporting_categories_can_be_omitted():
+    payload = {**BASE, "supporting_document_categories": []}
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_19/draft", json=payload)
     assert response.status_code == 200
@@ -98,10 +98,8 @@ def test_draft_has_generation_date_and_rejects_duplicate_document_categories():
     assert duplicate.status_code == 422
 
 
-def test_sensitive_identifiers_are_not_reflected_in_draft_or_notice():
-    payload = {**BASE, "additional_context": "Aadhaar number 123456789012"}
+def test_unapproved_sensitive_identifier_fields_are_rejected():
+    payload = {**BASE, "aadhaar_number": "123456789012"}
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_19/draft", json=payload)
-    assert response.status_code == 200
-    assert "123456789012" not in response.json()["draft"]
-    assert "123456789012" not in response.json()["notice"]
+    assert response.status_code == 422
