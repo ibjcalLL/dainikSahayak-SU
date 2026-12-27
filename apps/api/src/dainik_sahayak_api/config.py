@@ -1,3 +1,4 @@
+import ipaddress
 from typing import Literal
 from urllib.parse import parse_qs, urlsplit
 
@@ -36,7 +37,22 @@ class Settings(BaseSettings):
                 raise ValueError("A production DATABASE_URL must be a valid PostgreSQL URL") from error
             if database_parts.scheme != "postgresql+psycopg":
                 raise ValueError("A production DATABASE_URL must use the PostgreSQL psycopg driver")
-            if database_host is None or database_host.casefold() in {"localhost", "127.0.0.1", "::1"}:
+            normalized_database_host = database_host.casefold().rstrip(".") if database_host else ""
+            try:
+                database_ip = ipaddress.ip_address(normalized_database_host)
+            except ValueError:
+                database_ip = None
+            mapped_ipv4 = database_ip.ipv4_mapped if isinstance(database_ip, ipaddress.IPv6Address) else None
+            is_loopback_ip = bool(
+                database_ip
+                and (database_ip.is_loopback or (mapped_ipv4 and mapped_ipv4.is_loopback))
+            )
+            if (
+                not normalized_database_host
+                or normalized_database_host == "localhost"
+                or normalized_database_host.endswith(".localhost")
+                or is_loopback_ip
+            ):
                 raise ValueError("A production DATABASE_URL must use a non-local database host")
             if not database_parts.netloc or not database_parts.path.strip("/") or database_parts.fragment:
                 raise ValueError("A production DATABASE_URL must include a database name and must not contain a fragment")
