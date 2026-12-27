@@ -25,7 +25,7 @@ export function normalizeAssistantQuery(value: string): string {
 }
 
 
-export type SensitiveDisclosureKind = "password" | "pin" | "otp" | "card-security-code" | "access-token";
+export type SensitiveDisclosureKind = "password" | "pin" | "otp" | "card-security-code" | "access-token" | "api-key";
 
 /** Detect likely secrets before a query is sent; returns only a category, never extracts the value. */
 export function detectSensitiveDisclosure(query: string): SensitiveDisclosureKind | null {
