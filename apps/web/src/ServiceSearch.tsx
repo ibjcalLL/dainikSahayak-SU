@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { lowDataRequestInit, type NetworkProfile } from "./networkProfile";
 import {
   parseCapabilitySearchPayload,
@@ -17,6 +17,25 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
+  const requestSequence = useRef(0);
+
+  useEffect(() => () => {
+    requestSequence.current += 1;
+    activeRequest.current?.abort();
+  }, []);
+
+  function updateQuery(value: string) {
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    requestSequence.current += 1;
+    setLoading(false);
+    setQuery(value);
+    setError("");
+    setResults([]);
+    setCapabilities([]);
+    setSearched(false);
+  }
 
   async function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,6 +47,10 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
       setSearched(false);
       return;
     }
+    activeRequest.current?.abort();
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    const sequence = ++requestSequence.current;
     setLoading(true);
     setError("");
     setSearched(false);
@@ -36,7 +59,7 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
       if (networkProfile.label === "offline") {
         throw new Error("You are offline. Reconnect to search the live service catalogue.");
       }
-      const requestInit = lowDataRequestInit(networkProfile);
+      const requestInit = { ...lowDataRequestInit(networkProfile), signal: controller.signal };
       let serviceResponse: Response;
       let capabilityResponse: Response;
       if (networkProfile.constrained) {
@@ -55,15 +78,21 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
         serviceResponse.json(),
         capabilityResponse.json(),
       ]);
+      if (sequence !== requestSequence.current) return;
       setResults(parseServiceSearchPayload(servicePayload));
       setCapabilities(parseCapabilitySearchPayload(capabilityPayload));
       setSearched(true);
     } catch (caught) {
+      if (controller.signal.aborted || (caught instanceof Error && caught.name === "AbortError")) return;
+      if (sequence !== requestSequence.current) return;
       setError(caught instanceof Error ? caught.message : "Unable to connect to the service catalogue API.");
       setResults([]);
       setCapabilities([]);
     } finally {
-      setLoading(false);
+      if (sequence === requestSequence.current) {
+        activeRequest.current = null;
+        setLoading(false);
+      }
     }
   }
 
@@ -77,7 +106,7 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
       {networkProfile.label === "offline" && <p className="demo-note" role="status">Offline: live catalogue search is unavailable. Your locally stored tasks remain on this device.</p>}
       <form className="task-form" onSubmit={search}>
         <label className="sr-only" htmlFor="service-search-query">Service name or module ID</label>
-        <input id="service-search-query" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try “Leave Application” or “mod_10”" maxLength={100} />
+        <input id="service-search-query" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Try “Leave Application” or “mod_10”" maxLength={100} />
         <button type="submit" disabled={loading || query.trim().length < 2}>{loading ? "Searching…" : "Search"}</button>
       </form>
       {error && <p className="leave-error" role="alert">{error}</p>}
