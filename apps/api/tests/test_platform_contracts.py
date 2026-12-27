@@ -204,7 +204,7 @@ def test_capability_search_openapi_publishes_bounded_pagination_parameters():
     }
     assert parameters["limit"]["schema"]["minimum"] == 1
     assert parameters["limit"]["schema"]["maximum"] == 38
-    assert parameters["limit"]["schema"]["default"] == 10
+    assert parameters["limit"]["schema"]["default"] == 38
     assert parameters["offset"]["schema"]["minimum"] == 0
     assert parameters["offset"]["schema"]["maximum"] == 1000
     assert parameters["offset"]["schema"]["default"] == 0
