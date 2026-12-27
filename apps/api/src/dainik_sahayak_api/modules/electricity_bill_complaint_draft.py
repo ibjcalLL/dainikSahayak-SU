@@ -1,4 +1,5 @@
 from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
 import unicodedata
 from typing import Literal
 
@@ -25,12 +26,12 @@ class ElectricityComplaintRequest(BaseModel):
     consumer_number_last_four: str | None = Field(default=None, pattern=r"^[0-9]{4}$")
     bill_period_start: date
     bill_period_end: date
-    billed_units_kwh: float = Field(gt=0, le=10_000_000, allow_inf_nan=False)
-    billed_amount_inr: float = Field(gt=0, le=100_000_000, allow_inf_nan=False)
+    billed_units_kwh: Decimal = Field(gt=0, le=10_000_000, max_digits=14, decimal_places=3)
+    billed_amount_inr: Decimal = Field(gt=0, le=100_000_000, max_digits=14, decimal_places=2)
     issue_type: IssueType
     issue_description: str = Field(min_length=10, max_length=1500)
-    meter_reading_previous: float | None = Field(default=None, ge=0, le=1_000_000_000, allow_inf_nan=False)
-    meter_reading_current: float | None = Field(default=None, ge=0, le=1_000_000_000, allow_inf_nan=False)
+    meter_reading_previous: Decimal | None = Field(default=None, ge=0, le=1_000_000_000, max_digits=14, decimal_places=3)
+    meter_reading_current: Decimal | None = Field(default=None, ge=0, le=1_000_000_000, max_digits=14, decimal_places=3)
 
     @field_validator("applicant_name", "provider_name", "service_area", "issue_description")
     @classmethod
@@ -76,9 +77,9 @@ def create_electricity_complaint_draft(payload: ElectricityComplaintRequest) -> 
     if payload.meter_reading_previous is not None and payload.meter_reading_current is not None:
         difference = payload.meter_reading_current - payload.meter_reading_previous
         reading_line = (
-            f"Previous reading: {payload.meter_reading_previous:g} kWh; "
-            f"current reading: {payload.meter_reading_current:g} kWh; "
-            f"reading difference: {difference:g} kWh"
+            f"Previous reading: {format(payload.meter_reading_previous.normalize(), 'f')} kWh; "
+            f"current reading: {format(payload.meter_reading_current.normalize(), 'f')} kWh; "
+            f"reading difference: {format(difference.normalize(), 'f')} kWh"
         )
     issue_labels = {
         "unexpected_bill_amount": "Unexpected bill amount",
@@ -94,7 +95,7 @@ def create_electricity_complaint_draft(payload: ElectricityComplaintRequest) -> 
         f"I, {payload.applicant_name}, request a review of my electricity bill.\n"
         f"{account_line}\nBill period: {period}\n"
         f"Billed consumption: {payload.billed_units_kwh:g} kWh\n"
-        f"Billed amount: INR {payload.billed_amount_inr:,.2f}\n"
+        f"Billed amount: INR {payload.billed_amount_inr.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):,.2f}\n"
         f"{reading_line}\nIssue category: {issue_labels[payload.issue_type]}\n"
         f"My description: {payload.issue_description}\n\n"
         "Please verify the bill details and meter-reading records, explain any difference found, "
