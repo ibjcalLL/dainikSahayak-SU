@@ -350,7 +350,21 @@ export default function App() {
         </div>
       </section>
       <ModuleDirectory />
-      <PrivacyControls tasks={tasks} onClear={async () => {
+      <PrivacyControls tasks={tasks} onImport={async (incoming) => {
+        if (tasks.length + incoming.length > 500) {
+          throw new Error("Import would exceed the 500-task local storage limit. No tasks were added.");
+        }
+        const usedIds = new Set(tasks.map(task => task.id));
+        const imported = incoming.map(task => {
+          const id = usedIds.has(task.id) ? createUniqueTaskId([...usedIds]) : task.id;
+          usedIds.add(id);
+          return { ...task, id };
+        });
+        setTasks(current => [...current, ...imported]);
+        const results = await Promise.allSettled(imported.map(task => enqueueTaskSync("task-upsert", task.id, task)));
+        setSyncQueueError(results.some(result => result.status === "rejected"));
+        await refreshPendingSyncCount();
+      }} onClear={async () => {
         const results = await Promise.allSettled(tasks.map((task) => enqueueTaskSync("task-delete", task.id, null)));
         setSyncQueueError(results.some((result) => result.status === "rejected"));
         await refreshPendingSyncCount();
