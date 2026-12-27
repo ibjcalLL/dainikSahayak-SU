@@ -87,3 +87,21 @@ def test_offer_draft_strips_user_text_and_optional_terms():
     assert response.json()["editable_copy"].startswith(
         "Sample Store\nWinter sale\n\nSelected items\nPrice: INR 499\n"
     )
+
+
+def test_offer_draft_rejects_control_characters_in_copy_fields():
+    unsafe_cases = [
+        {"shop_name": "Sample\nStore"},
+        {"offer_title": "Winter\x00sale"},
+        {"offer_description": "Selected\titems"},
+        {"price_text": "INR\n499"},
+        {"terms": "While\x00stocks last"},
+    ]
+    with TestClient(app) as client:
+        for override in unsafe_cases:
+            response = client.post(
+                "/api/v1/modules/mod_34/draft",
+                json=_valid_offer(**override),
+            )
+            assert response.status_code == 422, next(iter(override))
+
