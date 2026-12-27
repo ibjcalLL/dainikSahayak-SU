@@ -1,0 +1,83 @@
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+def test_land_area_conversion_uses_exact_standard_unit_definitions():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_30/convert",
+            json={"area": "1", "source_unit": "acre", "target_unit": "hectare"},
+        )
+    assert response.status_code == 200
+    result = response.json()
+    assert result["converted_area"] == "0.404686"
+    assert result["input_area"] == "1"
+    assert result["persistence"] == "not_saved"
+    assert result["regional_units_supported"] is False
+    assert result["ownership_verified"] if "ownership_verified" in result else True
+
+
+def test_land_area_conversion_supports_square_units_and_rounds_output():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_30/convert",
+            json={"area": "100", "source_unit": "square_metre", "target_unit": "square_foot"},
+        )
+    assert response.status_code == 200
+    assert response.json()["converted_area"] == "1076.391041"
+
+
+def test_land_area_conversion_rejects_regional_units_and_unknown_fields():
+    with TestClient(app) as client:
+        regional = client.post(
+            "/api/v1/modules/mod_30/convert",
+            json={"area": "1", "source_unit": "bigha", "target_unit": "acre"},
+        )
+        extra = client.post(
+            "/api/v1/modules/mod_30/convert",
+            json={"area": "1", "source_unit": "acre", "target_unit": "hectare", "district": "X"},
+        )
+    assert regional.status_code == 422
+    assert extra.status_code == 422
+
+
+def test_land_area_conversion_rejects_zero_negative_and_excess_precision():
+    with TestClient(app) as client:
+        for value in ("0", "-1", "1.1234567", "NaN", "Infinity"):
+            response = client.post(
+                "/api/v1/modules/mod_30/convert",
+                json={"area": value, "source_unit": "acre", "target_unit": "hectare"},
+            )
+            assert response.status_code == 422
+
+
+def test_mutation_checklist_is_general_and_does_not_claim_official_action():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_30/mutation-checklist",
+            json={"event_type": "inheritance", "jurisdiction": "Kolkata, West Bengal"},
+        )
+    assert response.status_code == 200
+    result = response.json()
+    assert len(result["checklist"]) == 4
+    assert result["application_submitted"] is False
+    assert result["ownership_verified"] is False
+    assert result["mutation_approved"] is False
+    assert result["persistence"] == "not_saved"
+
+
+def test_mutation_checklist_supports_all_event_types_and_rejects_injection_fields():
+    with TestClient(app) as client:
+        for event_type in ("inheritance", "sale", "gift", "partition", "record_correction", "other"):
+            response = client.post(
+                "/api/v1/modules/mod_30/mutation-checklist",
+                json={"event_type": event_type, "jurisdiction": "District test"},
+            )
+            assert response.status_code == 200
+            assert response.json()["checklist"]
+        invalid = client.post(
+            "/api/v1/modules/mod_30/mutation-checklist",
+            json={"event_type": "inheritance", "jurisdiction": "District test", "parcel_id": "private"},
+        )
+    assert invalid.status_code == 422
