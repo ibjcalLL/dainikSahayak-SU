@@ -116,3 +116,14 @@ def test_offer_draft_rejects_c1_unicode_control_characters():
 
     assert response.status_code == 422
     assert "Selected" not in response.text
+
+
+
+def test_offer_draft_rejects_c1_unicode_controls_in_optional_terms():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_34/draft",
+            json=_valid_offer(terms="Keep receipt\u0085required"),
+        )
+    assert response.status_code == 422
+    assert "Keep receipt" not in response.text
