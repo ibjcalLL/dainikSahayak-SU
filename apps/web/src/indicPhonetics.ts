@@ -1,4 +1,4 @@
-import { segmentGraphemes } from "./indicSpeech";
+import { segmentGraphemes } from "./indicSpeech.ts";
 
 export type IndicScript = "Bengali" | "Devanagari" | "Gujarati" | "Gurmukhi" | "Odia" | "Tamil" | "Telugu" | "Kannada" | "Malayalam" | "Meetei Mayek" | "Ol Chiki" | "Sinhala" | "Latin" | "Unknown";
 
