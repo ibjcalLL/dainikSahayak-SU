@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { parseServiceSearchPayload } from "./cataloguePayload";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = { module_code: string; display_name: string; lifecycle_status: string };
@@ -17,12 +18,22 @@ export default function AiMitra({ language }: { language: Language }) {
   const [results, setResults] = useState<Result[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const activeRequest = useRef<AbortController | null>(null);
+  const requestSequence = useRef(0);
+
+  useEffect(() => () => {
+    requestSequence.current += 1;
+    activeRequest.current?.abort();
+  }, []);
 
   async function ask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const term = query.trim();
     const copy = messages[language];
     if (term.length < 2) { setError(copy.empty); return; }
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    const sequence = ++requestSequence.current;
     setBusy(true); setError(""); setResults([]);
     const helpIntent = /^(help|হেল্প|সাহায্য|madad|मदद|kibhabe|how do i)\b/i.test(term);
     if (helpIntent) {
@@ -32,14 +43,25 @@ export default function AiMitra({ language }: { language: Language }) {
     }
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`);
+      const controller = new AbortController();
+      activeRequest.current = controller;
+      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, { signal: controller.signal });
       if (!response.ok) throw new Error(copy.unavailable);
-      const payload = await response.json() as { results: Result[] };
-      setResults(payload.results);
-      setReply(payload.results.length ? copy.matched : copy.noMatch);
-    } catch {
+      const payload: unknown = await response.json();
+      const matches = parseServiceSearchPayload(payload);
+      if (sequence !== requestSequence.current) return;
+      setResults(matches);
+      setReply(matches.length ? copy.matched : copy.noMatch);
+    } catch (caught) {
+      if (caught instanceof Error && caught.name === "AbortError") return;
+      if (sequence !== requestSequence.current) return;
       setReply(copy.unavailable);
-    } finally { setBusy(false); }
+    } finally {
+      if (sequence === requestSequence.current) {
+        activeRequest.current = null;
+        setBusy(false);
+      }
+    }
   }
 
   return <section id="ai-mitra" className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title">
