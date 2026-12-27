@@ -3,6 +3,7 @@ import { parseServiceSearchPayload, type ServiceSearchResult } from "./catalogue
 import { detectIndicScript, graphemeToPhoneme, phonemeToGrapheme } from "./indicPhonetics";
 import { collectSpeechTranscript } from "./speechTranscript";
 import { readBoundedResponseText } from "./boundedResponse";
+import { normalizeAssistantQuery } from "./assistantQuery";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
@@ -116,9 +117,10 @@ export default function AiMitra({ language }: { language: Language }) {
 
   async function ask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const term = query.trim();
     const copy = messages[language];
-    if (term.length < 2) { setError(copy.empty); return; }
+    let term: string;
+    try { term = normalizeAssistantQuery(query); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : copy.empty); return; }
     activeRequest.current?.abort();
     activeRequest.current = null;
     const sequence = ++requestSequence.current;
@@ -167,7 +169,7 @@ export default function AiMitra({ language }: { language: Language }) {
     {phoneticVisible && <div className="phonetic-guide"><strong>{detectedScript}</strong><p className="indic-text" lang={sectionLocale}>{query}</p><p>{phonetic || "—"}</p><small>{messages[language].phoneticNote}</small><label className="phoneme-label" htmlFor="ai-mitra-phoneme-input">Phoneme sequence → script graphemes</label><input id="ai-mitra-phoneme-input" value={phonemeInput} onChange={event => setPhonemeInput(event.target.value)} placeholder="Example: k tʃ" autoComplete="off" /><p className="indic-text" lang={sectionLocale}>{reconstructedText || "—"}</p></div>}
     <form className="task-form" onSubmit={ask}>
       <label className="sr-only" htmlFor="ai-mitra-query">{messages[language].placeholder}</label>
-      <input id="ai-mitra-query" className="indic-text" value={query} onChange={event => updateQuery(event.target.value)} placeholder={messages[language].placeholder} maxLength={100} minLength={2} required autoComplete="off" aria-describedby="ai-mitra-boundary" />
+      <input id="ai-mitra-query" className="indic-text" value={query} maxLength={100} onChange={event => updateQuery(event.target.value)} placeholder={messages[language].placeholder} maxLength={100} minLength={2} required autoComplete="off" aria-describedby="ai-mitra-boundary" />
       <button type="submit" disabled={busy || query.trim().length < 2}>{busy ? "…" : messages[language].send}</button>
     </form>
     {error && <p className="leave-error" role="alert">{error}</p>}
