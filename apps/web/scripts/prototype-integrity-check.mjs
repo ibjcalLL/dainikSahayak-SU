@@ -23,7 +23,7 @@ const checks = [
   ["SVG brand favicon is declared in the HTML shell", html.includes('rel="icon" type="image/svg+xml" href="/brand/dainik-sahayak-mark.svg"')],
   ["low-bandwidth helper detects offline, save-data and slow connection hints", network.includes("navigatorLike.onLine === false") && network.includes("connection?.saveData === true") && network.includes('effectiveType === "slow-2g"') && network.includes('effectiveType === "2g"') && network.includes('effectiveType === "3g"')],
   ["dashboard reports the current network profile", app.includes("getNetworkProfile") && app.includes("networkProfile.label") && app.includes('connection?.addEventListener("change", update)')],
-  ["catalogue search receives live network profile", app.includes("<ServiceSearch networkProfile={networkProfile} language={languageTag[language]}")],
+  ["catalogue search receives live network profile", app.includes('<ServiceSearch networkProfile={networkProfile} language={languageTag[language] as "en"')],
   ["offline catalogue search is blocked with a clear message", serviceSearch.includes('networkProfile.label === "offline"') && serviceSearch.includes("Reconnect to search the live service catalogue")],
   ["reduced-data catalogue requests run sequentially", serviceSearch.includes("if (networkProfile.constrained)") && serviceSearch.includes("serviceResponse = await fetch") && serviceSearch.includes("capabilityResponse = await fetch")],
   ["catalogue search uses shared same-origin JSON request policy", serviceSearch.includes("lowDataRequestInit(networkProfile)") && network.includes('credentials: "same-origin"') && network.includes('Accept: "application/json"') && network.includes('cache: "default"')],
