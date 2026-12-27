@@ -139,7 +139,7 @@ class LeaveApplicationRequest(BaseModel):
     def clean_optional_details(cls, value: str | None, info: ValidationInfo) -> str | None:
         if value is None:
             return None
-        if any(unicodedata.category(character) == "Cc" for character in value):
+        if contains_unsafe_layout_control(value):
             raise ValueError("Control characters are not allowed.")
         cleaned = value.strip()
         if info.field_name == "reason" and cleaned and len(cleaned) < 3:
