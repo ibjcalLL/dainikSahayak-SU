@@ -127,7 +127,7 @@ class LeaveApplicationRequest(BaseModel):
     @field_validator("applicant_name", "recipient_name", "institution_name")
     @classmethod
     def clean_required_text(cls, value: str) -> str:
-        cleaned = value.strip()
+        cleaned = unicodedata.normalize("NFC", value.strip())
         if not cleaned:
             raise ValueError("This field must contain non-whitespace text.")
         if contains_unsafe_layout_control(value):
@@ -141,7 +141,7 @@ class LeaveApplicationRequest(BaseModel):
             return None
         if contains_unsafe_layout_control(value):
             raise ValueError("Control characters are not allowed.")
-        cleaned = value.strip()
+        cleaned = unicodedata.normalize("NFC", value.strip())
         if info.field_name == "reason" and cleaned and len(cleaned) < 3:
             raise ValueError("Reason explanation must contain at least 3 characters.")
         return cleaned or None
