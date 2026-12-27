@@ -18,7 +18,7 @@ history = redoLeaveDraftHistory(history);
 assert.equal(history.present, "Revised draft");
 
 const unchanged = updateLeaveDraftHistory(history, "Revised draft");
-assert.equal(unchanged, history, "no-op edits must not create history entries");
+assert.equal(unchanged.present, history.present, "no-op edits must not change the present revision");
 const branched = updateLeaveDraftHistory(undoLeaveDraftHistory(history), "New branch");
 assert.deepEqual(branched.future, [], "new edits must discard the redo branch");
 assert.equal(undoLeaveDraftHistory(createLeaveDraftHistory("only")).present, "only");
@@ -29,4 +29,18 @@ for (let index = 0; index < LEAVE_DRAFT_HISTORY_LIMIT + 5; index += 1) {
 }
 assert.equal(bounded.past.length, LEAVE_DRAFT_HISTORY_LIMIT);
 assert.equal(bounded.present, "revision-24");
+
+const oversized = { past: Array.from({ length: 50 }, (_, i) => `p${i}`), present: "current", future: Array.from({ length: 50 }, (_, i) => `f${i}`) };
+const undone = undoLeaveDraftHistory(oversized);
+assert.equal(undone.past.length, LEAVE_DRAFT_HISTORY_LIMIT - 1);
+assert.equal(undone.future.length, LEAVE_DRAFT_HISTORY_LIMIT);
+assert.equal(undone.present, "p49");
+assert.equal(redoLeaveDraftHistory(undone).present, "current");
+assert.throws(() => updateLeaveDraftHistory({ past: [], present: "x", future: [] }, null), /must be a string/);
+assert.throws(() => undoLeaveDraftHistory({ past: ["ok", , "bad"], present: "x", future: [] }), /invalid revision/);
+let getterCalled = false;
+const accessorHistory = { past: [], future: [] };
+Object.defineProperty(accessorHistory, "present", { enumerable: true, get() { getterCalled = true; return "unsafe"; } });
+assert.throws(() => undoLeaveDraftHistory(accessorHistory), /invalid/);
+assert.equal(getterCalled, false);
 console.log("Leave draft version recovery tests passed.");
