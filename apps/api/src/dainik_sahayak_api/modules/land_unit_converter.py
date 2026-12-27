@@ -49,9 +49,17 @@ class MutationChecklistRequest(BaseModel):
     @field_validator("jurisdiction")
     @classmethod
     def validate_jurisdiction(cls, value: str) -> str:
-        if any(unicodedata.category(character) in {"Cc", "Cf"} for character in value):
-            raise ValueError("Jurisdiction must not contain control characters.")
-        return value
+        normalized = unicodedata.normalize("NFC", value).strip()
+        if any(
+            unicodedata.category(character) in {"Cc", "Cs"}
+            or (
+                unicodedata.category(character) == "Cf"
+                and character not in {"\\u200c", "\\u200d"}
+            )
+            for character in normalized
+        ):
+            raise ValueError("Jurisdiction must not contain unsafe control characters.")
+        return normalized
 
 
 _CHECKLISTS = {
