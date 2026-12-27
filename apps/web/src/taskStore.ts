@@ -425,7 +425,7 @@ export function isValidLocalTask(value: unknown): value is LocalTask {
     && Number.isSafeInteger(id.value) && Number(id.value) >= 0
     && title && "value" in title && title.enumerable
     && typeof title.value === "string" && title.value.trim().length > 0
-    && title.value.length <= MAX_TITLE_LENGTH && !/[\\p{Cc}\\p{Cf}]/u.test(title.value)
+    && title.value.length <= MAX_TITLE_LENGTH && !/[\p{Cc}\p{Cf}]/u.test(title.value)
     && completed && "value" in completed && completed.enumerable
     && typeof completed.value === "boolean");
 }
