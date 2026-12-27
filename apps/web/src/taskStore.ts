@@ -41,7 +41,7 @@ function isSyncOperation(value: unknown): value is SyncOperation {
     && Number.isSafeInteger(item.attempts) && Number(item.attempts) >= 0 && Number(item.attempts) <= 30
     && Number.isSafeInteger(item.nextAttemptAt) && Number(item.nextAttemptAt) >= 0 && Number(item.nextAttemptAt) <= 8640000000000000
     && validPayload
-    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\p{Cc}]/u.test(item.lastError)));
+    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\p{Cc}\p{Cf}]/u.test(item.lastError)));
 }
 
 export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: number, payload: LocalTask | null): Promise<SyncOperation> {
@@ -116,7 +116,7 @@ export async function readDueSyncOperations(now = Date.now(), limit = 100): Prom
 }
 
 export function sanitizeSyncError(message: string): string {
-  return message.replace(/[\p{Cc}]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 240)
+  return message.replace(/[\p{Cc}\p{Cf}]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 240)
     || "Sync attempt failed.";
 }
 
@@ -189,7 +189,7 @@ export function isValidLocalTask(value: unknown): value is LocalTask {
     && typeof task.title === "string"
     && task.title.trim().length > 0
     && task.title.length <= MAX_TITLE_LENGTH
-    && !/[\p{Cc}]/u.test(task.title)
+    && !/[\p{Cc}\p{Cf}]/u.test(task.title)
     && typeof task.completed === "boolean";
 }
 
