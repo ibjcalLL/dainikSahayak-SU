@@ -9,6 +9,7 @@ import MandiHarvestProfitCalculator from "./MandiHarvestProfitCalculator";
 import KccApplicationDraft from "./KccApplicationDraft";
 import ElectricityComplaintDraft from "./ElectricityComplaintDraft";
 import RationCardMemberChangeDraft from "./RationCardMemberChangeDraft";
+import CivilRegistrationLateRequest from "./CivilRegistrationLateRequest";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -363,6 +364,7 @@ export default function App() {
       <KccApplicationDraft />
       <ElectricityComplaintDraft />
       <RationCardMemberChangeDraft />
+      <CivilRegistrationLateRequest />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
