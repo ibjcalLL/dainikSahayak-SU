@@ -16,7 +16,7 @@ const duplicateCheckExtensions = new Set([
 const conflictStart = /^<<<<<<<(?: .*)?$/;
 const conflictSeparator = /^=======$/;
 const conflictEnd = /^>>>>>>>(?: .*)?$/;
-const conflictBase = /^\\|{7}(?: .*)?$/;
+const conflictBase = /^\|{7}(?: .*)?$/;
 const conflictFindings = [];
 const duplicateImportFindings = [];
 const duplicateRouteFindings = [];
@@ -46,14 +46,14 @@ function inspectFile(path) {
   scannedFiles += 1;
   const extension = extname(path).toLowerCase();
   if (extension === ".py") scannedPythonFiles += 1;
-  const lines = content.split(/\\r?\\n/);
+  const lines = content.split(/\r?\n/);
   const imports = new Map();
   const registrations = new Map();
 
   if (duplicateCheckExtensions.has(extension)) {
     for (let index = 0; index < lines.length; index += 1) {
       const normalized = lines[index].trim();
-      if (/^(?:import\\s.+|from\\s+.+\\s+import\\s+.+)$/.test(normalized)) {
+      if (/^(?:import\s.+|from\s+.+\s+import\s+.+)$/.test(normalized)) {
         const previous = imports.get(normalized);
         if (previous !== undefined) {
           duplicateImportFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate import declaration`);
@@ -61,7 +61,7 @@ function inspectFile(path) {
           imports.set(normalized, index + 1);
         }
       }
-      const routeRegistration = normalized.match(/^@?([A-Za-z_][A-Za-z0-9_]*)\\.(?:get|post|put|patch|delete|include_router)\\(/);
+      const routeRegistration = normalized.match(/^@?([A-Za-z_][A-Za-z0-9_]*)\.(?:get|post|put|patch|delete|include_router)\(/);
       // Limit this heuristic to conventional HTTP app/router receivers.
       if (routeRegistration && /(?:^|_)(?:app|api|router)(?:_|$)/i.test(routeRegistration[1])) {
         const previous = registrations.get(normalized);
