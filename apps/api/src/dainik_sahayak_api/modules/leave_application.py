@@ -2,7 +2,7 @@ from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_01", tags=["mod_01-leave-application"])
 
@@ -76,6 +76,26 @@ class LeaveApplicationRequest(BaseModel):
     end_date: date
     draft_language: DraftLanguage = "en"
     additional_details: str | None = Field(default=None, max_length=1000)
+
+    @field_validator("applicant_name", "recipient_name", "institution_name", "reason")
+    @classmethod
+    def clean_required_text(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("This field must contain non-whitespace text.")
+        if any(ord(character) < 32 or ord(character) == 127 for character in value):
+            raise ValueError("Control characters are not allowed.")
+        return cleaned
+
+    @field_validator("additional_details")
+    @classmethod
+    def clean_optional_details(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if any(ord(character) < 32 or ord(character) == 127 for character in value):
+            raise ValueError("Control characters are not allowed.")
+        cleaned = value.strip()
+        return cleaned or None
 
     @model_validator(mode="after")
     def validate_date_range(self):
