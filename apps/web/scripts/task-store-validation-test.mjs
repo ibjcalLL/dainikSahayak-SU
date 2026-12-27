@@ -43,6 +43,24 @@ const validOperation = {
   lastError: null
 };
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+const sparseQueue = [validOperation, ,];
+assert.equal(isValidSyncQueue(sparseQueue), false, "sparse sync queues are rejected instead of skipping missing entries");
+
+let syncGetterInvocations = 0;
+const getterOperation = { ...validOperation };
+Object.defineProperty(getterOperation, "attempts", { enumerable: true, get() { syncGetterInvocations += 1; return 0; } });
+assert.equal(isValidSyncQueue([getterOperation]), false, "accessor-backed sync fields are rejected");
+assert.equal(syncGetterInvocations, 0, "sync validation never invokes untrusted getters");
+const inheritedOperation = Object.create({ ...validOperation });
+assert.equal(isValidSyncQueue([inheritedOperation]), false, "inherited sync operation fields are rejected");
+const symbolOperation = { ...validOperation, [Symbol("private")]: "hidden" };
+assert.equal(isValidSyncQueue([symbolOperation]), false, "symbol-keyed sync fields are rejected");
+const hiddenOperation = { ...validOperation };
+Object.defineProperty(hiddenOperation, "attempts", { enumerable: false, value: 0 });
+assert.equal(isValidSyncQueue([hiddenOperation]), false, "non-enumerable sync fields are rejected");
+const arrayOperation = Object.assign([], validOperation);
+assert.equal(isValidSyncQueue([arrayOperation]), false, "array-shaped sync operations are rejected");
+
 assert.equal(isValidSyncQueue([{ ...validOperation, leaseId: null, leaseExpiresAt: null }]), true, "released leases remain valid queue entries");
 assert.equal(isValidSyncQueue([
   { ...validOperation, leaseId: "123e4567-e89b-42d3-a456-426614174010", leaseExpiresAt: 500 },

@@ -49,7 +49,11 @@ export function getNextSyncRetryAt(operations: unknown, now = Date.now()): numbe
 }
 
 export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
-  if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS || !value.every(isSyncOperation)) return false;
+  if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS) return false;
+  // Array iteration helpers skip sparse slots; persisted queues must be dense.
+  for (let index = 0; index < value.length; index += 1) {
+    if (!Object.hasOwn(value, index) || !isSyncOperation(value[index])) return false;
+  }
   const keys = new Set(value.map(item => item.idempotencyKey));
   const taskIds = new Set(value.map(item => item.taskId));
   const leaseIds = value.flatMap(item => typeof item.leaseId === "string" ? [item.leaseId] : []);
@@ -58,10 +62,20 @@ export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
 }
 
 function isSyncOperation(value: unknown): value is SyncOperation {
-  if (!value || typeof value !== "object") return false;
-  const item = value as Record<string, unknown>;
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  // Inspect own enumerable data descriptors so validation cannot invoke accessors
+  // or accept fields supplied only through an untrusted prototype.
+  const keys = Reflect.ownKeys(value);
   const allowedKeys = new Set(["idempotencyKey", "kind", "taskId", "payload", "createdAt", "attempts", "nextAttemptAt", "lastError", "leaseId", "leaseExpiresAt"]);
-  if (Object.keys(item).some(key => !allowedKeys.has(key))) return false;
+  if (keys.some(key => typeof key !== "string" || !allowedKeys.has(key))) return false;
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  if (keys.some(key => {
+    const descriptor = descriptors[key as string];
+    return !descriptor || !("value" in descriptor) || !descriptor.enumerable;
+  })) return false;
+  const item = Object.fromEntries(keys.map(key => [key, descriptors[key as string].value])) as Record<string, unknown>;
+  const requiredKeys = ["idempotencyKey", "kind", "taskId", "payload", "createdAt", "attempts", "nextAttemptAt", "lastError"];
+  if (requiredKeys.some(key => !Object.hasOwn(item, key))) return false;
   const validKey = typeof item.idempotencyKey === "string"
     && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.idempotencyKey);
   const validKind = item.kind === "task-upsert" || item.kind === "task-delete";
