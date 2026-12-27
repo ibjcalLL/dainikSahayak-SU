@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { readBoundedResponseText } from "./boundedResponse.ts";
 
 type Calculation = {
   monthly_emi: number;
@@ -28,10 +29,13 @@ export default function LoanEmiCalculator() {
     setError("");
     setResult(null);
     setLoading(true);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10_000);
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
       const response = await fetch(`${baseUrl}/api/v1/modules/mod_10/calculate`, {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           principal_amount: Number(principal),
@@ -39,17 +43,34 @@ export default function LoanEmiCalculator() {
           tenure_months: Number(months)
         })
       });
-      const payload = await response.json();
+      const responseBody = await readBoundedResponseText(response, 16_384);
+      let payload: Record<string, unknown>;
+      try {
+        const parsed: unknown = JSON.parse(responseBody);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid response shape");
+        payload = parsed as Record<string, unknown>;
+      } catch {
+        throw new Error("The calculator returned an invalid response. Please retry.");
+      }
       if (!response.ok) {
         const detail = Array.isArray(payload.detail)
           ? payload.detail.map((item: { msg?: string }) => item.msg ?? "Invalid input").join("; ")
           : typeof payload.detail === "string" ? payload.detail : "Unable to calculate EMI.";
         throw new Error(detail);
       }
-      setResult(payload as Calculation);
+      const numericFields = ["monthly_emi", "total_payment", "total_interest", "principal_amount", "tenure_months"] as const;
+      if (numericFields.some(field => typeof payload[field] !== "number" || !Number.isFinite(payload[field]))
+        || payload.currency !== "INR" || payload.persistence !== "not_saved"
+        || typeof payload.notice !== "string" || payload.notice.length > 500) {
+        throw new Error("The calculator returned incomplete or unsafe result data.");
+      }
+      setResult(payload as unknown as Calculation);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Network error. Check the API connection and try again.");
+      setError(caught instanceof Error && caught.name === "AbortError"
+        ? "The calculator request timed out. Please try again."
+        : caught instanceof Error ? caught.message : "Network error. Check the API connection and try again.");
     } finally {
+      window.clearTimeout(timeout);
       setLoading(false);
     }
   }
