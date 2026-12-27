@@ -8,6 +8,22 @@ const MAX_TITLE_LENGTH = 240;
 const OUTBOX_KEY = "sync-outbox";
 const MAX_OUTBOX_ITEMS = 1000;
 
+/** Generate a safe numeric local ID without overwriting tasks created in the same millisecond. */
+export function createUniqueTaskId(existingIds: readonly number[], now = Date.now()): number {
+  if (!Number.isSafeInteger(now) || now < 0 || now > Number.MAX_SAFE_INTEGER
+    || !Array.isArray(existingIds) || existingIds.some(id => !Number.isSafeInteger(id) || id < 0)) {
+    throw new Error("Invalid local task ID inputs.");
+  }
+  const used = new Set(existingIds);
+  let candidate = now;
+  while (used.has(candidate)) {
+    if (candidate >= Number.MAX_SAFE_INTEGER) throw new Error("No safe local task ID is available.");
+    candidate += 1;
+  }
+  return candidate;
+}
+
+
 export type SyncOperation = {
   idempotencyKey: string;
   kind: "task-upsert" | "task-delete";
