@@ -32,6 +32,7 @@ export default function AiMitra({ language }: { language: Language }) {
     requestSequence.current += 1;
     setBusy(false);
     setError("");
+    setResults([]);
     setReply(messages[language].intro);
   }, [language]);
 
