@@ -62,7 +62,7 @@ export function selectDueSyncOperations(operations: unknown, now = Date.now(), l
 }
 
 export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
-  try {  
+  try {
     if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS) return false;
     // Inspect the array's own keys and slot descriptors: never invoke an untrusted
     // accessor while validating persisted queue structure.
