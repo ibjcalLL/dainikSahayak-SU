@@ -1,31 +1,37 @@
 # Android build and artifact procedure
 
-The Android debug CI workflow successfully generated the Capacitor project, generated/used the Gradle wrapper, built an unsigned debug APK, generated its SHA-256 checksum and uploaded the artifact (run 51931041423). The workflow is being upgraded to persist the generated native project and checksum into the repository; check the repository tree for those committed outputs before treating them as source-controlled.
+## Verified repository toolchain baseline
 
-## Supported baseline
+The committed native project under `apps/web/android/` is a Capacitor 9.2.1 Android application. The current repository and CI configuration specify:
 
-- Android 12 / API 31 minimum target policy.
-- Physical acceptance device: Redmi 13C 5G.
-- Capacitor 9 toolchain; CI has successfully executed the generated Android Gradle project with Java 21 and Android API 36/build-tools 36.0.0. Keep generated wrapper/AGP versions together when reviewing upgrades.
-- Node.js 24.x, as required by this repository's package engine policy.
+- Minimum supported Android version: API 31 (Android 12).
+- Compile SDK 36 and target SDK 36.
+- Android Build Tools 36.0.0.
+- Node.js 24.x (the package engine is `>=24 <25`).
+- Capacitor Core, Android and CLI 9.2.1.
+- JDK 21 in GitHub Actions.
+- Gradle wrapper 9.8.2 and Android Gradle Plugin 9.4.1.
+- Android application ID and namespace: `in.dainiksahayak.supremeultra.prototype`.
 
-## Bootstrap gates
+The app manifest currently declares only `android.permission.INTERNET`. Camera, microphone, location, contacts, notifications and other privileged permissions are not declared by this native manifest; add them only with a reviewed user journey, runtime-consent handling and platform tests. The Google Services Gradle plugin is conditional on a local `google-services.json`; that provider configuration is not part of the committed baseline and push delivery is not thereby enabled.
 
-1. Install and select Node.js 24.x.
-2. Install Android Studio and SDK Platform API 31 or newer, Platform-Tools, Build-Tools and Command-line Tools.
-3. Run `npm run android:diagnose` and `npm run android:preflight`.
-4. Run `npm install` once to generate `package-lock.json`; review it and commit it. Never hand-author a lockfile.
-5. On a clean checkout, run `npm ci`, `npm run verify:source` and `npm run build`.
-6. Generate the native project using `npx cap add android` only if `android/` does not exist. Otherwise run `npx cap sync android`.
-7. Review generated Gradle files, wrapper distribution, Android Gradle Plugin, JDK compatibility, SDK levels, manifest permissions, application ID and network security configuration.
-8. Confirm the generated minimum SDK is at least API 31 and run `npm run android:verify-project`.
-9. Build using the generated wrapper: `cd android && ./gradlew --no-daemon assembleDebug`.
-10. Verify the APK exists, record SHA-256, install on the Redmi 13C 5G, and complete the approved device test matrix.
+## Bootstrap and verification gates
 
-## CI activation
+1. Install Node.js 24.x, Android Studio, Android SDK Platform API 31 or newer, Platform-Tools, Build-Tools 36.0.0 and Command-line Tools.
+2. Run `npm run android:diagnose` and `npm run android:preflight`.
+3. Run `npm ci`, `npm run verify:source` and `npm run build` from `apps/web/`.
+4. The native `android/` project is already committed. Use `npx cap sync android`; run `npx cap add android` only when creating a fresh project with no native directory.
+5. Review Gradle/plugin/wrapper versions, SDK levels, application ID, namespace, manifest permissions and network security configuration after Capacitor changes.
+6. Run `npm run android:verify-project`.
+7. Build with the committed wrapper: `cd android && ./gradlew --no-daemon assembleDebug`.
+8. Verify the APK exists and record its SHA-256 checksum.
 
-The Android Actions workflow requires the committed package lockfile, generates or synchronizes the Capacitor project, enforces minSdk 31, verifies the generated project, builds an unsigned debug APK, and records a checksum. A successful CI build is not a substitute for Redmi 13C 5G installation and device acceptance.
+## CI behaviour
+
+The Android Actions workflow installs Node 24, Java 21, Android platform API 36 and Build Tools 36.0.0; runs source verification and the web build; synchronises the committed Capacitor project; enforces minSdk 31; verifies the generated native project; builds an unsigned debug APK; and uploads the APK and checksum as a short-lived CI artifact.
+
+A successful CI build proves only that the configured build pipeline produced the debug artifact. It does not prove physical-device compatibility, accessibility, offline reliability, backend integration, production security or release acceptance.
 
 ## Release boundary
 
-This workflow creates an unsigned debug APK for prototype testing. It is not a signed Stable Release package. Production signing, Play distribution, backend secrets, real user data, privileged permissions and production integrations remain separately gated by owner approval, security review and release acceptance.
+The current workflow builds an unsigned debug APK. It does not configure or verify a signed Stable Release package, production signing-key custody, Play distribution, production backend secrets, real-user data handling or production integrations. Redmi 13C 5G physical-device acceptance remains outstanding and must be completed only after the SR-01–SR-08 release gates pass.
