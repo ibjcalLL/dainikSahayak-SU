@@ -4,6 +4,7 @@ import { detectIndicScript, graphemeToPhoneme, phonemeToGrapheme } from "./indic
 import { collectSpeechTranscript } from "./speechTranscript";
 import { readBoundedResponseText } from "./boundedResponse";
 import { normalizeAssistantQuery } from "./assistantQuery";
+import { getNetworkProfile, lowDataRequestInit } from "./networkProfile";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
@@ -131,7 +132,7 @@ export default function AiMitra({ language }: { language: Language }) {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
       const controller = new AbortController();
       activeRequest.current = controller;
-      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
+      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, { ...lowDataRequestInit(getNetworkProfile()), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
       if (!response.ok) throw new Error(copy.unavailable);
       const declaredLength = Number(response.headers.get("content-length"));
       if (Number.isFinite(declaredLength) && declaredLength > 65536) throw new Error("Catalogue response exceeded its safety limit.");
