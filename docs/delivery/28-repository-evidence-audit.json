@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from": "main repository tree and canonical stable-release audit matrix",
+  "generated_from": "repository source tree and canonical stable-release audit matrix",
   "scope": {
     "modules": 102,
     "capabilities": 38
@@ -9,7 +9,7 @@
     "specification_files": 102,
     "api_module_source_files": 31,
     "dedicated_module_test_files": 31,
-    "top_level_ui_components": 0,
+    "top_level_ui_components": 16,
     "modules_with_api_source": 31,
     "modules_with_dedicated_api_test": 31,
     "modules_with_ui_component": 16,
