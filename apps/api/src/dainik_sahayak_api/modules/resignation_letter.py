@@ -31,7 +31,7 @@ class ResignationLetterRequest(BaseModel):
         value = unicodedata.normalize("NFC", value).strip()
         if not value or any(
             unicodedata.category(ch) in {"Cc", "Cs"}
-            or (unicodedata.category(ch) == "Cf" and ch not in {"\\u200c", "\\u200d"})
+            or (unicodedata.category(ch) == "Cf" and ch not in {"\u200c", "\u200d"})
             for ch in value
         ):
             raise ValueError("Enter non-blank text without control or formatting characters.")
