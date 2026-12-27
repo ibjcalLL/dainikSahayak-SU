@@ -3,7 +3,7 @@ import { parseLocalTaskImport } from "../src/localTaskImport.ts";
 
 const valid = JSON.stringify({
   format: "dainik-sahayak-local-task-export", version: 1,
-  exportedAt: "2026-12-27T05:30:00.000Z", taskCount: 2,
+  exportedAt: "2026-12-27T05:30:00.000Z", scope: "This browser's local dashboard tasks only; not a full account export.", taskCount: 2,
   tasks: [{ id: 1, title: "Pay bill", completed: false }, { id: 2, title: "বাংলা কাজ ক্‌ষ", completed: true }]
 });
 assert.deepEqual(parseLocalTaskImport(valid), [
