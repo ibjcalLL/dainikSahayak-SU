@@ -1,4 +1,5 @@
 import logging
+import unicodedata
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Query, Request
@@ -35,7 +36,7 @@ def validation_error_response(request: Request, error: RequestValidationError) -
     def safe_label(value: object, limit: int = 200) -> str:
         cleaned = "".join(
             character for character in str(value)
-            if ord(character) >= 32 and ord(character) != 127
+            if unicodedata.category(character) != "Cc"
         )
         return cleaned[:limit]
 
@@ -148,7 +149,7 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=
         for module in modules
         if needle in module["module_code"].casefold()
         or needle in (module["display_name"] or "").casefold()
-    ]
+    ][:102]
     return {"results": matches}
 
 
@@ -163,7 +164,7 @@ def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, patt
         item for item in capabilities
         if needle in item["capability_id"].casefold()
         or needle in item["display_name"].casefold()
-    ]
+    ][:38]
     return {"results": matches}
 
 
