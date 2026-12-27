@@ -53,8 +53,13 @@ def test_kcc_draft_rejects_invalid_credit_and_non_finite_landholding():
         response = client.post("/api/v1/modules/mod_16/draft", json=payload)
     assert response.status_code == 422
 
-    payload = _payload()
-    payload["landholding_acres"] = float("nan")
+    import json
+
+    body = json.dumps(_payload()).replace('"landholding_acres": 1.5', '"landholding_acres": 1e999')
     with TestClient(app) as client:
-        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+        response = client.post(
+            "/api/v1/modules/mod_16/draft",
+            content=body,
+            headers={"Content-Type": "application/json"},
+        )
     assert response.status_code == 422
