@@ -68,10 +68,13 @@ export function getNetworkProfile(
 }
 
 /** Apply a conservative same-origin JSON request policy; do not disable normal browser caching. */
-export function lowDataRequestInit(_profile: NetworkProfile): RequestInit {
+export function lowDataRequestInit(profile: NetworkProfile): RequestInit {
   return {
     credentials: "same-origin",
     headers: { Accept: "application/json" },
     cache: "default",
-  };
+    // Progressive enhancement: browsers that support Fetch Priority can schedule
+    // constrained-network catalogue requests below interactive/high-priority work.
+    priority: profile.constrained ? "low" : "auto",
+  } as RequestInit & { priority: "low" | "auto" };
 }
