@@ -337,9 +337,11 @@
       "source_files": [
         "apps/web/src/dashboardPreferences.ts"
       ],
-      "test_files": [],
-      "evidence_assessment": "source_only_unverified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "test_files": [
+        "apps/web/scripts/dashboard-preferences-test.mjs"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_added_pending_ci_execution",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
