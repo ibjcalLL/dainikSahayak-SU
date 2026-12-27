@@ -21,10 +21,10 @@
   "baseline": {
     "main_sha": "0760da9f964ced638a484bb0a703e3a4a626df95",
     "pull_requests": {
-      "created": 105,
+      "created": 106,
       "merged": 100,
       "closed_unmerged": 5,
-      "open": 0
+      "open": 1
     },
     "latest_main_push_workflows": {
       "completed_success": 4,
