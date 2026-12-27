@@ -93,7 +93,7 @@ class LeaveApplicationRequest(BaseModel):
     def clean_optional_details(cls, value: str | None) -> str | None:
         if value is None:
             return None
-        if any(ord(character) < 32 or ord(character) == 127 for character in value):
+        if any(unicodedata.category(character) == "Cc" for character in value):
             raise ValueError("Control characters are not allowed.")
         cleaned = value.strip()
         return cleaned or None
