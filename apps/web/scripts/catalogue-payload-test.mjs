@@ -29,8 +29,8 @@ assert.throws(() => parseCapabilitySearchPayload({ results: Array.from({ length:
 
 
 assert.throws(() => parseServiceSearchPayload({ results: [{ ...service, module_code: "mod_9999" }] }), /invalid service record/);
-assert.throws(() => parseServiceSearchPayload({ results: [{ ...service, display_name: "Unsafe\\nlabel" }] }), /invalid service record/);
+assert.throws(() => parseServiceSearchPayload({ results: [{ ...service, display_name: "Unsafe" + String.fromCharCode(10) + "label" }] }), /invalid service record/);
 assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, capability_id: "3" }] }), /invalid capability record/);
-assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, display_name: "Unsafe\\u0000label" }] }), /invalid capability record/);
+assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, display_name: "Unsafe" + String.fromCharCode(0) + "label" }] }), /invalid capability record/);
 
 console.log("PASS: 14 catalogue payload validation checks");
