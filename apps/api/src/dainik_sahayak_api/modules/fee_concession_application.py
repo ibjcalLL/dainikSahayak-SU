@@ -1,10 +1,24 @@
 from datetime import date
+import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_23", tags=["mod_23-fee-concession-application"])
+def _normalise_safe_text(value: str) -> str:
+    value = unicodedata.normalize("NFC", value).strip()
+    if any(
+        unicodedata.category(character) in {"Cc", "Cs"}
+        or (
+            unicodedata.category(character) == "Cf"
+            and character not in {"\\u200c", "\\u200d"}
+        )
+        for character in value
+    ):
+        raise ValueError("Control and directional formatting characters are not allowed.")
+    return value
+
 
 DocumentCategory = Literal["income_proof", "fee_receipt", "student_identity", "academic_record", "guardian_request", "other"]
 Circumstance = Literal["financial_hardship", "single_income_household", "multiple_dependants", "temporary_disruption", "other"]
@@ -27,16 +41,20 @@ class FeeConcessionRequest(BaseModel):
     @field_validator("student_name", "guardian_name", "institution_name", "institution_location", "course_or_grade", "academic_year", "requested_concession")
     @classmethod
     def validate_text(cls, value: str) -> str:
-        if not value.strip() or any(ord(character) < 32 or ord(character) == 127 for character in value):
+        cleaned = _normalise_safe_text(value)
+        if not cleaned:
             raise ValueError("Enter non-blank text without control characters.")
-        return value.strip()
+        return cleaned
 
     @field_validator("applicant_notes")
     @classmethod
     def validate_optional_notes(cls, value: str | None) -> str | None:
-        if value is not None and (any(ord(character) < 32 or ord(character) == 127 for character in value) or len(value.strip()) > 500):
-            raise ValueError("Notes must not contain control characters.")
-        return value.strip() or None if value is not None else None
+        if value is None:
+            return None
+        cleaned = _normalise_safe_text(value)
+        if len(cleaned) > 500:
+            raise ValueError("Notes must not exceed 500 characters.")
+        return cleaned or None
 
     @field_validator("stated_circumstances", "document_categories")
     @classmethod
