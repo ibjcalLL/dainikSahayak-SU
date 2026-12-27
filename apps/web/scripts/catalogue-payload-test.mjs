@@ -20,7 +20,7 @@ assert.deepEqual(parseServiceSearchPayload({ results: [service] }), [service]);
 assert.deepEqual(parseServiceSearchPayload({ results: [] }), []);
 assert.deepEqual(parseCapabilitySearchPayload({ results: [capability] }), [capability]);
 assert.deepEqual(parseCapabilitySearchPayload({ results: [] }), []);
-assert.equal(normalizeCatalogueSearchTerm("  Cafe\\u0301   Service  "), "Café Service", "search input is NFC-normalized and whitespace-collapsed");
+assert.equal(normalizeCatalogueSearchTerm("  Cafe\u0301   Service  "), "Café Service", "search input is NFC-normalized and whitespace-collapsed");
 assert.equal(normalizeCatalogueSearchTerm("বাংলা   সহায়তা"), "বাংলা সহায়তা", "Bengali catalogue queries are preserved");
 assert.throws(() => normalizeCatalogueSearchTerm("a"), /at least two/);
 assert.throws(() => normalizeCatalogueSearchTerm("safe" + String.fromCharCode(0x202e) + "query"), /control characters/);
