@@ -34,7 +34,7 @@ class MarriageBiodataRequest(BaseModel):
             unicodedata.category(ch) in {"Cc", "Cs"}
             or (
                 unicodedata.category(ch) == "Cf"
-                and ch not in {"\\u200c", "\\u200d"}
+                and ch not in {"\u200c", "\u200d"}
             )
             for ch in value
         ):
@@ -77,7 +77,7 @@ def create_marriage_biodata_draft(payload: MarriageBiodataRequest) -> dict[str, 
         "module_code": "mod_27",
         "module_name": "Traditional Marriage Biodata Formatter",
         "generated_on": date.today().isoformat(),
-        "draft": "\\n".join(paragraphs),
+        "draft": "\n".join(paragraphs),
         "data_provenance": "user_reported_unverified",
         "persistence": "not_saved",
         "export": "not_available",
