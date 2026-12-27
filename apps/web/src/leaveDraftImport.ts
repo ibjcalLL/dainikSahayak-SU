@@ -3,7 +3,7 @@ const MAX_IMPORT_BYTES = 100_000;
 function containsUnsafeControl(value: string): boolean {
   for (const character of value) {
     const code = character.codePointAt(0)!;
-    if ((code <= 0x1f && code !== 0x09 && code !== 0x0a)
+    if ((code <= 0x1f && code !== 0x09 && code !== 0x0a && code !== 0x0d)
       || (code >= 0x7f && code <= 0x9f)
       || (code >= 0x202a && code <= 0x202e)
       || (code >= 0x2066 && code <= 0x2069)) return true;
