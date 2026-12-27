@@ -204,13 +204,23 @@ def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, patt
 
 
 @app.get("/api/v1/capabilities", tags=["platform"])
-def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
+def list_shared_capabilities(
+    lifecycle_status: str | None = Query(
+        default=None,
+        pattern=r"^(planned|in_development|implemented|deprecated)$",
+    ),
+) -> dict[str, list[dict[str, str]]]:
+    """List shared capabilities, optionally filtered by governed lifecycle state."""
+    query = (
+        "SELECT capability_id, display_name, lifecycle_status "
+        "FROM shared_capability_catalog "
+        "WHERE (:lifecycle_status IS NULL OR lifecycle_status = :lifecycle_status) "
+        "ORDER BY capability_id"
+    )
     with engine.connect() as connection:
         rows = connection.execute(
-            text(
-                "SELECT capability_id, display_name, lifecycle_status "
-                "FROM shared_capability_catalog ORDER BY capability_id"
-            )
+            text(query),
+            {"lifecycle_status": lifecycle_status},
         )
         capabilities = [
             {
