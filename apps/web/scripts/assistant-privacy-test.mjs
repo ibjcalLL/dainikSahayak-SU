@@ -7,6 +7,8 @@ assert.equal(detectSensitiveDisclosure("OTP is 123456"), "otp");
 assert.equal(detectSensitiveDisclosure("card CVV 123"), "card-security-code");
 assert.equal(detectSensitiveDisclosure("পাসওয়ার্ড হলো secret"), "password");
 assert.equal(detectSensitiveDisclosure("ओटीपी: 123456"), "otp");
+assert.equal(detectSensitiveDisclosure("পিন: ১২৩৪"), "pin");
+assert.equal(detectSensitiveDisclosure("ओटीपी: १२३४५६"), "otp");
 assert.equal(detectSensitiveDisclosure("What is an OTP?"), null);
 assert.equal(detectSensitiveDisclosure("How do I reset my password?"), null);
 assert.equal(detectSensitiveDisclosure("My monthly income is 25000"), null);
