@@ -110,3 +110,35 @@ def test_loan_emi_calculator_rejects_amounts_below_one_paise():
         )
 
     assert response.status_code == 422
+
+
+def test_loan_emi_calculator_rejects_unknown_request_fields():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_10/calculate",
+            json={
+                "principal_amount": 100000,
+                "annual_interest_rate_percent": 12,
+                "tenure_months": 12,
+                "approved": True,
+            },
+        )
+    assert response.status_code == 422
+
+
+def test_loan_emi_calculator_uses_decimal_paise_rounding_for_fractional_inputs():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_10/calculate",
+            json={
+                "principal_amount": "100000.01",
+                "annual_interest_rate_percent": "12.0000",
+                "tenure_months": 12,
+            },
+        )
+    assert response.status_code == 200
+    result = response.json()
+    assert isinstance(result["monthly_emi"], float)
+    assert round(result["monthly_emi"], 2) == result["monthly_emi"]
+    assert round(result["total_payment"], 2) == result["total_payment"]
+    assert round(result["total_interest"], 2) == result["total_interest"]
