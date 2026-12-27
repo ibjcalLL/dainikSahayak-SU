@@ -39,6 +39,19 @@ class Settings(BaseSettings):
             raise ValueError("Production CORS_ORIGINS must contain explicitly approved web origins")
         if self.app_env == "production" and any(origin == "*" for origin in self.cors_origins):
             raise ValueError("Wildcard CORS origins are not permitted in production")
+        if self.app_env == "production":
+            for origin in self.cors_origins:
+                parsed_origin = urlsplit(origin)
+                if (
+                    parsed_origin.scheme != "https"
+                    or not parsed_origin.hostname
+                    or parsed_origin.username is not None
+                    or parsed_origin.password is not None
+                    or parsed_origin.path not in {"", "/"}
+                    or parsed_origin.query
+                    or parsed_origin.fragment
+                ):
+                    raise ValueError("Production CORS origins must be HTTPS origins without credentials, paths, queries or fragments")
         return self
 
 
