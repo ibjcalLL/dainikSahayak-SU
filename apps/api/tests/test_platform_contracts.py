@@ -1,0 +1,140 @@
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import ValidationError
+
+from dainik_sahayak_api.main import (
+    SharedCapability,
+    SharedCapabilitySummary,
+    app,
+)
+
+
+def test_shared_capability_contract_accepts_registered_shape():
+    capability = SharedCapability.model_validate(
+        {
+            "capability_id": "34",
+            "display_name": "Low-Bandwidth Optimisation Engine",
+            "lifecycle_status": "in_development",
+        }
+    )
+
+    assert capability.capability_id == "34"
+    assert capability.lifecycle_status == "in_development"
+
+
+@pytest.mark.parametrize("capability_id", ["00", "39", "1", "cap-01"])
+def test_shared_capability_contract_rejects_invalid_ids(capability_id):
+    with pytest.raises(ValidationError):
+        SharedCapability.model_validate(
+            {
+                "capability_id": capability_id,
+                "display_name": "Capability",
+                "lifecycle_status": "planned",
+            }
+        )
+
+
+@pytest.mark.parametrize("lifecycle_status", ["ready", "complete", "unknown", ""])
+def test_shared_capability_contract_rejects_ungoverned_lifecycle_states(lifecycle_status):
+    with pytest.raises(ValidationError):
+        SharedCapability.model_validate(
+            {
+                "capability_id": "01",
+                "display_name": "Multilingual voice assistant",
+                "lifecycle_status": lifecycle_status,
+            }
+        )
+
+
+@pytest.mark.parametrize("display_name", ["", "   ", "\t\n"])
+def test_shared_capability_contract_rejects_blank_display_names(display_name):
+    with pytest.raises(ValidationError):
+        SharedCapability.model_validate(
+            {
+                "capability_id": "01",
+                "display_name": display_name,
+                "lifecycle_status": "planned",
+            }
+        )
+
+
+def test_shared_capability_contract_rejects_unexpected_fields():
+    with pytest.raises(ValidationError):
+        SharedCapability.model_validate(
+            {
+                "capability_id": "01",
+                "display_name": "Multilingual voice assistant",
+                "lifecycle_status": "planned",
+                "provider_status": "connected",
+            }
+        )
+
+
+def test_shared_capability_summary_requires_reconciled_lifecycle_counts():
+    with pytest.raises(ValidationError, match="lifecycle counts must add up to total"):
+        SharedCapabilitySummary.model_validate(
+            {
+                "total": 38,
+                "planned": 20,
+                "in_development": 9,
+                "implemented": 7,
+                "deprecated": 1,
+                "implementation_percent": 18.42,
+                "measurement": "catalogue_lifecycle_only",
+                "verification_claim": "not_assessed",
+            }
+        )
+
+
+def test_shared_capability_summary_requires_accurate_percentage():
+    with pytest.raises(ValidationError, match="implementation_percent must match"):
+        SharedCapabilitySummary.model_validate(
+            {
+                "total": 4,
+                "planned": 1,
+                "in_development": 1,
+                "implemented": 1,
+                "deprecated": 1,
+                "implementation_percent": 50.0,
+                "measurement": "catalogue_lifecycle_only",
+                "verification_claim": "not_assessed",
+            }
+        )
+
+
+def test_empty_shared_capability_summary_has_zero_percent():
+    summary = SharedCapabilitySummary.model_validate(
+        {
+            "total": 0,
+            "planned": 0,
+            "in_development": 0,
+            "implemented": 0,
+            "deprecated": 0,
+            "implementation_percent": 0.0,
+            "measurement": "catalogue_lifecycle_only",
+            "verification_claim": "not_assessed",
+        }
+    )
+
+    assert summary.implementation_percent == 0.0
+
+
+def test_shared_capability_routes_publish_explicit_openapi_response_contracts():
+    with TestClient(app) as client:
+        schema = client.get("/openapi.json").json()
+
+    paths = schema["paths"]
+    assert paths["/api/v1/capabilities"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["$ref"] == "#/components/schemas/SharedCapabilityList"
+    assert paths["/api/v1/search/capabilities"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["$ref"] == "#/components/schemas/SharedCapabilitySearchResults"
+    assert paths["/api/v1/capabilities/summary"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["$ref"] == "#/components/schemas/SharedCapabilitySummary"
+    assert paths["/api/v1/capabilities/{capability_id}"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["$ref"] == "#/components/schemas/SharedCapability"
+
+    capability_schema = schema["components"]["schemas"]["SharedCapability"]
+    assert capability_schema["additionalProperties"] is False
+    assert capability_schema["properties"]["capability_id"]["pattern"] == "^(0[1-9]|[12][0-9]|3[0-8])$"
+    assert capability_schema["properties"]["lifecycle_status"]["enum"] == [
+        "planned",
+        "in_development",
+        "implemented",
+        "deprecated",
+    ]
