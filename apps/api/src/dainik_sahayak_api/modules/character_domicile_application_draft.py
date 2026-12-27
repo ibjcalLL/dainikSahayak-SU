@@ -24,7 +24,6 @@ class CharacterDomicileDraftRequest(BaseModel):
     state_or_union_territory: str = Field(min_length=2, max_length=100)
     purpose: Purpose
     residence_since: date | None = None
-    residence_history_note: str | None = Field(default=None, max_length=500)
     supporting_document_categories: list[DocumentCategory] = Field(default_factory=list, max_length=6)
 
     @field_validator("applicant_name", "locality", "district", "state_or_union_territory")
@@ -33,13 +32,6 @@ class CharacterDomicileDraftRequest(BaseModel):
         if not value.strip():
             raise ValueError("This field cannot be blank.")
         return value.strip()
-
-    @field_validator("residence_history_note")
-    @classmethod
-    def validate_optional_note(cls, value: str | None) -> str | None:
-        if value is not None and not value.strip():
-            return None
-        return value.strip() if value is not None else None
 
     @field_validator("supporting_document_categories")
     @classmethod
@@ -80,10 +72,6 @@ def create_character_domicile_draft(payload: CharacterDomicileDraftRequest) -> d
     )
     residence_date = (
         payload.residence_since.isoformat() if payload.residence_since else "Not provided"
-    )
-    history = (
-        f"Applicant-provided residence note: {payload.residence_history_note}"
-        if payload.residence_history_note else "No additional residence-history note supplied."
     )
     draft = (
         "To,\nThe Competent Issuing Authority\n"
