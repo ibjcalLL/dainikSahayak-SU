@@ -13,7 +13,6 @@ BASE = {
     "state_or_union_territory": "West Bengal",
     "purpose": "education",
     "residence_since": "2018-06-01",
-    "residence_history_note": "Applicant reports continuous residence since the stated date.",
     "supporting_document_categories": ["identity_document", "residence_proof", "education_record"],
 }
 
@@ -74,7 +73,7 @@ def test_unapproved_identifiers_and_unknown_fields_are_rejected():
 
 
 def test_optional_residence_history_and_document_categories_can_be_omitted():
-    payload = {**BASE, "residence_since": None, "residence_history_note": "   ", "supporting_document_categories": []}
+    payload = {**BASE, "residence_since": None, "supporting_document_categories": []}
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_20/draft", json=payload)
     assert response.status_code == 200
@@ -92,3 +91,23 @@ def test_blank_required_fields_and_unsupported_purpose_are_rejected():
         for payload in cases:
             response = client.post("/api/v1/modules/mod_20/draft", json=payload)
             assert response.status_code == 422
+
+
+
+def test_unrestricted_residence_history_and_sensitive_identifiers_are_rejected():
+    cases = [
+        {**BASE, "residence_history_note": "Aadhaar 123456789012"},
+        {**BASE, "aadhaar_number": "123456789012"},
+        {**BASE, "criminal_history": "none"},
+    ]
+    with TestClient(app) as client:
+        for payload in cases:
+            response = client.post("/api/v1/modules/mod_20/draft", json=payload)
+            assert response.status_code == 422
+
+
+def test_generation_date_is_explicit_and_future_date_is_not_echoed():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_20/draft", json=BASE)
+    assert response.status_code == 200
+    assert response.json()["generated_on"] == date.today().isoformat()
