@@ -1,7 +1,7 @@
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 router = APIRouter(
     prefix="/api/v1/modules/mod_29",
@@ -23,7 +23,7 @@ class IdentityDocumentGuideRequest(BaseModel):
     document_type: DocumentType
     task: TaskType
     language: Literal["en", "hi", "bn"] = "en"
-    applicant_is_adult: bool = Field(
+    applicant_is_adult: StrictBool = Field(
         description="Confirm that the person using this guide is an adult."
     )
 
