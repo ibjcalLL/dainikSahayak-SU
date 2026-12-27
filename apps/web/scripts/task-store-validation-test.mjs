@@ -66,6 +66,17 @@ const validOperation = {
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
 const sparseQueue = [validOperation, ,];
 assert.equal(isValidSyncQueue(sparseQueue), false, "sparse sync queues are rejected instead of skipping missing entries");
+let queueSlotGetterInvocations = 0;
+const accessorQueue = [validOperation];
+Object.defineProperty(accessorQueue, "0", { enumerable: true, get() { queueSlotGetterInvocations += 1; return validOperation; } });
+assert.equal(isValidSyncQueue(accessorQueue), false, "accessor-backed sync queue slots are rejected");
+assert.equal(queueSlotGetterInvocations, 0, "sync queue validation never invokes array-slot getters");
+const decoratedQueue = [validOperation];
+decoratedQueue.metadata = "unexpected";
+assert.equal(isValidSyncQueue(decoratedQueue), false, "custom sync queue array properties are rejected");
+const symbolDecoratedQueue = [validOperation];
+symbolDecoratedQueue[Symbol("private")] = true;
+assert.equal(isValidSyncQueue(symbolDecoratedQueue), false, "symbol-keyed sync queue array properties are rejected");
 
 let syncGetterInvocations = 0;
 const getterOperation = { ...validOperation };
