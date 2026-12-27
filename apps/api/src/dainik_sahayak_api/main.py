@@ -16,6 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .config import settings
 from .database import check_database_connection, engine
 from .integration_registry import get_integration_readiness, list_integration_readiness
+from .request_context import resolve_request_id
 from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.crop_input_cost_calculator import router as crop_input_cost_calculator_router
 from .modules.mandi_harvest_profit_calculator import router as mandi_harvest_profit_calculator_router
@@ -190,7 +191,10 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
 
 @app.middleware("http")
 async def add_security_headers(request, call_next):
+    request_id, _generated = resolve_request_id(request.headers.get("X-Request-ID"))
+    request.state.request_id = request_id
     response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
     response.headers.setdefault("Cache-Control", "no-store")
     response.headers.setdefault("Pragma", "no-cache")
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -206,7 +210,8 @@ app.add_middleware(
     allow_origins=settings.cors_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "X-Request-ID"],
+    expose_headers=["X-Request-ID"],
 )
 
 
