@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError } from "../src/taskStore.ts";
+import { createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -49,4 +49,15 @@ assert.equal(isValidSyncQueue(Array.from({ length: 1001 }, (_, index) => ({
   idempotencyKey: `123e4567-e89b-42d3-a456-${String(index + 1).padStart(12, "0")}`
 }))), false, "oversized outbox queues are rejected");
 
-console.log("PASS: 17 offline task and sync queue validation checks");
+
+
+const summary = summarizeSyncQueue([
+  validOperation,
+  { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", taskId: 8, payload: { ...validTask, id: 8 }, createdAt: 200, attempts: 2, nextAttemptAt: 500, lastError: "network unavailable" }
+], 300);
+assert.deepEqual(summary, { pendingCount: 2, dueCount: 1, scheduledCount: 1, failedCount: 1, oldestPendingAt: 100 }, "outbox summary exposes safe counts and oldest timestamp only");
+assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\\u202Etext" }], 300), /Invalid offline sync queue summary/, "invalid queues fail closed");
+assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
+assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
+
+console.log("PASS: 21 offline task and sync queue validation checks");
