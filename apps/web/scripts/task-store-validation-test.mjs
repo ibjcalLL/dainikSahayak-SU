@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, calculateSyncRetryAt, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -92,6 +92,9 @@ assert.equal(sanitizeSyncError("safe\u202Eforged"), "safe forged", "bidirectiona
 assert.equal(sanitizeSyncError("retry\nforged"), "retry forged", "line breaks are neutralized before persistence");
 assert.equal(sanitizeSyncError(""), "Sync attempt failed.", "empty sync errors receive a safe fallback");
 assert.equal(calculateSyncRetryDelay(1), 1000, "first retry waits one second");
+assert.equal(calculateSyncRetryAt(1, 1000), 2000, "first retry timestamp is safely calculated");
+assert.throws(() => calculateSyncRetryAt(1, 8640000000000000), /exceeds the supported date range/, "retry timestamp overflow fails closed");
+assert.throws(() => calculateSyncRetryAt(1, -1), /Invalid sync retry clock/, "negative retry clocks are rejected");
 assert.equal(calculateSyncRetryDelay(2), 2000, "retry delay doubles");
 assert.equal(calculateSyncRetryDelay(13), 3600000, "retry delay is capped at one hour");
 assert.equal(calculateSyncRetryDelay(30), 3600000, "high retry counts remain capped at one hour");
