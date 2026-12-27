@@ -9,7 +9,7 @@ import {
   MAX_LOCAL_TASKS,
   MAX_LOCAL_TASK_TITLE_LENGTH,
   MAX_LOCAL_TASK_EXPORT_BYTES,
-} from "./localTaskContract";
+} from "./localTaskContract.ts";
 
 export function parseLocalTaskImport(raw: string): LocalTaskExportInput[] {
   if (typeof raw !== "string" || new TextEncoder().encode(raw).byteLength > MAX_LOCAL_TASK_EXPORT_BYTES) {
