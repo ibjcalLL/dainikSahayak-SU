@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+import { parseCapabilityDirectoryPayload, parseModuleDirectoryPayload, type DirectoryCapability, type DirectoryModule } from "./directoryPayload";
 
-type ModuleItem = { module_code: string; display_name: string; lifecycle_status: string | null };
-type CapabilityItem = { capability_id: string; display_name: string; lifecycle_status: string };
+type ModuleItem = DirectoryModule;
+type CapabilityItem = DirectoryCapability;
 
 export default function ModuleDirectory() {
   const [tab, setTab] = useState<"modules" | "capabilities">("modules");
@@ -13,24 +14,30 @@ export default function ModuleDirectory() {
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
     const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-    Promise.all([
-      fetch(`${base}/api/v1/modules`).then(response => {
-        if (!response.ok) throw new Error("Module catalogue unavailable");
-        return response.json() as Promise<{ modules: ModuleItem[] }>;
-      }),
-      fetch(`${base}/api/v1/capabilities`).then(response => {
-        if (!response.ok) throw new Error("Capability catalogue unavailable");
-        return response.json() as Promise<{ capabilities: CapabilityItem[] }>;
-      })
-    ]).then(([moduleData, capabilityData]) => {
-      if (!active) return;
-      setModules(moduleData.modules);
-      setCapabilities(capabilityData.capabilities);
-    }).catch(() => {
-      if (active) setError("The catalogue could not be loaded. Check the API connection and try again.");
-    }).finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    const request = (path: string) => fetch(`${base}${path}`, {
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
+      headers: { Accept: "application/json" },
+      credentials: "omit",
+      cache: "no-store",
+    }).then(async response => {
+      if (!response.ok) throw new Error("Catalogue request failed");
+      const declaredLength = Number(response.headers.get("content-length"));
+      if (Number.isFinite(declaredLength) && declaredLength > 131072) {
+        throw new Error("Catalogue response exceeded its safety limit.");
+      }
+      return response.json() as Promise<unknown>;
+    });
+    Promise.all([request("/api/v1/modules"), request("/api/v1/capabilities")])
+      .then(([moduleData, capabilityData]) => {
+        if (!active) return;
+        setModules(parseModuleDirectoryPayload(moduleData));
+        setCapabilities(parseCapabilityDirectoryPayload(capabilityData));
+      }).catch(() => {
+        if (active) setError("The catalogue could not be loaded or returned invalid data. Check the API connection and try again.");
+      }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; controller.abort(); };
   }, []);
 
   const filteredModules = useMemo(() => {
