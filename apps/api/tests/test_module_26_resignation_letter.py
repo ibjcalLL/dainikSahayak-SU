@@ -70,12 +70,12 @@ def test_resignation_preserves_indic_joiners_and_rejects_bidi_controls():
     with TestClient(app) as client:
         valid = client.post(
             "/api/v1/modules/mod_26/draft",
-            json={**BASE, "employee_name": "কর্মী\\u200dপরীক্ষা"},
+            json={**BASE, "employee_name": "কর্মী\u200dপরীক্ষা"},
         )
         invalid = client.post(
             "/api/v1/modules/mod_26/draft",
-            json={**BASE, "employee_name": "Arun\\u202eSen"},
+            json={**BASE, "employee_name": "Arun\u202eSen"},
         )
     assert valid.status_code == 200
-    assert "কর্মী\\u200dপরীক্ষা" in valid.json()["draft"]
+    assert "কর্মী\u200dপরীক্ষা" in valid.json()["draft"]
     assert invalid.status_code == 422
