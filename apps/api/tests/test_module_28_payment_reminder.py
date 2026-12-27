@@ -75,3 +75,12 @@ def test_payment_reminder_rejects_blank_and_overlong_fields():
     with TestClient(app) as client:
         for payload in cases:
             assert client.post("/api/v1/modules/mod_28/draft", json=payload).status_code == 422
+
+
+def test_payment_reminder_requires_string_decimal_amount_input():
+    with TestClient(app) as client:
+        numeric = client.post(
+            "/api/v1/modules/mod_28/draft",
+            json={**BASE, "amount_inr": 12500.50},
+        )
+    assert numeric.status_code == 422
