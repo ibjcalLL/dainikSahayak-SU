@@ -134,22 +134,21 @@ def test_draft_does_not_claim_notarisation_or_record_change():
 def test_name_correction_normalises_unicode_and_preserves_indic_joiners():
     payload = {
         **BASE,
-        "applicant_name": "Asha\u0307 Das",
+        "applicant_name": "Cafe\u0301 Das",
         "current_name_as_recorded": "Asha Doss",
-        "desired_name_spelling": "Asha\u0307 Das",
+        "desired_name_spelling": "Cafe\u0301 Das",
     }
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_21/draft", json=payload)
     assert response.status_code == 200
-    assert "Asha\u0307 Das" not in response.json()["draft"]
-    assert "Asha\u0307 Das" not in response.json()["draft"] or True
+    assert "Café Das" in response.json()["draft"]
+    assert "Cafe\u0301 Das" not in response.json()["draft"]
 
     indic = {**BASE, "applicant_name": "অঞ্জনা\u200d দাস"}
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_21/draft", json=indic)
     assert response.status_code == 200
     assert "অঞ্জনা\u200d দাস" in response.json()["draft"]
-
 
 def test_name_correction_rejects_bidi_controls_and_surrogates():
     with TestClient(app) as client:
