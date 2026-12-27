@@ -11,6 +11,7 @@ import ElectricityComplaintDraft from "./ElectricityComplaintDraft";
 import RationCardMemberChangeDraft from "./RationCardMemberChangeDraft";
 import CivilRegistrationLateRequest from "./CivilRegistrationLateRequest";
 import CharacterDomicileDraft from "./CharacterDomicileDraft";
+import NameSpellingCorrectionDraft from "./NameSpellingCorrectionDraft";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -367,6 +368,7 @@ export default function App() {
       <RationCardMemberChangeDraft />
       <CivilRegistrationLateRequest />
       <CharacterDomicileDraft />
+      <NameSpellingCorrectionDraft />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
