@@ -125,6 +125,7 @@ export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [tasksReady, setTasksReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  const [storageWritable, setStorageWritable] = useState(false);
   const [syncQueueError, setSyncQueueError] = useState(false);
   const [pendingSyncCount, setPendingSyncCount] = useState(0);
   const [draft, setDraft] = useState("");
@@ -159,10 +160,12 @@ export default function App() {
         { id: 1, title: "Explore the Dainik Sahayak prototype", completed: false },
         { id: 2, title: "Review today's priorities", completed: true }
       ]);
+      setStorageWritable(true);
       setTasksReady(true);
     }).catch(() => {
       if (!active) return;
       setStorageError(true);
+      setStorageWritable(false);
       setTasks([
         { id: 1, title: "Explore the Dainik Sahayak prototype", completed: false },
         { id: 2, title: "Review today's priorities", completed: true }
@@ -173,9 +176,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!tasksReady) return;
+    if (!tasksReady || !storageWritable) return;
     writeLocalTasks(tasks).then(() => setStorageError(false)).catch(() => setStorageError(true));
-  }, [tasks, tasksReady]);
+  }, [tasks, tasksReady, storageWritable]);
 
   useEffect(() => {
     document.documentElement.lang = languageTag[language];
@@ -203,6 +206,7 @@ export default function App() {
 
   async function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!storageWritable) { setStorageError(true); return; }
     const title = draft.trim();
     if (!title) return;
     const task = { id: createUniqueTaskId(tasks.map(item => item.id)), title, completed: false };
@@ -218,6 +222,7 @@ export default function App() {
   }
 
   async function toggleTask(id: number) {
+    if (!storageWritable) { setStorageError(true); return; }
     const existing = tasks.find((task) => task.id === id);
     if (!existing) return;
     const updated = { ...existing, completed: !existing.completed };
@@ -308,14 +313,14 @@ export default function App() {
           </div>
           <form className="task-form" onSubmit={addTask}>
             <label className="sr-only" htmlFor="task-entry">{text.placeholder}</label>
-            <input id="task-entry" lang={languageTag[language]} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={text.placeholder} maxLength={120} />
+            <input id="task-entry" lang={languageTag[language]} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={text.placeholder} maxLength={120} disabled={!storageWritable} />
             <button type="submit" disabled={!draft.trim()}>{text.add}</button>
           </form>
           <ul className="task-list">
             {tasks.map((task) => (
               <li key={task.id}>
                 <label className={task.completed ? "task completed" : "task"}>
-                  <input type="checkbox" checked={task.completed} onChange={() => toggleTask(task.id)} />
+                  <input type="checkbox" checked={task.completed} onChange={() => toggleTask(task.id)} disabled={!storageWritable} />
                   <span>{task.title}</span>
                 </label>
               </li>
@@ -353,6 +358,7 @@ export default function App() {
       </section>
       <ModuleDirectory />
       <PrivacyControls tasks={tasks} onImport={async (incoming) => {
+        if (!storageWritable) throw new Error("Local storage could not be read safely. Existing data was preserved; reload after resolving the storage issue.");
         if (tasks.length + incoming.length > 500) {
           throw new Error("Import would exceed the 500-task local storage limit. No tasks were added.");
         }
@@ -373,6 +379,7 @@ export default function App() {
           throw new Error("Tasks could not be safely committed with their offline sync records. No imported tasks were added.");
         }
       }} onClear={async () => {
+        if (!storageWritable) throw new Error("Local storage could not be read safely. Existing data was preserved; reload after resolving the storage issue.");
         try {
           await commitLocalTasksWithSync([], tasks.map(task => ({ kind: "task-delete" as const, taskId: task.id, payload: null })));
           setTasks([]);
