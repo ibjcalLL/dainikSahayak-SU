@@ -62,25 +62,31 @@ export function selectDueSyncOperations(operations: unknown, now = Date.now(), l
 }
 
 export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
-  if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS) return false;
-  // Inspect the array's own keys and slot descriptors: never invoke an untrusted
-  // accessor while validating persisted queue structure.
-  const ownKeys = Reflect.ownKeys(value);
-  if (ownKeys.length !== value.length + 1
-    || ownKeys.some(key => key !== "length"
-      && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length))) return false;
-  const operations: SyncOperation[] = [];
-  for (let index = 0; index < value.length; index += 1) {
-    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-    if (!descriptor || !descriptor.enumerable || !("value" in descriptor)
-      || !isSyncOperation(descriptor.value)) return false;
-    operations.push(descriptor.value);
+  try {  
+    if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS) return false;
+    // Inspect the array's own keys and slot descriptors: never invoke an untrusted
+    // accessor while validating persisted queue structure.
+    const ownKeys = Reflect.ownKeys(value);
+    if (ownKeys.length !== value.length + 1
+      || ownKeys.some(key => key !== "length"
+        && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length))) return false;
+    const operations: SyncOperation[] = [];
+    for (let index = 0; index < value.length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !descriptor.enumerable || !("value" in descriptor)
+        || !isSyncOperation(descriptor.value)) return false;
+      operations.push(descriptor.value);
+    }
+    const keys = new Set(operations.map(item => item.idempotencyKey));
+    const taskIds = new Set(operations.map(item => item.taskId));
+    const leaseIds = operations.flatMap(item => typeof item.leaseId === "string" ? [item.leaseId] : []);
+    return keys.size === operations.length && taskIds.size === operations.length
+      && leaseIds.length === new Set(leaseIds).size;
+  
+  } catch {
+    // Persisted state must fail closed even when an unexpected Proxy trap throws.
+    return false;
   }
-  const keys = new Set(operations.map(item => item.idempotencyKey));
-  const taskIds = new Set(operations.map(item => item.taskId));
-  const leaseIds = operations.flatMap(item => typeof item.leaseId === "string" ? [item.leaseId] : []);
-  return keys.size === operations.length && taskIds.size === operations.length
-    && leaseIds.length === new Set(leaseIds).size;
 }
 
 function isSyncOperation(value: unknown): value is SyncOperation {
