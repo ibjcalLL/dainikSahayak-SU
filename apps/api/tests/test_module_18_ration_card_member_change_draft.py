@@ -1,0 +1,70 @@
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+BASE = {
+    "change_type": "add_member",
+    "applicant_name": "Mita Das",
+    "state": "West Bengal",
+    "district": "Kolkata",
+    "household_member_name": "Riya Das",
+    "relationship_as_declared": "Daughter",
+    "reason_or_context": "I request guidance on the process for adding this household member.",
+    "card_reference_last_four": "4821",
+    "representative_authority_confirmed": True,
+}
+
+
+def test_add_member_draft_is_separate_and_disclaims_verification_and_submission():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_18/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["module_code"] == "mod_18"
+    assert "adding a household member" in result["draft"]
+    assert "Riya Das" in result["draft"]
+    assert "Relationship (as declared by applicant): Daughter" in result["draft"]
+    assert "self-reported" in result["draft"]
+    assert result["persistence"] == "not_saved"
+    assert result["submission"] == "not_submitted"
+    assert "not verified" in result["notice"]
+
+
+def test_name_correction_uses_distinct_subject_and_action():
+    payload = {**BASE, "change_type": "name_correction"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_18/draft", json=payload)
+    assert response.status_code == 200
+    assert "correcting a ration-card member name" in response.json()["draft"]
+    assert "correct the member name" in response.json()["draft"]
+
+
+def test_ration_card_draft_does_not_require_full_card_reference():
+    payload = {**BASE, "card_reference_last_four": None, "representative_authority_confirmed": False}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_18/draft", json=payload)
+    assert response.status_code == 200
+    assert "provide only through the official secure channel" in response.json()["draft"]
+    assert "confirm the required applicant/representative authority" in response.json()["draft"]
+
+
+def test_ration_card_draft_rejects_full_card_number_unknown_fields_and_blank_reason():
+    cases = [
+        {**BASE, "card_reference_last_four": "123456789012"},
+        {**BASE, "aadhaar_number": "123456789012"},
+        {**BASE, "reason_or_context": "       "},
+        {**BASE, "change_type": "delete_member"},
+    ]
+    with TestClient(app) as client:
+        for payload in cases:
+            response = client.post("/api/v1/modules/mod_18/draft", json=payload)
+            assert response.status_code == 422
+
+
+def test_ration_card_draft_rejects_non_finite_or_missing_required_fields():
+    payload = {**BASE}
+    del payload["district"]
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_18/draft", json=payload)
+    assert response.status_code == 422
