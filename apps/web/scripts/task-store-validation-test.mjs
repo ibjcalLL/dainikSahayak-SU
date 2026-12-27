@@ -248,3 +248,11 @@ snapshotResult[0].payload.title = "mutated result";
 snapshotResult[0].attempts = 99;
 assert.equal(snapshotSource[0].payload.title, validTask.title, "selected payload is detached from source queue");
 assert.notEqual(snapshotSource[0].attempts, 99, "selected operation metadata is detached from source queue");
+
+const throwingQueueProxy = new Proxy([], { ownKeys() { throw new Error("queue trap"); } });
+assert.equal(isValidSyncQueue(throwingQueueProxy), false, "hostile queue Proxy traps fail closed");
+const throwingOperationProxy = new Proxy({}, { ownKeys() { throw new Error("record trap"); } });
+assert.equal(isValidSyncQueue([throwingOperationProxy]), false, "hostile operation Proxy traps fail closed");
+const revokedQueue = Proxy.revocable([], {});
+revokedQueue.revoke();
+assert.equal(isValidSyncQueue(revokedQueue.proxy), false, "revoked queue proxies fail closed");
