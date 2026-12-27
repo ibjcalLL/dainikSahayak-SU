@@ -43,7 +43,8 @@ export default function LeaveApplication({ language }: { language: string }) {
   const [result, setResult] = useState<DraftResponse | null>(null);
   const [draftHistory, setDraftHistory] = useState(() => createLeaveDraftHistory(""));
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);\n  const editableDraft = draftHistory.present;
+  const [loading, setLoading] = useState(false);
+  const editableDraft = draftHistory.present;
 
   async function createDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
