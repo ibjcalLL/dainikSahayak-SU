@@ -32,6 +32,9 @@ class FakeConnection:
             if "WHERE capability_id = :capability_id" in query:
                 requested_id = params["capability_id"]
                 rows = [row for row in rows if row.capability_id == requested_id]
+            if "lifecycle_status = :lifecycle_status" in query and params.get("lifecycle_status") is not None:
+                requested_status = params["lifecycle_status"]
+                rows = [row for row in rows if row.lifecycle_status == requested_status]
             return FakeResult(rows)
         raise AssertionError(f"Unexpected catalogue query: {query}")
 
@@ -374,3 +377,23 @@ def test_shared_capability_summary_endpoint_returns_zero_percent_for_empty_catal
     assert response.status_code == 200
     assert response.json()["implementation_percent"] == 0.0
     assert response.json()["verification_claim"] == "not_assessed"
+
+
+def test_shared_capability_list_filters_by_valid_lifecycle_status(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=2, display_name="Language interface", lifecycle_status="in_development"),
+        SimpleNamespace(capability_id=3, display_name="Offline modes", lifecycle_status="planned"),
+        SimpleNamespace(capability_id=4, display_name="AI assistant", lifecycle_status="implemented"),
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    with TestClient(main.app) as client:
+        all_items = client.get("/api/v1/capabilities")
+        in_development = client.get("/api/v1/capabilities", params={"lifecycle_status": "in_development"})
+        invalid = client.get("/api/v1/capabilities", params={"lifecycle_status": "unknown"})
+
+    assert all_items.status_code == 200
+    assert len(all_items.json()["capabilities"]) == 3
+    assert in_development.status_code == 200
+    assert [item["capability_id"] for item in in_development.json()["capabilities"]] == ["02"]
+    assert invalid.status_code == 422
