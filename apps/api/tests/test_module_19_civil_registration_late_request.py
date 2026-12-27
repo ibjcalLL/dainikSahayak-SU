@@ -1,3 +1,4 @@
+import json
 from datetime import date, timedelta
 
 from fastapi.testclient import TestClient
@@ -85,7 +86,6 @@ def test_unknown_registration_search_state_is_rejected():
     assert response.status_code == 422
 
 
-
 def test_draft_has_generation_date_and_rejects_duplicate_document_categories():
     with TestClient(app) as client:
         valid = client.post("/api/v1/modules/mod_19/draft", json=BASE)
@@ -103,3 +103,30 @@ def test_unapproved_sensitive_identifier_fields_are_rejected():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_19/draft", json=payload)
     assert response.status_code == 422
+
+
+def test_control_and_directional_format_characters_are_rejected_from_all_text_fields():
+    unsafe_values = ["Line one\nLine two", "bad\x00value", "name\u202eexe", "bad\ud800value"]
+    text_fields = [
+        "event_locality", "district", "state_or_union_territory",
+        "applicant_name", "applicant_relationship", "reason_for_late_request",
+    ]
+    with TestClient(app) as client:
+        for field in text_fields:
+            for unsafe in unsafe_values:
+                # JSON escaping lets the request transport carry lone surrogates
+                # so the API validator, rather than HTTPX's UTF-8 encoder, rejects them.
+                response = client.post(
+                    "/api/v1/modules/mod_19/draft",
+                    content=json.dumps({**BASE, field: unsafe}, ensure_ascii=True),
+                    headers={"content-type": "application/json"},
+                )
+                assert response.status_code == 422, (field, repr(unsafe))
+
+
+def test_indic_zero_width_joiners_are_preserved_in_applicant_name():
+    payload = {**BASE, "applicant_name": "আ\u200dশা দাস"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+    assert response.status_code == 200
+    assert "আ\u200dশা দাস" in response.json()["draft"]

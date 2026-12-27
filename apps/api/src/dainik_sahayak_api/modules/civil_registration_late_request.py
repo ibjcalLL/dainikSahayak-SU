@@ -1,3 +1,4 @@
+import unicodedata
 from datetime import date
 from typing import Literal
 
@@ -37,7 +38,16 @@ class CivilRegistrationLateRequest(BaseModel):
         "applicant_name", "applicant_relationship", "reason_for_late_request",
     )
     @classmethod
-    def reject_blank_text(cls, value: str) -> str:
+    def reject_unsafe_text(cls, value: str) -> str:
+        if any(
+            unicodedata.category(character) in {"Cc", "Cs"}
+            or (
+                unicodedata.category(character) == "Cf"
+                and character not in {"\u200c", "\u200d"}
+            )
+            for character in value
+        ):
+            raise ValueError("Control and directional-format characters are not allowed.")
         if not value.strip():
             raise ValueError("This field cannot be blank.")
         return value.strip()
