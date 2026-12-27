@@ -6,6 +6,7 @@ const html = readFileSync("index.html", "utf8");
 const network = readFileSync("src/networkProfile.ts", "utf8");
 const serviceSearch = readFileSync("src/ServiceSearch.tsx", "utf8");
 const aiMitra = readFileSync("src/AiMitra.tsx", "utf8");
+const boundedResponse = readFileSync("src/boundedResponse.ts", "utf8");
 const schoolTransfer = readFileSync("src/SchoolTransferRequest.tsx", "utf8");
 const cataloguePayload = readFileSync("src/cataloguePayload.ts", "utf8");
 const brandMark = readFileSync("public/brand/dainik-sahayak-mark.svg", "utf8");
@@ -40,7 +41,7 @@ const checks = [
   ["service search supports all five approved interface languages", serviceSearch.includes('"bn-Latn"') && serviceSearch.includes('"hi-Latn"') && serviceSearch.includes("searchCopy[language]") && app.includes('language={languageTag[language] as "en" | "bn"')],
   ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes("role=\"status\" aria-live=\"polite\">{copy.progress}")],
   ["AI Mitra validates catalogue responses before rendering", aiMitra.includes("parseServiceSearchPayload(payload)")],
-  ["AI Mitra bounds response bytes and handles malformed JSON safely", aiMitra.includes("responseBody.length > 65536") && aiMitra.includes("JSON.parse(responseBody)") && aiMitra.includes("Catalogue response was not valid JSON")],
+  ["AI Mitra bounds response bytes and handles malformed JSON safely", aiMitra.includes("readBoundedResponseText(response, 65536)") && boundedResponse.includes("bytesRead > maxBytes") && aiMitra.includes("JSON.parse(responseBody)") && aiMitra.includes("Catalogue response was not valid JSON")],
   ["AI Mitra cancels previous catalogue requests and on unmount", aiMitra.includes("activeRequest.current?.abort()") && aiMitra.includes("useEffect(() => () =>")],
   ["AI Mitra suppresses stale and aborted request results", aiMitra.includes("sequence !== requestSequence.current") && aiMitra.includes('caught.name === "AbortError"')],
   ["AI Mitra query edits cancel pending requests and clear stale state", aiMitra.includes("function updateQuery(value: string)") && aiMitra.includes("setResults([])") && aiMitra.includes("onChange={event => updateQuery(event.target.value)}")],
@@ -50,8 +51,8 @@ const checks = [
   ["AI Mitra resets localized conversation status and aborts work on language change", aiMitra.includes("}, [language]);") && aiMitra.includes("setReply(messages[language].intro)") && aiMitra.includes(`setResults([]);\n    setReply(messages[language].intro)`) && aiMitra.includes("activeRequest.current?.abort()")],
   ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isValidLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
-  ["local task records reject control characters before storage or display", taskStore.includes("!/[\\p{Cc}]/u.test(task.title)")],
-  ["persisted sync failure messages reject control characters", taskStore.includes("item.lastError.length <= 240 && !/[\\p{Cc}]/u.test(item.lastError)")],
+  ["local task records reject control characters before storage or display", taskStore.includes("!/[\\p{Cc}\\p{Cf}]/u.test(task.title)")],
+  ["persisted sync failure messages reject control characters", taskStore.includes("item.lastError.length <= 240 && !/[\\p{Cc}\\p{Cf}]/u.test(item.lastError)")],
   ["offline task and outbox validators have direct regression coverage", taskStoreTest.includes("isValidLocalTask") && taskStoreTest.includes("isValidSyncQueue") && taskStoreTest.includes("control characters are rejected")],
   ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
   ["IndexedDB blocked upgrades expose a recoverable error", taskStore.includes("request.onblocked")],
