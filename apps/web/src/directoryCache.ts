@@ -1,4 +1,4 @@
-import { parseCapabilityDirectoryPayload, parseModuleDirectoryPayload, type DirectoryCapability, type DirectoryModule } from "./directoryPayload";
+import { parseCapabilityDirectoryPayload, parseModuleDirectoryPayload, type DirectoryCapability, type DirectoryModule } from "./directoryPayload.ts";
 
 export const DIRECTORY_CACHE_KEY = "dainik-sahayak-directory-v1";
 export const DIRECTORY_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
