@@ -25,6 +25,8 @@ def test_medical_leave_draft_uses_generic_reason_and_disclaims_approval():
     assert result["generated_on"] == date.today().isoformat()
     assert result["leave_days"] == 3
     assert "personal health-related reasons" in result["draft"]
+    assert "\\n" in result["draft"]
+    assert "\\\\n" not in result["draft"]
     assert "NOT A MEDICAL CERTIFICATE OR APPROVAL" in result["draft"]
     assert result["persistence"] == "not_saved"
     assert result["submission"] == "not_submitted"
