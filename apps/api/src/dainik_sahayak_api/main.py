@@ -17,6 +17,7 @@ from .modules.mandi_harvest_profit_calculator import router as mandi_harvest_pro
 from .modules.kcc_application_draft import router as kcc_application_draft_router
 from .modules.electricity_bill_complaint_draft import router as electricity_bill_complaint_draft_router
 from .modules.ration_card_member_change_draft import router as ration_card_member_change_draft_router
+from .modules.civil_registration_late_request import router as civil_registration_late_request_router
 from .modules.gst_profit_calculator import router as gst_profit_calculator_router
 from .modules.leave_application import router as leave_application_router
 from .modules.loan_emi_calculator import router as loan_emi_calculator_router
@@ -175,6 +176,7 @@ app.include_router(mandi_harvest_profit_calculator_router)
 app.include_router(kcc_application_draft_router)
 app.include_router(electricity_bill_complaint_draft_router)
 app.include_router(ration_card_member_change_draft_router)
+app.include_router(civil_registration_late_request_router)
 app.include_router(gst_profit_calculator_router)
 app.include_router(leave_application_router)
 app.include_router(loan_emi_calculator_router)
