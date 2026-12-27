@@ -16,11 +16,18 @@ class PaymentReminderRequest(BaseModel):
 
     sender_name: str = Field(min_length=2, max_length=120)
     recipient_name: str = Field(min_length=2, max_length=120)
-    amount_inr: Decimal = Field(gt=0, max_digits=12, decimal_places=2, strict=True)
+    amount_inr: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     due_date: date
     payment_purpose: str = Field(min_length=2, max_length=180)
     reference_note: str | None = Field(default=None, max_length=100)
     additional_message: str | None = Field(default=None, max_length=300)
+
+    @field_validator("amount_inr", mode="before")
+    @classmethod
+    def require_decimal_string(cls, value):
+        if not isinstance(value, str):
+            raise ValueError("Enter the payment amount as a decimal string.")
+        return value
 
     @field_validator(
         "sender_name",
