@@ -101,14 +101,14 @@ def prepare_income_scholarship_request(payload: IncomeScholarshipPreparationRequ
         {"id": "review_guardian_authority", "label": "Where the student is a minor, have a parent or legally authorised guardian review and control disclosure", "status": "review"},
     ]
     draft = (
-        "DRAFT — USER-REPORTED INFORMATION ONLY; NOT AN INCOME CERTIFICATE OR SCHOLARSHIP APPROVAL\\n\\n"
-        f"Applicant: {payload.applicant_name}\\nStudent: {payload.student_name}\\n"
-        f"Institution: {payload.institution_name}, {payload.institution_location}\\n"
-        f"Course/grade: {payload.course_or_grade}\\nAcademic year: {payload.academic_year}\\n"
-        f"Scheme selected by applicant: {payload.scholarship_or_scheme_name}\\n"
-        f"Jurisdiction: {payload.district}, {payload.state_or_union_territory}\\n"
-        f"Income sources stated by applicant: {source_text}\\n"
-        f"Annual household income band stated by applicant: {income_band_labels[payload.annual_household_income_band]}\\n\\n"
+        "DRAFT — USER-REPORTED INFORMATION ONLY; NOT AN INCOME CERTIFICATE OR SCHOLARSHIP APPROVAL\n\n"
+        f"Applicant: {payload.applicant_name}\nStudent: {payload.student_name}\n"
+        f"Institution: {payload.institution_name}, {payload.institution_location}\n"
+        f"Course/grade: {payload.course_or_grade}\nAcademic year: {payload.academic_year}\n"
+        f"Scheme selected by applicant: {payload.scholarship_or_scheme_name}\n"
+        f"Jurisdiction: {payload.district}, {payload.state_or_union_territory}\n"
+        f"Income sources stated by applicant: {source_text}\n"
+        f"Annual household income band stated by applicant: {income_band_labels[payload.annual_household_income_band]}\n\n"
         "Please confirm the current official eligibility conditions, income-certificate format and issuing authority, "
         "required evidence, application dates and submission channel. All details above are supplied by the applicant "
         "and have not been independently verified. The competent authority alone determines income certification "
