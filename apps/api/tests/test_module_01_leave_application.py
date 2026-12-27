@@ -395,7 +395,7 @@ def test_leave_application_returns_one_inclusive_day_for_same_day_request():
 def test_leave_application_normalizes_required_and_optional_text_to_unicode_nfc():
     decomposed_name = "Cafe" + chr(0x0301)
     decomposed_reason = "Cafe" + chr(0x0301) + " meeting"
-    decomposed_details = "Re" + chr(0x0301) + "sume attached"
+    decomposed_details = "Re" + chr(0x0301) + "sum" + "e" + chr(0x0301) + " attached"
     normalized_name = "Café"
     normalized_reason = "Café meeting"
     normalized_details = "Résumé attached"
