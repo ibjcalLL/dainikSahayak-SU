@@ -34,7 +34,7 @@ def test_transfer_request_draft_is_bounded_and_disclaims_issuance():
     assert result["persistence"] == "not_saved"
     assert result["submission"] == "not_submitted"
     assert "not verified" in result["source_status"]
-    assert "not verified" in result["notice"]
+    assert "No student identity" in result["notice"] and "is verified" in result["notice"]
 
 
 def test_future_attendance_date_is_rejected():
