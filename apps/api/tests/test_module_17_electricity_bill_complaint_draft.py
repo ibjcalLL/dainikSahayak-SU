@@ -122,3 +122,25 @@ def test_electricity_complaint_preserves_indic_joiners():
     assert response.status_code == 200
     assert "অঞ্জনা\u200d দাস" in response.json()["draft"]
 
+
+ 
+def test_electricity_draft_formats_decimal_amount_and_meter_readings_exactly():
+    payload = {
+        **BASE,
+        "billed_amount_inr": "1850.10",
+        "meter_reading_previous": "1200.125",
+        "meter_reading_current": "1200.375",
+    }
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 200
+    draft = response.json()["draft"]
+    assert "Billed amount: INR 1,850.10" in draft
+    assert "reading difference: 0.25 kWh" in draft
+
+
+def test_electricity_draft_rejects_sub_paise_bill_amount():
+    payload = {**BASE, "billed_amount_inr": "1850.105"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 422
