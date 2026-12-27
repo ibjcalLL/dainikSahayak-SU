@@ -56,3 +56,12 @@ def test_biodata_draft_disclaims_verification_and_forbids_sensitive_trait_scorin
     assert "none have been independently verified" in result["draft"]
     assert "does not assess compatibility" in result["draft"]
     assert "sensitive-trait inference" in result["draft"]
+
+
+def test_biodata_requires_an_actual_boolean_adult_confirmation():
+    with TestClient(app) as client:
+        responses = [
+            client.post("/api/v1/modules/mod_27/draft", json={**BASE, "adult_confirmed": value})
+            for value in ("true", "false", 1, 0)
+        ]
+    assert all(response.status_code == 422 for response in responses)
