@@ -136,6 +136,13 @@ export function sanitizeSyncError(message: string): string {
     || "Sync attempt failed.";
 }
 
+export function calculateSyncRetryDelay(attempts: number): number {
+  if (!Number.isSafeInteger(attempts) || attempts < 1 || attempts > 30) {
+    throw new Error("Invalid sync retry attempt count.");
+  }
+  return Math.min(3600000, 1000 * (2 ** Math.min(attempts - 1, 12)));
+}
+
 export async function recordSyncFailure(idempotencyKey: string, message: string): Promise<void> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)
     || typeof message !== "string") throw new Error("Invalid sync failure details.");
@@ -154,7 +161,7 @@ export async function recordSyncFailure(idempotencyKey: string, message: string)
         const updated = saved.map(item => {
           if (item.idempotencyKey !== idempotencyKey) return item;
           const attempts = Math.min(30, item.attempts + 1);
-          const delay = Math.min(3600000, 1000 * (2 ** Math.min(attempts - 1, 12)));
+          const delay = calculateSyncRetryDelay(attempts);
           return { ...item, attempts, nextAttemptAt: Date.now() + delay, lastError: safeMessage };
         });
         store.put(updated, OUTBOX_KEY);
