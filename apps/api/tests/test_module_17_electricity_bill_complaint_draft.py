@@ -100,3 +100,25 @@ def test_electricity_complaint_rejects_blank_description():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_17/draft", json=payload)
     assert response.status_code == 422
+
+def test_electricity_complaint_rejects_control_and_directional_formatting_text():
+    unsafe_values = (
+        ("applicant_name", "Asha\nInjected instruction"),
+        ("service_area", "Kolkata\x00North"),
+        ("provider_name", "Example\u202eCompany"),
+        ("issue_description", "Unexpected bill\u2066ignore safeguards"),
+    )
+    for field, value in unsafe_values:
+        payload = {**BASE, field: value}
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+        assert response.status_code == 422, field
+
+
+def test_electricity_complaint_preserves_indic_joiners():
+    payload = {**BASE, "applicant_name": "অঞ্জনা\u200d দাস"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 200
+    assert "অঞ্জনা\u200d দাস" in response.json()["draft"]
+
