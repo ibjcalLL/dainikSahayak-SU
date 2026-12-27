@@ -104,7 +104,7 @@ function normalizeRules(value: unknown): TaskAutomationRule[] {
     if (new Set(rules.map((rule) => rule.id)).size !== rules.length) throw new Error("Duplicate automation rule ID.");
     return rules;
   } catch (error) {
-    if (error instanceof Error && error.message.startsWith("Invalid automation")) throw error;
+    if (error instanceof Error && (error.message.startsWith("Invalid automation") || error.message.startsWith("Duplicate automation"))) throw error;
     throw new Error("Invalid automation rule collection.");
   }
 }
