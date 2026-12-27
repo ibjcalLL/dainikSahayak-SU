@@ -41,7 +41,7 @@ def test_medicine_reminder_requires_user_confirmation_and_valid_timezone():
 
 
 def test_medicine_reminder_validates_weekday_rules_and_dates():
-    weekly_without_days = client_weekly = {**BASE, "repeat_rule": "weekly"}
+    weekly_without_days = {**BASE, "repeat_rule": "weekly"}
     invalid_weekday = {**BASE, "repeat_rule": "weekly", "weekdays": [0, 0]}
     bad_date = {**BASE, "end_date": "2026-01-01"}
     with TestClient(app) as client:
@@ -57,7 +57,7 @@ def test_medicine_reminder_rejects_extra_sensitive_fields_and_control_text():
     secret = "999988887777"
     with TestClient(app) as client:
         extra = client.post("/api/v1/modules/mod_38/prepare", json={**BASE, "aadhaar_number": secret})
-        unsafe = client.post("/api/v1/modules/mod_38/prepare", json={**BASE, "medicine_label": "Drug\\u0000name"})
+        unsafe = client.post("/api/v1/modules/mod_38/prepare", json={**BASE, "medicine_label": "Drug\u0000name"})
     assert extra.status_code == 422
     assert secret not in extra.text
     assert unsafe.status_code == 422
