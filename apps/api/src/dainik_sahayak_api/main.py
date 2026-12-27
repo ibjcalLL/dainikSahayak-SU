@@ -222,7 +222,7 @@ def list_shared_capabilities(
     query = (
         "SELECT capability_id, display_name, lifecycle_status "
         "FROM shared_capability_catalog "
-        "WHERE (:lifecycle_status IS NULL OR lifecycle_status = :lifecycle_status) "
+        "WHERE (CAST(:lifecycle_status AS text) IS NULL OR lifecycle_status = CAST(:lifecycle_status AS text)) "
         "ORDER BY capability_id"
     )
     with engine.connect() as connection:
