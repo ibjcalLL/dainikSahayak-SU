@@ -153,3 +153,23 @@ def test_leave_application_rejects_whitespace_only_required_text():
         )
 
     assert response.status_code == 422
+
+
+def test_leave_application_validation_error_does_not_echo_submitted_personal_text():
+    sensitive_text = "Private Applicant" + chr(10) + "Injected line"
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": sensitive_text,
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "reason": "Family commitment",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-29",
+            },
+        )
+
+    assert response.status_code == 422
+    assert "Private Applicant" not in response.text
+    assert "Injected line" not in response.text
