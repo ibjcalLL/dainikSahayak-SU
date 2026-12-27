@@ -13,4 +13,4 @@ assert.equal(detectSensitiveDisclosure("What is an OTP?"), null);
 assert.equal(detectSensitiveDisclosure("How do I reset my password?"), null);
 assert.equal(detectSensitiveDisclosure("My monthly income is 25000"), null);
 assert.equal(detectSensitiveDisclosure("Need help with UPI payment"), null);
-console.log("PASS: 10 AI Mitra sensitive-disclosure checks");
+console.log("PASS: 12 AI Mitra sensitive-disclosure checks");
