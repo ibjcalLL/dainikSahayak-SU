@@ -163,4 +163,4 @@ def test_trusted_host_middleware_rejects_unapproved_host_header():
     with TestClient(app) as client:
         response = client.get("/health/live", headers={"Host": "attacker.example.invalid"})
     assert response.status_code == 400
-    assert "status" not in response.json()
+    assert response.text == "Invalid host header"
