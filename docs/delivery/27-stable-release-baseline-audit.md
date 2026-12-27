@@ -18,8 +18,8 @@ All 102 module IDs have a specification file, tracker row and catalogue row. The
 The 38-capability register and capability-to-module traceability matrix exist. The traceability document explicitly says mappings are proposed and do not prove implementation or provider availability. Previously recorded evidence baseline: 12 capabilities with source plus tests, 1 with source only, 25 with no mapped evidence; 0/38 formally accepted. This evidence inventory requires a fresh source/test/provider audit before acceptance.
 
 ## Android/web/native reconciliation
-- Native Capacitor Android project exists under `apps/web/android/`.
-- Build documentation specifies Capacitor 9.2.1, Gradle wrapper 9.8.2, Android Gradle Plugin 9.4.1, JDK 21 in CI, compile/target SDK 36 and min SDK/API 31.
+- Native Capacitor Android project exists under `apps/web/android/`; root and web README status text was corrected in this audit branch to remove stale claims that the native project/APK workflow did not exist and to distinguish IndexedDB-local task persistence from server sync.
+- Build documentation and committed Gradle files specify Capacitor 9.2.1, Gradle wrapper 9.8.2, Android Gradle Plugin 9.4.1, JDK 21 in CI, compile/target SDK 36 and min SDK/API 31. The SDK values were cross-checked against `apps/web/android/variables.gradle`.
 - Manifest currently declares INTERNET only.
 - Current CI release boundary is an unsigned debug APK; signed Stable Release packaging, signing-key custody, distribution, physical-device acceptance and production integrations remain open.
 - Web README describes a synthetic-data prototype without authentication or production backend integration.
