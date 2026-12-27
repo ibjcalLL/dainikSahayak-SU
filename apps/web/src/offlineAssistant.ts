@@ -52,8 +52,13 @@ const patterns: Array<[OfflineAssistantIntent, RegExp]> = [
   ["service-search", /(service|catalogue|catalog|search|scheme|পরিষেবা|সেবা|খোঁজ|सेवा|योजना|खोज|service|scheme)/i]
 ];
 
+const supportedLanguages = new Set<OfflineAssistantLanguage>(["English", "বাংলা", "Banglish", "हिन्दी", "Hinglish"]);
+
 export function resolveOfflineAssistantReply(query: string, language: OfflineAssistantLanguage): string {
+  if (typeof query !== "string") throw new Error("Offline assistant query must be text.");
+  if (!supportedLanguages.has(language)) throw new Error("Unsupported offline assistant language.");
   const normalized = query.normalize("NFC").trim();
+  if (Array.from(normalized).length > 500) throw new Error("Offline assistant query is too long.");
   const intent = patterns.find(([, pattern]) => pattern.test(normalized))?.[0] ?? "unknown";
   return replies[language][intent];
 }
