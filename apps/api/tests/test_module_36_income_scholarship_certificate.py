@@ -58,7 +58,7 @@ def test_income_scholarship_rejects_duplicate_and_invalid_selections():
 
 def test_income_scholarship_rejects_controls_and_blank_fields():
     with TestClient(app) as client:
-        control = client.post("/api/v1/modules/mod_36/prepare", json={**BASE, "applicant_name": "Mira\\u0085Das"})
+        control = client.post("/api/v1/modules/mod_36/prepare", json={**BASE, "applicant_name": "Mira\u0085Das"})
         blank = client.post("/api/v1/modules/mod_36/prepare", json={**BASE, "institution_name": "   "})
     assert control.status_code == 422
     assert blank.status_code == 422
