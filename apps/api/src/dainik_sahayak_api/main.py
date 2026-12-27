@@ -1,7 +1,9 @@
 import logging
 import unicodedata
-from typing import Annotated
+from typing import Annotated, Literal
 from contextlib import asynccontextmanager
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from fastapi import FastAPI, HTTPException, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -49,6 +51,64 @@ from .modules.medicine_health_reminder import router as medicine_health_reminder
 def normalize_catalogue_term(value: str) -> str:
     """Normalise Unicode canonically and collapse whitespace for multilingual catalogue search."""
     return " ".join(unicodedata.normalize("NFC", value).casefold().split())
+
+
+CapabilityLifecycle = Literal["planned", "in_development", "implemented", "deprecated"]
+
+
+class SharedCapability(BaseModel):
+    """Stable public representation of one registered shared capability."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    capability_id: str = Field(pattern=r"^(0[1-9]|[12][0-9]|3[0-8])$")
+    display_name: str = Field(min_length=1, max_length=160)
+    lifecycle_status: CapabilityLifecycle
+
+    @field_validator("display_name")
+    @classmethod
+    def display_name_must_not_be_blank(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("display_name must not be blank")
+        return cleaned
+
+
+class SharedCapabilityList(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    capabilities: list[SharedCapability] = Field(max_length=38)
+
+
+class SharedCapabilitySearchResults(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    results: list[SharedCapability] = Field(max_length=38)
+
+
+class SharedCapabilitySummary(BaseModel):
+    """Lifecycle counts only; it deliberately does not certify implementation."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    total: int = Field(ge=0, le=38)
+    planned: int = Field(ge=0, le=38)
+    in_development: int = Field(ge=0, le=38)
+    implemented: int = Field(ge=0, le=38)
+    deprecated: int = Field(ge=0, le=38)
+    implementation_percent: float = Field(ge=0, le=100)
+    measurement: Literal["catalogue_lifecycle_only"]
+    verification_claim: Literal["not_assessed"]
+
+    @model_validator(mode="after")
+    def counts_and_percentage_must_reconcile(self):
+        counts = self.planned + self.in_development + self.implemented + self.deprecated
+        if counts != self.total:
+            raise ValueError("lifecycle counts must add up to total")
+        expected = round(self.implemented / self.total * 100, 2) if self.total else 0.0
+        if self.implementation_percent != expected:
+            raise ValueError("implementation_percent must match the lifecycle counts")
+        return self
 
 
 logger = logging.getLogger("dainik_sahayak.api")
@@ -195,7 +255,7 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=
     return {"results": matches}
 
 
-@app.get("/api/v1/search/capabilities", tags=["platform"])
+@app.get("/api/v1/search/capabilities", tags=["platform"], response_model=SharedCapabilitySearchResults)
 def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$")) -> dict[str, list[dict[str, str]]]:
     """Search approved shared capability IDs and display names only."""
     reject_unicode_control_characters(q)
@@ -211,7 +271,7 @@ def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, patt
     return {"results": matches}
 
 
-@app.get("/api/v1/capabilities", tags=["platform"])
+@app.get("/api/v1/capabilities", tags=["platform"], response_model=SharedCapabilityList)
 def list_shared_capabilities(
     lifecycle_status: Annotated[
         str | None,
@@ -241,7 +301,7 @@ def list_shared_capabilities(
     return {"capabilities": capabilities}
 
 
-@app.get("/api/v1/capabilities/summary", tags=["platform"])
+@app.get("/api/v1/capabilities/summary", tags=["platform"], response_model=SharedCapabilitySummary)
 def get_shared_capability_summary() -> dict[str, int | float | str]:
     """Summarise catalogue lifecycle only; this is not test or release verification."""
     with engine.connect() as connection:
@@ -269,7 +329,7 @@ def get_shared_capability_summary() -> dict[str, int | float | str]:
     }
 
 
-@app.get("/api/v1/capabilities/{capability_id}", tags=["platform"])
+@app.get("/api/v1/capabilities/{capability_id}", tags=["platform"], response_model=SharedCapability)
 def get_shared_capability(capability_id: int = Path(ge=1, le=38)) -> dict[str, str]:
     """Return one registered shared capability without implying it is implemented."""
     with engine.connect() as connection:
