@@ -47,3 +47,8 @@ def test_session_tokens_are_random_and_only_digest_is_persisted():
 def test_invalid_session_tokens_are_rejected(token):
     with pytest.raises(ValueError):
         hash_session_token(token)
+
+
+def test_session_token_with_invalid_unicode_fails_with_stable_value_error():
+    with pytest.raises(ValueError, match="Invalid session token"):
+        hash_session_token("invalid\\ud800token")
