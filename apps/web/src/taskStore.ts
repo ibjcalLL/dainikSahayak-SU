@@ -162,6 +162,9 @@ export function mergeTaskSyncOperations(
   if (merged.length > MAX_OUTBOX_ITEMS) {
     throw new Error("Offline sync queue is full. Reconnect before adding more pending changes.");
   }
+  if (!isValidSyncQueue(merged)) {
+    throw new Error("Offline task sync batch produced duplicate or invalid queue entries.");
+  }
   return merged;
 }
 
