@@ -51,7 +51,10 @@ function inspectFile(path) {
         imports.set(normalized, index + 1);
       }
     }
-    if (/^@?[A-Za-z_][A-Za-z0-9_]*\.(?:get|post|put|patch|delete|include_router)\(/.test(normalized)) {
+    const routeRegistration = normalized.match(/^@?([A-Za-z_][A-Za-z0-9_]*)\.(?:get|post|put|patch|delete|include_router)\(/);
+    // Restrict this heuristic to conventional HTTP application/router receivers.
+    // Generic objects such as IndexedDB stores also expose put/delete methods.
+    if (routeRegistration && /(?:^|_)(?:app|api|router)(?:_|$)/i.test(routeRegistration[1])) {
       const previous = registrations.get(normalized);
       if (previous !== undefined) {
         duplicateRouteFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate route registration`);
