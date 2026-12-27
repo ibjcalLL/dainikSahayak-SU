@@ -262,5 +262,5 @@ def test_catalogue_search_uses_unicode_canonical_equivalence_and_collapsed_white
     ]
     monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
     # The query uses decomposed e + combining acute; the catalogue stores NFC.
-    payload = main.search_service_catalog("  CAFE\\u0301   LEARNING  ")
+    payload = main.search_service_catalog("  CAFE\u0301   LEARNING  ")
     assert [item["module_code"] for item in payload["results"]] == ["mod_77"]
