@@ -24,7 +24,7 @@ def test_land_area_conversion_supports_square_units_and_rounds_output():
             json={"area": "100", "source_unit": "square_metre", "target_unit": "square_foot"},
         )
     assert response.status_code == 200
-    assert response.json()["converted_area"] == "1076.391041"
+    assert response.json()["converted_area"] == "1076.391042"
 
 
 def test_land_area_conversion_rejects_regional_units_and_unknown_fields():
