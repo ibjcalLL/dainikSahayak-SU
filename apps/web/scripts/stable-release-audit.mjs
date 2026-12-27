@@ -10,6 +10,7 @@ const catalogue = read("docs/modules/01-master-service-module-catalogue.md");
 const tracker = read("docs/modules/module-specification-tracker.md");
 const capabilities = read("docs/platform/01-shared-platform-capability-register.md");
 const matrix = JSON.parse(read("docs/delivery/27-stable-release-audit-matrix.json"));
+const acceptanceMatrix = JSON.parse(read("docs/delivery/stable-release-module-acceptance-matrix.json"));
 const gradle = read("apps/web/android/variables.gradle");
 const workflow = read(".github/workflows/android-debug-apk.yml");
 const appGradle = read("apps/web/android/app/build.gradle");
@@ -24,6 +25,21 @@ const ciSdk = Number(workflow.match(/platforms;android-(\d+)/)?.[1] ?? 0);
 const expectedIds = Array.from({ length: 102 }, (_, index) => "mod_" + String(index + 1).padStart(2, "0"));
 const sameIds = (values) => values.length === expectedIds.length && new Set(values).size === expectedIds.length && expectedIds.every((id) => values.includes(id));
 const matrixMatchesCatalogue = matrix.modules?.length === ids.length && ids.every((id, index) => matrix.modules[index]?.module_id === id && matrix.modules[index]?.exact_name === catalogueRows[index]?.[2].trim());
+const acceptanceMatrixMatchesAudit = acceptanceMatrix.modules?.length === 102
+  && matrix.modules?.length === 102
+  && matrix.modules.every((module, index) => {
+    const row = acceptanceMatrix.modules[index];
+    return row?.module_id === module.module_id
+      && row.name === module.exact_name
+      && row.repository_evidence?.specification_file === module.specification_file
+      && row.repository_evidence?.api_domain_source_file === module.api_domain_source_file
+      && row.repository_evidence?.dedicated_api_test_file === module.dedicated_api_test_file
+      && row.repository_evidence?.ui_component_file === module.ui_component_file
+      && JSON.stringify(row.repository_evidence?.implementation_evidence) === JSON.stringify(module.implementation_evidence)
+      && row.repository_evidence?.artifact_assessment === module.implementation_assessment
+      && row.implementation_status === module.implementation_assessment
+      && row.formal_acceptance === "not_accepted";
+  });
 
 const specAudit = specs.map((filename) => {
   const id = filename.match(/^(mod_\d{2,3})-/)?.[1] ?? null;
@@ -59,6 +75,7 @@ const checks = [
   ["all 17 numbered specification sections occur exactly once with non-empty headings", sectionQualityFailures.length === 0],
   ["capability register has 38 entries", caps.length === 38 && new Set(caps).size === 38],
   ["audit matrix matches catalogue IDs and names", matrixMatchesCatalogue],
+  ["module implementation/acceptance matrix matches all 102 evidence rows and preserves not-accepted status", acceptanceMatrixMatchesAudit],
   ["audit matrix covers all 38 capability IDs", matrix.capabilities?.length === 38 && matrix.capabilities.every((item, index) => item.capability_id === String(index + 1).padStart(2, "0"))],
   ["Android compile SDK matches CI-installed SDK", sdk === ciSdk],
   ["AndroidX Core is pinned to SDK 36-compatible 1.17.0", gradle.includes("androidxCoreVersion") && gradle.includes("1.17.0")],
