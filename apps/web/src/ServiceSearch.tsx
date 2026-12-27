@@ -116,18 +116,18 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
       <div className="panel-heading">
         <div><p className="eyebrow">{copy.eyebrow}</p><h2 id="service-search-title">{copy.title}</h2></div>
       </div>
-      <p className="leave-description" id="service-search-help">Find an approved service by its name or module ID across the service catalogue. Enter 2–100 characters; clear the search to start again.</p>
-      {networkProfile.label === "reduced-data" && <p className="demo-note" role="status">Reduced-data mode: catalogue requests are sent sequentially to limit simultaneous network activity.</p>}
-      {networkProfile.label === "offline" && <p className="demo-note" role="status">Offline: live catalogue search is unavailable. Your locally stored tasks remain on this device.</p>}
+      <p className="leave-description" id="service-search-help">{copy.description}</p>
+      {networkProfile.label === "reduced-data" && <p className="demo-note" role="status">{copy.reduced}</p>}
+      {networkProfile.label === "offline" && <p className="demo-note" role="status">{copy.offline}</p>}
       <form className="task-form" onSubmit={search}>
         <label className="sr-only" htmlFor="service-search-query">Service name or module ID</label>
-        <input id="service-search-query" type="search" required minLength={2} autoComplete="off" aria-describedby="service-search-help" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Try “Leave Application” or “mod_10”" maxLength={100} />
+        <input id="service-search-query" type="search" required minLength={2} autoComplete="off" aria-describedby="service-search-help" value={query} onChange={event => updateQuery(event.target.value)} placeholder={copy.placeholder} maxLength={100} />
         <button type="submit" disabled={loading || query.trim().length < 2}>{loading ? copy.searching : copy.search}</button>
         <button type="button" className="copy-draft" disabled={!query && !results.length && !capabilities.length && !error} onClick={() => updateQuery("")} aria-label={copy.clear}>{copy.clear}</button>
       </form>
-      {loading && <p className="demo-note" role="status" aria-live="polite">Searching the service catalogue…</p>}
+      {loading && <p className="demo-note" role="status" aria-live="polite">{copy.progress}</p>}
       {error && <p className="leave-error" role="alert">{error}</p>}
-      {searched && results.length === 0 && capabilities.length === 0 && <p className="demo-note" role="status">No matching catalogue services or capabilities found.</p>}
+      {searched && results.length === 0 && capabilities.length === 0 && <p className="demo-note" role="status">{copy.noResults}</p>}
       {searched && (results.length > 0 || capabilities.length > 0) && <p className="demo-note" role="status" aria-live="polite">{copy.resultCount} {results.length} {copy.services.toLowerCase()} · {capabilities.length} {copy.capabilities.toLowerCase()}.</p>}
       {results.length > 0 && <><h3 className="search-results-heading">{copy.services}</h3><ul className="service-search-results" aria-live="polite">
         {results.map(item => <li key={item.module_code}>
@@ -141,7 +141,7 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
           <span>{item.lifecycle_status}</span>
         </li>)}
       </ul></>}
-      <p className="demo-note">Search covers approved catalogue names and IDs only. It does not search personal records or perform service actions. Catalogue status does not prove implementation acceptance.</p>
+      <p className="demo-note">{copy.boundary}</p>
     </section>
   );
 }
