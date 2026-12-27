@@ -15,6 +15,19 @@ on:
       - "apps/web/index.html"
       - "apps/web/android/**"
       - ".github/workflows/android-debug-apk.yml"
+  pull_request:
+    paths:
+      - "apps/web/src/**"
+      - "apps/web/public/**"
+      - "apps/web/scripts/**"
+      - "apps/web/package.json"
+      - "apps/web/package-lock.json"
+      - "apps/web/capacitor.config.ts"
+      - "apps/web/vite.config.ts"
+      - "apps/web/tsconfig*.json"
+      - "apps/web/index.html"
+      - "apps/web/android/**"
+      - ".github/workflows/android-debug-apk.yml"
   workflow_dispatch:
 
 permissions:
@@ -57,7 +70,7 @@ jobs:
         shell: bash
         run: |
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
 
       - name: Install JavaScript dependencies
         working-directory: apps/web
