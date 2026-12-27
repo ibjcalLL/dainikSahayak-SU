@@ -300,3 +300,32 @@ def test_database_connect_args_enforces_tls_when_url_has_no_sslmode():
 def test_database_connect_args_does_not_add_tls_when_disabled_outside_production():
     url = "postgresql+psycopg://api_user:example@localhost/app"
     assert database_connect_args(url, False) == {}
+
+
+def test_request_id_middleware_preserves_valid_id_and_returns_it():
+    with TestClient(app) as client:
+        response = client.get("/health/live", headers={"X-Request-ID": "client-request-123"})
+    assert response.status_code == 200
+    assert response.headers["x-request-id"] == "client-request-123"
+
+
+def test_request_id_middleware_replaces_invalid_id_without_reflecting_input():
+    with TestClient(app) as client:
+        response = client.get("/health/live", headers={"X-Request-ID": "bad\\r\\nheader"})
+    assert response.status_code == 200
+    request_id = response.headers["x-request-id"]
+    assert request_id != "bad\\r\\nheader"
+    assert len(request_id) == 32
+    assert all(character in "0123456789abcdef" for character in request_id)
+
+
+def test_cors_preflight_allows_and_exposes_request_id_header():
+    with TestClient(app) as client:
+        response = client.options("/health/live", headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Headers": "x-request-id",
+        })
+    assert response.status_code == 200
+    assert "x-request-id" in response.headers["access-control-allow-headers"].lower()
+    assert "x-request-id" in response.headers["access-control-expose-headers"].lower()
