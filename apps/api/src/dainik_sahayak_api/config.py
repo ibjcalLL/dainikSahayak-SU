@@ -26,6 +26,8 @@ class Settings(BaseSettings):
         if self.app_env == "production" and not self.database_ssl:
             raise ValueError("DATABASE_SSL must be enabled in production")
         local_hosts = {"localhost", "127.0.0.1", "testserver"}
+        if self.app_env == "production" and "*" in self.allowed_hosts:
+            raise ValueError("Wildcard ALLOWED_HOSTS are not permitted in production")
         if self.app_env == "production" and set(self.allowed_hosts).issubset(local_hosts):
             raise ValueError("Production ALLOWED_HOSTS must contain the approved service hostname")
         if self.app_env == "production" and not self.cors_origins:
