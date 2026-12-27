@@ -30,6 +30,11 @@ from .modules.resume_builder import router as resume_builder_router
 from .modules.savings_estimator import router as savings_estimator_router
 from .modules.shop_offer_banner import router as shop_offer_banner_router
 
+def normalize_catalogue_term(value: str) -> str:
+    """Normalise Unicode canonically and collapse whitespace for multilingual catalogue search."""
+    return " ".join(unicodedata.normalize("NFC", value).casefold().split())
+
+
 logger = logging.getLogger("dainik_sahayak.api")
 
 def reject_unicode_control_characters(value: str) -> None:
@@ -142,7 +147,7 @@ def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
 def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$")) -> dict[str, list[dict[str, str | None]]]:
     """Search the approved service catalogue by module ID or exact display-name text."""
     reject_unicode_control_characters(q)
-    needle = q.strip().casefold()
+    needle = normalize_catalogue_term(q)
     if len(needle) < 2:
         return {"results": []}
     modules = list_service_modules()["modules"]
