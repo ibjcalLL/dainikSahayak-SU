@@ -10,7 +10,22 @@ import {
 type SearchResult = ServiceSearchResult;
 type CapabilityResult = CapabilitySearchResult;
 
-export default function ServiceSearch({ networkProfile }: { networkProfile: NetworkProfile }) {
+type SearchLanguage = "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn";
+const searchCopy: Record<SearchLanguage, {
+  eyebrow: string; title: string; description: string; placeholder: string;
+  search: string; searching: string; clear: string; offline: string;
+  reduced: string; progress: string; noResults: string; services: string;
+  capabilities: string; resultCount: string; boundary: string;
+}> = {
+  en: { eyebrow: "SHARED PLATFORM · CAPABILITY 13", title: "Search all services", description: "{copy.description}", placeholder: "{copy.placeholder}", search: "Search", searching: "Searching…", clear: "Clear", offline: "{copy.offline}", reduced: "{copy.reduced}", progress: "{copy.progress}", noResults: "{copy.noResults}", services: "Services", capabilities: "Shared platform capabilities", resultCount: "Found", boundary: "{copy.boundary}" },
+  bn: { eyebrow: "শেয়ার্ড প্ল্যাটফর্ম · সক্ষমতা ১৩", title: "সব পরিষেবা খুঁজুন", description: "পরিষেবার নাম বা মডিউল আইডি দিয়ে অনুমোদিত পরিষেবা খুঁজুন। ২–১০০ অক্ষর লিখুন; নতুন করে শুরু করতে মুছুন।", placeholder: "যেমন “ছুটির আবেদন” বা “mod_10”", search: "খুঁজুন", searching: "খোঁজা হচ্ছে…", clear: "মুছুন", offline: "অফলাইন: লাইভ ক্যাটালগ অনুসন্ধান উপলভ্য নয়। স্থানীয় কাজ এই ডিভাইসেই থাকে।", reduced: "কম ডেটা মোড: নেটওয়ার্ক ব্যবহার কমাতে অনুরোধগুলি একটির পর একটি পাঠানো হয়।", progress: "পরিষেবা ক্যাটালগ খোঁজা হচ্ছে…", noResults: "কোনো মিল পাওয়া যায়নি।", services: "পরিষেবা", capabilities: "শেয়ার্ড প্ল্যাটফর্ম সক্ষমতা", resultCount: "পাওয়া গেছে", boundary: "শুধু অনুমোদিত ক্যাটালগের নাম ও আইডি খোঁজা হয়। ব্যক্তিগত তথ্য বা পরিষেবার কাজ অনুসন্ধান করা হয় না।" },
+  "bn-Latn": { eyebrow: "SHARED PLATFORM · CAPABILITY 13", title: "Shob service khujun", description: "Service-er naam ba module ID diye approved service khujun. 2–100 character likhun; notun kore shuru korte clear korun.", placeholder: "Jemon “Leave Application” ba “mod_10”", search: "Search", searching: "Khonja hochhe…", clear: "Clear", offline: "Offline: live catalogue search available noy. Local task ei device-e thakbe.", reduced: "Reduced-data mode: network use komate request ek-er por ek pathano hoy.", progress: "Service catalogue khonja hochhe…", noResults: "Kono matching service ba capability paoa jayni.", services: "Services", capabilities: "Shared platform capabilities", resultCount: "Paoa gechhe", boundary: "Shudhu approved catalogue name o ID search hoy. Personal record ba service action search hoy na." },
+  hi: { eyebrow: "साझा प्लेटफ़ॉर्म · क्षमता १३", title: "सभी सेवाएँ खोजें", description: "सेवा के नाम या मॉड्यूल आईडी से स्वीकृत सेवा खोजें। २–१०० अक्षर लिखें; फिर से शुरू करने के लिए साफ़ करें।", placeholder: "जैसे “अवकाश आवेदन” या “mod_10”", search: "खोजें", searching: "खोज रहे हैं…", clear: "साफ़ करें", offline: "ऑफ़लाइन: लाइव कैटलॉग खोज उपलब्ध नहीं है। स्थानीय कार्य इसी डिवाइस पर रहेंगे।", reduced: "कम-डेटा मोड: नेटवर्क गतिविधि घटाने के लिए अनुरोध क्रम से भेजे जाते हैं।", progress: "सेवा कैटलॉग खोज रहे हैं…", noResults: "कोई मेल खाती सेवा या क्षमता नहीं मिली।", services: "सेवाएँ", capabilities: "साझा प्लेटफ़ॉर्म क्षमताएँ", resultCount: "मिले", boundary: "केवल स्वीकृत कैटलॉग नाम और आईडी खोजे जाते हैं। निजी रिकॉर्ड या सेवा कार्रवाई नहीं।" },
+  "hi-Latn": { eyebrow: "SHARED PLATFORM · CAPABILITY 13", title: "Sabhi services search karein", description: "Service ke naam ya module ID se approved service khojein. 2–100 character likhein; dobara shuru karne ke liye clear karein.", placeholder: "Jaise “Leave Application” ya “mod_10”", search: "Search", searching: "Search ho raha hai…", clear: "Clear", offline: "Offline: live catalogue search available nahi hai. Local tasks isi device par rahenge.", reduced: "Reduced-data mode: network activity kam karne ke liye requests kram se bheje jaate hain.", progress: "Service catalogue search ho raha hai…", noResults: "Koi matching service ya capability nahi mili.", services: "Services", capabilities: "Shared platform capabilities", resultCount: "Mile", boundary: "Sirf approved catalogue names aur IDs search hote hain. Personal records ya service actions nahi." }
+};
+
+export default function ServiceSearch({ networkProfile, language }: { networkProfile: NetworkProfile; language: SearchLanguage }) {
+  const copy = searchCopy[language];
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [capabilities, setCapabilities] = useState<CapabilityResult[]>([]);
@@ -99,7 +114,7 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
   return (
     <section className="panel service-search-panel" aria-labelledby="service-search-title" aria-busy={loading}>
       <div className="panel-heading">
-        <div><p className="eyebrow">SHARED PLATFORM · CAPABILITY 13</p><h2 id="service-search-title">Search all services</h2></div>
+        <div><p className="eyebrow">{copy.eyebrow}</p><h2 id="service-search-title">{copy.title}</h2></div>
       </div>
       <p className="leave-description" id="service-search-help">Find an approved service by its name or module ID across the service catalogue. Enter 2–100 characters; clear the search to start again.</p>
       {networkProfile.label === "reduced-data" && <p className="demo-note" role="status">Reduced-data mode: catalogue requests are sent sequentially to limit simultaneous network activity.</p>}
@@ -107,20 +122,20 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
       <form className="task-form" onSubmit={search}>
         <label className="sr-only" htmlFor="service-search-query">Service name or module ID</label>
         <input id="service-search-query" type="search" required minLength={2} autoComplete="off" aria-describedby="service-search-help" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Try “Leave Application” or “mod_10”" maxLength={100} />
-        <button type="submit" disabled={loading || query.trim().length < 2}>{loading ? "Searching…" : "Search"}</button>
-        <button type="button" className="copy-draft" disabled={!query && !results.length && !capabilities.length && !error} onClick={() => updateQuery("")} aria-label="Clear service search">Clear</button>
+        <button type="submit" disabled={loading || query.trim().length < 2}>{loading ? copy.searching : copy.search}</button>
+        <button type="button" className="copy-draft" disabled={!query && !results.length && !capabilities.length && !error} onClick={() => updateQuery("")} aria-label={copy.clear}>{copy.clear}</button>
       </form>
       {loading && <p className="demo-note" role="status" aria-live="polite">Searching the service catalogue…</p>}
       {error && <p className="leave-error" role="alert">{error}</p>}
       {searched && results.length === 0 && capabilities.length === 0 && <p className="demo-note" role="status">No matching catalogue services or capabilities found.</p>}
-      {searched && (results.length > 0 || capabilities.length > 0) && <p className="demo-note" role="status" aria-live="polite">Found {results.length} service result(s) and {capabilities.length} shared capability result(s).</p>}
-      {results.length > 0 && <><h3 className="search-results-heading">Services</h3><ul className="service-search-results" aria-live="polite">
+      {searched && (results.length > 0 || capabilities.length > 0) && <p className="demo-note" role="status" aria-live="polite">{copy.resultCount} {results.length} {copy.services.toLowerCase()} · {capabilities.length} {copy.capabilities.toLowerCase()}.</p>}
+      {results.length > 0 && <><h3 className="search-results-heading">{copy.services}</h3><ul className="service-search-results" aria-live="polite">
         {results.map(item => <li key={item.module_code}>
           <div><strong>{item.display_name}</strong><small>{item.module_code}</small></div>
           <span>{item.lifecycle_status}</span>
         </li>)}
       </ul></>}
-      {capabilities.length > 0 && <><h3 className="search-results-heading">Shared platform capabilities</h3><ul className="service-search-results" aria-live="polite">
+      {capabilities.length > 0 && <><h3 className="search-results-heading">{copy.capabilities}</h3><ul className="service-search-results" aria-live="polite">
         {capabilities.map(item => <li key={item.capability_id}>
           <div><strong>{item.display_name}</strong><small>Capability {item.capability_id}</small></div>
           <span>{item.lifecycle_status}</span>
