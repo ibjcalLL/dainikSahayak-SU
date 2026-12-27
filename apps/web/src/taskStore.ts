@@ -49,7 +49,11 @@ export function getNextSyncRetryAt(operations: unknown, now = Date.now()): numbe
 }
 
 export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
-  if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS || !value.every(isSyncOperation)) return false;
+  if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS) return false;
+  // Array iteration helpers skip sparse slots; persisted queues must be dense.
+  for (let index = 0; index < value.length; index += 1) {
+    if (!Object.hasOwn(value, index) || !isSyncOperation(value[index])) return false;
+  }
   const keys = new Set(value.map(item => item.idempotencyKey));
   const taskIds = new Set(value.map(item => item.taskId));
   const leaseIds = value.flatMap(item => typeof item.leaseId === "string" ? [item.leaseId] : []);
