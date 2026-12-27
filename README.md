@@ -46,7 +46,7 @@ Key documents:
 
 ## Project status
 
-**Current phase: WP-08 prototype implementation and Android build-readiness preparation.** The repository contains a small React/TypeScript web prototype under `apps/web/src/`, 102 module specification drafts, and Android bootstrap/preflight scripts. It does not yet contain a generated native `android/` project, a verified Gradle build foundation, an APK GitHub Actions workflow or a verified APK. The prototype is synthetic-data-only and does not implement the 102 planned service modules or production backend.
+**Current phase: WP-08 prototype implementation and Stable Release foundation hardening.** The repository contains a React/TypeScript web prototype under `apps/web/src/`, 102 module specification drafts, a committed Capacitor Android project and Gradle wrapper, and GitHub Actions workflows that build an unsigned debug APK. The prototype remains synthetic-data-oriented and does not implement all 102 planned service modules or an integrated production backend. A successful debug APK build is not a signed Stable Release or physical-device acceptance.
 
 ## Repository and security guidance
 

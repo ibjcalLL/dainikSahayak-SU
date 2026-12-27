@@ -9,7 +9,7 @@ This directory contains the first lightweight, synthetic-data-only prototype she
 - Browser online/offline indicator.
 - Accessible labels, keyboard-visible focus and touch-friendly controls.
 - No authentication, backend calls, production data, external analytics or privileged device permissions.
-- Demo task state is memory-only and resets on page reload.
+- Dashboard task data is stored locally in browser IndexedDB in the current prototype; this is device/browser-local persistence, not encrypted account storage or server synchronisation.
 
 ## Candidate toolchain
 
@@ -72,7 +72,7 @@ The isolated fixture suite exercises clean input plus representative private-key
 
 ## Build status
 
-The source scaffold is committed but has not yet been installed, type-checked, built, wrapped into Android, installed on Redmi 13C 5G or tested in the selected browsers. No APK is available yet. Do not create the GitHub Actions APK workflow until a clean-checkout local debug build succeeds.
+The source scaffold and Capacitor Android project are committed. The repository CI has produced unsigned debug APK artifacts after source verification, web build, Capacitor sync and Gradle packaging. These CI artifacts do not establish physical-device acceptance on Redmi 13C 5G, browser-family acceptance, signed release packaging or production readiness. Continue to use the current CI workflow as build evidence only; do not describe its debug APK as a Stable Release.
 
 ## Admin control panel — inactive prototype placeholder
 
