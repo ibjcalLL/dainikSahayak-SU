@@ -22,19 +22,6 @@ const languageCodes: Record<string, DraftLanguage> = {
   Hinglish: "hi-Latn"
 };
 
-type DraftResponse = {
-  module_code: string;
-  module_name: string;
-  draft_language: DraftLanguage;
-  context: "school" | "office";
-  reason_category: "personal" | "family" | "health" | "academic" | "other";
-  inclusive_days: number;
-  date_counting: "inclusive";
-  draft: string;
-  persistence: "not_saved";
-  notice: string;
-};
-
 export default function LeaveApplication({ language }: { language: string }) {
   const [context, setContext] = useState<"school" | "office">("school");
   const [reasonCategory, setReasonCategory] = useState<"personal" | "family" | "health" | "academic" | "other">("personal");
