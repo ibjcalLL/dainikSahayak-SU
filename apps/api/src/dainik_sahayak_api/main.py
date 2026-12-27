@@ -15,7 +15,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .config import settings
 from .database import check_database_connection, engine
-from .integration_registry import list_integration_readiness
+from .integration_registry import get_integration_readiness, list_integration_readiness
 from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.crop_input_cost_calculator import router as crop_input_cost_calculator_router
 from .modules.mandi_harvest_profit_calculator import router as mandi_harvest_profit_calculator_router
@@ -229,6 +229,15 @@ def get_readiness():
 def get_integration_status() -> dict[str, object]:
     """Expose verified integration readiness without implying provider availability."""
     return list_integration_readiness()
+
+
+@app.get("/api/v1/integrations/status/{integration_id}", tags=["integrations"])
+def get_single_integration_status(integration_id: str = Path(pattern=r"^INT-[0-9]{2}$")) -> dict[str, object]:
+    """Return one exact integration readiness record without exposing other entries."""
+    record = get_integration_readiness(integration_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Integration readiness record not found.")
+    return record
 
 
 @app.get("/api/v1/meta", tags=["metadata"])
