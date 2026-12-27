@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { buildLocalTaskExport } from "./localTaskExport";
 
 type Task = { id: number; title: string; completed: boolean };
 
@@ -6,21 +7,20 @@ export default function PrivacyControls({ tasks, onClear }: { tasks: Task[]; onC
   const [message, setMessage] = useState("");
 
   function exportTasks() {
-    const payload = {
-      format: "dainik-sahayak-local-task-export",
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      scope: "This browser's local dashboard tasks only; not a full account export.",
-      tasks
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "dainik-sahayak-local-tasks.json";
-    link.click();
-    URL.revokeObjectURL(url);
-    setMessage("Local task export prepared. Keep the downloaded file private.");
+    try {
+      const payload = buildLocalTaskExport(tasks);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "dainik-sahayak-local-tasks.json";
+      link.click();
+      // Let the browser begin consuming the object URL before releasing it.
+      window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      setMessage("Local task export prepared. Keep the downloaded file private.");
+    } catch {
+      setMessage("The local task export could not be prepared. No data was changed.");
+    }
   }
 
   function clearTasks() {
