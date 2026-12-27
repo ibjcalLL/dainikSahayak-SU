@@ -33,7 +33,7 @@ class NameSpellingCorrectionRequest(BaseModel):
             raise ValueError("This field cannot be blank.")
         return value.strip()
 
-    @field_validator("issuing_institution")
+    @field_validator("issuing_institution", mode="before")
     @classmethod
     def optional_institution(cls, value: str | None) -> str | None:
         if value is not None and not value.strip():
