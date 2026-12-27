@@ -26,7 +26,7 @@ assert.throws(() => parseLocalTaskImport(makeEnvelope([
   { id: 1, title: "y", completed: false },
 ])), /invalid or duplicate/);
 assert.throws(() => parseLocalTaskImport(makeEnvelope([
-  { id: 1, title: "x\\u202e", completed: false },
+  { id: 1, title: "x\u202e", completed: false },
 ])), /invalid or duplicate/);
 assert.throws(() => parseLocalTaskImport(makeEnvelope([
   { id: 1, title: "x", completed: false, secret: "no" },
