@@ -12,7 +12,8 @@ type CivilRegistrationForm = {
   registration_search_status: string;
   supporting_document_categories: string[];
 };
-\ntype Result = { draft: string; notice: string; source_status: string; persistence: "not_saved"; submission: "not_submitted" };
+
+type Result = { draft: string; notice: string; source_status: string; persistence: "not_saved"; submission: "not_submitted" };
 const documentOptions = [
   ["hospital_or_health_facility_record", "Hospital / health-facility record"],
   ["school_or_education_record", "School / education record"],
