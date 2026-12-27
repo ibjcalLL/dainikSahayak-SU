@@ -51,8 +51,29 @@ export function detectIndicLanguage(text: string): IndicLanguage {
 }
 
 export function segmentGraphemes(text: string): string[] {
-  if (typeof Intl.Segmenter === "undefined") return Array.from(text);
-  return Array.from(new Intl.Segmenter("und", { granularity: "grapheme" }).segment(text), item => item.segment);
+  if (typeof Intl.Segmenter !== "undefined") {
+    return Array.from(new Intl.Segmenter("und", { granularity: "grapheme" }).segment(text), item => item.segment);
+  }
+
+  // Conservative fallback for older embedded WebViews: keep combining marks,
+  // variation selectors, joiner sequences and Indic virama conjuncts attached.
+  const clusters: string[] = [];
+  const isMark = (character: string) => /\p{Mark}/u.test(character) || /[\uFE00-\uFE0F\uE0100-\uE01EF]/u.test(character);
+  const isVirama = (point: number) => [
+    0x094d,0x09cd,0x0a4d,0x0acd,0x0b4d,0x0bcd,0x0c4d,0x0ccd,
+    0x0d3b,0x0d3c,0x0d4d,0x0dca,0x1039,0x17d2,0xa806,0xa8c4
+  ].includes(point);
+  let previousPoint = -1;
+  for (const character of text) {
+    const point = character.codePointAt(0) ?? 0;
+    const joinsPrevious = clusters.length > 0 && (
+      isMark(character) || character === "\\u200d" || previousPoint === 0x200d || isVirama(previousPoint)
+    );
+    if (joinsPrevious) clusters[clusters.length - 1] += character;
+    else clusters.push(character);
+    previousPoint = point;
+  }
+  return clusters;
 }
 
 const BENGALI: Record<number, string> = {
