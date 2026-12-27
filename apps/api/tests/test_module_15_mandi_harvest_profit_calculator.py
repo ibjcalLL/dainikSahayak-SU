@@ -75,8 +75,15 @@ def test_mandi_estimator_allows_zero_variable_charges_and_optional_costs():
 
 
 def test_mandi_estimator_rejects_non_finite_numeric_values():
-    payload = _payload()
-    payload["sale_price_per_quintal"] = float("inf")
+    import json
+
+    # Send a JSON numeric exponent that Python's decoder interprets as infinity.
+    # Using json= with float("inf") fails in the client serializer before the API is called.
+    body = json.dumps(_payload()).replace('"sale_price_per_quintal": 2500', '"sale_price_per_quintal": 1e999')
     with TestClient(app) as client:
-        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+        response = client.post(
+            "/api/v1/modules/mod_15/estimate",
+            content=body,
+            headers={"Content-Type": "application/json"},
+        )
     assert response.status_code == 422
