@@ -83,8 +83,10 @@ def test_security_headers_are_present_on_validation_errors_and_not_found_respons
         assert response.headers["x-content-type-options"] == "nosniff"
         assert response.headers["x-frame-options"] == "DENY"
         assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
-        assert response.headers["content-security-policy"].startswith("default-src 'none';")
+        assert response.headers["content-security-policy"] == "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
         assert response.headers["cross-origin-resource-policy"] == "same-site"
+        assert response.headers["permissions-policy"] == "camera=(self), microphone=(self), geolocation=(self)"
+        assert response.headers["x-permitted-cross-domain-policies"] == "none"
 
 
 def test_cors_preflight_rejects_unconfigured_origin():
