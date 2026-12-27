@@ -32,3 +32,9 @@ Reports will be triaged for validity, severity, scope and affected versions. Ack
 - The current web prototype uses synthetic in-memory demo data and has no production authentication or backend.
 - The reserved admin panel is inactive; it must not be treated as a working account or access-control system.
 - Production activation requires server-side controls, independent security/privacy review and explicit owner approval.
+
+## Automated dependency verification
+
+Pull requests and pushes to `main` run vulnerability audits against the committed Python runtime/development lockfiles and the npm lockfile. The Python audit uses `pip-audit`; the web audit uses `npm audit` with a moderate-severity threshold. A weekly scheduled audit and manual workflow dispatch are also enabled.
+
+This repository-level lockfile audit is the active dependency-vulnerability gate. GitHub's Dependency Review action is not used because that feature requires GitHub Dependency Graph to be enabled in repository settings. The lockfile audit does not claim to provide GitHub's dependency-diff comment or graph-backed advisory view.
