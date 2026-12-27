@@ -32,3 +32,13 @@ def test_nested_payload_is_deeply_immutable_and_detached():
 def test_nested_payload_rejects_invalid_or_unbounded_json(payload):
     with pytest.raises(ValueError):
         event(payload=payload)
+
+@pytest.mark.parametrize("changes", [
+    {"event_id": "not-a-uuid"}, {"event_type": "Document Created"},
+    {"schema_version": 0}, {"schema_version": True}, {"producer": "Bad Producer"},
+    {"occurred_at": datetime(2026, 12, 28)}, {"payload": []},
+    {"payload": {"x" * 81: "value"}}, {"payload": {"bad": object()}},
+])
+def test_event_envelope_rejects_invalid_fields(changes):
+    with pytest.raises(ValueError):
+        event(**changes)
