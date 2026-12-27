@@ -25,11 +25,11 @@
   },
   "android_build_baseline": {
     "min_sdk": 31,
-    "compile_sdk": 37,
-    "target_sdk": 37,
+    "compile_sdk": 36,
+    "target_sdk": 36,
     "gradle_wrapper": "9.8.2",
-    "workflow_installed_platform": 37,
-    "workflow_build_tools": "37.0.0",
+    "workflow_installed_platform": 36,
+    "workflow_build_tools": "36.0.0",
     "sdk_alignment": "aligned",
     "signed_release_build": "not_configured_or_verified_by_debug_workflow",
     "device_acceptance": "not_verified"
