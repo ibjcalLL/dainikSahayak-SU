@@ -78,3 +78,50 @@ def test_crop_input_estimator_rejects_unknown_fields():
         )
 
     assert response.status_code == 422
+
+
+def test_crop_input_estimator_rejects_non_finite_json_numbers():
+    import json
+
+    payload = {
+        "land_area_acres": 1,
+        "seed_rate_kg_per_acre": 5,
+        "seed_price_per_kg": 100,
+        "fertilizer_rate_kg_per_acre": 10,
+        "fertilizer_price_per_kg": 20,
+    }
+    for field, literal in (
+        ("seed_price_per_kg", "1e999"),
+        ("fertilizer_price_per_kg", "-1e999"),
+    ):
+        body = json.dumps(payload).replace(
+            f'"{field}": {payload[field]}',
+            f'"{field}": {literal}',
+        )
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/modules/mod_14/estimate",
+                content=body,
+                headers={"Content-Type": "application/json"},
+            )
+        assert response.status_code == 422
+
+
+def test_crop_input_estimator_enforces_documented_upper_bounds():
+    payload = {
+        "land_area_acres": 10_001,
+        "seed_rate_kg_per_acre": 5,
+        "seed_price_per_kg": 100,
+        "fertilizer_rate_kg_per_acre": 10,
+        "fertilizer_price_per_kg": 20,
+    }
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_14/estimate", json=payload)
+    assert response.status_code == 422
+
+    payload["land_area_acres"] = 1
+    payload["seed_rate_kg_per_acre"] = 10_001
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_14/estimate", json=payload)
+    assert response.status_code == 422
+
