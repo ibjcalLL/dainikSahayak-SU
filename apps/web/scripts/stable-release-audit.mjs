@@ -14,6 +14,7 @@ const gradle = read("apps/web/android/variables.gradle");
 const workflow = read(".github/workflows/android-debug-apk.yml");
 const appGradle = read("apps/web/android/app/build.gradle");
 const ids = [...catalogue.matchAll(/^\|\s*(mod_\d{2,3})\s*\|/gm)].map((x) => x[1]);
+const catalogueRows = [...catalogue.matchAll(/^\|\s*(mod_\d{2,3})\s*\|\s*([^|]+)\|/gm)];
 const tracked = [...tracker.matchAll(/^\|\s*(mod_\d{2,3})\s*\|/gm)].map((x) => x[1]);
 const specs = files("docs/modules/specifications");
 const specIds = specs.map((name) => name.match(/^(mod_\d{2,3})-/)?.[1]).filter(Boolean);
@@ -22,11 +23,31 @@ const sdk = Number(gradle.match(/compileSdkVersion\s*=\s*(\d+)/)?.[1] ?? 0);
 const ciSdk = Number(workflow.match(/platforms;android-(\d+)/)?.[1] ?? 0);
 const expectedIds = Array.from({ length: 102 }, (_, index) => "mod_" + String(index + 1).padStart(2, "0"));
 const sameIds = (values) => values.length === expectedIds.length && new Set(values).size === expectedIds.length && expectedIds.every((id) => values.includes(id));
-const matrixMatchesCatalogue = matrix.modules?.length === ids.length && ids.every((id, index) => matrix.modules[index]?.module_id === id && matrix.modules[index]?.exact_name === [...catalogue.matchAll(/^\|\s*(mod_\d{2,3})\s*\|\s*([^|]+)\|/gm)][index]?.[2].trim());
+const matrixMatchesCatalogue = matrix.modules?.length === ids.length && ids.every((id, index) => matrix.modules[index]?.module_id === id && matrix.modules[index]?.exact_name === catalogueRows[index]?.[2].trim());
+
+const specAudit = specs.map((filename) => {
+  const id = filename.match(/^(mod_\d{2,3})-/)?.[1] ?? null;
+  const source = read("docs/modules/specifications/" + filename);
+  const row = catalogueRows.find((item) => item[1] === id);
+  const exactName = row?.[2].trim() ?? null;
+  const sectionNumbers = [...source.matchAll(/^##\s+(\d+)\./gm)].map((match) => Number(match[1]));
+  const missingSections = Array.from({ length: 17 }, (_, index) => index + 1).filter((number) => !sectionNumbers.includes(number));
+  const idPresent = id !== null && new RegExp("Module ID\\s*:?[\\s|]+`?" + id + "`?", "i").test(source);
+  const namePresent = exactName !== null && source.includes(exactName);
+  return { id, filename, idPresent, namePresent, missingSections };
+});
+const malformedSpecs = specAudit.filter((item) => !item.idPresent || !item.namePresent);
+const fullySectionedSpecs = specAudit.filter((item) => item.missingSections.length === 0).length;
+const missingSectionCounts = Array.from({ length: 17 }, (_, index) => ({
+  section: index + 1,
+  missing: specAudit.filter((item) => item.missingSections.includes(index + 1)).length
+}));
+
 const checks = [
   ["catalogue has all 102 stable module IDs", sameIds(ids)],
   ["tracker has all 102 module IDs", sameIds(tracked)],
   ["specification directory has all 102 stable module IDs", sameIds(specIds)],
+  ["all specification files identify their canonical module ID and exact catalogue name", malformedSpecs.length === 0],
   ["capability register has 38 entries", caps.length === 38 && new Set(caps).size === 38],
   ["audit matrix matches catalogue IDs and names", matrixMatchesCatalogue],
   ["audit matrix covers all 38 capability IDs", matrix.capabilities?.length === 38 && matrix.capabilities.every((item, index) => item.capability_id === String(index + 1).padStart(2, "0"))],
@@ -39,10 +60,15 @@ for (const [label, ok] of checks) {
   console.log((ok ? "PASS " : "FAIL ") + label);
   if (!ok) fail.push(label);
 }
+console.log("Specification quality inventory: " + specAudit.length + " files checked; " + fullySectionedSpecs + " contain all 17 numbered sections; " + malformedSpecs.length + " ID/name mismatches.");
+for (const item of missingSectionCounts) {
+  console.log("Specification section " + item.section + ": missing in " + item.missing + " files.");
+}
+if (malformedSpecs.length) console.error("Malformed specification identity: " + malformedSpecs.map((item) => item.filename).join(", "));
 console.log("Current Android SDK: compile " + sdk + ", CI platform " + ciSdk + ".");
 if (fail.length) {
   console.error("Stable-release audit failed: " + fail.join("; "));
   process.exitCode = 1;
 } else {
-  console.log("Stable-release inventory checks passed; module/capability acceptance remains separately gated.");
+  console.log("Stable-release inventory checks passed; section coverage is reported separately and approval/implementation acceptance remains independently gated.");
 }
