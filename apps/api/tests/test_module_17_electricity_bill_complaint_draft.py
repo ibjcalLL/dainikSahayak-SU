@@ -1,0 +1,80 @@
+import json
+
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+BASE = {
+    "applicant_name": "Asha Das",
+    "provider_name": "Example Electricity Distribution Company",
+    "service_area": "Kolkata",
+    "consumer_number_last_four": "4821",
+    "bill_period_start": "2026-11-01",
+    "bill_period_end": "2026-11-30",
+    "billed_units_kwh": 240,
+    "billed_amount_inr": 1850.50,
+    "issue_type": "unexpected_bill_amount",
+    "issue_description": "The amount appears higher than my recent bills. Please review the bill and meter records.",
+    "meter_reading_previous": 1200,
+    "meter_reading_current": 1440,
+}
+
+
+def test_electricity_complaint_returns_editable_draft_without_submission_or_storage():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["module_code"] == "mod_17"
+    assert "Consumer number ending: 4821" in result["draft"]
+    assert "reading difference: 240 kWh" in result["draft"]
+    assert result["persistence"] == "not_saved"
+    assert "not been submitted" in result["notice"]
+
+
+def test_electricity_complaint_rejects_reversed_bill_period():
+    payload = {**BASE, "bill_period_start": "2026-12-01", "bill_period_end": "2026-11-30"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 422
+
+
+def test_electricity_complaint_requires_both_meter_readings_or_neither():
+    payload = {**BASE, "meter_reading_current": None}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 422
+
+
+def test_electricity_complaint_rejects_decreasing_meter_reading():
+    payload = {**BASE, "meter_reading_previous": 1500, "meter_reading_current": 1400}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 422
+
+
+def test_electricity_complaint_rejects_non_finite_numeric_input():
+    payload = {**BASE, "billed_amount_inr": 1e999}
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_17/draft",
+            content=json.dumps(payload),
+            headers={"Content-Type": "application/json"},
+        )
+    assert response.status_code == 422
+    assert "Infinity" not in response.text
+
+
+def test_electricity_complaint_rejects_full_or_malformed_consumer_number():
+    payload = {**BASE, "consumer_number_last_four": "123456789012"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 422
+
+
+def test_electricity_complaint_rejects_unknown_fields():
+    payload = {**BASE, "account_password": "not-allowed"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 422
