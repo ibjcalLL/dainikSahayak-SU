@@ -28,7 +28,7 @@ class RationCardMemberChangeRequest(BaseModel):
     )
     @classmethod
     def reject_blank_values(cls, value: str) -> str:
-        cleaned = value.strip()
+        cleaned = unicodedata.normalize("NFC", value).strip()
         if not cleaned:
             raise ValueError("This field cannot be blank.")
         if any(
