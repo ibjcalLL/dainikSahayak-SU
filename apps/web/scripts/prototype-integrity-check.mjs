@@ -34,6 +34,7 @@ const checks = [
   ["catalogue search input has native search semantics and bounded accessible guidance", serviceSearch.includes('type="search" required minLength={2} autoComplete="off"') && serviceSearch.includes('aria-describedby="service-search-help"') && serviceSearch.includes("maxLength={100}")],
   ["catalogue search offers an accessible clear action that resets stale state", serviceSearch.includes('aria-label="Clear service search"') && serviceSearch.includes('onClick={() => updateQuery("")}')],
   ["catalogue search announces result counts after a successful search", serviceSearch.includes("Found {results.length} service result(s)") && serviceSearch.includes('aria-live="polite"')],
+  ["service search supports all five approved interface languages", serviceSearch.includes('"bn-Latn"') && serviceSearch.includes('"hi-Latn"') && serviceSearch.includes("searchCopy[language]") && app.includes("language={languageTag[language]}")],
   ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes("role=\"status\" aria-live=\"polite\">Searching the service catalogue")],
   ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
