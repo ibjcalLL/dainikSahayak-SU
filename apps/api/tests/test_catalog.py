@@ -342,6 +342,9 @@ def test_shared_capability_summary_reports_lifecycle_counts_without_claiming_ver
         def connect(self):
             yield SummaryConnection()
 
+        def dispose(self):
+            return None
+
     monkeypatch.setattr(main, "engine", SummaryEngine())
 
     payload = main.get_shared_capability_summary()
@@ -369,6 +372,9 @@ def test_shared_capability_summary_endpoint_returns_zero_percent_for_empty_catal
         @contextmanager
         def connect(self):
             yield SummaryConnection()
+
+        def dispose(self):
+            return None
 
     monkeypatch.setattr(main, "engine", SummaryEngine())
 
