@@ -11,7 +11,7 @@ function containsUnsafeControl(value: string): boolean {
   return false;
 }
 
-/** Read only user-selected plain-text exports; never fetch a path or URL. */
+/** Read only user-selected plain-text exports; verify the declared and decoded UTF-8 sizes. */
 export async function readLeaveDraftImport(file: Pick<File, "size" | "type" | "text">): Promise<string> {
   if (!file || typeof file.text !== "function" || !Number.isSafeInteger(file.size)
     || file.size < 1 || file.size > MAX_IMPORT_BYTES
@@ -19,9 +19,11 @@ export async function readLeaveDraftImport(file: Pick<File, "size" | "type" | "t
     throw new Error("Choose a non-empty plain-text leave draft smaller than 100 KB.");
   }
   const text = await file.text();
-  if (typeof text !== "string" || text.trim().length === 0
-    || new TextEncoder().encode(text).byteLength > MAX_IMPORT_BYTES
-    || containsUnsafeControl(text)) {
+  if (typeof text !== "string" || text.trim().length === 0) {
+    throw new Error("The selected file is empty, too large, or contains unsupported control characters.");
+  }
+  const actualBytes = new TextEncoder().encode(text).byteLength;
+  if (actualBytes !== file.size || actualBytes > MAX_IMPORT_BYTES || containsUnsafeControl(text)) {
     throw new Error("The selected file is empty, too large, or contains unsupported control characters.");
   }
   return text;
