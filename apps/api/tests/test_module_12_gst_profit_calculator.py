@@ -56,3 +56,32 @@ def test_gst_profit_calculator_rejects_invalid_values():
         )
 
     assert response.status_code == 422
+
+ 
+def test_gst_profit_uses_decimal_paise_rounding_and_rejects_extra_fields():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_12/calculate",
+            json={
+                "purchase_cost": "0.10",
+                "selling_price_before_tax": "0.15",
+                "additional_expenses": "0.02",
+                "gst_rate_percent": "5.0000",
+            },
+        )
+        extra = client.post(
+            "/api/v1/modules/mod_12/calculate",
+            json={
+                "purchase_cost": 10,
+                "selling_price_before_tax": 15,
+                "gst_rate_percent": 5,
+                "unreviewed_tax_rule": True,
+            },
+        )
+    assert response.status_code == 200
+    result = response.json()
+    assert result["illustrative_gst_amount"] == 0.01
+    assert result["customer_total_including_gst"] == 0.16
+    assert result["total_cost"] == 0.12
+    assert result["profit_before_tax_adjustments"] == 0.03
+    assert extra.status_code == 422
