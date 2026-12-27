@@ -184,7 +184,7 @@ function isLocalTask(value: unknown): value is LocalTask {
     && typeof task.title === "string"
     && task.title.trim().length > 0
     && task.title.length <= MAX_TITLE_LENGTH
-    && !/[\\u0000-\\u001f\\u007f]/.test(task.title)
+    && !/[\u0000-\u001f\u007f]/.test(task.title)
     && typeof task.completed === "boolean";
 }
 
