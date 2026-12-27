@@ -1,18 +1,20 @@
-from datetime import date
 import unicodedata
+from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_23", tags=["mod_23-fee-concession-application"])
+
+
 def _normalise_safe_text(value: str) -> str:
     value = unicodedata.normalize("NFC", value).strip()
     if any(
         unicodedata.category(character) in {"Cc", "Cs"}
         or (
             unicodedata.category(character) == "Cf"
-            and character not in {"\\u200c", "\\u200d"}
+            and character not in {"\u200c", "\u200d"}
         )
         for character in value
     ):
