@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { lowDataRequestInit, type NetworkProfile } from "./networkProfile";
+import { readBoundedResponseText } from "./boundedResponse";
 import {
   parseCapabilitySearchPayload,
   parseServiceSearchPayload,
@@ -89,10 +90,18 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
         ]);
       }
       if (!serviceResponse.ok || !capabilityResponse.ok) throw new Error("Catalogue search is temporarily unavailable.");
-      const [servicePayload, capabilityPayload]: [unknown, unknown] = await Promise.all([
-        serviceResponse.json(),
-        capabilityResponse.json(),
+      const [serviceText, capabilityText] = await Promise.all([
+        readBoundedResponseText(serviceResponse, 65_536),
+        readBoundedResponseText(capabilityResponse, 32_768),
       ]);
+      let servicePayload: unknown;
+      let capabilityPayload: unknown;
+      try {
+        servicePayload = JSON.parse(serviceText);
+        capabilityPayload = JSON.parse(capabilityText);
+      } catch {
+        throw new Error("The catalogue returned malformed data. Please try again.");
+      }
       if (sequence !== requestSequence.current) return;
       setResults(parseServiceSearchPayload(servicePayload));
       setCapabilities(parseCapabilitySearchPayload(capabilityPayload));
