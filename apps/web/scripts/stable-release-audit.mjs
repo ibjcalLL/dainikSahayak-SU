@@ -15,15 +15,20 @@ const workflow = read(".github/workflows/android-debug-apk.yml");
 const ids = [...catalogue.matchAll(/^\|\s*(mod_\d{2,3})\s*\|/gm)].map((x) => x[1]);
 const tracked = [...tracker.matchAll(/^\|\s*(mod_\d{2,3})\s*\|/gm)].map((x) => x[1]);
 const specs = files("docs/modules/specifications");
+const specIds = specs.map((name) => name.match(/^(mod_\\d{2,3})-/)?.[1]).filter(Boolean);
 const caps = [...capabilities.matchAll(/^\|\s*(\d{2})\s*\|/gm)].map((x) => x[1]);
 const sdk = Number(gradle.match(/compileSdkVersion\s*=\s*(\d+)/)?.[1] ?? 0);
 const ciSdk = Number(workflow.match(/platforms;android-(\d+)/)?.[1] ?? 0);
+const expectedIds = Array.from({ length: 102 }, (_, index) => "mod_" + String(index + 1).padStart(2, "0"));
+const sameIds = (values) => values.length === expectedIds.length && new Set(values).size === expectedIds.length && expectedIds.every((id) => values.includes(id));
+const matrixMatchesCatalogue = matrix.modules?.length === ids.length && ids.every((id, index) => matrix.modules[index]?.module_id === id && matrix.modules[index]?.exact_name === [...catalogue.matchAll(/^\\|\\s*(mod_\\d{2,3})\\s*\\|\\s*([^|]+)\\|/gm)][index]?.[2].trim());
 const checks = [
-  ["catalogue has 102 unique module IDs", ids.length === 102 && new Set(ids).size === 102],
-  ["tracker has all 102 module IDs", tracked.length === 102 && new Set(tracked).size === 102],
-  ["specification directory has 102 files", specs.length === 102],
+  ["catalogue has all 102 stable module IDs", sameIds(ids)],
+  ["tracker has all 102 module IDs", sameIds(tracked)],
+  ["specification directory has all 102 stable module IDs", sameIds(specIds)],
   ["capability register has 38 entries", caps.length === 38 && new Set(caps).size === 38],
-  ["audit matrix covers 102 modules and 38 capabilities", matrix.modules?.length === 102 && matrix.capabilities?.length === 38],
+  ["audit matrix matches catalogue IDs and names", matrixMatchesCatalogue],
+  ["audit matrix covers all 38 capability IDs", matrix.capabilities?.length === 38 && matrix.capabilities.every((item, index) => item.capability_id === String(index + 1).padStart(2, "0"))],
   ["Android compile SDK matches CI-installed SDK", sdk === ciSdk]
 ];
 for (const [label, ok] of checks) {
