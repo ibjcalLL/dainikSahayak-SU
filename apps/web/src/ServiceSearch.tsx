@@ -56,20 +56,23 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
 
   async function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Invalidate any earlier response even when this submission is invalid.
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    const sequence = ++requestSequence.current;
     let term: string;
     try {
       term = normalizeCatalogueSearchTerm(query);
     } catch (caught) {
+      setLoading(false);
       setError(caught instanceof Error ? caught.message : "Invalid catalogue search query.");
       setResults([]);
       setCapabilities([]);
       setSearched(false);
       return;
     }
-    activeRequest.current?.abort();
     const controller = new AbortController();
     activeRequest.current = controller;
-    const sequence = ++requestSequence.current;
     setLoading(true);
     setError("");
     setSearched(false);
