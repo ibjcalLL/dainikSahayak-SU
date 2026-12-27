@@ -6,6 +6,7 @@ import SavingsEstimator from "./SavingsEstimator";
 import GstProfitCalculator from "./GstProfitCalculator";
 import CropInputCostCalculator from "./CropInputCostCalculator";
 import MandiHarvestProfitCalculator from "./MandiHarvestProfitCalculator";
+import KccApplicationDraft from "./KccApplicationDraft";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -337,6 +338,7 @@ export default function App() {
           <a className="showcase-card card-offer" href="#gst-profit-title"><span>₹</span><strong>GST &amp; Shop Profit</strong><small>Estimate tax and shop margin</small></a>
           <a className="showcase-card card-offer" href="#crop-input-title"><span>🌱</span><strong>Crop Input Budget</strong><small>Estimate seed and fertilizer costs</small></a>
           <a className="showcase-card card-offer" href="#mandi-profit-title"><span>🚜</span><strong>Mandi Harvest Profit</strong><small>Estimate crop revenue, transport and net profit</small></a>
+          <a className="showcase-card card-offer" href="#kcc-title"><span>🌾</span><strong>KCC Application Draft</strong><small>Prepare an editable bank request letter</small></a>
           <a className="showcase-card card-offer" href="#offer-title"><span>✧</span><strong>Shop Offer &amp; Festival</strong><small>Prepare promotional copy</small></a>
         </div>
       </section>
@@ -356,6 +358,7 @@ export default function App() {
       <GstProfitCalculator />
       <CropInputCostCalculator />
       <MandiHarvestProfitCalculator />
+      <KccApplicationDraft />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
