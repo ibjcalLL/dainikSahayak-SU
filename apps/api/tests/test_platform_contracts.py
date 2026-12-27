@@ -176,3 +176,19 @@ def test_capability_collection_contract_enforces_registered_catalogue_limit():
 
     with pytest.raises(ValidationError):
         SharedCapabilityList.model_validate({"capabilities": capabilities})
+
+
+def test_capability_search_openapi_publishes_bounded_pagination_parameters():
+    with TestClient(app) as client:
+        schema = client.get("/openapi.json").json()
+
+    parameters = {
+        item["name"]: item
+        for item in schema["paths"]["/api/v1/search/capabilities"]["get"]["parameters"]
+    }
+    assert parameters["limit"]["schema"]["minimum"] == 1
+    assert parameters["limit"]["schema"]["maximum"] == 38
+    assert parameters["limit"]["schema"]["default"] == 10
+    assert parameters["offset"]["schema"]["minimum"] == 0
+    assert parameters["offset"]["schema"]["maximum"] == 1000
+    assert parameters["offset"]["schema"]["default"] == 0
