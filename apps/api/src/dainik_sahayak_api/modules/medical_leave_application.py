@@ -43,16 +43,16 @@ def create_medical_leave_draft(payload: MedicalLeaveRequest) -> dict[str, object
     reason = payload.reason or "I need to request leave for personal health-related reasons."
     handover = payload.handover_contact or "I will coordinate any necessary handover directly."
     draft = (
-        "DRAFT MEDICAL-LEAVE REQUEST — NOT A MEDICAL CERTIFICATE OR APPROVAL\\n\\n"
-        f"To,\\n{payload.recipient}\\n{payload.organisation}\\n\\n"
-        "Subject: Request for medical leave\\n\\n"
-        f"Dear {payload.recipient},\\n\\n"
+        "DRAFT MEDICAL-LEAVE REQUEST — NOT A MEDICAL CERTIFICATE OR APPROVAL\n\n"
+        f"To,\n{payload.recipient}\n{payload.organisation}\n\n"
+        "Subject: Request for medical leave\n\n"
+        f"Dear {payload.recipient},\n\n"
         f"I, {payload.applicant_name}, request leave from {payload.leave_start.isoformat()} "
         f"to {payload.leave_end.isoformat()} ({duration} calendar day(s)). "
-        f"{reason}\\n\\n{handover}\\n\\n"
+        f"{reason}\n\n{handover}\n\n"
         "Please let me know the applicable process and any documentation genuinely required "
         "under your policy. The details in this draft are supplied by me and have not been "
-        "medically verified.\\n\\nYours sincerely,\\n"
+        "medically verified.\n\nYours sincerely,\n"
         f"{payload.applicant_name}"
     )
     return {
