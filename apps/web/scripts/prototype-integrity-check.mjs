@@ -64,7 +64,7 @@ const checks = [
   ["MOD_22 school transfer request form is mounted in the dashboard", app.includes("import SchoolTransferRequest from \"./SchoolTransferRequest\"") && app.includes("<SchoolTransferRequest />")],
   ["MOD_22 school transfer request exposes accessible labels and editable output", schoolTransfer.includes("aria-labelledby=\"school-transfer-title\"") && schoolTransfer.includes("aria-label=\"Editable school transfer request draft\"") && schoolTransfer.includes("aria-live=\"polite\"")],
   ["MOD_22 school transfer request clearly disclaims certificate issuance", schoolTransfer.includes("does not issue a Transfer Certificate") && schoolTransfer.includes("Not saved · Not submitted")],
-  ["main application exposes selected language", /<main\b[^>]*className="app-shell"[^>]*lang=\{languageTag\[language\]\}[^>]*>/.test(app)],
+  ["main application exposes selected language", app.includes('<main id="main-content" className="app-shell" lang={languageTag[language]}')],
   ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
   ["connection changes expose a polite live status", app.includes('role="status" aria-live="polite" aria-atomic="true"')],
   ["task completion summary exposes polite live updates", app.includes('<strong aria-live="polite" aria-atomic="true">{completedCount}')],
