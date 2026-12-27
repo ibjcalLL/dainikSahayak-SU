@@ -33,7 +33,7 @@ function isSyncOperation(value: unknown): value is SyncOperation {
     && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.idempotencyKey);
   const validKind = item.kind === "task-upsert" || item.kind === "task-delete";
   const validPayload = item.kind === "task-upsert"
-    ? isLocalTask(item.payload) && item.payload.id === item.taskId
+    ? isValidLocalTask(item.payload) && item.payload.id === item.taskId
     : item.kind === "task-delete" && item.payload === null;
   return validKey && validKind
     && Number.isSafeInteger(item.taskId) && Number(item.taskId) >= 0
@@ -41,11 +41,11 @@ function isSyncOperation(value: unknown): value is SyncOperation {
     && Number.isSafeInteger(item.attempts) && Number(item.attempts) >= 0 && Number(item.attempts) <= 30
     && Number.isFinite(item.nextAttemptAt) && Number(item.nextAttemptAt) >= 0
     && validPayload
-    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240));
+    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\u0000-\u001f\u007f]/.test(item.lastError)));
 }
 
 export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: number, payload: LocalTask | null): Promise<SyncOperation> {
-  if (!Number.isSafeInteger(taskId) || taskId < 0 || (kind !== "task-upsert" && kind !== "task-delete") || (kind === "task-upsert" && (!payload || payload.id !== taskId || !isLocalTask(payload))) || (kind === "task-delete" && payload !== null)) {
+  if (!Number.isSafeInteger(taskId) || taskId < 0 || (kind !== "task-upsert" && kind !== "task-delete") || (kind === "task-upsert" && (!payload || payload.id !== taskId || !isValidLocalTask(payload))) || (kind === "task-delete" && payload !== null)) {
     throw new Error("Invalid task sync operation.");
   }
   if (!globalThis.crypto?.randomUUID) throw new Error("Secure idempotency key generation is unavailable in this browser.");
@@ -176,7 +176,7 @@ export async function acknowledgeSyncOperation(idempotencyKey: string): Promise<
 }
 
 
-function isLocalTask(value: unknown): value is LocalTask {
+export function isValidLocalTask(value: unknown): value is LocalTask {
   if (!value || typeof value !== "object") return false;
   const task = value as Record<string, unknown>;
   return Number.isSafeInteger(task.id)
@@ -189,7 +189,7 @@ function isLocalTask(value: unknown): value is LocalTask {
 }
 
 function validateTasks(tasks: LocalTask[]): void {
-  if (!Array.isArray(tasks) || tasks.length > MAX_TASKS || !tasks.every(isLocalTask)
+  if (!Array.isArray(tasks) || tasks.length > MAX_TASKS || !tasks.every(isValidLocalTask)
     || new Set(tasks.map(task => task.id)).size !== tasks.length) {
     throw new Error("Task data is invalid, duplicated or exceeds the local storage limit.");
   }
@@ -234,7 +234,7 @@ export async function readLocalTasks(): Promise<LocalTask[] | null> {
           reject(new Error("Saved local tasks are damaged and could not be read safely."));
           return;
         }
-        const valid = saved.filter(isLocalTask);
+        const valid = saved.filter(isValidLocalTask);
         if (valid.length !== saved.length || valid.length > MAX_TASKS
           || new Set(valid.map(task => task.id)).size !== valid.length) {
           reject(new Error("Some saved local tasks are invalid. Export or clear local data before continuing."));
