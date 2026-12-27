@@ -390,3 +390,36 @@ def test_leave_application_returns_one_inclusive_day_for_same_day_request():
         )
     assert response.status_code == 200
     assert response.json()["inclusive_days"] == 1
+
+
+def test_leave_application_normalizes_required_and_optional_text_to_unicode_nfc():
+    decomposed_name = "Cafe" + chr(0x0301)
+    decomposed_reason = "Cafe" + chr(0x0301) + " meeting"
+    decomposed_details = "Re" + chr(0x0301) + "sume attached"
+    normalized_name = "Café"
+    normalized_reason = "Café meeting"
+    normalized_details = "Résumé attached"
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": decomposed_name,
+                "context": "office",
+                "reason_category": "personal",
+                "recipient_name": "The Manager",
+                "institution_name": "Example Office",
+                "reason": decomposed_reason,
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-28",
+                "additional_details": decomposed_details,
+            },
+        )
+
+    assert response.status_code == 200
+    draft = response.json()["draft"]
+    assert normalized_name in draft
+    assert normalized_reason in draft
+    assert normalized_details in draft
+    assert decomposed_name not in draft
+    assert decomposed_reason not in draft
+    assert decomposed_details not in draft
