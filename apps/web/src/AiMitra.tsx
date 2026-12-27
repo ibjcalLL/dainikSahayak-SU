@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { parseServiceSearchPayload } from "./cataloguePayload";
+import { parseServiceSearchPayload, type ServiceSearchResult } from "./cataloguePayload";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
-type Result = { module_code: string; display_name: string; lifecycle_status: string };
+type Result = ServiceSearchResult;
 
 const messages: Record<Language, { intro: string; placeholder: string; send: string; boundary: string; empty: string; help: string; noMatch: string; unavailable: string; matched: string }> = {
   English: { intro: "Namaste. I can help find services and explain the next safe step. Try “resume”, “loan EMI”, or a module ID.", placeholder: "Ask AI Mitra or search a service…", send: "Ask", boundary: "Deterministic prototype assistant · no external action, account access or AI model call is performed.", empty: "Enter at least two characters.", help: "Try a service name, module ID (for example mod_06), or ask for help. I can search the approved catalogue; I cannot submit applications or make payments.", noMatch: "No catalogue match. Try a shorter service name or module ID.", unavailable: "The service catalogue is currently unreachable. Please try again when online.", matched: "Approved catalogue matches" },
