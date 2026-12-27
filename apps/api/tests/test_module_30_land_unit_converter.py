@@ -80,3 +80,19 @@ def test_mutation_checklist_supports_all_event_types_and_rejects_injection_field
             json={"event_type": "inheritance", "jurisdiction": "District test", "parcel_id": "private"},
         )
     assert invalid.status_code == 422
+
+
+def test_land_area_conversion_supports_square_kilometres_and_square_miles():
+    with TestClient(app) as client:
+        square_mile = client.post(
+            "/api/v1/modules/mod_30/convert",
+            json={"area": "1", "source_unit": "square_mile", "target_unit": "square_kilometre"},
+        )
+        square_kilometre = client.post(
+            "/api/v1/modules/mod_30/convert",
+            json={"area": "1", "source_unit": "square_kilometre", "target_unit": "hectare"},
+        )
+    assert square_mile.status_code == 200
+    assert square_mile.json()["converted_area"] == "2.589988"
+    assert square_kilometre.status_code == 200
+    assert square_kilometre.json()["converted_area"] == "100.000000"
