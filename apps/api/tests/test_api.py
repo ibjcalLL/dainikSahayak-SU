@@ -166,7 +166,18 @@ def test_trusted_host_middleware_rejects_unapproved_host_header():
     assert response.text == "Invalid host header"
 
 
-@pytest.mark.parametrize("database_host", ["localhost", "127.0.0.1", "::1"])
+@pytest.mark.parametrize(
+    "database_host",
+    [
+        "localhost",
+        "localhost.",
+        "db.localhost",
+        "127.0.0.1",
+        "127.0.0.2",
+        "::1",
+        "::ffff:127.0.0.1",
+    ],
+)
 def test_production_configuration_rejects_local_database_hosts(database_host):
     with pytest.raises(ValidationError, match="non-local database host"):
         Settings(
