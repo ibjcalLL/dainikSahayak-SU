@@ -130,9 +130,14 @@ export default function AiMitra({ language }: { language: Language }) {
     if (helpIntent) { setReply(copy.help); setBusy(false); return; }
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+      const networkProfile = getNetworkProfile();
+      if (networkProfile.label === "offline") {
+        setReply(copy.unavailable);
+        return;
+      }
       const controller = new AbortController();
       activeRequest.current = controller;
-      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, { ...lowDataRequestInit(getNetworkProfile()), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
+      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, { ...lowDataRequestInit(networkProfile), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
       if (!response.ok) throw new Error(copy.unavailable);
       const declaredLength = Number(response.headers.get("content-length"));
       if (Number.isFinite(declaredLength) && declaredLength > 65536) throw new Error("Catalogue response exceeded its safety limit.");
