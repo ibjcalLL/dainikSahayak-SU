@@ -39,6 +39,13 @@ class VehicleSaleDraftRequest(BaseModel):
     )
     finance_status: Literal["unknown", "financed", "no_known_finance"] = "unknown"
 
+    @field_validator("consideration_amount", mode="before")
+    @classmethod
+    def require_decimal_string(cls, value):
+        if value is not None and not isinstance(value, str):
+            raise ValueError("Enter consideration as a decimal string.")
+        return value
+
     @field_validator("seller_name", "buyer_name", "vehicle_description")
     @classmethod
     def validate_text(cls, value: str) -> str:
