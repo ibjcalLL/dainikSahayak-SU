@@ -1,7 +1,7 @@
 # Stable Release Baseline Audit — 2026-12-27
 
 ## Repository baseline
-- Audited source ref: `9d518d273f3c90d97d72d416cf7563a7973f929f` (`main`).
+- Audited source ref: `c6453c14f3a49522e3ec52824f62d174af6a3f06` (`main`).
 - Module specification files: **102/102**.
 - Module tracker rows: **102/102**.
 - Catalogue rows: **102/102**.
@@ -15,7 +15,7 @@
 All 102 module IDs have a specification file, tracker row and catalogue row. The tracker still records 94 as Drafting and 8 as Functional prototype slice. These statuses do not constitute approved specifications or accepted modules. The row-level implementation/acceptance evidence matrix is `stable-release-module-acceptance-matrix.json`.
 
 ## Shared capability findings
-The 38-capability register and capability-to-module traceability matrix exist. The traceability document explicitly says mappings are proposed and do not prove implementation or provider availability. Refreshed source/test artifact inventory: 14 capabilities with source and test paths, 0 with source paths only, and 24 with no mapped source/test paths; 0/38 formally accepted. Capability 20 now has mapped evaluator and focused-test artifacts, but its runtime/device, notification-delivery, cross-module and formal acceptance gates remain open.
+The 38-capability register and capability-to-module traceability matrix exist. The traceability document explicitly says mappings are proposed and do not prove implementation or provider availability. Refreshed source/test artifact inventory: 14 capabilities with source and test paths, 0 with source paths only, and 24 with no mapped source/test paths; 0/38 formally accepted. Capability 20 now has mapped evaluator and focused-test artifacts. PR #46 fixed duplicate-rule error propagation; all five required PR workflows passed on head `9b4cbe56fc96c1c80d5f5deb75ec5cd9be123ab0`, merged as `c6453c14f3a49522e3ec52824f62d174af6a3f06`. Runtime/device, notification-delivery, cross-module and formal acceptance gates remain open.
 
 ## Android/web/native reconciliation
 - Native Capacitor Android project exists under `apps/web/android/`; root and web README status text was corrected in this audit branch to remove stale claims that the native project/APK workflow did not exist and to distinguish IndexedDB-local task persistence from server sync.
