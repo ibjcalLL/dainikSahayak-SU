@@ -62,3 +62,11 @@ def test_password_hash_rejects_invalid_unicode_with_stable_value_error():
 def test_password_verification_fails_closed_for_invalid_unicode():
     password_hash = hash_password("Correct-Horse-Battery-42!")
     assert not verify_password("invalid-\ud800-password", password_hash)
+
+
+def test_password_verification_rejects_empty_short_and_oversized_inputs_before_hashing():
+    valid_hash = hash_password("Correct-Horse-Battery-42!")
+    assert not verify_password("", valid_hash)
+    assert not verify_password("short", valid_hash)
+    assert not verify_password("x" * 1025, valid_hash)
+    assert not verify_password("Correct-Horse-Battery-42!", "x" * 513)

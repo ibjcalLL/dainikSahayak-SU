@@ -30,6 +30,8 @@ def verify_password(password: str, password_hash: str) -> bool:
     """Verify a password without exposing hash details to callers."""
     if not isinstance(password, str) or not isinstance(password_hash, str):
         return False
+    if not 12 <= len(password) <= 1024 or not password_hash or len(password_hash) > 512:
+        return False
     try:
         return _password_hasher.verify(password, password_hash)
     except (ValueError, TypeError, UnicodeError, UnknownHashError):
