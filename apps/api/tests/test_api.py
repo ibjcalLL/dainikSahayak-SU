@@ -129,3 +129,22 @@ def test_catalogue_term_normalization_is_canonical_and_whitespace_aware():
     assert normalize_catalogue_term("  CAFÉ   Service  ") == "café service"
     assert normalize_catalogue_term("Cafe\u0301   Service") == "café service"
     assert normalize_catalogue_term("বাংলা   সহায়তা") == "বাংলা সহায়তা"
+
+
+def test_unicode_search_guard_preserves_indic_join_controls():
+    from dainik_sahayak_api.main import reject_unicode_control_characters
+
+    reject_unicode_control_characters("কর্মী\\u200dসহায়তা")
+    reject_unicode_control_characters("বাংলা\\u200cলেখা")
+
+
+def test_unicode_search_guard_rejects_bidi_overrides_and_control_characters():
+    from fastapi import HTTPException
+    from dainik_sahayak_api.main import reject_unicode_control_characters
+
+    with pytest.raises(HTTPException) as bidi:
+        reject_unicode_control_characters("leave\\u202eapplication")
+    with pytest.raises(HTTPException) as control:
+        reject_unicode_control_characters("leave\\x00application")
+    assert bidi.value.status_code == 422
+    assert control.value.status_code == 422
