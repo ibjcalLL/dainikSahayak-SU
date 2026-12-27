@@ -319,7 +319,7 @@ def test_request_id_middleware_replaces_invalid_id_without_reflecting_input():
     assert all(character in "0123456789abcdef" for character in request_id)
 
 
-def test_cors_preflight_allows_and_exposes_request_id_header():
+def test_cors_preflight_allows_request_id_header():
     with TestClient(app) as client:
         response = client.options("/health/live", headers={
             "Origin": "http://localhost:5173",
@@ -328,4 +328,10 @@ def test_cors_preflight_allows_and_exposes_request_id_header():
         })
     assert response.status_code == 200
     assert "x-request-id" in response.headers["access-control-allow-headers"].lower()
+
+
+def test_cors_exposes_request_id_on_actual_response():
+    with TestClient(app) as client:
+        response = client.get("/health/live", headers={"Origin": "http://localhost:5173"})
+    assert response.status_code == 200
     assert "x-request-id" in response.headers["access-control-expose-headers"].lower()
