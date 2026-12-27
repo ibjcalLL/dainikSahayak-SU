@@ -43,6 +43,9 @@ const validOperation = {
   lastError: null
 };
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+const sparseQueue = [validOperation, ,];
+assert.equal(isValidSyncQueue(sparseQueue), false, "sparse sync queues are rejected instead of skipping missing entries");
+
 let syncGetterInvocations = 0;
 const getterOperation = { ...validOperation };
 Object.defineProperty(getterOperation, "attempts", { enumerable: true, get() { syncGetterInvocations += 1; return 0; } });
