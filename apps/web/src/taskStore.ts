@@ -286,3 +286,28 @@ export async function writeLocalTasks(tasks: LocalTask[]): Promise<void> {
     database.close();
   }
 }
+
+
+export type SyncQueueSummary = {
+  pendingCount: number;
+  dueCount: number;
+  scheduledCount: number;
+  failedCount: number;
+  oldestPendingAt: number | null;
+};
+
+/** Return privacy-safe outbox metadata without exposing task text or idempotency keys. */
+export function summarizeSyncQueue(operations: unknown, now = Date.now()): SyncQueueSummary {
+  if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000 || !isValidSyncQueue(operations)) {
+    throw new Error("Invalid offline sync queue summary input.");
+  }
+  const ordered = [...operations].sort((left, right) => left.createdAt - right.createdAt);
+  const dueCount = ordered.filter(item => item.nextAttemptAt <= now).length;
+  return {
+    pendingCount: ordered.length,
+    dueCount,
+    scheduledCount: ordered.length - dueCount,
+    failedCount: ordered.filter(item => item.attempts > 0 || item.lastError !== null).length,
+    oldestPendingAt: ordered[0]?.createdAt ?? null,
+  };
+}
