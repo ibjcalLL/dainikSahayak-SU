@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { buildLocalTaskExport } from "../src/localTaskExport.ts";
+import { parseLocalTaskImport } from "../src/localTaskImport.ts";
 
 const exported = buildLocalTaskExport([
   { id: 1, title: "Pay bill", completed: false, internalToken: "must-not-leak" },
@@ -13,6 +14,7 @@ assert.deepEqual(exported.tasks, [
   { id: 2, title: "Call office", completed: true },
 ]);
 assert.equal(JSON.stringify(exported).includes("must-not-leak"), false, "unapproved task fields are not exported");
+assert.deepEqual(parseLocalTaskImport(JSON.stringify(exported)), exported.tasks, "compact export round-trips through the importer");
 assert.throws(() => buildLocalTaskExport([], "not-a-date"), /timestamp/);
 assert.throws(() => buildLocalTaskExport([], "2026-01-01"), /timestamp/, "timestamps must use canonical ISO format");
 assert.throws(() => buildLocalTaskExport([{ id: 1, title: "same", completed: false }, { id: 1, title: "duplicate", completed: true }]), /invalid task/, "duplicate task IDs are rejected");

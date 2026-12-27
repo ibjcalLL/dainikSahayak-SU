@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from "react";
 import { buildLocalTaskExport } from "./localTaskExport";
 import { parseLocalTaskImport } from "./localTaskImport";
+import { MAX_LOCAL_TASK_EXPORT_BYTES } from "./localTaskContract";
 
 type Task = { id: number; title: string; completed: boolean };
 
@@ -14,13 +15,13 @@ export default function PrivacyControls({ tasks, onClear, onImport }: {
   function exportTasks() {
     try {
       const payload = buildLocalTaskExport(tasks);
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(payload)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
       link.download = "dainik-sahayak-local-tasks.json";
       link.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setMessage("Local task export prepared. Keep the downloaded file private.");
     } catch {
       setMessage("The local task export could not be prepared. No data was changed.");
@@ -31,7 +32,7 @@ export default function PrivacyControls({ tasks, onClear, onImport }: {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (file.size > 256_000) {
+    if (file.size > MAX_LOCAL_TASK_EXPORT_BYTES) {
       setMessage("Import file exceeds the 256 KB safety limit. No data was changed.");
       return;
     }

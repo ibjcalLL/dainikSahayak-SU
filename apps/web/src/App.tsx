@@ -22,6 +22,7 @@ import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
 import { readDashboardPreferences, writeDashboardPreferences } from "./dashboardPreferences";
+import { mergeImportedTasks } from "./localTaskMerge";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Task = { id: number; title: string; completed: boolean };
@@ -359,16 +360,8 @@ export default function App() {
       <ModuleDirectory />
       <PrivacyControls tasks={tasks} onImport={async (incoming) => {
         if (!storageWritable) throw new Error("Local storage could not be read safely. Existing data was preserved; reload after resolving the storage issue.");
-        if (tasks.length + incoming.length > 500) {
-          throw new Error("Import would exceed the 500-task local storage limit. No tasks were added.");
-        }
-        const usedIds = new Set(tasks.map(task => task.id));
-        const imported = incoming.map(task => {
-          const id = usedIds.has(task.id) ? createUniqueTaskId([...usedIds]) : task.id;
-          usedIds.add(id);
-          return { ...task, id };
-        });
-        const nextTasks = [...tasks, ...imported];
+        const nextTasks = mergeImportedTasks(tasks, incoming);
+        const imported = nextTasks.slice(tasks.length);
         try {
           await commitLocalTasksWithSync(nextTasks, imported.map(task => ({ kind: "task-upsert" as const, taskId: task.id, payload: task })));
           setTasks(nextTasks);
