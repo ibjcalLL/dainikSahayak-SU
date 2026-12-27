@@ -26,7 +26,7 @@ class MedicalLeaveRequest(BaseModel):
         value = unicodedata.normalize("NFC", value).strip()
         if not value or any(
             unicodedata.category(ch) in {"Cc", "Cs"}
-            or (unicodedata.category(ch) == "Cf" and ch not in {"\u200c", "\u200d"})
+            or (unicodedata.category(ch) == "Cf" and ch not in (chr(0x200C), chr(0x200D)))
             for ch in value
         ):
             raise ValueError("Enter non-blank text without control or directional formatting characters.")
