@@ -16,7 +16,7 @@ class PaymentReminderRequest(BaseModel):
 
     sender_name: str = Field(min_length=2, max_length=120)
     recipient_name: str = Field(min_length=2, max_length=120)
-    amount_inr: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
+    amount_inr: Decimal = Field(gt=0, max_digits=12, decimal_places=2, strict=True)
     due_date: date
     payment_purpose: str = Field(min_length=2, max_length=180)
     reference_note: str | None = Field(default=None, max_length=100)
