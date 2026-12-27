@@ -117,7 +117,7 @@ function inspectFile(path) {
       conflictFindings.push(`${relative(targetRoot, path)}:${index + 1} nested merge-conflict start marker`);
     } else if (conflictEnd.test(line)) {
       conflictFindings.push(
-        `${relative(targetRoot, path)}:${startLine}-${index + 1} unresolved merge-conflict block${hasSeparator ? "" : " (missing separator")}`
+        `${relative(targetRoot, path)}:${startLine}-${index + 1} unresolved merge-conflict block${hasSeparator ? "" : " (missing separator)"}`
       );
       inConflict = false;
     }
