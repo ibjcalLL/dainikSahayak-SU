@@ -92,7 +92,7 @@ class LeaveApplicationRequest(BaseModel):
     institution_name: str = Field(min_length=1, max_length=180)
     context: LeaveContext
     reason_category: LeaveReasonCategory
-    reason: str | None = Field(default=None, min_length=3, max_length=1000)
+    reason: str | None = Field(default=None, max_length=1000)
     start_date: date
     end_date: date
     draft_language: DraftLanguage = "en"
@@ -116,6 +116,8 @@ class LeaveApplicationRequest(BaseModel):
         if any(unicodedata.category(character) == "Cc" for character in value):
             raise ValueError("Control characters are not allowed.")
         cleaned = value.strip()
+        if cleaned and len(cleaned) < 3 and value is not None:
+            raise ValueError("Reason explanation must contain at least 3 characters.")
         return cleaned or None
 
     @model_validator(mode="after")
