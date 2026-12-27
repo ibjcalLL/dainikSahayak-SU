@@ -158,8 +158,8 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=
             "lifecycle_status": module["lifecycle_status"],
         }
         for module in modules
-        if needle in module["module_code"].casefold()
-        or needle in (module["display_name"] or "").casefold()
+        if needle in normalize_catalogue_term(module["module_code"])
+        or needle in normalize_catalogue_term(module["display_name"] or "")
     ][:102]
     return {"results": matches}
 
@@ -168,14 +168,14 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=
 def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$")) -> dict[str, list[dict[str, str]]]:
     """Search approved shared capability IDs and display names only."""
     reject_unicode_control_characters(q)
-    needle = q.strip().casefold()
+    needle = normalize_catalogue_term(q)
     if len(needle) < 2:
         return {"results": []}
     capabilities = list_shared_capabilities()["capabilities"]
     matches = [
         item for item in capabilities
-        if needle in item["capability_id"].casefold()
-        or needle in item["display_name"].casefold()
+        if needle in normalize_catalogue_term(item["capability_id"])
+        or needle in normalize_catalogue_term(item["display_name"])
     ][:38]
     return {"results": matches}
 
