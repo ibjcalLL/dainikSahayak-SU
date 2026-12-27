@@ -10,6 +10,19 @@ export type CapabilitySearchResult = {
   lifecycle_status: string;
 };
 
+/** Canonicalise catalogue search input before it is sent to the API. */
+export function normalizeCatalogueSearchTerm(value: string): string {
+  if (typeof value !== "string") throw new Error("Search query must be text.");
+  const normalized = value.normalize("NFC").replace(/\\s+/gu, " ").trim();
+  if (/[\\p{Cc}\\p{Cf}\\p{Cs}]/u.test(normalized)) {
+    throw new Error("Search query contains unsupported control characters.");
+  }
+  const length = Array.from(normalized).length;
+  if (length < 2) throw new Error("Enter at least two characters.");
+  if (length > 100) throw new Error("Search query must be 100 characters or fewer.");
+  return normalized;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
