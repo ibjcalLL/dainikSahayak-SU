@@ -167,8 +167,10 @@ def test_capability_search_endpoint_enforces_query_length(monkeypatch):
 
     with TestClient(main.app) as client:
         short = client.get("/api/v1/search/capabilities", params={"q": "x"})
+        long = client.get("/api/v1/search/capabilities", params={"q": "x" * 101})
         match = client.get("/api/v1/search/capabilities", params={"q": "bandwidth"})
 
     assert short.status_code == 422
+    assert long.status_code == 422
     assert match.status_code == 200
     assert match.json()["results"][0]["capability_id"] == "34"
