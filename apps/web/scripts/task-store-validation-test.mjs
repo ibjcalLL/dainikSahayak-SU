@@ -29,24 +29,7 @@ symbolDecoratedTasks[Symbol("private")] = true;
 assert.equal(isValidLocalTaskCollection(symbolDecoratedTasks), false, "symbol-keyed task array properties are rejected");
 assert.equal(isValidLocalTaskCollection(Array.from({ length: 501 }, (_, id) => ({ id, title: "task", completed: false }))), false, "oversized task collections are rejected");
 
-assert.equal(isValidLocalTaskCollection([validTask]), true, "dense valid task collections are accepted");
-assert.equal(isValidLocalTaskCollection([]), true, "empty task collections are accepted");
-assert.equal(isValidLocalTaskCollection([validTask, { ...validTask, id: 8 }]), true, "distinct task IDs are accepted");
-assert.equal(isValidLocalTaskCollection([validTask, { ...validTask, id: 7 }]), false, "duplicate task IDs are rejected");
-const sparseTasks = [validTask, ,];
-assert.equal(isValidLocalTaskCollection(sparseTasks), false, "sparse local task collections are rejected");
-let collectionGetterInvocations = 0;
-const accessorTasks = [validTask];
-Object.defineProperty(accessorTasks, "0", { enumerable: true, get() { collectionGetterInvocations += 1; return validTask; } });
-assert.equal(isValidLocalTaskCollection(accessorTasks), false, "accessor-backed task array entries are rejected");
-assert.equal(collectionGetterInvocations, 0, "collection validation never invokes index getters");
-const decoratedTasks = [validTask];
-decoratedTasks.metadata = "unexpected";
-assert.equal(isValidLocalTaskCollection(decoratedTasks), false, "custom task array properties are rejected");
-const symbolDecoratedTasks = [validTask];
-symbolDecoratedTasks[Symbol("private")] = true;
-assert.equal(isValidLocalTaskCollection(symbolDecoratedTasks), false, "symbol-keyed task array properties are rejected");
-assert.equal(isValidLocalTaskCollection(Array.from({ length: 501 }, (_, id) => ({ id, title: "task", completed: false }))), false, "oversized task collections are rejected");
+
 
 assert.equal(isValidLocalTask({ ...validTask, unexpected: "untrusted" }), false, "unknown local task properties are rejected");
 assert.equal(isValidLocalTask({ ...validTask, title: "   " }), false, "blank titles are rejected");
