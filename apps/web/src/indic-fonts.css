@@ -1,0 +1,22 @@
+/* Indic coverage: prefer the platform's installed Noto families so shaping works offline.
+   Android's Noto fallback covers the major Indic Unicode blocks; fonts are not downloaded at runtime. */
+:lang(bn), :lang(as) { font-family: "Noto Sans Bengali", "Noto Sans", "Nirmala UI", system-ui, sans-serif; }
+:lang(hi), :lang(mr), :lang(ne), :lang(sa), :lang(kok) { font-family: "Noto Sans Devanagari", "Noto Sans", "Nirmala UI", system-ui, sans-serif; }
+:lang(gu) { font-family: "Noto Sans Gujarati", "Noto Sans", system-ui, sans-serif; }
+:lang(pa) { font-family: "Noto Sans Gurmukhi", "Noto Sans", system-ui, sans-serif; }
+:lang(or), :lang(od) { font-family: "Noto Sans Oriya", "Noto Sans Odia", "Noto Sans", system-ui, sans-serif; }
+:lang(ta) { font-family: "Noto Sans Tamil", "Noto Sans", system-ui, sans-serif; }
+:lang(te) { font-family: "Noto Sans Telugu", "Noto Sans", system-ui, sans-serif; }
+:lang(kn) { font-family: "Noto Sans Kannada", "Noto Sans", system-ui, sans-serif; }
+:lang(ml) { font-family: "Noto Sans Malayalam", "Noto Sans", system-ui, sans-serif; }
+:lang(si) { font-family: "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif; }
+:lang(mni) { font-family: "Noto Sans Meetei Mayek", "Noto Sans", system-ui, sans-serif; }
+:lang(sat) { font-family: "Noto Sans Ol Chiki", "Noto Sans", system-ui, sans-serif; }
+:lang(ur), :lang(ar) { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Noto Sans Arabic", system-ui, sans-serif; }
+.indic-text, .ai-mitra-reply, .service-search-results { unicode-bidi: plaintext; overflow-wrap: anywhere; }
+.voice-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.voice-controls button { min-height: 42px; border: 1px solid #c9d9d1; border-radius: 11px; padding: 0 13px; background: #f4faf6; color: #175b47; font-weight: 700; cursor: pointer; }
+.voice-controls button[aria-pressed="true"] { background: #176b55; border-color: #176b55; color: #fff; }
+.voice-controls button:disabled { opacity: .5; cursor: not-allowed; }
+.voice-hint { margin: 6px 0 12px; color: #64766d; font-size: 12px; line-height: 1.5; }
+.phonetic-guide { margin: 10px 0; padding: 12px; border: 1px solid #dce8e1; border-radius: 12px; background: #f8fbf9; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
