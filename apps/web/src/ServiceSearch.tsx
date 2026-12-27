@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { lowDataRequestInit, type NetworkProfile } from "./networkProfile";
 import { readBoundedResponseText } from "./boundedResponse";
 import {
+  normalizeCatalogueSearchTerm,
   parseCapabilitySearchPayload,
   parseServiceSearchPayload,
   type CapabilitySearchResult,
@@ -55,9 +56,11 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
 
   async function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const term = query.trim();
-    if (term.length < 2) {
-      setError("Enter at least two characters.");
+    let term: string;
+    try {
+      term = normalizeCatalogueSearchTerm(query);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Invalid catalogue search query.");
       setResults([]);
       setCapabilities([]);
       setSearched(false);
