@@ -7,9 +7,9 @@
   "source_of_mapping": "apps/web/scripts/repository-evidence-audit.mjs capabilityEvidence map on main; reconciled with docs/platform/01-shared-platform-capability-register.md and docs/delivery/28-repository-evidence-audit.json",
   "interpretation": "Source/test path presence is repository evidence only. It does not prove that the feature is complete, tests were run specifically for this capability, runtime/provider access exists, end-to-end integration works, or acceptance is granted.",
   "counts": {
-    "capabilities_with_source_and_test_paths": 12,
-    "capabilities_with_source_paths_only": 1,
-    "capabilities_with_no_mapped_source_or_test_paths": 25,
+    "capabilities_with_source_and_test_paths": 14,
+    "capabilities_with_source_paths_only": 0,
+    "capabilities_with_no_mapped_source_or_test_paths": 24,
     "formally_accepted": 0
   },
   "shared_contract_surface": {
@@ -350,9 +350,13 @@
     {
       "capability_id": "20",
       "name": "Intelligent Task Automation",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
+      "source_files": [
+        "apps/web/src/taskAutomation.ts"
+      ],
+      "test_files": [
+        "apps/web/scripts/task-automation-test.mjs"
+      ],
+      "evidence_assessment": "partial_evidence_only",
       "source_and_test_execution": "not_individually_verified_by_this_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
