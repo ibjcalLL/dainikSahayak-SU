@@ -22,7 +22,10 @@ const checks = [
   { name: "hard-coded credential assignment", pattern: /(?:password|passwd|client_secret|api_secret)\s*[:=]\s*["'][^"'\s]{8,}["']/i },
   { name: "embedded JWT-like token", pattern: /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/ },
   { name: "hard-coded bearer token", pattern: /authorization\s*[:=]\s*["']Bearer\s+[A-Za-z0-9._~+\/-]{16,}["']/i },
-  { name: "Slack token", pattern: /xox[baprs]-[A-Za-z0-9-]{10,}/ }
+  { name: "Slack token", pattern: /xox[baprs]-[A-Za-z0-9-]{10,}/ },
+  { name: "GitLab personal access token", pattern: /glpat-[A-Za-z0-9_-]{20,}/ },
+  { name: "Google API key", pattern: /AIza[0-9A-Za-z_-]{35}/ },
+  { name: "Stripe live secret key", pattern: /sk_live_[0-9a-zA-Z]{24,}/ }
 ];
 
 function walk(path) {
