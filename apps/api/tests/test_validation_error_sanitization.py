@@ -7,14 +7,14 @@ from dainik_sahayak_api.main import app
 
 def test_non_finite_request_number_returns_json_422_without_echoing_input():
     payload = {
-        "harvest_quantity_quintals_per_acre": 10,
+        "yield_quintals_per_acre": 10,
         "land_area_acres": 1,
         "sale_price_per_quintal": 1e999,
         "cultivation_cost_per_acre": 1000,
-        "harvesting_cost_per_acre": 500,
+        "harvesting_cost_per_quintal": 50,
         "transport_cost_per_quintal": 100,
-        "market_fee_percent": 2,
-        "other_cost_per_acre": 0,
+        "market_fees_total": 20,
+        "other_cost_total": 0,
     }
     with TestClient(app) as client:
         response = client.post(
