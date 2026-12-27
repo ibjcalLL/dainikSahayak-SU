@@ -91,6 +91,7 @@ def test_leave_application_rejects_unapproved_language_code():
 
 
 
+
 def test_leave_application_draft_uses_real_line_breaks_and_optional_details():
     with TestClient(app) as client:
         response = client.post(
@@ -108,19 +109,19 @@ def test_leave_application_draft_uses_real_line_breaks_and_optional_details():
 
     assert response.status_code == 200
     draft = response.json()["draft"]
-    assert "\\\\n" not in draft
-    assert "\\nTo," in draft
-    assert "To,\\nThe Head Teacher\\nExample School" in draft
+    assert chr(92) + "n" not in draft
+    assert chr(10) + "To," in draft
+    assert "To," + chr(10) + "The Head Teacher" + chr(10) + "Example School" in draft
     assert "Additional details: Please contact my guardian" in draft
 
 
 def test_leave_application_rejects_control_characters_in_user_text():
     unsafe_fields = {
-        "applicant_name": "Asha\\nDas",
-        "recipient_name": "Head\\x00Teacher",
-        "institution_name": "Example\\tSchool",
-        "reason": "Family\\ncommitment",
-        "additional_details": "Call\\x00guardian",
+        "applicant_name": "Asha" + chr(10) + "Das",
+        "recipient_name": "Head" + chr(0) + "Teacher",
+        "institution_name": "Example" + chr(9) + "School",
+        "reason": "Family" + chr(10) + "commitment",
+        "additional_details": "Call" + chr(0) + "guardian",
     }
     with TestClient(app) as client:
         for field, value in unsafe_fields.items():
