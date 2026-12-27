@@ -293,18 +293,25 @@ def list_shared_capabilities(
         str | None,
         Query(pattern=r"^(planned|in_development|implemented|deprecated)$"),
     ] = None,
+    limit: Annotated[int, Query(ge=1, le=38)] = 38,
+    offset: Annotated[int, Query(ge=0, le=1000)] = 0,
 ) -> dict[str, list[dict[str, str]]]:
-    """List shared capabilities, optionally filtered by governed lifecycle state."""
+    """List shared capabilities with bounded pagination and optional lifecycle filtering."""
     query = (
         "SELECT capability_id, display_name, lifecycle_status "
         "FROM shared_capability_catalog "
         "WHERE (CAST(:lifecycle_status AS text) IS NULL OR lifecycle_status = CAST(:lifecycle_status AS text)) "
-        "ORDER BY capability_id"
+        "ORDER BY capability_id "
+        "LIMIT :page_limit OFFSET :page_offset"
     )
     with engine.connect() as connection:
         rows = connection.execute(
             text(query),
-            {"lifecycle_status": lifecycle_status},
+            {
+                "lifecycle_status": lifecycle_status,
+                "page_limit": limit,
+                "page_offset": offset,
+            },
         )
         capabilities = [
             {
