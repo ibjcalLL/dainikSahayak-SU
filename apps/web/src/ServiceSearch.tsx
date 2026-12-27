@@ -101,17 +101,19 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
       <div className="panel-heading">
         <div><p className="eyebrow">SHARED PLATFORM · CAPABILITY 13</p><h2 id="service-search-title">Search all services</h2></div>
       </div>
-      <p className="leave-description">Find an approved service by its name or module ID across the service catalogue.</p>
+      <p className="leave-description" id="service-search-help">Find an approved service by its name or module ID across the service catalogue. Enter 2–100 characters; clear the search to start again.</p>
       {networkProfile.label === "reduced-data" && <p className="demo-note" role="status">Reduced-data mode: catalogue requests are sent sequentially to limit simultaneous network activity.</p>}
       {networkProfile.label === "offline" && <p className="demo-note" role="status">Offline: live catalogue search is unavailable. Your locally stored tasks remain on this device.</p>}
       <form className="task-form" onSubmit={search}>
         <label className="sr-only" htmlFor="service-search-query">Service name or module ID</label>
-        <input id="service-search-query" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Try “Leave Application” or “mod_10”" maxLength={100} />
+        <input id="service-search-query" type="search" required minLength={2} autoComplete="off" aria-describedby="service-search-help" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Try “Leave Application” or “mod_10”" maxLength={100} />
         <button type="submit" disabled={loading || query.trim().length < 2}>{loading ? "Searching…" : "Search"}</button>
+        <button type="button" className="copy-draft" disabled={!query && !results.length && !capabilities.length && !error} onClick={() => updateQuery("")} aria-label="Clear service search">Clear</button>
       </form>
       {loading && <p className="demo-note" role="status" aria-live="polite">Searching the service catalogue…</p>}
       {error && <p className="leave-error" role="alert">{error}</p>}
       {searched && results.length === 0 && capabilities.length === 0 && <p className="demo-note" role="status">No matching catalogue services or capabilities found.</p>}
+      {searched && (results.length > 0 || capabilities.length > 0) && <p className="demo-note" role="status" aria-live="polite">Found {results.length} service result(s) and {capabilities.length} shared capability result(s).</p>}
       {results.length > 0 && <><h3 className="search-results-heading">Services</h3><ul className="service-search-results" aria-live="polite">
         {results.map(item => <li key={item.module_code}>
           <div><strong>{item.display_name}</strong><small>{item.module_code}</small></div>
