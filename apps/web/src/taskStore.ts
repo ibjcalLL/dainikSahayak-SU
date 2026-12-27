@@ -132,7 +132,7 @@ export function mergeTaskSyncOperations(
     || typeof createKey !== "function") {
     throw new Error("Invalid offline task sync batch.");
   }
-  const byTask = new Map(existing.map(operation => [operation.taskId, operation]));
+  const byTask = new Map<number, SyncOperation>(existing.map(operation => [operation.taskId, operation] as const));
   const seen = new Set<number>();
   for (const change of changes) {
     if (!change || !Number.isSafeInteger(change.taskId) || change.taskId < 0
