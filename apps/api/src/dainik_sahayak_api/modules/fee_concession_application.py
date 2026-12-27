@@ -63,26 +63,26 @@ def create_fee_concession_draft(payload: FeeConcessionRequest) -> dict[str, str 
         "guardian_request": "Parent or guardian request",
         "other": "Other supporting document category",
     }
-    circumstances = "\\n".join(f"- {circumstance_labels[item]}" for item in payload.stated_circumstances)
-    documents = "\\n".join(f"- {document_labels[item]}" for item in payload.document_categories) or "- No supporting document categories listed"
+    circumstances = "\n".join(f"- {circumstance_labels[item]}" for item in payload.stated_circumstances)
+    documents = "\n".join(f"- {document_labels[item]}" for item in payload.document_categories) or "- No supporting document categories listed"
     notes = payload.applicant_notes or "Not provided"
     draft = (
-        "DRAFT APPLICATION — NOT AN ELIGIBILITY DECISION OR CONCESSION APPROVAL\\n\\n"
-        f"To,\\nThe Principal / Fee-Concession Committee\\n{payload.institution_name}\\n{payload.institution_location}\\n\\n"
-        "Subject: Request for consideration of a fee concession\\n\\n"
-        "Respected Sir/Madam,\\n\\n"
+        "DRAFT APPLICATION — NOT AN ELIGIBILITY DECISION OR CONCESSION APPROVAL\n\n"
+        f"To,\nThe Principal / Fee-Concession Committee\n{payload.institution_name}\n{payload.institution_location}\n\n"
+        "Subject: Request for consideration of a fee concession\n\n"
+        "Respected Sir/Madam,\n\n"
         f"I, {payload.guardian_name}, am writing as the parent/guardian of {payload.student_name}, "
         f"who is reported to be enrolled in {payload.course_or_grade} for academic year {payload.academic_year}. "
         "I respectfully request that the institution consider the following request under its applicable policy: "
-        f"{payload.requested_concession}.\\n\\n"
-        f"Applicant-stated circumstances (not independently verified):\\n{circumstances}\\n\\n"
-        f"Supporting document categories the applicant may provide, subject to the institution's requirements:\\n{documents}\\n\\n"
-        f"Additional applicant notes: {notes}.\\n\\n"
+        f"{payload.requested_concession}.\n\n"
+        f"Applicant-stated circumstances (not independently verified):\n{circumstances}\n\n"
+        f"Supporting document categories the applicant may provide, subject to the institution's requirements:\n{documents}\n\n"
+        f"Additional applicant notes: {notes}.\n\n"
         "Please advise the current eligibility criteria, required evidence, deadlines, review process and any applicable policy. "
         "I understand that the institution alone determines eligibility and any concession. "
-        "All statements above are applicant-reported and should be reviewed and corrected before use.\\n\\n"
-        "Yours faithfully,\\n"
-        f"{payload.guardian_name}\\nParent/Guardian of {payload.student_name}"
+        "All statements above are applicant-reported and should be reviewed and corrected before use.\n\n"
+        "Yours faithfully,\n"
+        f"{payload.guardian_name}\nParent/Guardian of {payload.student_name}"
     )
     return {
         "module_code": "mod_23",
