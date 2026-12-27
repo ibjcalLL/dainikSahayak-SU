@@ -154,6 +154,76 @@ export type TaskSyncChange = {
   payload: LocalTask | null;
 };
 
+/** Normalize an untrusted sync-change batch using descriptors only; never invoke caller getters. */
+function normalizeTaskSyncChanges(value: unknown): TaskSyncChange[] {
+  try {
+    if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS) {
+      throw new Error("Invalid offline task sync batch.");
+    }
+    const arrayKeys = Reflect.ownKeys(value);
+    if (arrayKeys.length !== value.length + 1
+      || arrayKeys.some(key => key !== "length"
+        && (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length))) {
+      throw new Error("Invalid offline task sync batch.");
+    }
+
+    const normalized: TaskSyncChange[] = [];
+    const seen = new Set<number>();
+    for (let index = 0; index < value.length; index += 1) {
+      const slot = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!slot || !slot.enumerable || !("value" in slot)) {
+        throw new Error("Invalid offline task sync batch.");
+      }
+      const record: unknown = slot.value;
+      if (!record || typeof record !== "object" || Array.isArray(record)) {
+        throw new Error("Invalid offline task sync batch.");
+      }
+      const prototype = Object.getPrototypeOf(record);
+      if (prototype !== Object.prototype && prototype !== null) {
+        throw new Error("Invalid offline task sync batch.");
+      }
+      const keys = Reflect.ownKeys(record);
+      if (keys.length !== 3 || keys.some(key => typeof key !== "string"
+        || !["kind", "taskId", "payload"].includes(key))) {
+        throw new Error("Invalid offline task sync batch.");
+      }
+      const descriptors = Object.getOwnPropertyDescriptors(record);
+      if (keys.some(key => {
+        const descriptor = descriptors[key as string];
+        return !descriptor || !descriptor.enumerable || !("value" in descriptor);
+      })) {
+        throw new Error("Invalid offline task sync batch.");
+      }
+
+      const kind = descriptors.kind.value;
+      const taskId = descriptors.taskId.value;
+      const payload = descriptors.payload.value;
+      if ((kind !== "task-upsert" && kind !== "task-delete")
+        || !Number.isSafeInteger(taskId) || Number(taskId) < 0
+        || seen.has(Number(taskId))
+        || (kind === "task-upsert"
+          ? !isValidLocalTask(payload) || payload.id !== taskId
+          : payload !== null)) {
+        throw new Error("Offline task sync batch contains an invalid or duplicate change.");
+      }
+
+      seen.add(Number(taskId));
+      const safePayload = payload === null ? null : {
+        id: Object.getOwnPropertyDescriptor(payload, "id")!.value as number,
+        title: (Object.getOwnPropertyDescriptor(payload, "title")!.value as string).trim(),
+        completed: Object.getOwnPropertyDescriptor(payload, "completed")!.value as boolean,
+      };
+      normalized.push({ kind, taskId: Number(taskId), payload: safePayload });
+    }
+    return normalized;
+  } catch (error) {
+    if (error instanceof Error && /Invalid offline task sync batch|invalid or duplicate change/.test(error.message)) {
+      throw error;
+    }
+    throw new Error("Invalid offline task sync batch.");
+  }
+}
+
 /** Merge one batch of desired task states into the bounded outbox. Newest state wins per task. */
 export function mergeTaskSyncOperations(
   existing: unknown,
@@ -161,22 +231,14 @@ export function mergeTaskSyncOperations(
   now = Date.now(),
   createKey: () => string = () => globalThis.crypto.randomUUID(),
 ): SyncOperation[] {
-  if (!isValidSyncQueue(existing) || !Array.isArray(changes)
+  if (!isValidSyncQueue(existing)
     || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
     || typeof createKey !== "function") {
     throw new Error("Invalid offline task sync batch.");
   }
+  const normalizedChanges = normalizeTaskSyncChanges(changes);
   const byTask = new Map<number, SyncOperation>(existing.map(operation => [operation.taskId, operation] as const));
-  const seen = new Set<number>();
-  for (const change of changes) {
-    if (!change || !Number.isSafeInteger(change.taskId) || change.taskId < 0
-      || seen.has(change.taskId)
-      || (change.kind === "task-upsert"
-        ? !isValidLocalTask(change.payload) || change.payload.id !== change.taskId
-        : change.kind !== "task-delete" || change.payload !== null)) {
-      throw new Error("Offline task sync batch contains an invalid or duplicate change.");
-    }
-    seen.add(change.taskId);
+  for (const change of normalizedChanges) {
     const idempotencyKey = createKey();
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)) {
       throw new Error("Secure idempotency key generation is invalid.");
@@ -208,8 +270,8 @@ export async function commitLocalTasksWithSync(
   changes: readonly TaskSyncChange[],
 ): Promise<number> {
   validateTasks(tasks);
-  if (!Array.isArray(changes)) throw new Error("Invalid offline task sync batch.");
-  if (changes.length === 0) {
+  const normalizedChanges = normalizeTaskSyncChanges(changes);
+  if (normalizedChanges.length === 0) {
     await writeLocalTasks(tasks);
     return 0;
   }
@@ -224,8 +286,8 @@ export async function commitLocalTasksWithSync(
       request.onsuccess = () => {
         try {
           const existing: unknown = request.result ?? [];
-          const merged = mergeTaskSyncOperations(existing, changes);
-          queuedCount = changes.length;
+          const merged = mergeTaskSyncOperations(existing, normalizedChanges);
+          queuedCount = normalizedChanges.length;
           store.put(tasks, RECORD_KEY);
           store.put(merged, OUTBOX_KEY);
         } catch (error) {
