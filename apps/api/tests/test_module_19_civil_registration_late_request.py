@@ -1,0 +1,85 @@
+from datetime import date, timedelta
+
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.main import app
+
+
+BASE = {
+    "event_type": "birth",
+    "event_date": "2020-04-12",
+    "event_locality": "Kolkata",
+    "district": "Kolkata",
+    "state_or_union_territory": "West Bengal",
+    "applicant_name": "Asha Das",
+    "applicant_relationship": "Parent",
+    "reason_for_late_request": "The family was not aware of the applicable registration process at the time.",
+    "registration_search_status": "not_checked",
+    "supporting_document_categories": ["hospital_or_health_facility_record", "school_or_education_record"],
+}
+
+
+def test_birth_late_request_is_editable_and_does_not_claim_official_action():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["module_code"] == "mod_19"
+    assert "Request for guidance on late birth registration" in result["draft"]
+    assert "not independently verified" not in result["draft"]
+    assert "Hospital / health-facility record" in result["draft"]
+    assert result["persistence"] == "not_saved"
+    assert result["submission"] == "not_submitted"
+    assert "not verified" in result["source_status"]
+    assert "certificate issuance" in result["notice"]
+
+
+def test_death_late_request_has_distinct_subject():
+    payload = {**BASE, "event_type": "death"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+    assert response.status_code == 200
+    assert "late death registration" in response.json()["draft"]
+
+
+def test_future_event_date_is_rejected():
+    payload = {**BASE, "event_date": (date.today() + timedelta(days=1)).isoformat()}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+    assert response.status_code == 422
+
+
+def test_user_reported_search_result_is_not_presented_as_verified():
+    payload = {**BASE, "registration_search_status": "no_record_found_user_reported"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+    assert response.status_code == 200
+    assert "not been independently verified" in response.json()["draft"]
+
+
+def test_sensitive_unneeded_fields_and_unknown_document_categories_are_rejected():
+    cases = [
+        {**BASE, "aadhaar_number": "123456789012"},
+        {**BASE, "supporting_document_categories": ["medical_diagnosis"]},
+        {**BASE, "applicant_name": "   "},
+        {**BASE, "event_type": "marriage"},
+    ]
+    with TestClient(app) as client:
+        for payload in cases:
+            response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+            assert response.status_code == 422
+
+
+def test_optional_supporting_categories_and_context_can_be_omitted():
+    payload = {**BASE, "supporting_document_categories": [], "additional_context": None}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+    assert response.status_code == 200
+    assert "No supporting document categories listed" in response.json()["draft"]
+
+
+def test_unknown_registration_search_state_is_rejected():
+    payload = {**BASE, "registration_search_status": "verified_by_government"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+    assert response.status_code == 422
