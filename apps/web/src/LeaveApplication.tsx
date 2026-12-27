@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { buildLeaveDraftExport } from "./leaveDraftExport.ts";
+import { buildLeaveDraftFilename } from "./leaveDraftFilename.ts";
 import {
   createLeaveDraftHistory,
   redoLeaveDraftHistory,
@@ -117,7 +118,7 @@ export default function LeaveApplication({ language }: { language: string }) {
             const url = URL.createObjectURL(buildLeaveDraftExport(editableDraft));
             const anchor = document.createElement("a");
             anchor.href = url;
-            anchor.download = "leave-application-draft.txt";
+            anchor.download = buildLeaveDraftFilename(institutionName);
             anchor.hidden = true;
             document.body.appendChild(anchor);
             anchor.click();
