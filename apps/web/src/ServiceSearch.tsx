@@ -1,16 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { lowDataRequestInit, type NetworkProfile } from "./networkProfile";
+import {
+  parseCapabilitySearchPayload,
+  parseServiceSearchPayload,
+  type CapabilitySearchResult,
+  type ServiceSearchResult,
+} from "./cataloguePayload";
 
-type SearchResult = {
-  module_code: string;
-  display_name: string;
-  lifecycle_status: string;
-};
-type CapabilityResult = {
-  capability_id: string;
-  display_name: string;
-  lifecycle_status: string;
-};
+type SearchResult = ServiceSearchResult;
+type CapabilityResult = CapabilitySearchResult;
 
 export default function ServiceSearch({ networkProfile }: { networkProfile: NetworkProfile }) {
   const [query, setQuery] = useState("");
@@ -53,9 +51,12 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
         ]);
       }
       if (!serviceResponse.ok || !capabilityResponse.ok) throw new Error("Catalogue search is temporarily unavailable.");
-      const [servicePayload, capabilityPayload] = await Promise.all([serviceResponse.json(), capabilityResponse.json()]);
-      setResults(servicePayload.results as SearchResult[]);
-      setCapabilities(capabilityPayload.results as CapabilityResult[]);
+      const [servicePayload, capabilityPayload]: [unknown, unknown] = await Promise.all([
+        serviceResponse.json(),
+        capabilityResponse.json(),
+      ]);
+      setResults(parseServiceSearchPayload(servicePayload));
+      setCapabilities(parseCapabilitySearchPayload(capabilityPayload));
       setSearched(true);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Unable to connect to the service catalogue API.");
