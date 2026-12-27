@@ -31,8 +31,8 @@ export type SensitiveDisclosureKind = "password" | "pin" | "otp" | "card-securit
 export function detectSensitiveDisclosure(query: string): SensitiveDisclosureKind | null {
   const text = query.normalize("NFC");
   if (/(?:password|passcode|পাসওয়ার্ড|पासवर्ड)\s*(?:is|:|=|হলো|है)\s*\S+/iu.test(text)) return "password";
-  if (/(?:\b(?:upi\s*)?pin\b|পিন|पिन)\s*(?:is|:|=|হলো|है)\s*\d{4,6}/iu.test(text)) return "pin";
-  if (/(?:\botp\b|one[ -]?time\s+(?:password|code)|ওটিপি|ओटीपी)\s*(?:is|:|=|হলো|है)\s*\d{4,8}/iu.test(text)) return "otp";
+  if (/(?:\b(?:upi\s*)?pin\b|পিন|पिन)\s*(?:is|:|=|হলো|है)\s*[0-9০-৯०-९]{4,6}/iu.test(text)) return "pin";
+  if (/(?:\botp\b|one[ -]?time\s+(?:password|code)|ওটিপি|ओटीपी)\s*(?:is|:|=|হলো|है)\s*[0-9০-৯०-९]{4,8}/iu.test(text)) return "otp";
   if (/(?:\bcvv\b|\bcvc\b|security\s+code)\s*(?:(?:is|:|=)\s*)?\d{3,4}/iu.test(text)) return "card-security-code";
   return null;
 }
