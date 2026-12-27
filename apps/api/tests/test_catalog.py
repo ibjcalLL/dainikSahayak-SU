@@ -242,3 +242,15 @@ def test_capability_search_caps_results_to_registered_capability_limit(monkeypat
     assert len(payload["results"]) == 38
     assert payload["results"][0]["capability_id"] == "01"
     assert payload["results"][-1]["capability_id"] == "38"
+
+
+
+def test_catalogue_search_endpoints_reject_c1_unicode_controls(monkeypatch):
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": []}))
+    with TestClient(main.app) as client:
+        module_response = client.get("/api/v1/search", params={"q": "ab\u0085cd"})
+        capability_response = client.get("/api/v1/search/capabilities", params={"q": "ab\u009fcd"})
+    assert module_response.status_code == 422
+    assert capability_response.status_code == 422
+    assert "ab" not in module_response.text
+    assert "ab" not in capability_response.text
