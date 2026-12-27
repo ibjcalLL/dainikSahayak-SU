@@ -1,0 +1,37 @@
+# Stable Release Baseline Audit — 2026-12-27
+
+## Repository baseline
+- Audited source ref: `4a63e63ee3a47335010f6107baec9d347bf65b17` (`main`).
+- Module specification files: **102/102**.
+- Module tracker rows: **102/102**.
+- Catalogue rows: **102/102**.
+- Missing specification paths: **0**.
+- Missing tracker IDs: **0**.
+- Missing catalogue IDs: **0**.
+- Tracker status distribution: Drafting: 94; Functional prototype slice: 8.
+- Formal module acceptance: **0/102**. Formal shared-capability acceptance: **0/38**.
+
+## Specification and catalogue findings
+All 102 module IDs have a specification file, tracker row and catalogue row. The tracker still records 94 as Drafting and 8 as Functional prototype slice. These statuses do not constitute approved specifications or accepted modules. The row-level implementation/acceptance evidence matrix is `stable-release-module-acceptance-matrix.json`.
+
+## Shared capability findings
+The 38-capability register and capability-to-module traceability matrix exist. The traceability document explicitly says mappings are proposed and do not prove implementation or provider availability. Previously recorded evidence baseline: 12 capabilities with source plus tests, 1 with source only, 25 with no mapped evidence; 0/38 formally accepted. This evidence inventory requires a fresh source/test/provider audit before acceptance.
+
+## Android/web/native reconciliation
+- Native Capacitor Android project exists under `apps/web/android/`.
+- Build documentation specifies Capacitor 9.2.1, Gradle wrapper 9.8.2, Android Gradle Plugin 9.4.1, JDK 21 in CI, compile/target SDK 36 and min SDK/API 31.
+- Manifest currently declares INTERNET only.
+- Current CI release boundary is an unsigned debug APK; signed Stable Release packaging, signing-key custody, distribution, physical-device acceptance and production integrations remain open.
+- Web README describes a synthetic-data prototype without authentication or production backend integration.
+- API deployment readiness lists outstanding identity/session security, record-level authorisation, module business APIs, privacy lifecycle, encryption/key rotation, secrets, offline sync, observability, backup/restore and independent review work.
+
+## Disposition
+**Not Stable Release ready.** This is a repository evidence audit, not a full semantic line-by-line review of all 102 specification documents, and not a release approval. Do not infer implementation completion from catalogue, specification or CI presence.
+
+## Next work
+1. Review the 102 drafts for semantic completeness, specialist approvals and acceptance criteria.
+2. Refresh the 38-capability implementation/provider/test evidence inventory.
+3. Complete per-module dependency mapping and accountable ownership.
+4. Continue SR-03 hardening and then implement shared platform capabilities in dependency order.
+5. Deliver module vertical slices with real persistence, APIs, tests and integrations.
+6. Require device/browser, security/privacy and formal release acceptance evidence.
