@@ -97,7 +97,7 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
   }
 
   return (
-    <section className="panel service-search-panel" aria-labelledby="service-search-title">
+    <section className="panel service-search-panel" aria-labelledby="service-search-title" aria-busy={loading}>
       <div className="panel-heading">
         <div><p className="eyebrow">SHARED PLATFORM · CAPABILITY 13</p><h2 id="service-search-title">Search all services</h2></div>
       </div>
@@ -109,6 +109,7 @@ export default function ServiceSearch({ networkProfile }: { networkProfile: Netw
         <input id="service-search-query" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Try “Leave Application” or “mod_10”" maxLength={100} />
         <button type="submit" disabled={loading || query.trim().length < 2}>{loading ? "Searching…" : "Search"}</button>
       </form>
+      {loading && <p className="demo-note" role="status" aria-live="polite">Searching the service catalogue…</p>}
       {error && <p className="leave-error" role="alert">{error}</p>}
       {searched && results.length === 0 && capabilities.length === 0 && <p className="demo-note" role="status">No matching catalogue services or capabilities found.</p>}
       {results.length > 0 && <><h3 className="search-results-heading">Services</h3><ul className="service-search-results" aria-live="polite">
