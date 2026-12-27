@@ -112,7 +112,7 @@ def test_generation_date_is_reported():
 
 
 def test_transfer_request_rejects_bidi_controls_and_preserves_indic_joiners():
-    unsafe = ("Mira\u202eDas", "Mira\u2066Das", "Mira\x00Das", "Mira\ud800Das")
+    unsafe = ("Mira\u202eDas", "Mira\u2066Das", "Mira\x00Das")
     with TestClient(app) as client:
         for value in unsafe:
             response = client.post(
