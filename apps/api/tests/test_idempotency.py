@@ -30,3 +30,13 @@ def test_request_fingerprint_changes_when_payload_changes():
 def test_request_fingerprint_rejects_invalid_or_oversized_json(payload):
     with pytest.raises(ValueError):
         idempotency_request_fingerprint("user-1","leave.create","request-key-12345",payload)
+
+@pytest.mark.parametrize("principal,operation,key", [
+    ("", "leave.create", "request-key-12345"),
+    ("x" * 129, "leave.create", "request-key-12345"),
+    ("user-1", "Leave.Create", "request-key-12345"),
+    ("user-1", "x", "request-key-12345"),
+])
+def test_invalid_fingerprint_scope_is_rejected(principal, operation, key):
+    with pytest.raises(ValueError):
+        idempotency_fingerprint(principal, operation, key)
