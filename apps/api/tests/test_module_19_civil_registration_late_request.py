@@ -1,3 +1,4 @@
+import json
 from datetime import date, timedelta
 
 from fastapi.testclient import TestClient
@@ -113,9 +114,12 @@ def test_control_and_directional_format_characters_are_rejected_from_all_text_fi
     with TestClient(app) as client:
         for field in text_fields:
             for unsafe in unsafe_values:
+                # JSON escaping lets the request transport carry lone surrogates
+                # so the API validator, rather than HTTPX's UTF-8 encoder, rejects them.
                 response = client.post(
                     "/api/v1/modules/mod_19/draft",
-                    json={**BASE, field: unsafe},
+                    content=json.dumps({**BASE, field: unsafe}, ensure_ascii=True),
+                    headers={"content-type": "application/json"},
                 )
                 assert response.status_code == 422, (field, repr(unsafe))
 
