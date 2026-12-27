@@ -14,12 +14,18 @@ type DraftResponse = {
   module_code: string;
   module_name: string;
   draft_language: DraftLanguage;
+  context: "school" | "office";
+  reason_category: "personal" | "family" | "health" | "academic" | "other";
+  inclusive_days: number;
+  date_counting: "inclusive";
   draft: string;
   persistence: "not_saved";
   notice: string;
 };
 
 export default function LeaveApplication({ language }: { language: string }) {
+  const [context, setContext] = useState<"school" | "office">("school");
+  const [reasonCategory, setReasonCategory] = useState<"personal" | "family" | "health" | "academic" | "other">("personal");
   const [applicantName, setApplicantName] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [institutionName, setInstitutionName] = useState("");
@@ -43,6 +49,8 @@ export default function LeaveApplication({ language }: { language: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           applicant_name: applicantName,
+          context,
+          reason_category: reasonCategory,
           recipient_name: recipientName,
           institution_name: institutionName,
           reason,
@@ -74,10 +82,12 @@ export default function LeaveApplication({ language }: { language: string }) {
       </div>
       <p className="leave-description">Create an editable leave-letter draft in your selected dashboard language. The draft is not saved or submitted.</p>
       <form className="leave-form" onSubmit={createDraft}>
+        <label>Application type<select value={context} onChange={(event) => setContext(event.target.value as "school" | "office")}><option value="school">School</option><option value="office">Office</option></select></label>
         <label>Applicant name<input required maxLength={120} value={applicantName} onChange={(event) => setApplicantName(event.target.value)} /></label>
         <label>Recipient name<input required maxLength={120} value={recipientName} onChange={(event) => setRecipientName(event.target.value)} /></label>
         <label>School / office name<input required maxLength={180} value={institutionName} onChange={(event) => setInstitutionName(event.target.value)} /></label>
-        <label>Reason for leave<textarea required minLength={3} maxLength={1000} rows={3} value={reason} onChange={(event) => setReason(event.target.value)} /></label>
+        <label>Reason category<select required value={reasonCategory} onChange={(event) => setReasonCategory(event.target.value as typeof reasonCategory)}><option value="personal">Personal</option><option value="family">Family</option><option value="health">Health-related</option><option value="academic">Academic</option><option value="other">Other</option></select></label>
+        <label>Optional explanation (avoid unnecessary medical details)<textarea maxLength={1000} rows={3} value={reason} onChange={(event) => setReason(event.target.value)} /></label>
         <div className="leave-date-grid">
           <label>Start date<input required type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} /></label>
           <label>End date<input required type="date" min={startDate || undefined} value={endDate} onChange={(event) => setEndDate(event.target.value)} /></label>
@@ -89,7 +99,7 @@ export default function LeaveApplication({ language }: { language: string }) {
       {result && <section className="leave-result" aria-live="polite">
         <div className="panel-heading"><h3>Editable draft</h3><button type="button" className="copy-draft" onClick={() => void navigator.clipboard?.writeText(result.draft)}>Copy draft</button></div>
         <pre>{result.draft}</pre>
-        <p className="demo-note">{result.notice} This draft has not been saved or sent.</p>
+        <p className="demo-note">{result.inclusive_days} day(s), counted inclusively. {result.notice} This draft has not been saved or sent.</p>
       </section>}
     </section>
   );

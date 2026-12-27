@@ -9,6 +9,8 @@ def test_leave_application_draft_returns_editable_english_draft_without_saving()
             "/api/v1/modules/mod_01/draft",
             json={
                 "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "I have a family commitment",
@@ -32,6 +34,8 @@ def test_leave_application_rejects_end_date_before_start_date():
             "/api/v1/modules/mod_01/draft",
             json={
                 "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "Family commitment",
@@ -45,11 +49,11 @@ def test_leave_application_rejects_end_date_before_start_date():
 
 def test_leave_application_supports_all_five_approved_language_codes():
     expected_subjects = {
-        "en": "Subject: Request for leave",
-        "bn": "বিষয়: ছুটির আবেদন",
-        "bn-Latn": "Bishoy: Chutir abedon",
-        "hi": "विषय: अवकाश हेतु आवेदन",
-        "hi-Latn": "Vishay: Chhutti ke liye aavedan",
+        "en": "Subject: School leave request",
+        "bn": "বিষয়: বিদ্যালয়-এর ছুটির আবেদন",
+        "bn-Latn": "Bishoy: Bidyaloy-er chutir abedon",
+        "hi": "विषय: विद्यालय हेतु अवकाश आवेदन",
+        "hi-Latn": "Vishay: Vidyalaya ke liye chhutti ka aavedan",
     }
     with TestClient(app) as client:
         for language, expected_subject in expected_subjects.items():
@@ -57,6 +61,8 @@ def test_leave_application_supports_all_five_approved_language_codes():
                 "/api/v1/modules/mod_01/draft",
                 json={
                     "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "family",
                     "recipient_name": "The Head Teacher",
                     "institution_name": "Example School",
                     "reason": "Family commitment",
@@ -78,6 +84,8 @@ def test_leave_application_rejects_unapproved_language_code():
             "/api/v1/modules/mod_01/draft",
             json={
                 "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "Family commitment",
@@ -98,6 +106,8 @@ def test_leave_application_draft_uses_real_line_breaks_and_optional_details():
             "/api/v1/modules/mod_01/draft",
             json={
                 "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "Family commitment",
@@ -110,7 +120,7 @@ def test_leave_application_draft_uses_real_line_breaks_and_optional_details():
     assert response.status_code == 200
     draft = response.json()["draft"]
     assert chr(92) + "n" not in draft
-    assert chr(10) + "Subject: Request for leave" in draft
+    assert chr(10) + "Subject: School leave request" in draft
     assert "To," + chr(10) + "The Head Teacher" + chr(10) + "Example School" in draft
     assert "Additional details: Please contact my guardian" in draft
 
@@ -127,6 +137,8 @@ def test_leave_application_rejects_control_characters_in_user_text():
         for field, value in unsafe_fields.items():
             payload = {
                 "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "Family commitment",
@@ -144,6 +156,8 @@ def test_leave_application_rejects_whitespace_only_required_text():
             "/api/v1/modules/mod_01/draft",
             json={
                 "applicant_name": "   ",
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "Family commitment",
@@ -162,6 +176,8 @@ def test_leave_application_validation_error_does_not_echo_submitted_personal_tex
             "/api/v1/modules/mod_01/draft",
             json={
                 "applicant_name": sensitive_text,
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "Family commitment",
@@ -187,6 +203,8 @@ def test_leave_application_rejects_c1_unicode_controls_in_required_and_optional_
         ):
             payload = {
                 "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "Family commitment",
@@ -196,3 +214,66 @@ def test_leave_application_rejects_c1_unicode_controls_in_required_and_optional_
             }
             response = client.post("/api/v1/modules/mod_01/draft", json=payload)
             assert response.status_code == 422, field
+
+
+def test_leave_application_returns_inclusive_day_count_and_context():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": "Asha Das",
+                "context": "office",
+                "reason_category": "personal",
+                "recipient_name": "The Manager",
+                "institution_name": "Example Office",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-30",
+                "draft_language": "en",
+            },
+        )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["context"] == "office"
+    assert payload["reason_category"] == "personal"
+    assert payload["inclusive_days"] == 3
+    assert payload["date_counting"] == "inclusive"
+    assert "Office leave request" in payload["draft"]
+    assert "Personal reasons" in payload["draft"]
+
+
+def test_leave_application_rejects_unknown_context_and_reason_category():
+    base = {
+        "applicant_name": "Asha Das",
+        "context": "school",
+        "reason_category": "family",
+        "recipient_name": "The Head Teacher",
+        "institution_name": "Example School",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-29",
+    }
+    with TestClient(app) as client:
+        for field, value in (("context", "hospital"), ("reason_category", "legal")):
+            response = client.post(
+                "/api/v1/modules/mod_01/draft",
+                json={**base, field: value},
+            )
+            assert response.status_code == 422, field
+
+
+def test_leave_application_returns_one_inclusive_day_for_same_day_request():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": "Asha Das",
+                "context": "school",
+                "reason_category": "academic",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-28",
+            },
+        )
+    assert response.status_code == 200
+    assert response.json()["inclusive_days"] == 1
