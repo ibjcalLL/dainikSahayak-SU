@@ -1,10 +1,24 @@
 from datetime import date
+import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_22", tags=["mod_22-school-transfer-certificate"])
+def _normalise_safe_text(value: str) -> str:
+    value = unicodedata.normalize("NFC", value).strip()
+    if any(
+        unicodedata.category(character) in {"Cc", "Cs"}
+        or (
+            unicodedata.category(character) == "Cf"
+            and character not in {"\\u200c", "\\u200d"}
+        )
+        for character in value
+    ):
+        raise ValueError("Control and directional formatting characters are not allowed.")
+    return value
+
 
 DocumentCategory = Literal["student_identity", "school_record", "fee_receipt", "parent_request", "other"]
 TransferReason = Literal["relocation", "family_choice", "course_change", "completed_stage", "other"]
@@ -29,20 +43,18 @@ class SchoolTransferRequest(BaseModel):
     @field_validator("student_name", "guardian_name", "current_school_name", "school_location", "class_or_grade", "academic_year")
     @classmethod
     def non_blank_text(cls, value: str) -> str:
-        if not value.strip():
+        cleaned = _normalise_safe_text(value)
+        if not cleaned:
             raise ValueError("This field cannot be blank.")
-        if any(ord(character) < 32 or ord(character) == 127 for character in value):
-            raise ValueError("Control characters are not allowed.")
-        return value.strip()
+        return cleaned
 
     @field_validator("destination_school", mode="before")
     @classmethod
     def optional_destination(cls, value: str | None) -> str | None:
-        if value is not None and not value.strip():
+        if value is None:
             return None
-        if value is not None and any(ord(character) < 32 or ord(character) == 127 for character in value):
-            raise ValueError("Control characters are not allowed.")
-        return value.strip() if value is not None else None
+        cleaned = _normalise_safe_text(value)
+        return cleaned or None
 
     @field_validator("document_categories")
     @classmethod
