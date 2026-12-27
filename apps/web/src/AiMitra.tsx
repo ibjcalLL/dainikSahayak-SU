@@ -67,6 +67,8 @@ export default function AiMitra({ language }: { language: Language }) {
       activeRequest.current = controller;
       const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
       if (!response.ok) throw new Error(copy.unavailable);
+      const declaredLength = Number(response.headers.get("content-length"));
+      if (Number.isFinite(declaredLength) && declaredLength > 65536) throw new Error("Catalogue response exceeded its safety limit.");
       const responseBody = await response.text();
       if (responseBody.length > 65536) throw new Error("Catalogue response exceeded its safety limit.");
       let payload: unknown;
