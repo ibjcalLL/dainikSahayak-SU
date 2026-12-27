@@ -31,6 +31,11 @@ const validOperation = {
   lastError: null
 };
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+assert.equal(isValidSyncQueue([{ ...validOperation, leaseId: null, leaseExpiresAt: null }]), true, "released leases remain valid queue entries");
+assert.equal(isValidSyncQueue([
+  { ...validOperation, leaseId: "123e4567-e89b-42d3-a456-426614174010", leaseExpiresAt: 500 },
+  { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174011", taskId: 8, payload: { ...validTask, id: 8 }, leaseId: "123e4567-e89b-42d3-a456-426614174010", leaseExpiresAt: 500 }
+]), false, "duplicate fencing lease tokens are rejected");
 const leasedQueue = leaseDueSyncOperations([
   validOperation,
   { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", taskId: 8, payload: { ...validTask, id: 8 }, createdAt: 110, leaseId: "123e4567-e89b-42d3-a456-426614174002", leaseExpiresAt: 900 },
@@ -125,4 +130,4 @@ assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
-console.log("PASS: 40 offline task and sync queue validation checks");
+console.log("PASS: 42 offline task and sync queue validation checks");
