@@ -14,3 +14,16 @@ assert.equal(detectSensitiveDisclosure("How do I reset my password?"), null);
 assert.equal(detectSensitiveDisclosure("My monthly income is 25000"), null);
 assert.equal(detectSensitiveDisclosure("Need help with UPI payment"), null);
 console.log("PASS: 12 AI Mitra sensitive-disclosure checks");
+
+assert.equal(detectSensitiveDisclosure("My password hunter2"), "password");
+assert.equal(detectSensitiveDisclosure("passcode: qwerty123"), "password");
+assert.equal(detectSensitiveDisclosure("my PIN 1234"), "pin");
+assert.equal(detectSensitiveDisclosure("OTP 123456"), "otp");
+assert.equal(detectSensitiveDisclosure("card security code 123"), "card-security-code");
+assert.equal(detectSensitiveDisclosure("পাসওয়ার্ড secret123"), "password");
+assert.equal(detectSensitiveDisclosure("পিন ১২৩৪"), "pin");
+assert.equal(detectSensitiveDisclosure("ओटीपी १२३४५६"), "otp");
+assert.equal(detectSensitiveDisclosure("Please reset password"), null);
+assert.equal(detectSensitiveDisclosure("password manager recommendation"), null);
+assert.equal(detectSensitiveDisclosure("How do I change my PIN?"), null);
+assert.equal(detectSensitiveDisclosure(""), null);
