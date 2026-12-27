@@ -52,7 +52,9 @@ export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
   if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS || !value.every(isSyncOperation)) return false;
   const keys = new Set(value.map(item => item.idempotencyKey));
   const taskIds = new Set(value.map(item => item.taskId));
-  return keys.size === value.length && taskIds.size === value.length;
+  const leaseIds = value.flatMap(item => typeof item.leaseId === "string" ? [item.leaseId] : []);
+  return keys.size === value.length && taskIds.size === value.length
+    && leaseIds.length === new Set(leaseIds).size;
 }
 
 function isSyncOperation(value: unknown): value is SyncOperation {
@@ -74,6 +76,7 @@ function isSyncOperation(value: unknown): value is SyncOperation {
     && validPayload
     && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\p{Cc}\p{Cf}]/u.test(item.lastError)))
     && ((item.leaseId === undefined && item.leaseExpiresAt === undefined)
+      || (item.leaseId === null && item.leaseExpiresAt === null)
       || (typeof item.leaseId === "string"
         && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.leaseId)
         && Number.isSafeInteger(item.leaseExpiresAt)
