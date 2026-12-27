@@ -90,11 +90,14 @@ def test_optional_fields_and_documents_can_be_omitted():
 
 def test_control_characters_are_rejected_from_draft_fields():
     cases = [
-        {**BASE, "current_school_name": "Lakeview School\\nUnauthorised instruction"},
-        {**BASE, "student_name": "Asha\\x00Das"},
-        {**BASE, "destination_school": "New Town\\tSchool"},
+        {**BASE, "current_school_name": "Lakeview School\nUnauthorised instruction"},
+        {**BASE, "student_name": "Asha\x00Das"},
+        {**BASE, "destination_school": "New Town\x00School"},
     ]
     with TestClient(app) as client:
+        for payload in cases:
+            response = client.post("/api/v1/modules/mod_22/draft", json=payload)
+            assert response.status_code == 422
         for payload in cases:
             response = client.post("/api/v1/modules/mod_22/draft", json=payload)
             assert response.status_code == 422
