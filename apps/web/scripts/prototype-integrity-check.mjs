@@ -5,6 +5,7 @@ const app = readFileSync("src/App.tsx", "utf8");
 const html = readFileSync("index.html", "utf8");
 const network = readFileSync("src/networkProfile.ts", "utf8");
 const serviceSearch = readFileSync("src/ServiceSearch.tsx", "utf8");
+const cataloguePayload = readFileSync("src/cataloguePayload.ts", "utf8");
 const brandMark = readFileSync("public/brand/dainik-sahayak-mark.svg", "utf8");
 const brandWordmark = readFileSync("public/brand/dainik-sahayak-wordmark.svg", "utf8");
 const taskStore = readFileSync("src/taskStore.ts", "utf8");
@@ -25,6 +26,7 @@ const checks = [
   ["offline catalogue search is blocked with a clear message", serviceSearch.includes('networkProfile.label === "offline"') && serviceSearch.includes("Reconnect to search the live service catalogue")],
   ["reduced-data catalogue requests run sequentially", serviceSearch.includes("if (networkProfile.constrained)") && serviceSearch.includes("serviceResponse = await fetch") && serviceSearch.includes("capabilityResponse = await fetch")],
   ["catalogue search uses shared same-origin JSON request policy", serviceSearch.includes("lowDataRequestInit(networkProfile)") && network.includes('credentials: "same-origin"') && network.includes('Accept: "application/json"') && network.includes('cache: "default"')],
+  ["catalogue API payloads are validated and bounded before rendering", serviceSearch.includes("parseServiceSearchPayload(servicePayload)") && serviceSearch.includes("parseCapabilitySearchPayload(capabilityPayload)") && cataloguePayload.includes("payload.results.length > 102") && cataloguePayload.includes("payload.results.length > 38")],
   ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
   ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
