@@ -31,7 +31,7 @@ class OfferDraftRequest(BaseModel):
     @field_validator("terms")
     @classmethod
     def strip_optional_terms(cls, value: str | None) -> str | None:
-        if value is not None and any(ord(character) < 32 or ord(character) == 127 for character in value):
+        if value is not None and any(unicodedata.category(character) == "Cc" for character in value):
             raise ValueError("Control characters are not allowed.")
         return value.strip() if value is not None else None
 
