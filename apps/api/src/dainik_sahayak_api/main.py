@@ -223,6 +223,34 @@ def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
     return {"capabilities": capabilities}
 
 
+@app.get("/api/v1/capabilities/summary", tags=["platform"])
+def get_shared_capability_summary() -> dict[str, int | float | str]:
+    """Summarise catalogue lifecycle only; this is not test or release verification."""
+    with engine.connect() as connection:
+        row = connection.execute(
+            text(
+                "SELECT COUNT(*) AS total, "
+                "COUNT(*) FILTER (WHERE lifecycle_status = 'planned') AS planned, "
+                "COUNT(*) FILTER (WHERE lifecycle_status = 'in_development') AS in_development, "
+                "COUNT(*) FILTER (WHERE lifecycle_status = 'implemented') AS implemented, "
+                "COUNT(*) FILTER (WHERE lifecycle_status = 'deprecated') AS deprecated "
+                "FROM shared_capability_catalog"
+            )
+        ).first()
+    total = int(row.total)
+    implemented = int(row.implemented)
+    return {
+        "total": total,
+        "planned": int(row.planned),
+        "in_development": int(row.in_development),
+        "implemented": implemented,
+        "deprecated": int(row.deprecated),
+        "implementation_percent": round(implemented / total * 100, 2) if total else 0.0,
+        "measurement": "catalogue_lifecycle_only",
+        "verification_claim": "not_assessed",
+    }
+
+
 @app.get("/api/v1/capabilities/{capability_id}", tags=["platform"])
 def get_shared_capability(capability_id: int = Path(ge=1, le=38)) -> dict[str, str]:
     """Return one registered shared capability without implying it is implemented."""
