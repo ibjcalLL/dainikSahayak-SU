@@ -1,0 +1,65 @@
+export type ServiceSearchResult = {
+  module_code: string;
+  display_name: string;
+  lifecycle_status: string | null;
+};
+
+export type CapabilitySearchResult = {
+  capability_id: string;
+  display_name: string;
+  lifecycle_status: string;
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function boundedString(value: unknown, maxLength: number): value is string {
+  return typeof value === "string" && value.trim().length > 0 && value.length <= maxLength;
+}
+
+/** Validate untrusted service-catalogue JSON before it reaches React rendering. */
+export function parseServiceSearchPayload(payload: unknown): ServiceSearchResult[] {
+  if (!isRecord(payload) || !Array.isArray(payload.results) || payload.results.length > 102) {
+    throw new Error("The service catalogue returned an invalid response.");
+  }
+
+  return payload.results.map((item): ServiceSearchResult => {
+    if (
+      !isRecord(item)
+      || !boundedString(item.module_code, 32)
+      || !boundedString(item.display_name, 160)
+      || !(item.lifecycle_status === null || boundedString(item.lifecycle_status, 64))
+    ) {
+      throw new Error("The service catalogue returned an invalid service record.");
+    }
+    return {
+      module_code: item.module_code,
+      display_name: item.display_name,
+      lifecycle_status: item.lifecycle_status,
+    };
+  });
+}
+
+/** Validate shared-capability JSON and enforce the known 38-capability catalogue bound. */
+export function parseCapabilitySearchPayload(payload: unknown): CapabilitySearchResult[] {
+  if (!isRecord(payload) || !Array.isArray(payload.results) || payload.results.length > 38) {
+    throw new Error("The shared-capability catalogue returned an invalid response.");
+  }
+
+  return payload.results.map((item): CapabilitySearchResult => {
+    if (
+      !isRecord(item)
+      || !boundedString(item.capability_id, 8)
+      || !boundedString(item.display_name, 160)
+      || !boundedString(item.lifecycle_status, 64)
+    ) {
+      throw new Error("The shared-capability catalogue returned an invalid capability record.");
+    }
+    return {
+      capability_id: item.capability_id,
+      display_name: item.display_name,
+      lifecycle_status: item.lifecycle_status,
+    };
+  });
+}
