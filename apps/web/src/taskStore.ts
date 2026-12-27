@@ -54,7 +54,11 @@ export function selectDueSyncOperations(operations: unknown, now = Date.now(), l
     || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) throw new Error("Invalid offline sync selection request.");
   return operations.filter(operation => operation.nextAttemptAt <= now
     && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
-    .slice().sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey)).slice(0, limit);
+    .slice().sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey))
+    .slice(0, limit).map(operation => ({
+      ...operation,
+      payload: operation.payload ? { ...operation.payload } : null,
+    }));
 }
 
 export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
