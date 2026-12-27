@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { detectIndicScript, graphemeToPhoneme, phonemeToGrapheme } from "../src/indicPhonetics.ts";
 
+const originalSegmenter = Intl.Segmenter;
+
 const samples = [
   ["বাংলা", "Bengali", "b"],
   ["নমস্কার", "Bengali", "n"],
@@ -22,4 +24,10 @@ assert.equal(phonemeToGrapheme("k", "Bengali"), "ক");
 assert.equal(phonemeToGrapheme("k", "Devanagari"), "क");
 assert.equal(graphemeToPhoneme("hello", "Latin"), "hello");
 assert.equal(detectIndicScript(""), "Unknown");
+try {
+  Object.defineProperty(Intl, "Segmenter", { configurable: true, value: undefined });
+  assert.ok(graphemeToPhoneme("কি", "Bengali").length > 0, "phonetic conversion supports legacy WebViews without Intl.Segmenter");
+} finally {
+  Object.defineProperty(Intl, "Segmenter", { configurable: true, value: originalSegmenter });
+}
 console.log(`PASS ${samples.length} Indic script detection and grapheme-to-phoneme samples; reverse mapping and fallback passed.`);
