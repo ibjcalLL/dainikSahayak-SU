@@ -1,39 +1,73 @@
 export type NetworkProfile = {
   effectiveType: string;
   saveData: boolean;
+  downlinkMbps: number | null;
+  rttMs: number | null;
   constrained: boolean;
   label: "standard" | "reduced-data" | "offline";
+  reason: "offline" | "data-saver" | "slow-2g" | "2g" | "3g" | "low-downlink" | "high-latency" | "normal";
 };
 
 type NetworkInformation = EventTarget & {
   effectiveType?: string;
   saveData?: boolean;
+  downlink?: number;
+  rtt?: number;
 };
 
-type NavigatorWithConnection = Navigator & { connection?: NetworkInformation };
+type NavigatorWithConnection = Pick<Navigator, "onLine"> & {
+  connection?: NetworkInformation;
+};
 
-/** Read browser network hints only; never assumes a connection is available or charges the user. */
+/** Read optional browser network hints without treating missing hints as a fast connection. */
 export function getNetworkProfile(
   navigatorLike: NavigatorWithConnection = navigator,
 ): NetworkProfile {
   if (navigatorLike.onLine === false) {
-    return { effectiveType: "unknown", saveData: false, constrained: true, label: "offline" };
+    return {
+      effectiveType: "unknown",
+      saveData: false,
+      downlinkMbps: null,
+      rttMs: null,
+      constrained: true,
+      label: "offline",
+      reason: "offline",
+    };
   }
+
   const connection = navigatorLike.connection;
   const effectiveType = connection?.effectiveType ?? "unknown";
   const saveData = connection?.saveData === true;
-  const constrained = saveData || ["slow-2g", "2g"].includes(effectiveType);
+  const downlinkMbps = typeof connection?.downlink === "number"
+    && Number.isFinite(connection.downlink) && connection.downlink >= 0
+    ? connection.downlink
+    : null;
+  const rttMs = typeof connection?.rtt === "number"
+    && Number.isFinite(connection.rtt) && connection.rtt >= 0
+    ? connection.rtt
+    : null;
+
+  let reason: NetworkProfile["reason"] = "normal";
+  if (saveData) reason = "data-saver";
+  else if (effectiveType === "slow-2g") reason = "slow-2g";
+  else if (effectiveType === "2g") reason = "2g";
+  else if (effectiveType === "3g") reason = "3g";
+  else if (downlinkMbps !== null && downlinkMbps <= 1.2) reason = "low-downlink";
+  else if (rttMs !== null && rttMs >= 800) reason = "high-latency";
+
+  const constrained = reason !== "normal";
   return {
     effectiveType,
     saveData,
+    downlinkMbps,
+    rttMs,
     constrained,
     label: constrained ? "reduced-data" : "standard",
+    reason,
   };
 }
 
-/** Apply conservative fetch defaults when a caller opts into low-data mode. */
-export function lowDataRequestInit(profile: NetworkProfile): RequestInit {
-  return profile.constrained
-    ? { cache: "no-cache", credentials: "same-origin" }
-    : { credentials: "same-origin" };
+/** Keep same-origin requests scoped; leave cache freshness to normal HTTP/browser policy. */
+export function lowDataRequestInit(_profile: NetworkProfile): RequestInit {
+  return { credentials: "same-origin" };
 }
