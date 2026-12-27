@@ -1,41 +1,47 @@
-from math import isfinite
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 router = APIRouter(prefix="/api/v1/modules/mod_10", tags=["mod_10-loan-emi-calculator"])
+_CENT = Decimal("0.01")
 
 
 class LoanEmiRequest(BaseModel):
-    principal_amount: float = Field(ge=0.01, le=1_000_000_000, allow_inf_nan=False)
-    annual_interest_rate_percent: float = Field(ge=0, le=100, allow_inf_nan=False)
+    model_config = ConfigDict(extra="forbid")
+
+    principal_amount: Decimal = Field(ge=Decimal("0.01"), le=Decimal("1000000000"), allow_inf_nan=False, max_digits=15, decimal_places=2)
+    annual_interest_rate_percent: Decimal = Field(ge=Decimal("0"), le=Decimal("100"), allow_inf_nan=False, max_digits=7, decimal_places=4)
     tenure_months: int = Field(gt=0, le=600)
 
 
 @router.post("/calculate")
 def calculate_loan_emi(payload: LoanEmiRequest) -> dict[str, float | int | str]:
-    monthly_rate = payload.annual_interest_rate_percent / 1200
-    if monthly_rate == 0:
-        monthly_emi = payload.principal_amount / payload.tenure_months
-    else:
-        # Inverse-power form avoids overflow at the permitted rate/tenure limits.
-        discount_factor = (1 + monthly_rate) ** (-payload.tenure_months)
-        monthly_emi = payload.principal_amount * monthly_rate / (1 - discount_factor)
+    with localcontext() as context:
+        context.prec = 40
+        monthly_rate = payload.annual_interest_rate_percent / Decimal("1200")
+        if monthly_rate == 0:
+            monthly_emi = payload.principal_amount / Decimal(payload.tenure_months)
+        else:
+            # Decimal inverse-power form avoids overflow at the permitted rate/tenure limits.
+            discount_factor = (Decimal("1") + monthly_rate) ** (-payload.tenure_months)
+            monthly_emi = payload.principal_amount * monthly_rate / (Decimal("1") - discount_factor)
 
-    total_payment = monthly_emi * payload.tenure_months
-    total_interest = total_payment - payload.principal_amount
-    values = (monthly_emi, total_payment, total_interest)
-    if not all(isfinite(value) for value in values):
-        raise ValueError("The supplied loan values cannot be calculated safely.")
+        total_payment = monthly_emi * Decimal(payload.tenure_months)
+        total_interest = total_payment - payload.principal_amount
+        rounded_emi = monthly_emi.quantize(_CENT, rounding=ROUND_HALF_UP)
+        rounded_total = total_payment.quantize(_CENT, rounding=ROUND_HALF_UP)
+        rounded_interest = total_interest.quantize(_CENT, rounding=ROUND_HALF_UP)
+        rounded_principal = payload.principal_amount.quantize(_CENT, rounding=ROUND_HALF_UP)
 
     return {
         "module_code": "mod_10",
         "module_name": "Loan EMI & Total Interest Calculator",
         "currency": "INR",
-        "monthly_emi": round(monthly_emi, 2),
-        "total_payment": round(total_payment, 2),
-        "total_interest": round(total_interest, 2),
-        "principal_amount": round(payload.principal_amount, 2),
+        "monthly_emi": float(rounded_emi),
+        "total_payment": float(rounded_total),
+        "total_interest": float(rounded_interest),
+        "principal_amount": float(rounded_principal),
         "tenure_months": payload.tenure_months,
         "persistence": "not_saved",
         "notice": "Illustrative calculation only. Actual lender charges, taxes, fees and rounding may differ.",
