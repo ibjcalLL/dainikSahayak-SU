@@ -88,3 +88,67 @@ def test_leave_application_rejects_unapproved_language_code():
         )
 
     assert response.status_code == 422
+
+
+
+def test_leave_application_draft_uses_real_line_breaks_and_optional_details():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": "Asha Das",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "reason": "Family commitment",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-29",
+                "additional_details": "Please contact my guardian",
+            },
+        )
+
+    assert response.status_code == 200
+    draft = response.json()["draft"]
+    assert "\\\\n" not in draft
+    assert "\\nTo," in draft
+    assert "To,\\nThe Head Teacher\\nExample School" in draft
+    assert "Additional details: Please contact my guardian" in draft
+
+
+def test_leave_application_rejects_control_characters_in_user_text():
+    unsafe_fields = {
+        "applicant_name": "Asha\\nDas",
+        "recipient_name": "Head\\x00Teacher",
+        "institution_name": "Example\\tSchool",
+        "reason": "Family\\ncommitment",
+        "additional_details": "Call\\x00guardian",
+    }
+    with TestClient(app) as client:
+        for field, value in unsafe_fields.items():
+            payload = {
+                "applicant_name": "Asha Das",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "reason": "Family commitment",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-29",
+                field: value,
+            }
+            response = client.post("/api/v1/modules/mod_01/draft", json=payload)
+            assert response.status_code == 422, field
+
+
+def test_leave_application_rejects_whitespace_only_required_text():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": "   ",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "reason": "Family commitment",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-29",
+            },
+        )
+
+    assert response.status_code == 422
