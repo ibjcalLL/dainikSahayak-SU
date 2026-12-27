@@ -254,3 +254,13 @@ def test_catalogue_search_endpoints_reject_c1_unicode_controls(monkeypatch):
     assert capability_response.status_code == 422
     assert "ab" not in module_response.text
     assert "ab" not in capability_response.text
+
+
+def test_catalogue_search_uses_unicode_canonical_equivalence_and_collapsed_whitespace(monkeypatch):
+    rows = [
+        {"module_code": "mod_77", "display_name": "Café  Learning", "lifecycle_status": "planned"},
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+    # The query uses decomposed e + combining acute; the catalogue stores NFC.
+    payload = main.search_service_catalog("  CAFE\\u0301   LEARNING  ")
+    assert [item["module_code"] for item in payload["results"]] == ["mod_77"]
