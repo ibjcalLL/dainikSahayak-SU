@@ -187,3 +187,35 @@ def test_production_configuration_requires_explicit_cors_origins():
             allowed_hosts=["api.example.invalid"],
             cors_origins=[],
         )
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "http://app.example.invalid",
+        "https://user:password@app.example.invalid",
+        "https://app.example.invalid/path",
+        "https://app.example.invalid?mode=unsafe",
+        "https://app.example.invalid#fragment",
+    ],
+)
+def test_production_configuration_rejects_non_origin_cors_urls(origin):
+    with pytest.raises(ValidationError, match="HTTPS origins"):
+        Settings(
+            app_env="production",
+            database_url="postgresql+psycopg://api_user:example@db.example.invalid/app",
+            database_ssl=True,
+            allowed_hosts=["api.example.invalid"],
+            cors_origins=[origin],
+        )
+
+
+def test_production_configuration_accepts_explicit_https_origin():
+    settings = Settings(
+        app_env="production",
+        database_url="postgresql+psycopg://api_user:example@db.example.invalid/app",
+        database_ssl=True,
+        allowed_hosts=["api.example.invalid"],
+        cors_origins=["https://app.example.invalid"],
+    )
+    assert settings.cors_origins == ["https://app.example.invalid"]
