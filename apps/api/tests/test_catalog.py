@@ -15,17 +15,24 @@ class FakeResult:
             [SimpleNamespace(_mapping=row, **row) if isinstance(row, dict) else row for row in self._rows]
         )
 
+    def first(self):
+        return next(iter(self), None)
+
 
 class FakeConnection:
     def __init__(self, rows_by_query):
         self._rows_by_query = rows_by_query
 
-    def execute(self, statement):
+    def execute(self, statement, params=None):
         query = str(statement)
         if "FROM service_module_catalog" in query:
             return FakeResult(self._rows_by_query["modules"])
         if "FROM shared_capability_catalog" in query:
-            return FakeResult(self._rows_by_query["capabilities"])
+            rows = self._rows_by_query["capabilities"]
+            if "WHERE capability_id = :capability_id" in query:
+                requested_id = params["capability_id"]
+                rows = [row for row in rows if row.capability_id == requested_id]
+            return FakeResult(rows)
         raise AssertionError(f"Unexpected catalogue query: {query}")
 
 
@@ -264,3 +271,49 @@ def test_catalogue_search_uses_unicode_canonical_equivalence_and_collapsed_white
     # The query uses decomposed e + combining acute; the catalogue stores NFC.
     payload = main.search_service_catalog("  CAFE\u0301   LEARNING  ")
     assert [item["module_code"] for item in payload["results"]] == ["mod_77"]
+
+
+
+def test_shared_capability_detail_returns_registered_capability(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=34, display_name="Low-Bandwidth Optimisation Engine", lifecycle_status="in_development"),
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    payload = main.get_shared_capability(34)
+
+    assert payload == {
+        "capability_id": "34",
+        "display_name": "Low-Bandwidth Optimisation Engine",
+        "lifecycle_status": "in_development",
+    }
+
+
+def test_shared_capability_detail_returns_not_found_for_unregistered_id(monkeypatch):
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": []}))
+
+    from fastapi import HTTPException
+    import pytest
+
+    with pytest.raises(HTTPException) as error:
+        main.get_shared_capability(38)
+
+    assert error.value.status_code == 404
+
+
+def test_shared_capability_detail_endpoint_validates_id_and_returns_payload(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=1, display_name="Multilingual voice assistant", lifecycle_status="planned"),
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    with TestClient(main.app) as client:
+        valid = client.get("/api/v1/capabilities/1")
+        below_range = client.get("/api/v1/capabilities/0")
+        above_range = client.get("/api/v1/capabilities/39")
+
+    assert valid.status_code == 200
+    assert valid.json()["capability_id"] == "01"
+    assert valid.json()["lifecycle_status"] == "planned"
+    assert below_range.status_code == 422
+    assert above_range.status_code == 422
