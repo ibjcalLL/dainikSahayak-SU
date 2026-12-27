@@ -120,6 +120,6 @@ def test_api_responses_include_baseline_security_headers():
 
 def test_catalogue_search_rejects_invisible_unicode_format_controls():
     with TestClient(app) as client:
-        response = client.get("/api/v1/search", params={"q": "leave\\u202eapplication"})
+        response = client.get("/api/v1/search", params={"q": "leave\u202eapplication"})
     assert response.status_code == 422
     assert "leave" not in response.text
