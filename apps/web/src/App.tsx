@@ -230,7 +230,8 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell" lang={languageTag[language]}>
+    <main id="main-content" className="app-shell" lang={languageTag[language]} tabIndex={-1}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="topbar">
         <a className="brand" href="/" aria-label={text.homeLabel}>
           <img className="brand-mark" src="/brand/dainik-sahayak-mark.svg" alt="" aria-hidden="true" />
