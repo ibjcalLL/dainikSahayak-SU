@@ -6,6 +6,7 @@ const html = readFileSync("index.html", "utf8");
 const network = readFileSync("src/networkProfile.ts", "utf8");
 const serviceSearch = readFileSync("src/ServiceSearch.tsx", "utf8");
 const aiMitra = readFileSync("src/AiMitra.tsx", "utf8");
+const assistantQuery = readFileSync("src/assistantQuery.ts", "utf8");
 const boundedResponse = readFileSync("src/boundedResponse.ts", "utf8");
 const schoolTransfer = readFileSync("src/SchoolTransferRequest.tsx", "utf8");
 const cataloguePayload = readFileSync("src/cataloguePayload.ts", "utf8");
@@ -17,7 +18,7 @@ const checks = [
   ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
   ["accessible text scaling has bounded increase and decrease controls", app.includes("setTextScale") && app.includes("Math.max(0.9") && app.includes("Math.min(1.3")],
-  ["text scaling is exposed with accessible labels and live percentage", app.includes("Decrease text size") && app.includes("Increase text size") && app.includes("aria-live=\"polite\"")],
+  ["text scaling is exposed with accessible labels and live percentage", app.includes("Decrease text size") && app.includes("Increase text size") && app.includes('aria-live="polite"')],
   ["global dashboard hero and primary navigation landmarks exist", app.includes("global-hero") && app.includes("dashboard-nav")],
   ["approved lotus-and-human brand mark is used in the app header", app.includes('src="/brand/dainik-sahayak-mark.svg"') && app.includes("দৈনিক সহায়ক")],
   ["brand mark has accessible SVG title and description", brandMark.includes("<title") && brandMark.includes("<desc")],
@@ -39,16 +40,16 @@ const checks = [
   ["catalogue search announces result counts after a successful search", serviceSearch.includes("{copy.resultCount} {results.length}") && serviceSearch.includes('aria-live="polite"')],
   ["service search English fallback contains no unresolved copy placeholders", !serviceSearch.match(/en:\s*\{[^}]*\{copy\./s)],
   ["service search supports all five approved interface languages", serviceSearch.includes('"bn-Latn"') && serviceSearch.includes('"hi-Latn"') && serviceSearch.includes("searchCopy[language]") && app.includes('language={languageTag[language] as "en" | "bn"')],
-  ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes("role=\"status\" aria-live=\"polite\">{copy.progress}")],
+  ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes('role="status" aria-live="polite">{copy.progress}')],
   ["AI Mitra validates catalogue responses before rendering", aiMitra.includes("parseServiceSearchPayload(payload)")],
   ["AI Mitra bounds response bytes and handles malformed JSON safely", aiMitra.includes("readBoundedResponseText(response, 65536)") && boundedResponse.includes("bytesRead > maxBytes") && aiMitra.includes("JSON.parse(responseBody)") && aiMitra.includes("Catalogue response was not valid JSON")],
   ["AI Mitra cancels previous catalogue requests and on unmount", aiMitra.includes("activeRequest.current?.abort()") && aiMitra.includes("useEffect(() => () =>")],
   ["AI Mitra suppresses stale and aborted request results", aiMitra.includes("sequence !== requestSequence.current") && aiMitra.includes('caught.name === "AbortError"')],
   ["AI Mitra query edits cancel pending requests and clear stale state", aiMitra.includes("function updateQuery(value: string)") && aiMitra.includes("setResults([])") && aiMitra.includes("onChange={event => updateQuery(event.target.value)}")],
-  ["AI Mitra query input is bounded and associated with its guidance", aiMitra.includes("maxLength={100} minLength={2} required") && aiMitra.includes('aria-describedby="ai-mitra-boundary"') && aiMitra.includes("aria-busy={busy}")],
+  ["AI Mitra query input is bounded by grapheme-aware validation and has accessible guidance", aiMitra.includes("maxLength={1200} minLength={2} required") && aiMitra.includes('aria-describedby="ai-mitra-boundary"') && aiMitra.includes("aria-busy={busy}") && aiMitra.includes("normalizeAssistantQuery(query)") && assistantQuery.includes("MAX_ASSISTANT_QUERY_LENGTH = 100") && assistantQuery.includes("segmentGraphemes(normalized).length")],
   ["AI Mitra catalogue requests have a bounded timeout", aiMitra.includes("AbortSignal.timeout(15000)") && aiMitra.includes("AbortSignal.any([controller.signal")],
   ["AI Mitra distinguishes timeout from cancellation and localizes timeout feedback", aiMitra.includes('caught.name === "TimeoutError"') && aiMitra.includes("copy.timeout") && ["The catalogue request timed out", "অনুরোধের সময় শেষ", "Request-er shomoy shesh", "अनुरोध का समय समाप्त", "Request ka time khatam"].every(text => aiMitra.includes(text))],
-  ["AI Mitra resets localized conversation status and aborts work on language change", aiMitra.includes("}, [language]);") && aiMitra.includes("setReply(messages[language].intro)") && aiMitra.includes(`setResults([]);\n    setReply(messages[language].intro)`) && aiMitra.includes("activeRequest.current?.abort()")],
+  ["AI Mitra resets localized conversation status and aborts work on language change", aiMitra.includes("}, [language]);") && aiMitra.includes("setReply(messages[language].intro)") && aiMitra.includes('setResults([]);\n    setReply(messages[language].intro)') && aiMitra.includes("activeRequest.current?.abort()")],
   ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isValidLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
   ["local task records reject control characters before storage or display", taskStore.includes("!/[\\p{Cc}\\p{Cf}]/u.test(task.title)")],
@@ -61,8 +62,8 @@ const checks = [
   ["offline replay selects only due operations in stable order with a bounded batch", taskStore.includes("readDueSyncOperations") && taskStore.includes(".filter(operation => operation.nextAttemptAt <= now)") && taskStore.includes(".sort((left, right) => left.createdAt - right.createdAt") && taskStore.includes("left.idempotencyKey.localeCompare(right.idempotencyKey)") && taskStore.includes("limit > 1000")],
   ["sync operations are acknowledged only by explicit idempotency key", taskStore.includes("acknowledgeSyncOperation") && taskStore.includes("item.idempotencyKey !== idempotencyKey")],
   ["offline sync queue validates records before replay", taskStore.includes("readPendingSyncOperations") && taskStore.includes("isValidSyncQueue(saved)") && taskStore.includes("value.every(isSyncOperation)")],
-  ["MOD_22 school transfer request form is mounted in the dashboard", app.includes("import SchoolTransferRequest from \"./SchoolTransferRequest\"") && app.includes("<SchoolTransferRequest />")],
-  ["MOD_22 school transfer request exposes accessible labels and editable output", schoolTransfer.includes("aria-labelledby=\"school-transfer-title\"") && schoolTransfer.includes("aria-label=\"Editable school transfer request draft\"") && schoolTransfer.includes("aria-live=\"polite\"")],
+  ["MOD_22 school transfer request form is mounted in the dashboard", app.includes('import SchoolTransferRequest from "./SchoolTransferRequest"') && app.includes("<SchoolTransferRequest />")],
+  ["MOD_22 school transfer request exposes accessible labels and editable output", schoolTransfer.includes('aria-labelledby="school-transfer-title"') && schoolTransfer.includes('aria-label="Editable school transfer request draft"') && schoolTransfer.includes('aria-live="polite"')],
   ["MOD_22 school transfer request clearly disclaims certificate issuance", schoolTransfer.includes("does not issue a Transfer Certificate") && schoolTransfer.includes("Not saved · Not submitted")],
   ["main application exposes selected language", app.includes('<main id="main-content" className="app-shell" lang={languageTag[language]}')],
   ["task input exposes selected language", app.includes('id="task-entry" lang={languageTag[language]}')],
