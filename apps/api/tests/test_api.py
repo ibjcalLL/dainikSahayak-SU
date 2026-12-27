@@ -146,3 +146,21 @@ def test_unicode_search_guard_rejects_bidi_overrides_and_control_characters():
         reject_unicode_control_characters("leave\x00application")
     assert bidi.value.status_code == 422
     assert control.value.status_code == 422
+
+
+def test_production_configuration_rejects_wildcard_allowed_hosts():
+    with pytest.raises(ValidationError, match="Wildcard ALLOWED_HOSTS"):
+        Settings(
+            app_env="production",
+            database_url="postgresql+psycopg://api_user:example@db.example.invalid/app",
+            database_ssl=True,
+            allowed_hosts=["*"],
+            cors_origins=["https://app.example.invalid"],
+        )
+
+
+def test_trusted_host_middleware_rejects_unapproved_host_header():
+    with TestClient(app) as client:
+        response = client.get("/health/live", headers={"Host": "attacker.example.invalid"})
+    assert response.status_code == 400
+    assert "status" not in response.json()
