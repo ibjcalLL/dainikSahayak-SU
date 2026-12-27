@@ -1,4 +1,5 @@
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -25,6 +26,10 @@ class Settings(BaseSettings):
             raise ValueError("A production DATABASE_URL must be supplied through the secret manager")
         if self.app_env == "production" and not self.database_ssl:
             raise ValueError("DATABASE_SSL must be enabled in production")
+        if self.app_env == "production":
+            database_host = urlsplit(self.database_url).hostname
+            if database_host is None or database_host.casefold() in {"localhost", "127.0.0.1", "::1"}:
+                raise ValueError("A production DATABASE_URL must use a non-local database host")
         local_hosts = {"localhost", "127.0.0.1", "testserver"}
         if self.app_env == "production" and "*" in self.allowed_hosts:
             raise ValueError("Wildcard ALLOWED_HOSTS are not permitted in production")
