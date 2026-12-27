@@ -33,6 +33,8 @@ export type SyncOperation = {
   attempts: number;
   nextAttemptAt: number;
   lastError: string | null;
+  leaseId?: string | null;
+  leaseExpiresAt?: number | null;
 };
 
 /** Return the earliest future retry timestamp without exposing queued payloads. */
@@ -56,7 +58,7 @@ export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
 function isSyncOperation(value: unknown): value is SyncOperation {
   if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
-  const allowedKeys = new Set(["idempotencyKey", "kind", "taskId", "payload", "createdAt", "attempts", "nextAttemptAt", "lastError"]);
+  const allowedKeys = new Set(["idempotencyKey", "kind", "taskId", "payload", "createdAt", "attempts", "nextAttemptAt", "lastError", "leaseId", "leaseExpiresAt"]);
   if (Object.keys(item).some(key => !allowedKeys.has(key))) return false;
   const validKey = typeof item.idempotencyKey === "string"
     && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.idempotencyKey);
@@ -70,7 +72,13 @@ function isSyncOperation(value: unknown): value is SyncOperation {
     && Number.isSafeInteger(item.attempts) && Number(item.attempts) >= 0 && Number(item.attempts) <= 30
     && Number.isSafeInteger(item.nextAttemptAt) && Number(item.nextAttemptAt) >= 0 && Number(item.nextAttemptAt) <= 8640000000000000
     && validPayload
-    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\p{Cc}\p{Cf}]/u.test(item.lastError)));
+    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\p{Cc}\p{Cf}]/u.test(item.lastError)))
+    && ((item.leaseId === undefined && item.leaseExpiresAt === undefined)
+      || (typeof item.leaseId === "string"
+        && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.leaseId)
+        && Number.isSafeInteger(item.leaseExpiresAt)
+        && Number(item.leaseExpiresAt) >= 0
+        && Number(item.leaseExpiresAt) <= 8640000000000000));
 }
 
 export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: number, payload: LocalTask | null): Promise<SyncOperation> {
@@ -228,6 +236,69 @@ export async function readPendingSyncOperations(): Promise<SyncOperation[]> {
   } finally { database.close(); }
 }
 
+/** Select due operations and attach per-operation fencing leases; safe to repeat after expiry. */
+export function leaseDueSyncOperations(
+  operations: unknown,
+  now = Date.now(),
+  limit = 100,
+  leaseMs = 60000,
+  createKey: () => string = () => globalThis.crypto.randomUUID(),
+): SyncOperation[] {
+  if (!isValidSyncQueue(operations)
+    || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
+    || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000
+    || !Number.isSafeInteger(leaseMs) || leaseMs < 1000 || leaseMs > 300000
+    || now + leaseMs > 8640000000000000
+    || typeof createKey !== "function") throw new Error("Invalid offline sync lease request.");
+  const claimable = operations.filter(operation => operation.nextAttemptAt <= now
+    && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
+    .sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey))
+    .slice(0, limit);
+  const claimed = new Map(claimable.map(operation => [operation.idempotencyKey, {
+    ...operation, leaseId: createKey(), leaseExpiresAt: now + leaseMs,
+  }]));
+  const result = operations.map(operation => claimed.get(operation.idempotencyKey) ?? operation);
+  if (!isValidSyncQueue(result)) throw new Error("Offline sync lease generation produced invalid queue state.");
+  return result;
+}
+
+/** Claim due work inside one IndexedDB readwrite transaction to coordinate app tabs. */
+export async function claimDueSyncOperations(now = Date.now(), limit = 100, leaseMs = 60000): Promise<SyncOperation[]> {
+  if (!globalThis.crypto?.randomUUID) throw new Error("Secure sync lease generation is unavailable in this browser.");
+  if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
+    || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000
+    || !Number.isSafeInteger(leaseMs) || leaseMs < 1000 || leaseMs > 300000
+    || now + leaseMs > 8640000000000000) throw new Error("Invalid offline sync lease request.");
+  const database = await openTaskDatabase();
+  try {
+    return await new Promise((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(OUTBOX_KEY);
+      let claimed: SyncOperation[] = [];
+      request.onsuccess = () => {
+        try {
+          const saved: unknown = request.result ?? [];
+          if (!isValidSyncQueue(saved)) throw new Error("Offline sync queue is invalid.");
+          const updated = leaseDueSyncOperations(saved, now, limit, leaseMs);
+          const priorKeys = new Set(saved.map(item => item.idempotencyKey + ":" + (item.leaseId ?? "")));
+          claimed = updated.filter(item => item.leaseId
+            && item.leaseExpiresAt === now + leaseMs
+            && !priorKeys.has(item.idempotencyKey + ":" + item.leaseId));
+          store.put(updated, OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to claim offline sync operations."));
+        }
+      };
+      request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue for claiming."));
+      transaction.oncomplete = () => resolve(claimed);
+      transaction.onerror = () => reject(transaction.error ?? new Error("Unable to claim offline sync operations."));
+      transaction.onabort = () => reject(transaction.error ?? new Error("Offline sync claim transaction was aborted."));
+    });
+  } finally { database.close(); }
+  }
+
 export async function readDueSyncOperations(now = Date.now(), limit = 100): Promise<SyncOperation[]> {
   if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000 || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) {
     throw new Error("Invalid offline sync replay window.");
@@ -252,7 +323,7 @@ export function calculateSyncRetryDelay(attempts: number): number {
   return Math.min(3600000, 1000 * (2 ** Math.min(attempts - 1, 12)));
 }
 
-export async function recordSyncFailure(idempotencyKey: string, message: string): Promise<void> {
+export async function recordSyncFailure(idempotencyKey: string, message: string, leaseId?: string): Promise<void> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)
     || typeof message !== "string") throw new Error("Invalid sync failure details.");
   const safeMessage = sanitizeSyncError(message);
@@ -265,13 +336,17 @@ export async function recordSyncFailure(idempotencyKey: string, message: string)
       request.onsuccess = () => {
         const saved: unknown = request.result ?? [];
         if (!isValidSyncQueue(saved)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
-        const exists = saved.some(item => item.idempotencyKey === idempotencyKey);
-        if (!exists) { transaction.abort(); reject(new Error("Sync operation was not found in the pending queue.")); return; }
+        const matching = saved.find(item => item.idempotencyKey === idempotencyKey);
+        if (!matching) { transaction.abort(); reject(new Error("Sync operation was not found in the pending queue.")); return; }
+        if ((matching.leaseId !== undefined && matching.leaseId !== null && matching.leaseId !== leaseId)
+          || (leaseId !== undefined && matching.leaseId !== leaseId)) {
+          transaction.abort(); reject(new Error("Sync operation lease is missing, expired or no longer owned.")); return;
+        }
         const updated = saved.map(item => {
           if (item.idempotencyKey !== idempotencyKey) return item;
           const attempts = Math.min(30, item.attempts + 1);
           const delay = calculateSyncRetryDelay(attempts);
-          return { ...item, attempts, nextAttemptAt: Date.now() + delay, lastError: safeMessage };
+          return { ...item, attempts, nextAttemptAt: Date.now() + delay, lastError: safeMessage, leaseId: null, leaseExpiresAt: null };
         });
         store.put(updated, OUTBOX_KEY);
       };
@@ -283,7 +358,7 @@ export async function recordSyncFailure(idempotencyKey: string, message: string)
   } finally { database.close(); }
 }
 
-export async function acknowledgeSyncOperation(idempotencyKey: string): Promise<void> {
+export async function acknowledgeSyncOperation(idempotencyKey: string, leaseId?: string): Promise<void> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)) {
     throw new Error("Invalid sync acknowledgement key.");
   }
@@ -296,6 +371,11 @@ export async function acknowledgeSyncOperation(idempotencyKey: string): Promise<
       request.onsuccess = () => {
         const saved: unknown = request.result ?? [];
         if (!isValidSyncQueue(saved)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
+        const matching = saved.find(item => item.idempotencyKey === idempotencyKey);
+        if (!matching || (matching.leaseId !== undefined && matching.leaseId !== null && matching.leaseId !== leaseId)
+          || (leaseId !== undefined && matching.leaseId !== leaseId)) {
+          transaction.abort(); reject(new Error("Sync operation lease is missing, expired or no longer owned.")); return;
+        }
         const remaining = saved.filter(item => item.idempotencyKey !== idempotencyKey);
         if (remaining.length === saved.length) {
           transaction.abort();
