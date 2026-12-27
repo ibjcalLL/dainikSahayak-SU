@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -31,6 +31,21 @@ const validOperation = {
   lastError: null
 };
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+const leasedQueue = leaseDueSyncOperations([
+  validOperation,
+  { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", taskId: 8, payload: { ...validTask, id: 8 }, createdAt: 110, leaseId: "123e4567-e89b-42d3-a456-426614174002", leaseExpiresAt: 900 },
+  { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174003", taskId: 9, payload: { ...validTask, id: 9 }, createdAt: 120, nextAttemptAt: 500 }
+], 200, 10, 60000, () => "123e4567-e89b-42d3-a456-426614174099");
+assert.equal(leasedQueue[0].leaseId, "123e4567-e89b-42d3-a456-426614174099", "due unleased operations receive a fencing lease");
+assert.equal(leasedQueue[0].leaseExpiresAt, 60200, "leases have a bounded expiry timestamp");
+assert.equal(leasedQueue[1].leaseId, "123e4567-e89b-42d3-a456-426614174002", "active leases are not stolen");
+assert.equal(leasedQueue[2].leaseId, undefined, "future retry operations are not claimed");
+const expiredLease = leaseDueSyncOperations([
+  { ...validOperation, leaseId: "123e4567-e89b-42d3-a456-426614174002", leaseExpiresAt: 199 }
+], 200, 10, 60000, () => "123e4567-e89b-42d3-a456-426614174099");
+assert.equal(expiredLease[0].leaseId, "123e4567-e89b-42d3-a456-426614174099", "expired leases can be reclaimed");
+assert.throws(() => leaseDueSyncOperations([validOperation], 200, 10, 999), /Invalid offline sync lease/, "too-short leases are rejected");
+assert.throws(() => leaseDueSyncOperations([validOperation], 200, 10, 60000, () => "not-a-uuid"), /invalid queue state/, "invalid lease IDs fail closed");
 
 const replacement = mergeTaskSyncOperations([validOperation], [
   { kind: "task-upsert", taskId: 7, payload: { ...validTask, title: "Updated task" } }
@@ -110,4 +125,4 @@ assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
-console.log("PASS: 34 offline task and sync queue validation checks");
+console.log("PASS: 40 offline task and sync queue validation checks");
