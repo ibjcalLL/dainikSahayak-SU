@@ -35,7 +35,7 @@ const checks = [
   ["catalogue search input has native search semantics and bounded accessible guidance", serviceSearch.includes('type="search" required minLength={2} autoComplete="off"') && serviceSearch.includes('aria-describedby="service-search-help"') && serviceSearch.includes("maxLength={100}")],
   ["catalogue search offers an accessible clear action that resets stale state", serviceSearch.includes("aria-label={copy.clear}") && serviceSearch.includes('onClick={() => updateQuery("")}')],
   ["catalogue search announces result counts after a successful search", serviceSearch.includes("{copy.resultCount} {results.length}") && serviceSearch.includes('aria-live="polite"')],
-  ["service search English fallback contains no unresolved copy placeholders", !serviceSearch.match(/en:\\s*\\{[^}]*\\{copy\\./s)],
+  ["service search English fallback contains no unresolved copy placeholders", !serviceSearch.match(/en:\s*\{[^}]*\{copy\./s)],
   ["service search supports all five approved interface languages", serviceSearch.includes('"bn-Latn"') && serviceSearch.includes('"hi-Latn"') && serviceSearch.includes("searchCopy[language]") && app.includes('language={languageTag[language] as "en" | "bn"')],
   ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes("role=\"status\" aria-live=\"polite\">{copy.progress}")],
   ["AI Mitra validates catalogue responses before rendering", aiMitra.includes("parseServiceSearchPayload(payload)")],
