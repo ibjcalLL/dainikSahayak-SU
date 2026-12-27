@@ -225,3 +225,83 @@ def test_production_configuration_accepts_explicit_https_origin():
         cors_origins=["https://app.example.invalid"],
     )
     assert settings.cors_origins == ["https://app.example.invalid"]
+
+
+
+@pytest.mark.parametrize(
+    "database_host",
+    ["localhost.", "db.localhost", "127.0.0.2", "::ffff:127.0.0.1"],
+)
+def test_production_configuration_rejects_local_database_host_aliases(database_host):
+    host = f"[{database_host}]" if ":" in database_host else database_host
+    with pytest.raises(ValidationError, match="non-local database host"):
+        Settings(
+            app_env="production",
+            database_url=f"postgresql+psycopg://api_user:example@{host}:5432/app",
+            database_ssl=True,
+            allowed_hosts=["api.example.invalid"],
+            cors_origins=["https://app.example.invalid"],
+        )
+
+
+@pytest.mark.parametrize(
+    "database_url",
+    [
+        "mysql+pymysql://api_user:example@db.example.invalid/app",
+        "postgresql+psycopg://api_user:example@db.example.invalid/app?sslmode=disable",
+        "postgresql+psycopg://api_user:example@db.example.invalid/app?sslmode=allow",
+        "postgresql+psycopg://api_user:example@db.example.invalid/app?sslmode=prefer",
+        "postgresql+psycopg://api_user:example@db.example.invalid/app?sslmode=",
+        "postgresql+psycopg://api_user:example@db.example.invalid/app?sslmode=require&sslmode=disable",
+        "postgresql+psycopg://api_user:example@db.example.invalid/app#unexpected",
+        "postgresql+psycopg://api_user:example@db.example.invalid",
+        "postgresql+psycopg://api_user:example@db.example.invalid:bad/app",
+        "postgresql+psycopg://api_user:example@db.example.invalid:99999/app",
+    ],
+)
+def test_production_configuration_rejects_unsafe_database_urls(database_url):
+    with pytest.raises(ValidationError):
+        Settings(
+            app_env="production",
+            database_url=database_url,
+            database_ssl=True,
+            allowed_hosts=["api.example.invalid"],
+            cors_origins=["https://app.example.invalid"],
+        )
+
+
+@pytest.mark.parametrize("sslmode", ["require", "verify-ca", "verify-full"])
+def test_production_configuration_accepts_secure_postgresql_tls_modes(sslmode):
+    configured = Settings(
+        app_env="production",
+        database_url=(
+            "postgresql+psycopg://api_user:example@db.example.invalid:5432/app"
+            f"?sslmode={sslmode}"
+        ),
+        database_ssl=True,
+        allowed_hosts=["api.example.invalid"],
+        cors_origins=["https://app.example.invalid"],
+    )
+    assert configured.database_ssl is True
+
+
+@pytest.mark.parametrize("sslmode", ["require", "verify-ca", "verify-full"])
+def test_database_connect_args_preserve_explicit_secure_tls_mode(sslmode):
+    from dainik_sahayak_api.database import database_connect_args
+
+    url = f"postgresql+psycopg://api_user:example@db.example.invalid/app?sslmode={sslmode}"
+    assert database_connect_args(url, True) == {}
+
+
+def test_database_connect_args_enforces_tls_when_url_has_no_sslmode():
+    from dainik_sahayak_api.database import database_connect_args
+
+    url = "postgresql+psycopg://api_user:example@db.example.invalid/app"
+    assert database_connect_args(url, True) == {"sslmode": "require"}
+
+
+def test_database_connect_args_does_not_add_tls_when_disabled_outside_production():
+    from dainik_sahayak_api.database import database_connect_args
+
+    url = "postgresql+psycopg://api_user:example@localhost/app"
+    assert database_connect_args(url, False) == {}
