@@ -46,7 +46,7 @@ def test_same_name_and_future_correction_date_are_rejected():
     with TestClient(app) as client:
         same = client.post(
             "/api/v1/modules/mod_21/draft",
-            json={**BASE, "desired_name_spelling": "asha doss"},
+            json={**BASE, "desired_name_spelling": "Asha Doss"},
         )
         later = client.post(
             "/api/v1/modules/mod_21/draft",
