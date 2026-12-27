@@ -35,9 +35,16 @@ class VehicleSaleDraftRequest(BaseModel):
     sale_date: date
     consideration_amount: Decimal | None = Field(
         default=None, gt=0, le=Decimal("1000000000"),
-        max_digits=13, decimal_places=2, strict=True,
+        max_digits=13, decimal_places=2,
     )
     finance_status: Literal["unknown", "financed", "no_known_finance"] = "unknown"
+
+    @field_validator("consideration_amount", mode="before")
+    @classmethod
+    def require_decimal_string(cls, value):
+        if value is not None and not isinstance(value, str):
+            raise ValueError("Enter consideration as a decimal string.")
+        return value
 
     @field_validator("seller_name", "buyer_name", "vehicle_description")
     @classmethod
