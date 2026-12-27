@@ -50,7 +50,7 @@ class CivilRegistrationLateRequest(BaseModel):
             raise ValueError("Control and directional-format characters are not allowed.")
         if not value.strip():
             raise ValueError("This field cannot be blank.")
-        return value.strip()
+        return unicodedata.normalize("NFC", value).strip()
 
     @field_validator("supporting_document_categories")
     @classmethod
