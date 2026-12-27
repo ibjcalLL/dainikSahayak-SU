@@ -68,7 +68,8 @@ def validation_error_response(request: Request, error: RequestValidationError) -
     def safe_label(value: object, limit: int = 200) -> str:
         cleaned = "".join(
             character for character in str(value)
-            if unicodedata.category(character) != "Cc"
+            if unicodedata.category(character) not in {"Cc", "Cs"}
+            and (unicodedata.category(character) != "Cf" or character in {"\\u200c", "\\u200d"})
         )
         return cleaned[:limit]
 
