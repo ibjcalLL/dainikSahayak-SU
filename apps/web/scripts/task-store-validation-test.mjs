@@ -120,6 +120,41 @@ const replacement = mergeTaskSyncOperations([validOperation], [
 assert.equal(replacement.length, 1, "new desired state replaces the prior operation for the same task");
 assert.equal(replacement[0].payload.title, "Updated task", "replacement keeps the newest task payload");
 assert.equal(replacement[0].attempts, 0, "replacement resets retry state");
+
+const validChange = { kind: "task-upsert", taskId: 8, payload: { ...validTask, id: 8 } };
+let changeSlotGetterInvocations = 0;
+const accessorChangeArray = [validChange];
+Object.defineProperty(accessorChangeArray, "0", { enumerable: true, get() { changeSlotGetterInvocations += 1; return validChange; } });
+assert.throws(() => mergeTaskSyncOperations([], accessorChangeArray, 200, () => "123e4567-e89b-42d3-a456-426614174099"), /Invalid offline task sync batch/, "accessor-backed change array slots are rejected");
+assert.equal(changeSlotGetterInvocations, 0, "change batch validation never invokes array-slot getters");
+
+let changeFieldGetterInvocations = 0;
+const accessorChange = { taskId: 8, kind: "task-upsert" };
+Object.defineProperty(accessorChange, "payload", { enumerable: true, get() { changeFieldGetterInvocations += 1; return { ...validTask, id: 8 }; } });
+assert.throws(() => mergeTaskSyncOperations([], [accessorChange], 200, () => "123e4567-e89b-42d3-a456-426614174099"), /Invalid offline task sync batch/, "accessor-backed change record fields are rejected");
+assert.equal(changeFieldGetterInvocations, 0, "change batch validation never invokes record getters");
+
+const decoratedChanges = [validChange];
+decoratedChanges.metadata = "unexpected";
+assert.throws(() => mergeTaskSyncOperations([], decoratedChanges, 200, () => "123e4567-e89b-42d3-a456-426614174099"), /Invalid offline task sync batch/, "custom change array properties are rejected");
+const symbolDecoratedChanges = [validChange];
+symbolDecoratedChanges[Symbol("private")] = true;
+assert.throws(() => mergeTaskSyncOperations([], symbolDecoratedChanges, 200, () => "123e4567-e89b-42d3-a456-426614174099"), /Invalid offline task sync batch/, "symbol-keyed change array properties are rejected");
+const decoratedEmptyChanges = [];
+decoratedEmptyChanges.metadata = "unexpected";
+assert.throws(() => mergeTaskSyncOperations([], decoratedEmptyChanges, 200), /Invalid offline task sync batch/, "decorated empty change batches are rejected");
+const inheritedChange = Object.create({ kind: "task-upsert", taskId: 8, payload: { ...validTask, id: 8 } });
+assert.throws(() => mergeTaskSyncOperations([], [inheritedChange], 200), /Invalid offline task sync batch/, "inherited change record fields are rejected");
+const decoratedChange = { ...validChange, unexpected: true };
+assert.throws(() => mergeTaskSyncOperations([], [decoratedChange], 200), /Invalid offline task sync batch/, "unknown change record fields are rejected");
+const symbolChange = { ...validChange, [Symbol("private")]: true };
+assert.throws(() => mergeTaskSyncOperations([], [symbolChange], 200), /Invalid offline task sync batch/, "symbol-keyed change record fields are rejected");
+assert.throws(() => mergeTaskSyncOperations([], [validChange, validChange], 200), /invalid or duplicate change/, "duplicate task IDs are rejected before queue mutation");
+let payloadGetterInvocations = 0;
+const accessorPayload = { id: 8, completed: false };
+Object.defineProperty(accessorPayload, "title", { enumerable: true, get() { payloadGetterInvocations += 1; return "unsafe"; } });
+assert.throws(() => mergeTaskSyncOperations([], [{ kind: "task-upsert", taskId: 8, payload: accessorPayload }], 200), /invalid or duplicate change/, "accessor-backed task payloads are rejected");
+assert.equal(payloadGetterInvocations, 0, "change payload validation never invokes task getters");
 assert.throws(() => mergeTaskSyncOperations([], [
   { kind: "task-upsert", taskId: 7, payload: validTask },
   { kind: "task-upsert", taskId: 8, payload: { ...validTask, id: 8 } }
