@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "generated_from_ref": "main",
-  "source_commit": "4a63e63ee3a47335010f6107baec9d347bf65b17",
+  "source_commit": "c6453c14f3a49522e3ec52824f62d174af6a3f06",
   "generated_at_utc": "2026-12-27",
   "scope": {
     "service_modules": 102,
@@ -19,7 +19,16 @@
       "Functional prototype slice": 8
     },
     "formal_module_acceptance_count": 0,
-    "formal_capability_acceptance_count": 0
+    "formal_capability_acceptance_count": 0,
+    "module_artifact_evidence": {
+      "modules_with_api_source": 31,
+      "modules_with_dedicated_api_test": 31,
+      "modules_with_api_source_test_pair": 31,
+      "modules_with_ui_component": 16,
+      "modules_with_any_partial_evidence": 31,
+      "modules_without_mapped_module_source_test_or_ui_artifacts": 71,
+      "formally_accepted": 0
+    }
   },
   "acceptance_rule": "Formal acceptance requires approved specification, source implementation, tests, integration, security/privacy/domain review and release evidence. Specification presence is not implementation evidence.",
   "modules": [
@@ -32,10 +41,27 @@
       "risk_tier": "R1 — Standard (provisional)",
       "shared_capability_mapping": "WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_01-leave-application-school-office.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/leave_application.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_01_leave_application.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/LeaveApplication.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/leave_application.py",
+          "apps/api/tests/test_module_01_leave_application.py",
+          "apps/web/src/LeaveApplication.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_02",
@@ -46,10 +72,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 Batch 01 first-pass semantic review complete; independent owner/security/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_02-bank-kyc-update-mobile-number-change.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_03",
@@ -60,10 +99,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 Batch 01 first-pass semantic review complete; independent owner/security/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_03-lost-cheque-atm-card-block-request.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_04",
@@ -74,10 +126,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave B first-pass semantic review complete; independent legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_04-house-shop-rent-agreement-draft.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_05",
@@ -88,10 +153,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave B first-pass semantic review complete; independent public-safety/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_05-lost-mobile-document-police-complaint-draft.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_06",
@@ -102,10 +180,27 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_06-job-biodata-resume-builder.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/resume_builder.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_06_resume_builder.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/ResumeBuilder.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/resume_builder.py",
+          "apps/api/tests/test_module_06_resume_builder.py",
+          "apps/web/src/ResumeBuilder.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_07",
@@ -116,10 +211,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave B first-pass semantic review complete; independent tax/accounting/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_07-cash-memo-gst-ready-retail-bill.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_08",
@@ -130,10 +238,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave B first-pass semantic review complete; independent accounting/consumer-rights/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_08-customer-udhaar-credit-ledger-reminder.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_09",
@@ -144,10 +265,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave B first-pass semantic review complete; independent payroll/accounting/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_09-staff-worker-monthly-salary-slip.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_10",
@@ -158,10 +292,27 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-03 pilot mapping retained; WP-07 Batch 01 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "02, 03, 10, 13, 17, 19; 05 conditional for PDF/report rendering",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/loan_emi_calculator.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_10_loan_emi_calculator.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/LoanEmiCalculator.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/loan_emi_calculator.py",
+          "apps/api/tests/test_module_10_loan_emi_calculator.py",
+          "apps/web/src/LoanEmiCalculator.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_11",
@@ -172,10 +323,27 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave C first-pass semantic review complete; independent financial-domain/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_11-post-office-rd-sip-savings-estimator.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/savings_estimator.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_11_savings_estimator.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/SavingsEstimator.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/savings_estimator.py",
+          "apps/api/tests/test_module_11_savings_estimator.py",
+          "apps/web/src/SavingsEstimator.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_12",
@@ -186,10 +354,27 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave C first-pass semantic review complete; independent tax/accounting/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_12-gst-tax-shop-profit-margin-calculator.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/gst_profit_calculator.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_12_gst_profit_calculator.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/GstProfitCalculator.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/gst_profit_calculator.py",
+          "apps/api/tests/test_module_12_gst_profit_calculator.py",
+          "apps/web/src/GstProfitCalculator.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_13",
@@ -200,10 +385,27 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave C first-pass semantic review complete; independent financial-domain/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_13-gold-loan-value-interest-estimator.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/gold_loan_estimator.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_13_gold_loan_estimator.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/GoldLoanEstimator.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/gold_loan_estimator.py",
+          "apps/api/tests/test_module_13_gold_loan_estimator.py",
+          "apps/web/src/GoldLoanEstimator.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_14",
@@ -214,10 +416,27 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 02 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_14-crop-fertilizer-seed-cost-calculator.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/crop_input_cost_calculator.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_14_crop_input_cost_calculator.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/CropInputCostCalculator.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/crop_input_cost_calculator.py",
+          "apps/api/tests/test_module_14_crop_input_cost_calculator.py",
+          "apps/web/src/CropInputCostCalculator.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_15",
@@ -228,10 +447,27 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "API estimate and dashboard form implemented; CI/device acceptance and independent agriculture/security/privacy approval pending; no persistence or live mandi feed",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_15-mandi-harvest-profit-transport-calculator.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/mandi_harvest_profit_calculator.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_15_mandi_harvest_profit_calculator.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/MandiHarvestProfitCalculator.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/mandi_harvest_profit_calculator.py",
+          "apps/api/tests/test_module_15_mandi_harvest_profit_calculator.py",
+          "apps/web/src/MandiHarvestProfitCalculator.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_16",
@@ -242,10 +478,27 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "Bounded editable request-letter endpoint and dashboard form added; CI, device acceptance and independent banking/legal/security/privacy approval pending; no eligibility decision, persistence or bank submission",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_16-kisan-credit-card-application-draft.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/kcc_application_draft.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_16_kcc_application_draft.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/KccApplicationDraft.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/kcc_application_draft.py",
+          "apps/api/tests/test_module_16_kcc_application_draft.py",
+          "apps/web/src/KccApplicationDraft.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_17",
@@ -256,10 +509,27 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "Bounded editable complaint draft API and dashboard form added; API CI, device acceptance and independent utility/security/privacy review pending; no provider verification, persistence or complaint submission",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_17-electricity-bill-meter-complaint-draft.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/electricity_bill_complaint_draft.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_17_electricity_bill_complaint_draft.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/ElectricityComplaintDraft.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/electricity_bill_complaint_draft.py",
+          "apps/api/tests/test_module_17_electricity_bill_complaint_draft.py",
+          "apps/web/src/ElectricityComplaintDraft.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_18",
@@ -270,10 +540,27 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "Separate add-member/name-correction editable draft journeys implemented; self-declared facts only; no eligibility, jurisdiction-verified checklist, persistence or official submission; independent West Bengal/public-distribution, legal, security, privacy and QA approval plus CI pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_18-ration-card-member-add-name-correction.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/ration_card_member_change_draft.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_18_ration_card_member_change_draft.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/RationCardMemberChangeDraft.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/ration_card_member_change_draft.py",
+          "apps/api/tests/test_module_18_ration_card_member_change_draft.py",
+          "apps/web/src/RationCardMemberChangeDraft.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_19",
@@ -284,10 +571,27 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "Privacy-minimised birth/death request-for-guidance draft implemented; no jurisdictional checklist, deadline calculation, event verification, legal determination, persistence or official submission; domain specialist, privacy/security, accessibility, CI and release reviews pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_19-birth-death-certificate-late-registration-request.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/civil_registration_late_request.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_19_civil_registration_late_request.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/CivilRegistrationLateRequest.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/civil_registration_late_request.py",
+          "apps/api/tests/test_module_19_civil_registration_late_request.py",
+          "apps/web/src/CivilRegistrationLateRequest.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_20",
@@ -298,10 +602,27 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "Character/domicile request-for-guidance draft and dashboard form implemented; no police/background check, residence verification, eligibility determination, jurisdiction-verified checklist, persistence or official submission; domain specialist, privacy/security, accessibility, CI and release reviews pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_20-character-domicile-certificate-application.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/character_domicile_application_draft.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_20_character_domicile_draft.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/CharacterDomicileDraft.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/character_domicile_application_draft.py",
+          "apps/api/tests/test_module_20_character_domicile_draft.py",
+          "apps/web/src/CharacterDomicileDraft.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_21",
@@ -312,10 +633,27 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "User-entered current/desired spelling request draft and dashboard form implemented; no sworn affidavit, notarisation, legal advice, identity verification, official record change, persistence or submission; legal/domain, privacy/security, accessibility, CI and release reviews pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_21-name-spelling-correction-affidavit-draft.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/name_spelling_correction_draft.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_21_name_spelling_correction_draft.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/NameSpellingCorrectionDraft.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/name_spelling_correction_draft.py",
+          "apps/api/tests/test_module_21_name_spelling_correction_draft.py",
+          "apps/web/src/NameSpellingCorrectionDraft.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_22",
@@ -326,10 +664,27 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "Bounded editable request-draft API, dashboard form and API tests added; CI/device acceptance and independent education/privacy/security review pending; no school verification, persistence or submission",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_22-school-transfer-certificate-tc-request.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/school_transfer_request.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_22_school_transfer_request.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/SchoolTransferRequest.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/school_transfer_request.py",
+          "apps/api/tests/test_module_22_school_transfer_request.py",
+          "apps/web/src/SchoolTransferRequest.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_23",
@@ -340,10 +695,26 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave D first-pass semantic review complete; independent education-domain/child-safety/privacy/security approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_23-school-college-fee-concession-application.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/fee_concession_application.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_23_fee_concession_application.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/fee_concession_application.py",
+          "apps/api/tests/test_module_23_fee_concession_application.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_24",
@@ -354,10 +725,26 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_24-medical-leave-application.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/medical_leave_application.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_24_medical_leave_application.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/medical_leave_application.py",
+          "apps/api/tests/test_module_24_medical_leave_application.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_25",
@@ -368,10 +755,26 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_25-employer-no-objection-certificate-noc.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/employer_noc_draft.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_25_employer_noc_draft.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/employer_noc_draft.py",
+          "apps/api/tests/test_module_25_employer_noc_draft.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_26",
@@ -382,10 +785,26 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 03 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_26-job-resignation-letter.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/resignation_letter.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_26_resignation_letter.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/resignation_letter.py",
+          "apps/api/tests/test_module_26_resignation_letter.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_27",
@@ -396,10 +815,26 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave D first-pass semantic review complete; independent privacy/security/accessibility and anti-discrimination review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_27-traditional-marriage-biodata-formatter.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/marriage_biodata_formatter.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_27_marriage_biodata_formatter.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/marriage_biodata_formatter.py",
+          "apps/api/tests/test_module_27_marriage_biodata_formatter.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_28",
@@ -410,10 +845,26 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 Batch 03 first-pass semantic review complete; independent owner/security/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_28-money-recovery-cheque-bounce-reminder.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_28_payment_reminder.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
+          "apps/api/tests/test_module_28_payment_reminder.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_29",
@@ -424,10 +875,26 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave B first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_29-aadhaar-pan-voter-id-helper.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_29_identity_document_helper.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
+          "apps/api/tests/test_module_29_identity_document_helper.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_30",
@@ -438,10 +905,26 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave D first-pass semantic review complete; independent land/revenue-domain/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_30-land-unit-converter-mutation-draft.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/land_unit_converter.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_30_land_unit_converter.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/land_unit_converter.py",
+          "apps/api/tests/test_module_30_land_unit_converter.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_31",
@@ -452,10 +935,26 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave F first-pass semantic review complete; independent vehicle/RTO/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_31-vehicle-sale-noc-rc-helper.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/vehicle_sale_noc_helper.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/vehicle_sale_noc_helper.py",
+          "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_32",
@@ -466,10 +965,26 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave B first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_32-old-age-widow-pension-application.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/pension_application_preparation.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_32_pension_application_preparation.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/pension_application_preparation.py",
+          "apps/api/tests/test_module_32_pension_application_preparation.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_33",
@@ -480,10 +995,26 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave F first-pass semantic review complete; independent MSME/public-policy/tax/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_33-small-shop-udyam-msme-helper.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/udyam_msme_helper.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_33_udyam_msme_helper.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/udyam_msme_helper.py",
+          "apps/api/tests/test_module_33_udyam_msme_helper.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_34",
@@ -494,10 +1025,27 @@
       "risk_tier": "R1 — Standard (provisional)",
       "shared_capability_mapping": "WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_34-shop-offer-festival-whatsapp-banner.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/shop_offer_banner.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_34_shop_offer_banner.py",
+        "api_test_present": true,
+        "ui_component_file": "apps/web/src/ShopOfferBanner.tsx",
+        "ui_component_present": true,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/shop_offer_banner.py",
+          "apps/api/tests/test_module_34_shop_offer_banner.py",
+          "apps/web/src/ShopOfferBanner.tsx"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_35",
@@ -508,10 +1056,26 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave E first-pass semantic review complete; independent utility/safety/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_35-lpg-gas-water-connection-helper.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/utility_connection_helper.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_35_utility_connection_helper.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/utility_connection_helper.py",
+          "apps/api/tests/test_module_35_utility_connection_helper.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_36",
@@ -522,10 +1086,26 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave B first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_36-income-scholarship-certificate-draft.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/income_scholarship_certificate.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_36_income_scholarship_certificate.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/income_scholarship_certificate.py",
+          "apps/api/tests/test_module_36_income_scholarship_certificate.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_37",
@@ -536,10 +1116,26 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave E first-pass semantic review complete; independent finance-domain/security/privacy/accessibility approval pending",
       "release_decision": "02, 03, 08, 09, 10, 17; 33 conditional for supported import/export; 35 optional",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/family_budget_expense_manager.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_37_family_budget_expense_manager.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/family_budget_expense_manager.py",
+          "apps/api/tests/test_module_37_family_budget_expense_manager.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_38",
@@ -550,10 +1146,26 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave E first-pass semantic review complete; independent clinical-safety/security/privacy/accessibility approval pending",
       "release_decision": "02, 03, 07, 08 optional, 09, 10, 16, 17; 27 conditional for approved remote channel delivery",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+        "specification_present": true,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_module_38_medicine_health_reminder.py",
+        "api_test_present": true,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py",
+          "apps/api/tests/test_module_38_medicine_health_reminder.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
+      }
     },
     {
       "module_id": "mod_39",
@@ -564,10 +1176,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_39-grocery-household-shopping-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_40",
@@ -578,10 +1203,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_40-family-calendar-reminder-centre.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_41",
@@ -592,10 +1230,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_41-all-in-one-bill-reminder.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_42",
@@ -606,10 +1257,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave E first-pass semantic review complete; independent public-policy/legal/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_42-government-scheme-discovery-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_43",
@@ -620,10 +1284,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_43-document-expiry-renewal-reminder.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_44",
@@ -634,10 +1311,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave E first-pass semantic review complete; independent public-service/legal/security/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_44-public-grievance-complaint-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_45",
@@ -648,10 +1338,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave F first-pass semantic review complete; independent ageing/accessibility/safeguarding/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_45-senior-citizen-assistance.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_46",
@@ -662,10 +1365,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave F first-pass semantic review complete; independent employment/fairness/security/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_46-job-vacancy-finder.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_47",
@@ -676,10 +1392,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_47-exam-admit-card-reminder.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_48",
@@ -690,10 +1419,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave F first-pass semantic review complete; independent education/child-safety/security/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_48-student-study-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_49",
@@ -704,10 +1446,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "02, 03, 04, 06, 17, 21; 22 and 24 conditional on authorised provider/agency approval",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_49-online-application-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_50",
@@ -718,10 +1473,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_50-translation-letter-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_51",
@@ -732,10 +1500,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave G first-pass semantic review complete; independent OCR/document-security/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_51-ocr-document-reader.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_52",
@@ -746,10 +1527,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave G first-pass semantic review complete; independent speech/privacy/security/accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_52-voice-typing-dictation.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_53",
@@ -760,10 +1554,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave G first-pass semantic review complete; independent digital-safety/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_53-digital-safety-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_54",
@@ -774,10 +1581,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_54-phone-internet-troubleshooter.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_55",
@@ -788,10 +1608,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave B first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_55-crop-disease-identification-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_56",
@@ -802,10 +1635,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave G first-pass semantic review complete; independent meteorology/source-quality/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_56-weather-rainfall-alert.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_57",
@@ -816,10 +1662,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave G first-pass semantic review complete; independent agriculture/input-quality/market-source/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_57-seed-fertilizer-market-comparison.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_58",
@@ -830,10 +1689,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_58-farm-equipment-rental-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_59",
@@ -844,10 +1716,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave H first-pass semantic review complete; independent veterinary/agriculture, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_59-dairy-livestock-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_60",
@@ -858,10 +1743,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave H first-pass semantic review complete; independent marketplace, payment/fraud, legal, security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_60-farmer-marketplace.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_61",
@@ -872,10 +1770,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave H first-pass semantic review complete; independent fisheries/veterinary, agriculture, security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_61-fisheries-poultry-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_62",
@@ -886,10 +1797,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave H first-pass semantic review complete; independent emergency-operations, safeguarding, security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_62-family-emergency-contact-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_63",
@@ -900,10 +1824,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave B first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "02, 03, 04 conditional, 06 conditional, 08, 10, 13, 17, 18, 36",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_63-family-document-vault.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_64",
@@ -914,10 +1851,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_64-household-maintenance-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_65",
@@ -928,10 +1878,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_65-home-inventory-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_66",
@@ -942,10 +1905,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_66-family-task-responsibility-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_67",
@@ -956,10 +1932,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave H first-pass semantic review complete; independent travel/source-quality, accessibility, security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_67-travel-journey-planner.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_68",
@@ -970,10 +1959,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_68-personal-goal-habit-tracker.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_69",
@@ -984,10 +1986,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_69-birthday-anniversary-occasion-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_70",
@@ -998,10 +2013,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_70-personal-loan-debt-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_71",
@@ -1012,10 +2040,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "02, 03, 06 conditional, 10, 13, 17, 33, 35 optional",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_72",
@@ -1026,10 +2067,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_72-personal-income-tax-record-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_73",
@@ -1040,10 +2094,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_73-small-business-stock-inventory-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_74",
@@ -1054,10 +2121,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_74-supplier-vendor-management.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_75",
@@ -1068,10 +2148,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_75-business-customer-crm.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_76",
@@ -1082,10 +2175,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_76-business-sales-performance-dashboard.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_77",
@@ -1096,10 +2202,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_77-online-learning-course-tracker.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_78",
@@ -1110,10 +2229,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_78-competitive-exam-preparation-centre.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_79",
@@ -1124,10 +2256,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_79-interview-preparation-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_80",
@@ -1138,10 +2283,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_80-skill-development-career-planner.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_81",
@@ -1152,10 +2310,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_81-student-attendance-academic-record-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_82",
@@ -1166,10 +2337,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_82-doctor-appointment-visit-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_83",
@@ -1180,10 +2364,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_83-health-record-medical-report-vault.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_84",
@@ -1194,10 +2391,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_84-family-health-vaccination-tracker.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_85",
@@ -1208,10 +2418,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_85-health-insurance-claim-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_86",
@@ -1222,10 +2445,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_86-fitness-water-wellness-tracker.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_87",
@@ -1236,10 +2472,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave A first-pass semantic review complete; independent agronomy/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_87-farm-land-crop-planning-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_88",
@@ -1250,10 +2499,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_88-irrigation-water-management-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_89",
@@ -1264,10 +2526,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_89-farm-labour-work-management.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_90",
@@ -1278,10 +2553,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_90-agricultural-insurance-claim-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_91",
@@ -1292,10 +2580,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave A first-pass semantic review complete; independent cooperative-governance/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_91-farmer-cooperative-group-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_92",
@@ -1306,10 +2607,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave A first-pass semantic review complete; independent public-service/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_92-government-application-status-tracker.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_93",
@@ -1320,10 +2634,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 Wave K final R3 High first-pass semantic review complete; independent specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_93-rti-application-drafting-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_94",
@@ -1334,10 +2661,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave A first-pass semantic review complete; independent consumer/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_94-consumer-rights-complaint-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_95",
@@ -1348,10 +2688,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave A first-pass semantic review complete; independent qualified legal/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_96",
@@ -1362,10 +2715,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 Wave K final R3 High first-pass semantic review complete; independent specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_96-public-service-directory.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_97",
@@ -1376,10 +2742,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_97-email-message-drafting-assistant.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_98",
@@ -1390,10 +2769,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 Wave K final R3 High first-pass semantic review complete; independent specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_98-image-document-editing-studio.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_99",
@@ -1404,10 +2796,23 @@
       "risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping": "WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_99-qr-code-barcode-utility.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_100",
@@ -1418,10 +2823,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_100-password-digital-account-safety-manager.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_101",
@@ -1432,10 +2850,23 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 Wave K final R3 High first-pass semantic review complete; independent specialist approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_101-digital-file-converter-compressor.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     },
     {
       "module_id": "mod_102",
@@ -1446,10 +2877,23 @@
       "risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "02, 03, 12, 13, 17, 27, 31, 32, 35, 36, 38; 11 and 26 conditional",
-      "implementation_status": "not_verified_by_this_audit",
-      "test_status": "not_verified_by_this_audit",
-      "integration_status": "not_verified_by_this_audit",
-      "formal_acceptance": "not_accepted"
+      "implementation_status": "not_verified",
+      "test_status": "no_dedicated_module_test_artifact",
+      "integration_status": "not_verified_by_repository_inventory",
+      "formal_acceptance": "not_accepted",
+      "repository_evidence": {
+        "specification_file": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+        "specification_present": true,
+        "api_domain_source_file": null,
+        "api_source_present": false,
+        "dedicated_api_test_file": null,
+        "api_test_present": false,
+        "ui_component_file": null,
+        "ui_component_present": false,
+        "implementation_evidence": [],
+        "api_source_test_pair_present": false,
+        "artifact_assessment": "not_verified"
+      }
     }
   ]
 }

@@ -10,8 +10,7 @@ establish catalogue identity and names; they do not implement module workflows.
 
 - 102 stable module IDs and 102 exact catalogue names are represented in the database seed.
 - 102 detailed specification files exist under `docs/modules/specifications/`.
-- The specification tracker currently records all 102 modules as `Drafting`, with
-  owners unassigned, risk tiers provisional, and specialist/formal approvals pending.
+- The specification tracker records 94 modules as `Drafting` and 8 as `Functional prototype slice`; all 102 still have unassigned owners, provisional risk tiers, and pending specialist/formal approvals.
 - The API currently contains 31 module-domain source files and 31 dedicated
   module test files. These are partial implementation evidence, not 31 fully
   accepted modules.
@@ -21,9 +20,11 @@ establish catalogue identity and names; they do not implement module workflows.
 - `GET /api/v1/modules` is a read-only catalogue endpoint. It is not a generic
   business-operation API for all 102 modules.
 
-The machine-readable audit snapshot is
-`docs/delivery/27-stable-release-audit-matrix.json`. The regression inventory
-check is `npm run test:stable-release-audit` from `apps/web/`.
+The machine-readable implementation evidence snapshot is
+`docs/delivery/27-stable-release-audit-matrix.json`; the consolidated 102-row
+implementation/acceptance matrix is
+`docs/delivery/stable-release-module-acceptance-matrix.json`. The regression
+inventory check is `npm run test:stable-release-audit` from `apps/web/`.
 
 ## Catalogue fields
 

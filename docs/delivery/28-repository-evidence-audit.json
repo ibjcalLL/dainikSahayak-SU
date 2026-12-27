@@ -16,9 +16,9 @@
     "modules_with_api_source_test_pair": 31,
     "modules_with_any_partial_evidence": 31,
     "modules_accepted": 0,
-    "capabilities_with_source_and_test_evidence": 13,
+    "capabilities_with_source_and_test_evidence": 14,
     "capabilities_source_only": 0,
-    "capabilities_without_evidence": 25,
+    "capabilities_without_evidence": 24,
     "capabilities_accepted": 0
   },
   "modules": [
@@ -3282,13 +3282,21 @@
     {
       "capability_id": "20",
       "name": "Intelligent Task Automation",
-      "source_files": [],
-      "test_files": [],
-      "source_files_present": [],
-      "test_files_present": [],
-      "source_evidence_count": 0,
-      "test_evidence_count": 0,
-      "implementation_assessment": "not_verified",
+      "source_files": [
+        "apps/web/src/taskAutomation.ts"
+      ],
+      "test_files": [
+        "apps/web/scripts/task-automation-test.mjs"
+      ],
+      "source_files_present": [
+        "apps/web/src/taskAutomation.ts"
+      ],
+      "test_files_present": [
+        "apps/web/scripts/task-automation-test.mjs"
+      ],
+      "source_evidence_count": 1,
+      "test_evidence_count": 1,
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted"
     },
     {
