@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { parseServiceSearchPayload, type ServiceSearchResult } from "./cataloguePayload";
-import { detectIndicScript, graphemeToPhoneme } from "./indicPhonetics";
+import { detectIndicScript, graphemeToPhoneme, phonemeToGrapheme } from "./indicPhonetics";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
@@ -33,7 +33,7 @@ export default function AiMitra({ language }: { language: Language }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [listening, setListening] = useState(false);
-  const [phoneticVisible, setPhoneticVisible] = useState(false);
+  const [phoneticVisible, setPhoneticVisible] = useState(false);\n  const [phonemeInput, setPhonemeInput] = useState("");
   const activeRequest = useRef<AbortController | null>(null);
   const requestSequence = useRef(0);
   const recognition = useRef<SpeechRecognitionLike | null>(null);
@@ -66,7 +66,7 @@ export default function AiMitra({ language }: { language: Language }) {
     setError("");
     setResults([]);
     setQuery(value);
-    setPhoneticVisible(false);
+    setPhoneticVisible(false);\n    setPhonemeInput("");
   }
 
   function toggleVoiceInput() {
@@ -146,9 +146,9 @@ export default function AiMitra({ language }: { language: Language }) {
   }
 
   const detectedScript = detectIndicScript(query);
-  const phonetic = graphemeToPhoneme(query, detectedScript);
+  const phonetic = graphemeToPhoneme(query, detectedScript);\n  const reconstructedText = phonemeToGrapheme(phonemeInput, detectedScript);\n  const sectionLocale = language === "বাংলা" ? "bn" : language === "हिन्दी" ? "hi" : "en";
 
-  return <section id="ai-mitra" className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title" aria-busy={busy}>
+  return <section id="ai-mitra" lang={sectionLocale} className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title" aria-busy={busy}>
     <div className="panel-heading"><div><p className="eyebrow">DAINIK SAHAYAK AI MITRA</p><h2 id="ai-mitra-title">AI Mitra · {language}</h2></div><span className="count-pill">Voice + text</span></div>
     <p className="ai-mitra-reply" role="status" aria-live="polite">{reply}</p>
     <div className="voice-controls">
@@ -157,7 +157,7 @@ export default function AiMitra({ language }: { language: Language }) {
       <button type="button" onClick={() => setPhoneticVisible(value => !value)} aria-pressed={phoneticVisible} disabled={query.trim().length === 0}>{messages[language].phonetic}</button>
     </div>
     {listening && <p className="voice-hint" role="status">{messages[language].listening}</p>}
-    {phoneticVisible && <div className="phonetic-guide"><strong>{detectedScript}</strong><p className="indic-text" lang={language === "বাংলা" ? "bn" : language === "हिन्दी" ? "hi" : "en"}>{query}</p><p>{phonetic || "—"}</p><small>{messages[language].phoneticNote}</small></div>}
+    {phoneticVisible && <div className="phonetic-guide"><strong>{detectedScript}</strong><p className="indic-text" lang={sectionLocale}>{query}</p><p>{phonetic || "—"}</p><small>{messages[language].phoneticNote}</small><label className="phoneme-label" htmlFor="ai-mitra-phoneme-input">Phoneme sequence → script graphemes</label><input id="ai-mitra-phoneme-input" value={phonemeInput} onChange={event => setPhonemeInput(event.target.value)} placeholder="Example: k tʃ" autoComplete="off" /><p className="indic-text" lang={sectionLocale}>{reconstructedText || "—"}</p></div>}
     <form className="task-form" onSubmit={ask}>
       <label className="sr-only" htmlFor="ai-mitra-query">{messages[language].placeholder}</label>
       <input id="ai-mitra-query" className="indic-text" value={query} onChange={event => updateQuery(event.target.value)} placeholder={messages[language].placeholder} maxLength={100} minLength={2} required autoComplete="off" aria-describedby="ai-mitra-boundary" />
