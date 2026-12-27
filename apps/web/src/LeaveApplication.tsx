@@ -119,7 +119,7 @@ export default function LeaveApplication({ language }: { language: string }) {
           } catch (caught) {
             setError(caught instanceof Error ? caught.message : "Unable to export this draft.");
           }
-        }}>Export .txt</button></div>
+        }}>Export .txt</button></div></div>
         <label htmlFor="leave-draft-editor">Review and edit your draft</label>
         <textarea
           id="leave-draft-editor"
