@@ -34,8 +34,8 @@ export function detectSensitiveDisclosure(query: string): SensitiveDisclosureKin
   // Accept conversational forms ("my password abc", "PIN 1234") without
   // flagging help-seeking phrases such as "reset password".
   if (/(?:password|passcode|পাসওয়ার্ড|पासवर्ड)\s*(?:(?:is|:|=|হলো|है)\s*)?(?!reset\b|change\b|forgot\b|manager\b|policy\b|help\b)[^\s,;]{4,}/iu.test(text)) return "password";
-  if (/(?:\b(?:upi\s*)?pin\b|পিন|पिन)\s*(?:(?:is|:|=|হলো|है)\s*)?[0-9০-৯०-९]{4,6}\b/u.test(text)) return "pin";
-  if (/(?:\botp\b|one[ -]?time\s+(?:password|code)|ওটিপি|ओटीपी)\s*(?:(?:is|:|=|হলো|है)\s*)?[0-9০-৯०-९]{4,8}\b/u.test(text)) return "otp";
+  if (/(?:\b(?:upi\s*)?pin\b|পিন|पिन)\s*(?:(?:is|:|=|হলো|है)\s*)?[0-9০-৯०-९]{4,6}/u.test(text)) return "pin";
+  if (/(?:\botp\b|one[ -]?time\s+(?:password|code)|ওটিপি|ओटीपी)\s*(?:(?:is|:|=|হলো|है)\s*)?[0-9০-৯०-९]{4,8}/u.test(text)) return "otp";
   if (/(?:\bcvv\b|\bcvc\b|security\s+code)\s*(?:(?:is|:|=)\s*)?[0-9]{3,4}\b/iu.test(text)) return "card-security-code";
   return null;
 }
