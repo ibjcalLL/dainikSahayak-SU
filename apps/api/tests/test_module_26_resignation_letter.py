@@ -29,8 +29,8 @@ def test_resignation_draft_uses_user_reported_notice_and_never_claims_acceptance
     assert result["employer_acceptance"] == "not_verified"
     assert result["notice_obligation"] == "not_assessed"
     assert result["submission"] == "not_submitted"
-    assert "\\n" in result["draft"]
-    assert "\\\\n" not in result["draft"]
+    assert "\n" in result["draft"]
+    assert "\\n" not in result["draft"]
     assert "not been checked against any contract or policy" in result["draft"]
 
 
@@ -60,7 +60,7 @@ def test_resignation_rejects_unknown_fields_and_invisible_format_controls():
         )
         control = client.post(
             "/api/v1/modules/mod_26/draft",
-            json={**BASE, "employee_name": "Arun\\u202eSen"},
+            json={**BASE, "employee_name": "Arun\u202eSen"},
         )
     assert unknown.status_code == 422
     assert control.status_code == 422
