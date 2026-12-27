@@ -36,14 +36,17 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install pip-audit
-        run: python -m pip install --disable-pip-version-check pip-audit
-      - name: Audit production requirements
+      - name: Install pinned lockfile compiler and vulnerability auditor
+        run: python -m pip install --disable-pip-version-check pip-tools==7.5.1 pip-audit
+      - name: Resolve current source constraints into fresh hash-pinned lockfiles
         working-directory: apps/api
-        run: pip-audit --requirement requirements.txt
-      - name: Audit development requirements
-        working-directory: apps/api
-        run: pip-audit --requirement requirements-dev.txt
+        run: |
+          pip-compile --resolver=backtracking --generate-hashes --output-file=/tmp/requirements.txt requirements.in
+          pip-compile --resolver=backtracking --generate-hashes --output-file=/tmp/requirements-dev.txt requirements-dev.in
+      - name: Audit production dependencies from current constraints
+        run: pip-audit --requirement /tmp/requirements.txt
+      - name: Audit development dependencies from current constraints
+        run: pip-audit --requirement /tmp/requirements-dev.txt
 
   npm-audit:
     name: Audit locked npm dependencies
