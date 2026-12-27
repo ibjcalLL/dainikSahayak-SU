@@ -12,6 +12,7 @@ import RationCardMemberChangeDraft from "./RationCardMemberChangeDraft";
 import CivilRegistrationLateRequest from "./CivilRegistrationLateRequest";
 import CharacterDomicileDraft from "./CharacterDomicileDraft";
 import NameSpellingCorrectionDraft from "./NameSpellingCorrectionDraft";
+import SchoolTransferRequest from "./SchoolTransferRequest";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -369,6 +370,7 @@ export default function App() {
       <CivilRegistrationLateRequest />
       <CharacterDomicileDraft />
       <NameSpellingCorrectionDraft />
+      <SchoolTransferRequest />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
