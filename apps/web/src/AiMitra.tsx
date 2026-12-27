@@ -65,7 +65,7 @@ export default function AiMitra({ language }: { language: Language }) {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
       const controller = new AbortController();
       activeRequest.current = controller;
-      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, { signal: controller.signal });
+      const response = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
       if (!response.ok) throw new Error(copy.unavailable);
       const payload: unknown = await response.json();
       const matches = parseServiceSearchPayload(payload);
