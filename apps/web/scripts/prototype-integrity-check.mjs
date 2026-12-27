@@ -11,6 +11,7 @@ const cataloguePayload = readFileSync("src/cataloguePayload.ts", "utf8");
 const brandMark = readFileSync("public/brand/dainik-sahayak-mark.svg", "utf8");
 const brandWordmark = readFileSync("public/brand/dainik-sahayak-wordmark.svg", "utf8");
 const taskStore = readFileSync("src/taskStore.ts", "utf8");
+const taskStoreTest = readFileSync("scripts/task-store-validation-test.mjs", "utf8");
 const checks = [
   ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
@@ -44,9 +45,11 @@ const checks = [
   ["AI Mitra query edits cancel pending requests and clear stale state", aiMitra.includes("function updateQuery(value: string)") && aiMitra.includes("setResults([])") && aiMitra.includes("onChange={event => updateQuery(event.target.value)}")],
   ["AI Mitra query input is bounded and associated with its guidance", aiMitra.includes("maxLength={100} minLength={2} required") && aiMitra.includes('aria-describedby="ai-mitra-boundary"') && aiMitra.includes("aria-busy={busy}")],
   ["AI Mitra resets localized conversation status and aborts work on language change", aiMitra.includes("}, [language]);") && aiMitra.includes("setReply(messages[language].intro)") && aiMitra.includes(`setResults([]);\n    setReply(messages[language].intro)`) && aiMitra.includes("activeRequest.current?.abort()")],
-  ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
+  ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isValidLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
   ["local task records reject control characters before storage or display", taskStore.includes("!/[\\u0000-\\u001f\\u007f]/.test(task.title)")],
+  ["persisted sync failure messages reject control characters", taskStore.includes("item.lastError.length <= 240 && !/[\\u0000-\\u001f\\u007f]/.test(item.lastError)")],
+  ["offline task and outbox validators have direct regression coverage", taskStoreTest.includes("isValidLocalTask") && taskStoreTest.includes("isValidSyncQueue") && taskStoreTest.includes("control characters are rejected")],
   ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
   ["IndexedDB blocked upgrades expose a recoverable error", taskStore.includes("request.onblocked")],
   ["offline sync outbox persists idempotency keys and bounded operations", taskStore.includes("OUTBOX_KEY") && taskStore.includes("crypto.randomUUID") && taskStore.includes("MAX_OUTBOX_ITEMS = 1000")],
