@@ -121,7 +121,7 @@ try {
 
   runFixture(
     "google-api-key-leak",
-    { "public/maps.js": 'const key = "AIza123456789012345678901234567890123";\\n' },
+    { "public/maps.js": 'const key = "AIza12345678901234567890123456789012345";\\n' },
     1,
     /possible Google API key/
   );
