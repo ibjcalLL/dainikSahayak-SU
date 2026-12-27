@@ -138,3 +138,41 @@ def test_shared_capability_routes_publish_explicit_openapi_response_contracts():
         "implemented",
         "deprecated",
     ]
+
+
+def test_capability_collection_contract_rejects_duplicate_ids():
+    from dainik_sahayak_api.main import SharedCapabilityList, SharedCapabilitySearchResults
+
+    duplicate = [
+        {"capability_id": "01", "display_name": "First", "lifecycle_status": "planned"},
+        {"capability_id": "01", "display_name": "Duplicate", "lifecycle_status": "in_development"},
+    ]
+
+    with pytest.raises(ValidationError, match="capability IDs must be unique"):
+        SharedCapabilityList.model_validate({"capabilities": duplicate})
+
+    with pytest.raises(ValidationError, match="capability IDs must be unique"):
+        SharedCapabilitySearchResults.model_validate({"results": duplicate})
+
+
+def test_capability_collection_contract_enforces_registered_catalogue_limit():
+    from dainik_sahayak_api.main import SharedCapabilityList
+
+    capabilities = [
+        {
+            "capability_id": f"{number:02d}",
+            "display_name": f"Capability {number}",
+            "lifecycle_status": "planned",
+        }
+        for number in range(1, 39)
+    ]
+    capabilities.append(
+        {
+            "capability_id": "01",
+            "display_name": "Extra capability",
+            "lifecycle_status": "planned",
+        }
+    )
+
+    with pytest.raises(ValidationError):
+        SharedCapabilityList.model_validate({"capabilities": capabilities})
