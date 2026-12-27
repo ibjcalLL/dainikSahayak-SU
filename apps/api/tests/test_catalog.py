@@ -25,6 +25,7 @@ class FakeConnection:
 
     def execute(self, statement, params=None):
         query = str(statement)
+        params = params or {}
         if "FROM service_module_catalog" in query:
             return FakeResult(self._rows_by_query["modules"])
         if "FROM shared_capability_catalog" in query:
