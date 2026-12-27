@@ -52,7 +52,7 @@ def reject_unicode_control_characters(value: str) -> None:
         or unicodedata.category(character) == "Cs"
         or (
             unicodedata.category(character) == "Cf"
-            and character not in {"\\u200c", "\\u200d"}
+            and character not in {"\u200c", "\u200d"}
         )
         for character in value
     ):
