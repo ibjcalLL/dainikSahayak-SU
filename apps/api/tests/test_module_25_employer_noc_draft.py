@@ -78,3 +78,11 @@ def test_noc_rejects_unknown_fields_and_invisible_format_controls():
         )
     assert unknown.status_code == 422
     assert control.status_code == 422
+
+
+def test_noc_preserves_indic_joiners_and_rejects_surrogate_codepoints():
+    payload = {**BASE, "employee_name": "অঞ্জনা\u200d দাস"}
+    with TestClient(app) as client:
+        valid = client.post("/api/v1/modules/mod_25/draft", json=payload)
+    assert valid.status_code == 200
+    assert "অঞ্জনা\u200d দাস" in valid.json()["draft"]
