@@ -69,7 +69,7 @@ assert.equal(getNextSyncRetryAt([
 assert.equal(getNextSyncRetryAt([validOperation], 300), null, "due-only queues have no scheduled future retry");
 assert.equal(getNextSyncRetryAt([], 300), null, "empty queue has no next retry");
 assert.throws(() => getNextSyncRetryAt([], -1), /Invalid offline sync retry schedule/, "invalid retry clock is rejected");
-assert.throws(() => getNextSyncRetryAt([{ ...validOperation, lastError: "unsafe\\u202Etext" }], 300), /Invalid offline sync retry schedule/, "invalid queues fail closed");
+assert.throws(() => getNextSyncRetryAt([{ ...validOperation, lastError: "unsafe\u202Etext" }], 300), /Invalid offline sync retry schedule/, "invalid queues fail closed");
 assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\u202Etext" }], 300), /Invalid offline sync queue summary/, "invalid queues fail closed");
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
