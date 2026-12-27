@@ -5,6 +5,7 @@ const app = readFileSync("src/App.tsx", "utf8");
 const html = readFileSync("index.html", "utf8");
 const network = readFileSync("src/networkProfile.ts", "utf8");
 const serviceSearch = readFileSync("src/ServiceSearch.tsx", "utf8");
+const aiMitra = readFileSync("src/AiMitra.tsx", "utf8");
 const schoolTransfer = readFileSync("src/SchoolTransferRequest.tsx", "utf8");
 const cataloguePayload = readFileSync("src/cataloguePayload.ts", "utf8");
 const brandMark = readFileSync("public/brand/dainik-sahayak-mark.svg", "utf8");
@@ -37,6 +38,9 @@ const checks = [
   ["service search English fallback contains no unresolved copy placeholders", !serviceSearch.match(/en:\\s*\\{[^}]*\\{copy\\./s)],
   ["service search supports all five approved interface languages", serviceSearch.includes('"bn-Latn"') && serviceSearch.includes('"hi-Latn"') && serviceSearch.includes("searchCopy[language]") && app.includes('language={languageTag[language] as "en" | "bn"')],
   ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes("role=\"status\" aria-live=\"polite\">{copy.progress}")],
+  ["AI Mitra validates catalogue responses before rendering", aiMitra.includes("parseServiceSearchPayload(payload)")],
+  ["AI Mitra cancels previous catalogue requests and on unmount", aiMitra.includes("activeRequest.current?.abort()") && aiMitra.includes("useEffect(() => () =>")],
+  ["AI Mitra suppresses stale and aborted request results", aiMitra.includes("sequence !== requestSequence.current") && aiMitra.includes('caught.name === "AbortError"')],
   ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
   ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
