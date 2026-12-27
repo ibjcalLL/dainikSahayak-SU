@@ -8,7 +8,6 @@ type FormValues = {
   state_or_union_territory: string;
   purpose: string;
   residence_since: string;
-  residence_history_note: string;
   supporting_document_categories: string[];
 };
 type DraftResult = { draft: string; notice: string; source_status: string; persistence: string; submission: string };
@@ -25,7 +24,7 @@ export default function CharacterDomicileDraft() {
   const [form, setForm] = useState<FormValues>({
     certificate_type: "domicile", applicant_name: "", locality: "", district: "",
     state_or_union_territory: "West Bengal", purpose: "education", residence_since: "",
-    residence_history_note: "", supporting_document_categories: []
+    supporting_document_categories: []
   });
   const [result, setResult] = useState<DraftResult | null>(null);
   const [error, setError] = useState("");
@@ -50,7 +49,6 @@ export default function CharacterDomicileDraft() {
         body: JSON.stringify({
           ...form,
           residence_since: form.residence_since || null,
-          residence_history_note: form.residence_history_note || null
         })
       });
       const payload = await response.json();
@@ -79,7 +77,6 @@ export default function CharacterDomicileDraft() {
         </div>
         <label>Purpose<select value={form.purpose} onChange={e => change("purpose", e.target.value)}><option value="education">Education</option><option value="employment">Employment</option><option value="housing">Housing</option><option value="government_service">Government service</option><option value="other">Other</option></select></label>
         <label>Residence since (optional)<input type="date" max={new Date().toISOString().slice(0, 10)} value={form.residence_since} onChange={e => change("residence_since", e.target.value)} /></label>
-        <label>Residence history note (optional)<textarea maxLength={500} rows={2} value={form.residence_history_note} onChange={e => change("residence_history_note", e.target.value)} /></label>
         <fieldset className="leave-form"><legend>Supporting document categories (optional)</legend>
           {documentOptions.map(([value, label]) => <label className="checkbox-label" key={value}><input type="checkbox" checked={form.supporting_document_categories.includes(value)} onChange={() => toggleDocument(value)} />{label}</label>)}
         </fieldset>
