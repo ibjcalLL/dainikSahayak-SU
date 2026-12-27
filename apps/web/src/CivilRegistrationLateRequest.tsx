@@ -1,6 +1,18 @@
 import { useState, type FormEvent } from "react";
 
-type Result = { draft: string; notice: string; source_status: string; persistence: "not_saved"; submission: "not_submitted" };
+type CivilRegistrationForm = {
+  event_type: string;
+  event_date: string;
+  event_locality: string;
+  district: string;
+  state_or_union_territory: string;
+  applicant_name: string;
+  applicant_relationship: string;
+  reason_for_late_request: string;
+  registration_search_status: string;
+  supporting_document_categories: string[];
+};
+\ntype Result = { draft: string; notice: string; source_status: string; persistence: "not_saved"; submission: "not_submitted" };
 const documentOptions = [
   ["hospital_or_health_facility_record", "Hospital / health-facility record"],
   ["school_or_education_record", "School / education record"],
@@ -11,7 +23,7 @@ const documentOptions = [
 ] as const;
 
 export default function CivilRegistrationLateRequest() {
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<CivilRegistrationForm>({
     event_type: "birth", event_date: "", event_locality: "", district: "",
     state_or_union_territory: "West Bengal", applicant_name: "", applicant_relationship: "",
     reason_for_late_request: "", registration_search_status: "not_checked",
@@ -20,7 +32,7 @@ export default function CivilRegistrationLateRequest() {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  function change(key: string, value: string) {
+  function change(key: Exclude<keyof CivilRegistrationForm, "supporting_document_categories">, value: string) {
     setForm(current => ({ ...current, [key]: value }));
   }
   function toggleDocument(value: string) {
