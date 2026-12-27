@@ -80,3 +80,32 @@ def test_gold_loan_estimator_rejects_zero_weight():
         )
 
     assert response.status_code == 422
+
+
+def test_gold_loan_estimator_rejects_non_finite_numeric_inputs():
+    import json
+
+    base = {
+        "gold_weight_grams": 10,
+        "purity_karat": 22,
+        "market_price_per_gram": 5000,
+        "loan_to_value_percent": 60,
+        "annual_interest_rate_percent": 12,
+        "tenure_months": 6,
+    }
+    with TestClient(app) as client:
+        nan_weight = {**base, "gold_weight_grams": float("nan")}
+        infinite_price = {**base, "market_price_per_gram": float("inf")}
+        nan_response = client.post(
+            "/api/v1/modules/mod_13/estimate",
+            content=json.dumps(nan_weight),
+            headers={"Content-Type": "application/json"},
+        )
+        infinite_response = client.post(
+            "/api/v1/modules/mod_13/estimate",
+            content=json.dumps(infinite_price),
+            headers={"Content-Type": "application/json"},
+        )
+
+    assert nan_response.status_code == 422
+    assert infinite_response.status_code == 422
