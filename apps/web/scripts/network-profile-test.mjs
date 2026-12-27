@@ -63,6 +63,7 @@ const request = lowDataRequestInit(getNetworkProfile({
   connection: { saveData: true }
 }));
 assert.equal(request.credentials, "same-origin");
-assert.notEqual(request.cache, "no-cache", "reduced-data mode must not disable useful browser caching");
+assert.deepEqual(request.headers, { Accept: "application/json" });
+assert.equal(request.cache, "default", "reduced-data mode must preserve normal browser cache policy");
 
 console.log(`PASS: ${cases.length + 2} network profile and request-policy checks`);
