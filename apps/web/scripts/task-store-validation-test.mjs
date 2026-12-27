@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { isValidLocalTask, isValidSyncQueue } from "../src/taskStore.ts";
+import { isValidLocalTask, isValidSyncQueue, sanitizeSyncError } from "../src/taskStore.ts";
 
 const validTask = { id: 7, title: "কাজের তালিকা", completed: false };
 assert.equal(isValidLocalTask(validTask), true, "valid Bengali task text is accepted");
@@ -23,6 +23,11 @@ const validOperation = {
   lastError: null
 };
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+assert.equal(sanitizeSyncError("retry\\u0085forged"), "retry forged", "C1 controls are neutralized before persistence");
+assert.equal(sanitizeSyncError("retry\\u009ffailed"), "retry failed", "C1 application controls are neutralized before persistence");
+assert.equal(sanitizeSyncError("retry\\nforged"), "retry forged", "line breaks are neutralized before persistence");
+assert.equal(sanitizeSyncError(""), "Sync attempt failed.", "empty sync errors receive a safe fallback");
+assert.equal(sanitizeSyncError("x".repeat(300)).length, 240, "persisted sync errors are bounded");
 assert.equal(isValidSyncQueue([{ ...validOperation, createdAt: Number.MAX_SAFE_INTEGER + 1 }]), false, "unsafe creation timestamps are rejected");
 assert.equal(isValidSyncQueue([{ ...validOperation, nextAttemptAt: Number.MAX_SAFE_INTEGER + 1 }]), false, "unsafe retry timestamps are rejected");
 assert.equal(isValidSyncQueue([{ ...validOperation, lastError: "retry\nforged" }]), false, "persisted retry errors reject control characters");
