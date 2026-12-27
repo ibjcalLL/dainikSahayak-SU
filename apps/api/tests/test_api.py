@@ -79,8 +79,8 @@ def test_security_headers_are_present_on_validation_errors_and_not_found_respons
         missing = client.get("/route-that-does-not-exist")
     for response in (invalid, missing):
         assert response.headers["cache-control"] == "no-store"
-    assert response.headers["pragma"] == "no-cache"
-    assert response.headers["x-content-type-options"] == "nosniff"
+        assert response.headers["pragma"] == "no-cache"
+        assert response.headers["x-content-type-options"] == "nosniff"
         assert response.headers["x-frame-options"] == "DENY"
         assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
         assert response.headers["content-security-policy"].startswith("default-src 'none';")
