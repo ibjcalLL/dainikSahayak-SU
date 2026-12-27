@@ -13,4 +13,6 @@ assert.equal(Array.from(normalizeAssistantQuery("😀".repeat(100))).length, 100
 assert.equal(normalizeAssistantQuery("ক্ষ".repeat(100)), "ক্ষ".repeat(100), "100 Bengali conjunct graphemes fit the query limit");
 assert.throws(() => normalizeAssistantQuery("ক্ষ".repeat(101)), /100 characters/, "101 Bengali conjunct graphemes exceed the query limit");
 assert.equal(normalizeAssistantQuery("👨‍👩‍👧‍👦".repeat(100)), "👨‍👩‍👧‍👦".repeat(100), "family emoji sequences count as one grapheme each");
-console.log("PASS: 11 AI Mitra query validation checks");
+assert.equal(normalizeAssistantQuery("ক্‌ষ"), "ক্‌ষ", "Bengali ZWNJ shaping controls are preserved");
+assert.equal(normalizeAssistantQuery("👨‍👩‍👧‍👦"), "👨‍👩‍👧‍👦", "emoji ZWJ sequences are preserved");
+console.log("PASS: 13 AI Mitra query validation checks");
