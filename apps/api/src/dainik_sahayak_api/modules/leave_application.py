@@ -108,7 +108,7 @@ class LeaveApplicationRequest(BaseModel):
             raise ValueError("Control characters are not allowed.")
         return cleaned
 
-    @field_validator("additional_details")
+    @field_validator("reason", "additional_details")
     @classmethod
     def clean_optional_details(cls, value: str | None) -> str | None:
         if value is None:
