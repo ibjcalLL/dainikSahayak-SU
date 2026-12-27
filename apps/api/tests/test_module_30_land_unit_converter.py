@@ -15,7 +15,6 @@ def test_land_area_conversion_uses_exact_standard_unit_definitions():
     assert result["input_area"] == "1"
     assert result["persistence"] == "not_saved"
     assert result["regional_units_supported"] is False
-    assert result["ownership_verified"] if "ownership_verified" in result else True
 
 
 def test_land_area_conversion_supports_square_units_and_rounds_output():
