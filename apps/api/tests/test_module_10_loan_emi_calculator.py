@@ -73,3 +73,26 @@ def test_loan_emi_calculator_rejects_non_finite_numeric_inputs():
 
     assert nan_response.status_code == 422
     assert infinite_rate_response.status_code == 422
+
+
+def test_loan_emi_calculator_handles_maximum_permitted_rate_and_tenure():
+    import math
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_10/calculate",
+            json={
+                "principal_amount": 1_000_000_000,
+                "annual_interest_rate_percent": 100,
+                "tenure_months": 600,
+            },
+        )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["monthly_emi"] > 0
+    assert payload["total_payment"] > payload["principal_amount"]
+    assert all(
+        math.isfinite(payload[key])
+        for key in ("monthly_emi", "total_payment", "total_interest")
+    )
