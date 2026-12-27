@@ -2,7 +2,7 @@
 
 - Project: Dainik Sahayak Supreme Ultra
 - Work package: WP-02 — Detailed module specification system
-- Status: All 102 detailed module specifications drafted; WP-07 proposed R/O/C/N mapping coverage completed for all 102 modules (3,876 classifications); formal mapping review and all specialist approvals pending
+- Status: Specification files exist for all 102 modules; the per-module tracker records Drafting for all 102. WP-07 proposed R/O/C/N mapping coverage is recorded for all 102 modules (3,876 classifications); formal mapping review and all specialist approvals remain pending
 - Source of truth: `docs/modules/01-master-service-module-catalogue.md`
 - Governance: Preserve every module ID and exact catalogue name. Planning approval is not specification or release approval.
 
