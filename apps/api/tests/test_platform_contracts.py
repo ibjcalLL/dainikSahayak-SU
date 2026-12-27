@@ -2,8 +2,8 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from dainik_sahayak_api.main import (
 import dainik_sahayak_api.main as api
+from dainik_sahayak_api.main import (
     SharedCapability,
     SharedCapabilitySummary,
     app,
