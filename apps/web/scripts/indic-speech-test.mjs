@@ -21,6 +21,11 @@ try {
   assert.deepEqual(segmentGraphemes("কি"), ["কি"], "fallback keeps Bengali vowel signs with base consonants");
   assert.deepEqual(segmentGraphemes("क्ष"), ["क्ष"], "fallback keeps Indic virama conjuncts intact");
   assert.deepEqual(segmentGraphemes("क्‍ष"), ["क्‍ष"], "fallback keeps Indic joiner conjuncts intact");
+  assert.deepEqual(segmentGraphemes("ශ්‍රී"), ["ශ්‍රී"], "fallback keeps Sinhala virama sequences intact");
+  assert.deepEqual(segmentGraphemes("👍🏽"), ["👍🏽"], "fallback keeps emoji skin-tone modifiers attached");
+  assert.deepEqual(segmentGraphemes("🇮🇳🇺🇸"), ["🇮🇳", "🇺🇸"], "fallback pairs regional indicators into flags");
+  assert.deepEqual(segmentGraphemes("👩‍👩‍👧‍👦"), ["👩‍👩‍👧‍👦"], "fallback keeps emoji ZWJ families intact");
+  assert.deepEqual(segmentGraphemes("\r\n"), ["\r\n"], "fallback keeps CRLF as one grapheme");
 } finally {
   Object.defineProperty(Intl, "Segmenter", { configurable: true, value: originalSegmenter });
 }
