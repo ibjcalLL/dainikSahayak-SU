@@ -53,6 +53,7 @@ export default function AiMitra({ language }: { language: Language }) {
     requestSequence.current += 1;
     recognition.current?.stop();
     setListening(false);
+    setVoicePreview("");
     window.speechSynthesis?.cancel();
     setBusy(false);
     setError("");
@@ -73,7 +74,7 @@ export default function AiMitra({ language }: { language: Language }) {
   }
 
   function toggleVoiceInput() {
-    if (listening) { recognition.current?.stop(); setListening(false); return; }
+    if (listening) { recognition.current?.stop(); setListening(false); setVoicePreview(""); return; }
     const speechWindow = window as SpeechWindow;
     const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
     if (!Recognition) { setError(messages[language].voiceUnavailable); return; }
@@ -89,7 +90,7 @@ export default function AiMitra({ language }: { language: Language }) {
         setVoicePreview(transcript);
         if (latest.isFinal) { updateQuery(transcript); setVoicePreview(""); }
       };
-      instance.onerror = () => { setListening(false); recognition.current = null; setError(messages[language].voiceError); };
+      instance.onerror = () => { setListening(false); setVoicePreview(""); recognition.current = null; setError(messages[language].voiceError); };
       instance.onend = () => { setListening(false); setVoicePreview(""); recognition.current = null; };
       recognition.current = instance;
       setError("");
