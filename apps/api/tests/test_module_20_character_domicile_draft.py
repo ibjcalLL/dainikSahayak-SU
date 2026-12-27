@@ -72,7 +72,7 @@ def test_unapproved_identifiers_and_unknown_fields_are_rejected():
             assert response.status_code == 422
 
 
-def test_optional_residence_history_and_document_categories_can_be_omitted():
+def test_optional_residence_date_and_document_categories_can_be_omitted():
     payload = {**BASE, "residence_since": None, "supporting_document_categories": []}
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_20/draft", json=payload)
@@ -106,7 +106,7 @@ def test_unrestricted_residence_history_and_sensitive_identifiers_are_rejected()
             assert response.status_code == 422
 
 
-def test_generation_date_is_explicit_and_future_date_is_not_echoed():
+def test_generation_date_is_explicit():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_20/draft", json=BASE)
     assert response.status_code == 200
