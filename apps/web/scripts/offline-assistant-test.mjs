@@ -9,3 +9,8 @@ assert.match(resolveOfflineAssistantReply("payment", "Hinglish"), /Offline payme
 assert.match(resolveOfflineAssistantReply("random unrelated text", "English"), /offline help mode/i);
 assert.match(resolveOfflineAssistantReply("সেবা খুঁজুন", "বাংলা"), /ইন্টারনেট/);
 console.log("PASS: 7 multilingual offline AI Mitra intent checks");
+
+assert.throws(() => resolveOfflineAssistantReply(null, "English"), /query must be text/);
+assert.throws(() => resolveOfflineAssistantReply("help", "French"), /Unsupported offline assistant language/);
+assert.throws(() => resolveOfflineAssistantReply("x".repeat(501), "English"), /too long/);
+assert.match(resolveOfflineAssistantReply("   ", "English"), /offline help mode/i);
