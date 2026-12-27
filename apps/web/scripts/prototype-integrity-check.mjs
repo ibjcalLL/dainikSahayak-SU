@@ -36,7 +36,7 @@ const checks = [
   ["catalogue search announces result counts after a successful search", serviceSearch.includes("{copy.resultCount} {results.length}") && serviceSearch.includes('aria-live="polite"')],
   ["service search English fallback contains no unresolved copy placeholders", !serviceSearch.match(/en:\\s*\\{[^}]*\\{copy\\./s)],
   ["service search supports all five approved interface languages", serviceSearch.includes('"bn-Latn"') && serviceSearch.includes('"hi-Latn"') && serviceSearch.includes("searchCopy[language]") && app.includes("language={languageTag[language]}")],
-  ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes("role=\"status\" aria-live=\"polite\">Searching the service catalogue")],
+  ["catalogue search exposes busy and progress state accessibly", serviceSearch.includes("aria-busy={loading}") && serviceSearch.includes("role=\"status\" aria-live=\"polite\">{copy.progress}")],
   ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
   ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
