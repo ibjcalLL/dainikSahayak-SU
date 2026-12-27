@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { buildLeaveDraftExport } from "./leaveDraftExport.ts";
 
 type DraftLanguage = "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn";
 
@@ -100,11 +101,25 @@ export default function LeaveApplication({ language }: { language: string }) {
       </form>
       {error && <p className="leave-error" role="alert">{error}</p>}
       {result && <section className="leave-result" aria-live="polite">
-        <div className="panel-heading"><h3>Editable draft</h3><button type="button" className="copy-draft" onClick={() => {
+        <div className="panel-heading"><h3>Editable draft</h3><div className="leave-draft-actions"><button type="button" className="copy-draft" onClick={() => {
           void navigator.clipboard?.writeText(editableDraft).catch(() => {
             setError("Clipboard access is unavailable. Select and copy the draft text manually.");
           });
-        }}>Copy draft</button></div>
+        }}>Copy draft</button><button type="button" className="copy-draft" onClick={() => {
+          try {
+            const url = URL.createObjectURL(buildLeaveDraftExport(editableDraft));
+            const anchor = document.createElement("a");
+            anchor.href = url;
+            anchor.download = "leave-application-draft.txt";
+            anchor.hidden = true;
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 0);
+          } catch (caught) {
+            setError(caught instanceof Error ? caught.message : "Unable to export this draft.");
+          }
+        }}>Export .txt</button></div></div>
         <label htmlFor="leave-draft-editor">Review and edit your draft</label>
         <textarea
           id="leave-draft-editor"
