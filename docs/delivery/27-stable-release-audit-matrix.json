@@ -30,9 +30,11 @@
     "gradle_wrapper": "9.8.2",
     "workflow_installed_platform": 36,
     "workflow_build_tools": "36.0.0",
-    "sdk_alignment": "aligned",
+    "sdk_alignment": "aligned_with_androidx_core_1_17",
     "signed_release_build": "not_configured_or_verified_by_debug_workflow",
-    "device_acceptance": "not_verified"
+    "device_acceptance": "not_verified",
+    "androidx_core_version": "1.17.0",
+    "androidx_core_compile_sdk_requirement": "36"
   },
   "cross_track_findings": [
     "All 102 specification files exist, but the tracker records Drafting for all 102 modules; formal review and specialist approvals remain pending.",
