@@ -272,8 +272,12 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=
 
 
 @app.get("/api/v1/search/capabilities", tags=["platform"], response_model=SharedCapabilitySearchResults)
-def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$")) -> dict[str, list[dict[str, str]]]:
-    """Search approved shared capability IDs and display names only."""
+def search_shared_capabilities(
+    q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$"),
+    limit: Annotated[int, Query(ge=1, le=38)] = 10,
+    offset: Annotated[int, Query(ge=0, le=1000)] = 0,
+) -> dict[str, list[dict[str, str]]]:
+    """Search approved shared capability IDs and display names with bounded pagination."""
     reject_unicode_control_characters(q)
     needle = normalize_catalogue_term(q)
     if len(needle) < 2:
@@ -284,7 +288,7 @@ def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, patt
         if needle in normalize_catalogue_term(item["capability_id"])
         or needle in normalize_catalogue_term(item["display_name"])
     ][:38]
-    return {"results": matches}
+    return {"results": matches[offset:offset + limit]}
 
 
 @app.get("/api/v1/capabilities", tags=["platform"], response_model=SharedCapabilityList)
