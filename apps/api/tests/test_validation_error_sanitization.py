@@ -1,8 +1,10 @@
 import json
 
+from fastapi import Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.testclient import TestClient
 
-from dainik_sahayak_api.main import app
+from dainik_sahayak_api.main import app, validation_error_response
 
 
 def test_non_finite_request_number_returns_json_422_without_echoing_input():
@@ -75,3 +77,20 @@ def test_validation_error_details_are_bounded_and_control_free():
         for value in values:
             assert not any(ord(character) < 32 or ord(character) == 127 for character in value)
     assert "A" * 500 not in response.text
+
+
+
+def test_validation_error_sanitizer_removes_c1_unicode_controls():
+    request = Request({"type": "http", "method": "GET", "path": "/", "headers": []})
+    error = RequestValidationError([{
+        "loc": ("query", "bad\u0085field"),
+        "msg": "invalid\u009fvalue",
+        "type": "value_error",
+    }])
+
+    response = validation_error_response(request, error)
+    body = json.loads(response.body)
+
+    assert response.status_code == 422
+    assert body["detail"][0]["loc"] == ["query", "badfield"]
+    assert body["detail"][0]["msg"] == "invalidvalue"
