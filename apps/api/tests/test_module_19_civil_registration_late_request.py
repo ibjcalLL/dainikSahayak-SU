@@ -130,3 +130,12 @@ def test_indic_zero_width_joiners_are_preserved_in_applicant_name():
         response = client.post("/api/v1/modules/mod_19/draft", json=payload)
     assert response.status_code == 200
     assert "আ\u200dশা দাস" in response.json()["draft"]
+
+
+def test_civil_registration_draft_normalises_decomposed_unicode_names():
+    payload = {**BASE, "applicant_name": "Cafe\u0301 Das"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+    assert response.status_code == 200
+    assert "Café Das" in response.json()["draft"]
+    assert "Cafe\u0301 Das" not in response.json()["draft"]
