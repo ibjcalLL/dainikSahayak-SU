@@ -76,30 +76,30 @@ def create_school_transfer_request(payload: SchoolTransferRequest) -> dict[str, 
         "parent_request": "Parent or guardian request",
         "other": "Other supporting document category",
     }
-    documents = "\\n".join(f"- {labels[item]}" for item in payload.document_categories)
+    documents = "\n".join(f"- {labels[item]}" for item in payload.document_categories)
     if not documents:
         documents = "- No supporting document categories listed"
     attendance = payload.last_attendance_date.isoformat() if payload.last_attendance_date else "Not provided"
     destination = payload.destination_school or "Not specified"
     draft = (
-        "DRAFT REQUEST — NOT A TRANSFER CERTIFICATE OR SCHOOL APPROVAL\\n\\n"
-        f"To,\\nThe Head of Institution\\n{payload.current_school_name}\\n{payload.school_location}\\n\\n"
-        "Subject: Request for guidance and issuance of a School Transfer Certificate\\n\\n"
-        "Respected Sir/Madam,\\n\\n"
+        "DRAFT REQUEST — NOT A TRANSFER CERTIFICATE OR SCHOOL APPROVAL\n\n"
+        f"To,\nThe Head of Institution\n{payload.current_school_name}\n{payload.school_location}\n\n"
+        "Subject: Request for guidance and issuance of a School Transfer Certificate\n\n"
+        "Respected Sir/Madam,\n\n"
         f"I, {payload.guardian_name}, as the parent/guardian of {payload.student_name}, "
         f"request guidance on the process for a School Transfer Certificate. The student is reported "
-        f"to be studying in {payload.class_or_grade} during academic year {payload.academic_year}.\\n"
-        f"Stated reason for request: {reasons[payload.transfer_reason]}.\\n"
-        f"Stated purpose: {purposes[payload.purpose]}.\\n"
-        f"Last attendance date, if known: {attendance}.\\n"
-        f"Proposed destination school, if known: {destination}.\\n\\n"
-        f"Supporting document categories that may be available:\\n{documents}\\n\\n"
+        f"to be studying in {payload.class_or_grade} during academic year {payload.academic_year}.\n"
+        f"Stated reason for request: {reasons[payload.transfer_reason]}.\n"
+        f"Stated purpose: {purposes[payload.purpose]}.\n"
+        f"Last attendance date, if known: {attendance}.\n"
+        f"Proposed destination school, if known: {destination}.\n\n"
+        f"Supporting document categories that may be available:\n{documents}\n\n"
         "Please confirm the current school procedure, any outstanding formalities, applicable fees, "
         "required documents, expected processing time and the authorised collection method. "
         "All details above are supplied by the applicant and have not been independently verified. "
-        "The school alone determines its records, eligibility, dues and whether a certificate can be issued.\\n\\n"
-        "Yours faithfully,\\n"
-        f"{payload.guardian_name}\\nParent/Guardian of {payload.student_name}"
+        "The school alone determines its records, eligibility, dues and whether a certificate can be issued.\n\n"
+        "Yours faithfully,\n"
+        f"{payload.guardian_name}\nParent/Guardian of {payload.student_name}"
     )
     return {
         "module_code": "mod_22",
