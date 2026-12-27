@@ -88,7 +88,7 @@ function isSyncOperation(value: unknown): value is SyncOperation {
     && Number.isSafeInteger(item.attempts) && Number(item.attempts) >= 0 && Number(item.attempts) <= 30
     && Number.isSafeInteger(item.nextAttemptAt) && Number(item.nextAttemptAt) >= 0 && Number(item.nextAttemptAt) <= 8640000000000000
     && validPayload
-    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\\p{Cc}\\p{Cf}]/u.test(item.lastError)))
+    && (item.lastError === null || (typeof item.lastError === "string" && item.lastError.length <= 240 && !/[\p{Cc}\p{Cf}]/u.test(item.lastError)))
     && ((item.leaseId === undefined && item.leaseExpiresAt === undefined)
       || (item.leaseId === null && item.leaseExpiresAt === null)
       || (typeof item.leaseId === "string"
