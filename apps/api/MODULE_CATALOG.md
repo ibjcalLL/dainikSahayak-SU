@@ -20,9 +20,11 @@ establish catalogue identity and names; they do not implement module workflows.
 - `GET /api/v1/modules` is a read-only catalogue endpoint. It is not a generic
   business-operation API for all 102 modules.
 
-The machine-readable audit snapshot is
-`docs/delivery/27-stable-release-audit-matrix.json`. The regression inventory
-check is `npm run test:stable-release-audit` from `apps/web/`.
+The machine-readable implementation evidence snapshot is
+`docs/delivery/27-stable-release-audit-matrix.json`; the consolidated 102-row
+implementation/acceptance matrix is
+`docs/delivery/stable-release-module-acceptance-matrix.json`. The regression
+inventory check is `npm run test:stable-release-audit` from `apps/web/`.
 
 ## Catalogue fields
 
