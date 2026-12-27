@@ -103,11 +103,11 @@ def test_vehicle_sale_draft_preserves_indic_join_controls_and_normalizes_unicode
         response = client.post(
             "/api/v1/modules/mod_31/draft",
             json={
-                "seller_name": "কর্মী\\u200dপরীক্ষা",
+                "seller_name": "কর্মী\u200dপরীক্ষা",
                 "buyer_name": "खरीदार",
                 "vehicle_description": "ব্যক্তিগত গাড়ি",
                 "sale_date": "2026-12-27",
             },
         )
     assert response.status_code == 200
-    assert response.json()["seller_name_user_entered"] == "কর্মী\\u200dপরীক্ষা"
+    assert response.json()["seller_name_user_entered"] == "কর্মী\u200dপরীক্ষা"
