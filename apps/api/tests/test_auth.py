@@ -52,3 +52,13 @@ def test_invalid_session_tokens_are_rejected(token):
 def test_session_token_with_invalid_unicode_fails_with_stable_value_error():
     with pytest.raises(ValueError, match="Invalid session token"):
         hash_session_token("invalid\ud800token")
+
+
+def test_password_hash_rejects_invalid_unicode_with_stable_value_error():
+    with pytest.raises(ValueError, match="Password contains invalid Unicode"):
+        hash_password("valid-length-\ud800-password")
+
+
+def test_password_verification_fails_closed_for_invalid_unicode():
+    password_hash = hash_password("Correct-Horse-Battery-42!")
+    assert not verify_password("invalid-\ud800-password", password_hash)
