@@ -17,7 +17,7 @@ import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
-import { enqueueTaskSync, readLocalTasks, readPendingSyncOperations, writeLocalTasks } from "./taskStore";
+import { createUniqueTaskId, enqueueTaskSync, readLocalTasks, readPendingSyncOperations, writeLocalTasks } from "./taskStore";
 import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
@@ -205,7 +205,7 @@ export default function App() {
     event.preventDefault();
     const title = draft.trim();
     if (!title) return;
-    const task = { id: Date.now(), title, completed: false };
+    const task = { id: createUniqueTaskId(tasks.map(item => item.id)), title, completed: false };
     try {
       await enqueueTaskSync("task-upsert", task.id, task);
       await refreshPendingSyncCount();
