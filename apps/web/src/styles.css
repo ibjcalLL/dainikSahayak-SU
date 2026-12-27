@@ -228,3 +228,24 @@ body { color:var(--ink); background:radial-gradient(ellipse at 12% 0%,#e7f5ff 0,
 .accessibility-tools span { min-width:38px;text-align:center;color:#e0edff;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums; }
 .accessibility-tools button:focus-visible,.dashboard-nav a:focus-visible,.hero-cta:focus-visible,.showcase-card:focus-visible { outline:3px solid #ffc94a;outline-offset:3px; }
 @media (max-width:680px) { .accessibility-tools { margin-left:auto;margin-right:4px; }.accessibility-tools button { min-width:30px;min-height:30px; } }
+
+
+/* Keyboard and switch users can bypass repeated dashboard navigation. */
+.skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #10254a;
+  font-weight: 700;
+  transform: translateY(-180%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #d5a83d;
+  outline-offset: 3px;
+}
