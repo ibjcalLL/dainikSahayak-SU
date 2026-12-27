@@ -7,11 +7,11 @@ router = APIRouter(prefix="/api/v1/modules/mod_13", tags=["mod_13-gold-loan-esti
 
 
 class GoldLoanEstimateRequest(BaseModel):
-    gold_weight_grams: float = Field(gt=0, le=100_000)
-    purity_karat: float = Field(ge=14, le=24)
-    market_price_per_gram: float = Field(gt=0, le=1_000_000)
-    loan_to_value_percent: float = Field(gt=0, le=100)
-    annual_interest_rate_percent: float = Field(ge=0, le=100)
+    gold_weight_grams: float = Field(gt=0, le=100_000, allow_inf_nan=False)
+    purity_karat: float = Field(ge=14, le=24, allow_inf_nan=False)
+    market_price_per_gram: float = Field(gt=0, le=1_000_000, allow_inf_nan=False)
+    loan_to_value_percent: float = Field(gt=0, le=100, allow_inf_nan=False)
+    annual_interest_rate_percent: float = Field(ge=0, le=100, allow_inf_nan=False)
     tenure_months: int = Field(gt=0, le=600)
 
 
