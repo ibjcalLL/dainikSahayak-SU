@@ -83,3 +83,17 @@ def test_identity_document_guide_rejects_identifiers_and_unknown_fields():
         )
     assert identifier.status_code == 422
     assert invalid.status_code == 422
+
+
+def test_identity_document_guide_requires_json_boolean_for_adult_confirmation():
+    for value in ("true", "false", 1, 0):
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/modules/mod_29/guide",
+                json={
+                    "document_type": "aadhaar",
+                    "task": "update_contact",
+                    "applicant_is_adult": value,
+                },
+            )
+        assert response.status_code == 422, repr(value)
