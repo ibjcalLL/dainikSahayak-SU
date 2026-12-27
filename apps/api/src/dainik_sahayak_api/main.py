@@ -41,6 +41,7 @@ from .modules.shop_offer_banner import router as shop_offer_banner_router
 from .modules.udyam_msme_helper import router as udyam_msme_helper_router
 from .modules.utility_connection_helper import router as utility_connection_helper_router
 from .modules.income_scholarship_certificate import router as income_scholarship_certificate_router
+from .modules.family_budget_expense_manager import router as family_budget_expense_manager_router
 
 def normalize_catalogue_term(value: str) -> str:
     """Normalise Unicode canonically and collapse whitespace for multilingual catalogue search."""
@@ -249,3 +250,4 @@ app.include_router(shop_offer_banner_router)
 app.include_router(udyam_msme_helper_router)
 app.include_router(utility_connection_helper_router)
 app.include_router(income_scholarship_certificate_router)
+app.include_router(family_budget_expense_manager_router)
