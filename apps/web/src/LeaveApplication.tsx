@@ -5,6 +5,7 @@ import { readLeaveDraftImport } from "./leaveDraftImport.ts";
 import { buildLeaveDraftPrintDocument } from "./leaveDraftPrint.ts";
 import { countLeaveDraftCodePoints, isLeaveDraftWithinLimit, LEAVE_DRAFT_MAX_CODE_POINTS } from "./leaveDraftLength.ts";
 import { parseLeaveDraftResponse, type LeaveDraftResponse } from "./leaveDraftResponse.ts";
+import { calculateInclusiveLeaveDays } from "./leaveDraftDates.ts";
 import {
   createLeaveDraftHistory,
   redoLeaveDraftHistory,
@@ -128,6 +129,7 @@ export default function LeaveApplication({ language }: { language: string }) {
           onChange={(event) => { if (!isLeaveDraftWithinLimit(event.target.value)) { setError(`Draft limit is ${LEAVE_DRAFT_MAX_CODE_POINTS.toLocaleString()} characters.`); return; } setError(""); setDraftHistory((current) => updateLeaveDraftHistory(current, event.target.value)); }}
         />
         <p className="demo-note">{result.inclusive_days} day(s), counted inclusively. {result.notice} This draft has not been saved or sent.</p>
+        {(() => { try { const calculated = calculateInclusiveLeaveDays(startDate, endDate); return calculated !== result.inclusive_days ? <p className="leave-error" role="status">Date check: the current form dates calculate to {calculated} inclusive day(s), but this draft reports {result.inclusive_days}. Regenerate and review before use.</p> : null; } catch { return null; } })()}
       </section>}
     </section>
   );
