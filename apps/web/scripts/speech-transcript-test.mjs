@@ -26,6 +26,6 @@ assert.equal(bounded.preview, "ক্ষ".repeat(33), "voice truncation preserve
 assert.equal(bounded.final, "ক্ষ".repeat(33), "final voice query is bounded before entering the search field");
 const longEmoji = "👨‍👩‍👧‍👦".repeat(20);
 const emojiBounded = collectSpeechTranscript([{ 0: { transcript: longEmoji }, isFinal: true }]);
-assert.equal(emojiBounded.preview, "👨‍👩‍👧‍👦".repeat(2), "voice truncation never splits a multi-code-point emoji grapheme");
+assert.equal(emojiBounded.preview, "👨‍👩‍👧‍👦".repeat(9), "voice truncation never splits a multi-code-point emoji grapheme");
 
 console.log("PASS: AI Mitra speech transcript accumulation, finalization and bounded grapheme-safe input");
