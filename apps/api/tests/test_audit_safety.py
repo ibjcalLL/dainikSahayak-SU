@@ -1,0 +1,37 @@
+import pytest
+
+from dainik_sahayak_api.audit_safety import sanitize_audit_metadata
+
+
+def test_only_allowlisted_metadata_fields_are_retained():
+    assert sanitize_audit_metadata({
+        "request_id": "req-123",
+        "reason_code": "session_revoked",
+        "user_agent": "not-approved",
+    }) == {"request_id": "req-123", "reason_code": "session_revoked"}
+
+
+@pytest.mark.parametrize("key", [
+    "password", "access_token", "otp_value", "email_address",
+    "authorization_header", "private_key_reference",
+])
+def test_sensitive_metadata_keys_are_rejected(key):
+    with pytest.raises(ValueError, match="Sensitive"):
+        sanitize_audit_metadata({key: "must-not-be-logged"})
+
+
+@pytest.mark.parametrize("value", [123, None, {"nested": "value"}, ["secret"]])
+def test_non_string_metadata_values_are_rejected(value):
+    with pytest.raises(ValueError, match="strings"):
+        sanitize_audit_metadata({"reason_code": value})
+
+
+def test_metadata_is_unicode_normalized_and_bounded():
+    assert sanitize_audit_metadata({"reason_code": "  Cafe\u0301  "}) == {"reason_code": "Café"}
+    with pytest.raises(ValueError, match="length"):
+        sanitize_audit_metadata({"reason_code": "x" * 129})
+
+
+def test_control_characters_are_rejected():
+    with pytest.raises(ValueError, match="control"):
+        sanitize_audit_metadata({"reason_code": "ok\nsecret"})
