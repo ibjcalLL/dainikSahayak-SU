@@ -3,6 +3,7 @@ import { buildLeaveDraftExport } from "./leaveDraftExport.ts";
 import { buildLeaveDraftFilename } from "./leaveDraftFilename.ts";
 import { readLeaveDraftImport } from "./leaveDraftImport.ts";
 import { buildLeaveDraftPrintDocument } from "./leaveDraftPrint.ts";
+import { countLeaveDraftCodePoints, isLeaveDraftWithinLimit, LEAVE_DRAFT_MAX_CODE_POINTS } from "./leaveDraftLength.ts";
 import {
   createLeaveDraftHistory,
   redoLeaveDraftHistory,
@@ -137,7 +138,7 @@ export default function LeaveApplication({ language }: { language: string }) {
           aria-label="Editable leave application draft"
           rows={14}
           value={editableDraft}
-          onChange={(event) => setDraftHistory((current) => updateLeaveDraftHistory(current, event.target.value))}
+          onChange={(event) => { if (!isLeaveDraftWithinLimit(event.target.value)) { setError(`Draft limit is ${LEAVE_DRAFT_MAX_CODE_POINTS.toLocaleString()} characters.`); return; } setError(""); setDraftHistory((current) => updateLeaveDraftHistory(current, event.target.value)); }}
         />
         <p className="demo-note">{result.inclusive_days} day(s), counted inclusively. {result.notice} This draft has not been saved or sent.</p>
       </section>}
