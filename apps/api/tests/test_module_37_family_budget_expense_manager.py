@@ -87,7 +87,7 @@ def test_family_budget_preview_rejects_unknown_fields_and_invalid_currency():
 
 def test_family_budget_preview_rejects_non_positive_amount_and_unsafe_text():
     bad_amount = {**BASE, "entries": [{**BASE["entries"][0], "amount": "0"}]}
-    unsafe = {**BASE, "category_budgets": [{"category": "Food\\u0000", "limit": "100.00"}]}
+    unsafe = {**BASE, "category_budgets": [{"category": "Food\u0000", "limit": "100.00"}]}
     with TestClient(app) as client:
         amount_response = client.post("/api/v1/modules/mod_37/preview", json=bad_amount)
         unsafe_response = client.post("/api/v1/modules/mod_37/preview", json=unsafe)
