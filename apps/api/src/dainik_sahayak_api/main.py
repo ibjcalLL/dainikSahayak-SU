@@ -133,7 +133,7 @@ def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
         modules = [dict(row._mapping) for row in rows]
     return {"modules": modules}
 @app.get("/api/v1/search", tags=["platform"])
-def search_service_catalog(q: str = Query(min_length=2, max_length=100)) -> dict[str, list[dict[str, str | None]]]:
+def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\\x00-\\x1f\\x7f]+$")) -> dict[str, list[dict[str, str | None]]]:
     """Search the approved service catalogue by module ID or exact display-name text."""
     needle = q.strip().casefold()
     if len(needle) < 2:
@@ -153,7 +153,7 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100)) -> dict
 
 
 @app.get("/api/v1/search/capabilities", tags=["platform"])
-def search_shared_capabilities(q: str = Query(min_length=2, max_length=100)) -> dict[str, list[dict[str, str]]]:
+def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\\x00-\\x1f\\x7f]+$")) -> dict[str, list[dict[str, str]]]:
     """Search approved shared capability IDs and display names only."""
     needle = q.strip().casefold()
     if len(needle) < 2:
