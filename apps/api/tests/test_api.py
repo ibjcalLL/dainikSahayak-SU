@@ -105,6 +105,8 @@ def test_api_responses_include_baseline_security_headers():
     with TestClient(app) as client:
         response = client.get("/health/live")
     assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    assert response.headers["pragma"] == "no-cache"
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["x-frame-options"] == "DENY"
     assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
