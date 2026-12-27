@@ -31,7 +31,6 @@ class CivilRegistrationLateRequest(BaseModel):
     reason_for_late_request: str = Field(min_length=10, max_length=1200)
     registration_search_status: RegistrationSearch = "not_checked"
     supporting_document_categories: list[DocumentCategory] = Field(default_factory=list, max_length=6)
-    additional_context: str | None = Field(default=None, max_length=600)
 
     @field_validator(
         "event_locality", "district", "state_or_union_territory",
@@ -49,13 +48,6 @@ class CivilRegistrationLateRequest(BaseModel):
         if len(value) != len(set(value)):
             raise ValueError("Supporting document categories must not be repeated.")
         return value
-
-    @field_validator("additional_context")
-    @classmethod
-    def clean_optional_context(cls, value: str | None) -> str | None:
-        if value is not None and not value.strip():
-            return None
-        return value.strip() if value is not None else None
 
     @model_validator(mode="after")
     def validate_event_date(self):
@@ -87,7 +79,6 @@ def create_civil_registration_late_request(payload: CivilRegistrationLateRequest
         if payload.supporting_document_categories
         else "- No supporting document categories listed"
     )
-    additional = f"\nAdditional context: {payload.additional_context}" if payload.additional_context else ""
     draft = (
         "To,\nThe Registrar of Births and Deaths / Competent Civil Registration Authority\n"
         f"{payload.event_locality}, {payload.district}, {payload.state_or_union_territory}\n\n"
@@ -99,7 +90,7 @@ def create_civil_registration_late_request(payload: CivilRegistrationLateRequest
         f"Event location: {payload.event_locality}, {payload.district}, {payload.state_or_union_territory}\n"
         f"Registration search status (as reported by me): {status_labels[payload.registration_search_status]}\n"
         f"Reason/context for this late request: {payload.reason_for_late_request}\n"
-        f"Supporting document categories I may be able to discuss: \n{docs}{additional}\n\n"
+        f"Supporting document categories I may be able to discuss: \n{docs}\n\n"
         "I request guidance on the current procedure applicable to this event, the competent office, "
         "the documents and declarations that may be required, and any lawful next steps. I understand "
         "that the authority must independently verify the facts and determine the applicable process. "
