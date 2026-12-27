@@ -32,14 +32,26 @@ logger = logging.getLogger("dainik_sahayak.api")
 
 def validation_error_response(request: Request, error: RequestValidationError) -> JSONResponse:
     """Return stable validation details without echoing unsafe or sensitive input values."""
-    safe_errors = [
-        {
-            "loc": list(item.get("loc", ())),
-            "msg": str(item.get("msg", "Invalid request value")),
-            "type": str(item.get("type", "value_error")),
-        }
-        for item in error.errors()
-    ]
+    def safe_label(value: object, limit: int = 200) -> str:
+        cleaned = "".join(
+            character for character in str(value)
+            if ord(character) >= 32 and ord(character) != 127
+        )
+        return cleaned[:limit]
+
+    safe_errors = []
+    for item in error.errors()[:50]:
+        raw_location = item.get("loc", ())
+        location = [
+            part if isinstance(part, int) else safe_label(part, 80)
+            for part in raw_location[:12]
+            if isinstance(part, (str, int))
+        ]
+        safe_errors.append({
+            "loc": location,
+            "msg": safe_label(item.get("msg", "Invalid request value")),
+            "type": safe_label(item.get("type", "value_error"), 80),
+        })
     return JSONResponse(status_code=422, content={"detail": safe_errors})
 
 
