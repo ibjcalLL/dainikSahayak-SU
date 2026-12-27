@@ -413,16 +413,21 @@ export async function acknowledgeSyncOperation(idempotencyKey: string, leaseId?:
 
 
 export function isValidLocalTask(value: unknown): value is LocalTask {
-  if (!value || typeof value !== "object") return false;
-  const task = value as Record<string, unknown>;
-  if (Object.keys(task).some(key => !["id", "title", "completed"].includes(key))) return false;
-  return Number.isSafeInteger(task.id)
-    && Number(task.id) >= 0
-    && typeof task.title === "string"
-    && task.title.trim().length > 0
-    && task.title.length <= MAX_TITLE_LENGTH
-    && !/[\p{Cc}\p{Cf}]/u.test(task.title)
-    && typeof task.completed === "boolean";
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  // Validate own data properties without invoking getters or trusting the prototype chain.
+  const keys = Reflect.ownKeys(value);
+  if (keys.some(key => typeof key !== "string" || !["id", "title", "completed"].includes(key))) return false;
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  const id = descriptors.id;
+  const title = descriptors.title;
+  const completed = descriptors.completed;
+  return Boolean(id && "value" in id && id.enumerable
+    && Number.isSafeInteger(id.value) && Number(id.value) >= 0
+    && title && "value" in title && title.enumerable
+    && typeof title.value === "string" && title.value.trim().length > 0
+    && title.value.length <= MAX_TITLE_LENGTH && !/[\p{Cc}\p{Cf}]/u.test(title.value)
+    && completed && "value" in completed && completed.enumerable
+    && typeof completed.value === "boolean");
 }
 
 function validateTasks(tasks: LocalTask[]): void {

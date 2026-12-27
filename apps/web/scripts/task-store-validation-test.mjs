@@ -19,6 +19,18 @@ for (const control of ["\u0000", "\n", "\r", "\u007f", "\u0085", "\u009f"]) {
 assert.equal(isValidLocalTask({ ...validTask, id: -1 }), false, "negative task IDs are rejected");
 assert.equal(isValidLocalTask({ ...validTask, id: Number.MAX_SAFE_INTEGER + 1 }), false, "unsafe task IDs are rejected");
 assert.equal(isValidLocalTask({ ...validTask, completed: "false" }), false, "non-boolean completion values are rejected");
+let getterInvocations = 0;
+const getterTask = { id: 8, completed: false };
+Object.defineProperty(getterTask, "title", { enumerable: true, get() { getterInvocations += 1; return "unsafe"; } });
+assert.equal(isValidLocalTask(getterTask), false, "accessor-backed task fields are rejected without evaluation");
+assert.equal(getterInvocations, 0, "task validation never invokes untrusted getters");
+const inheritedTask = Object.create({ id: 8, title: "inherited", completed: false });
+assert.equal(isValidLocalTask(inheritedTask), false, "inherited task fields are not accepted");
+const symbolTask = { ...validTask, [Symbol("private")]: "hidden" };
+assert.equal(isValidLocalTask(symbolTask), false, "symbol-keyed task fields are rejected");
+const hiddenTask = { id: 8, title: "hidden", completed: false };
+Object.defineProperty(hiddenTask, "title", { enumerable: false, value: "hidden" });
+assert.equal(isValidLocalTask(hiddenTask), false, "non-enumerable task fields are rejected");
 
 const validOperation = {
   idempotencyKey: "123e4567-e89b-42d3-a456-426614174000",
@@ -133,4 +145,4 @@ assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
-console.log("PASS: 46 offline task and sync queue validation checks");
+console.log("PASS: 50 offline task and sync queue validation checks");
