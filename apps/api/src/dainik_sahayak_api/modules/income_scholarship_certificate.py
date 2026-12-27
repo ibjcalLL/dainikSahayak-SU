@@ -44,7 +44,7 @@ class IncomeScholarshipPreparationRequest(BaseModel):
             raise ValueError("Enter non-blank text.")
         if any(
             unicodedata.category(char) in {"Cc", "Cs"}
-            or (unicodedata.category(char) == "Cf" and char not in {"\\u200c", "\\u200d"})
+            or (unicodedata.category(char) == "Cf" and char not in {"\u200c", "\u200d"})
             for char in cleaned
         ):
             raise ValueError("Control characters are not allowed.")
