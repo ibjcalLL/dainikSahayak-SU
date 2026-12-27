@@ -56,7 +56,7 @@ const summary = summarizeSyncQueue([
   { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", taskId: 8, payload: { ...validTask, id: 8 }, createdAt: 200, attempts: 2, nextAttemptAt: 500, lastError: "network unavailable" }
 ], 300);
 assert.deepEqual(summary, { pendingCount: 2, dueCount: 1, scheduledCount: 1, failedCount: 1, oldestPendingAt: 100 }, "outbox summary exposes safe counts and oldest timestamp only");
-assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\\u202Etext" }], 300), /Invalid offline sync queue summary/, "invalid queues fail closed");
+assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\u202Etext" }], 300), /Invalid offline sync queue summary/, "invalid queues fail closed");
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
