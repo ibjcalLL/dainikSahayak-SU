@@ -14,7 +14,7 @@ def _normalise_safe_text(value: str) -> str:
         unicodedata.category(character) in {"Cc", "Cs"}
         or (
             unicodedata.category(character) == "Cf"
-            and character not in {"\u200c", "\u200d"}
+            and character not in (chr(0x200C), chr(0x200D))
         )
         for character in value
     ):
