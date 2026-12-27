@@ -9,19 +9,19 @@
 
 | Evidence category | Capabilities | Interpretation |
 |---|---:|---|
-| Source and test paths mapped | 12/38 | Partial repository evidence only |
-| Source paths mapped, no test path | 1/38 | Source-only; unverified |
-| No mapped source or test paths | 25/38 | No mapped implementation evidence |
+| Source and test paths mapped | 14/38 | Partial repository evidence only |
+| Source paths mapped, no test path | 0/38 | Source-only; unverified |
+| No mapped source or test paths | 24/38 | No mapped implementation evidence |
 | Formally accepted | 0/38 | No capability passes the full acceptance gate |
 
-The 12 capabilities with mapped source and test paths are 01, 02, 03, 04, 07, 10, 13, 16, 17, 18, 33 and 34. Capability 19 has a mapped source path only. All other capability IDs have no mapped feature-specific source/test paths in the existing evidence inventory.
+The 14 capabilities with mapped source and test paths are 01, 02, 03, 04, 07, 10, 13, 16, 17, 18, 19, 20, 33 and 34. No capability is source-only. The remaining 24 capability IDs have no mapped feature-specific source/test paths in the existing evidence inventory.
 
 ## Shared contract and provider findings
 
 - The API exposes shared-capability catalogue, search, detail and summary contracts. The contract tests cover identifier and lifecycle validation, uniqueness, bounded pagination and Unicode search behaviour. This proves the catalogue contract surface, not delivery of all 38 capability behaviours.
 - The integration readiness registry lists 14 integration families in a fail-closed state. It reports zero selected providers and zero enabled external calls. Provider eligibility, credentials, sandbox access and production authorisation remain unverified.
 - Migration `0005_shared_capability_progress.sql` marks selected catalogue entries as `in_development`. Lifecycle metadata is not proof of feature implementation or acceptance.
-- The repository's previous inventory reports 12 source/test pairs, one source-only capability and 25 with no mapped evidence. This audit preserves those evidence boundaries rather than upgrading statuses based on documentation or catalogue rows.
+- The repository's refreshed inventory reports 14 source/test pairs, zero source-only capabilities and 24 with no mapped evidence. This audit preserves those evidence boundaries rather than upgrading statuses based on documentation or catalogue rows.
 
 ## Acceptance rule
 
@@ -29,7 +29,7 @@ A capability remains **not accepted** until it has an approved contract and acco
 
 ## Immediate engineering consequence
 
-Prioritise the 25 capabilities with no mapped feature source/test evidence, then close the source-only gap for capability 19. For the 12 partial-evidence capabilities, expand from path-presence to contract coverage, runtime behaviour, integration and independent acceptance. External payment, government, identity, document-verification, eSign, notification and AI provider features must remain disabled until their provider gates are evidenced.
+Prioritise the 24 capabilities with no mapped feature source/test evidence. For the 14 partial-evidence capabilities, expand from path-presence to contract coverage, runtime behaviour, integration and independent acceptance. External payment, government, identity, document-verification, eSign, notification and AI provider features must remain disabled until their provider gates are evidenced.
 
 ## Scope limitations
 
