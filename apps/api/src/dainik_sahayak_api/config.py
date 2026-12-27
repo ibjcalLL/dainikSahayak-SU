@@ -1,5 +1,5 @@
 from typing import Literal
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -27,9 +27,26 @@ class Settings(BaseSettings):
         if self.app_env == "production" and not self.database_ssl:
             raise ValueError("DATABASE_SSL must be enabled in production")
         if self.app_env == "production":
-            database_host = urlsplit(self.database_url).hostname
-            if database_host is None or database_host.casefold() in {"localhost", "127.0.0.1", "::1"}:
-                raise ValueError("A production DATABASE_URL must use a non-local database host")
+            try:
+                database_parts = urlsplit(self.database_url)
+                database_host = database_parts.hostname
+                database_port = database_parts.port
+                database_query = parse_qs(database_parts.query, keep_blank_values=True)
+            except ValueError as error:
+                raise ValueError("A production DATABASE_URL must be a valid PostgreSQL URL") from error
+            if database_parts.scheme != "postgresql+psycopg":
+                raise ValueError("A production DATABASE_URL must use the PostgreSQL psycopg driver")
+            if (
+                database_host is None
+                or database_host.casefold() in {"localhost", "127.0.0.1", "::1"}
+                or not database_parts.netloc
+                or not database_parts.path.strip("/")
+                or database_parts.fragment
+            ):
+                raise ValueError("A production DATABASE_URL must use a non-local host and database name without a fragment")
+            ssl_modes = database_query.get("sslmode", [])
+            if len(ssl_modes) > 1 or (ssl_modes and ssl_modes[0] not in {"require", "verify-ca", "verify-full"}):
+                raise ValueError("A production DATABASE_URL cannot weaken PostgreSQL TLS mode")
         local_hosts = {"localhost", "127.0.0.1", "testserver"}
         if self.app_env == "production" and "*" in self.allowed_hosts:
             raise ValueError("Wildcard ALLOWED_HOSTS are not permitted in production")
