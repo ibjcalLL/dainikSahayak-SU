@@ -32,7 +32,8 @@ export default function AiMitra({ language }: { language: Language }) {
   const [results, setResults] = useState<Result[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [listening, setListening] = useState(false);\n  const [voicePreview, setVoicePreview] = useState("");
+  const [listening, setListening] = useState(false);
+  const [voicePreview, setVoicePreview] = useState("");
   const [phoneticVisible, setPhoneticVisible] = useState(false);
   const [phonemeInput, setPhonemeInput] = useState("");
   const activeRequest = useRef<AbortController | null>(null);
@@ -82,10 +83,11 @@ export default function AiMitra({ language }: { language: Language }) {
       instance.interimResults = true;
       instance.maxAlternatives = 1;
       instance.onresult = event => {
-        const transcript = event.results[0]?.[0]?.transcript?.trim();
-        if (transcript) updateQuery(transcript);
-        setListening(false);
-        recognition.current = null;
+        const latest = event.results[event.results.length - 1];
+        const transcript = latest?.[0]?.transcript?.trim() ?? "";
+        if (!transcript) return;
+        setVoicePreview(transcript);
+        if (latest.isFinal) { updateQuery(transcript); setVoicePreview(""); }
       };
       instance.onerror = () => { setListening(false); recognition.current = null; setError(messages[language].voiceError); };
       instance.onend = () => { setListening(false); setVoicePreview(""); recognition.current = null; };
