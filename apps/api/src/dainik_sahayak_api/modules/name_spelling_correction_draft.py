@@ -49,7 +49,7 @@ class NameSpellingCorrectionRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_correction(self):
-        if self.current_name_as_recorded.casefold() == self.desired_name_spelling.casefold():
+        if self.current_name_as_recorded == self.desired_name_spelling:
             raise ValueError("The current and requested spellings must differ.")
         if self.correction_date and self.correction_date > date.today():
             raise ValueError("Correction date cannot be in the future.")
