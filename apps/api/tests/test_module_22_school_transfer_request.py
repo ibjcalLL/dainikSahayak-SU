@@ -109,3 +109,21 @@ def test_generation_date_is_reported():
         response = client.post("/api/v1/modules/mod_22/draft", json=BASE)
     assert response.status_code == 200
     assert response.json()["generated_on"] == date.today().isoformat()
+
+
+def test_transfer_request_rejects_bidi_controls_and_preserves_indic_joiners():
+    unsafe = ("Mira\u202eDas", "Mira\u2066Das", "Mira\x00Das")
+    with TestClient(app) as client:
+        for value in unsafe:
+            response = client.post(
+                "/api/v1/modules/mod_22/draft",
+                json={**BASE, "guardian_name": value},
+            )
+            assert response.status_code == 422
+
+        valid = client.post(
+            "/api/v1/modules/mod_22/draft",
+            json={**BASE, "student_name": "অঞ্জনা\u200d দাস"},
+        )
+    assert valid.status_code == 200
+    assert "অঞ্জনা\u200d দাস" in valid.json()["draft"]
