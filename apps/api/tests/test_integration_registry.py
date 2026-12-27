@@ -1,0 +1,43 @@
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api import main
+from dainik_sahayak_api.integration_registry import list_integration_readiness
+
+
+def test_registry_is_fail_closed_and_lists_all_integration_families():
+    payload = list_integration_readiness()
+
+    assert payload["integration_count"] == 14
+    assert payload["provider_selected_count"] == 0
+    assert payload["externally_enabled_count"] == 0
+    assert payload["overall_status"] == "not_ready"
+    assert payload["external_calls_enabled"] is False
+    assert all(item["provider"] is None for item in payload["integrations"])
+    assert all(item["status"] == "unidentified" for item in payload["integrations"])
+    assert all(item["external_calls_enabled"] is False for item in payload["integrations"])
+    assert all(item["safe_fallback"] for item in payload["integrations"])
+
+
+def test_registry_returns_defensive_copies():
+    first = list_integration_readiness()
+    first["integrations"][0]["status"] = "production_approved"
+
+    second = list_integration_readiness()
+
+    assert second["integrations"][0]["status"] == "unidentified"
+    assert second["external_calls_enabled"] is False
+
+
+def test_integration_status_endpoint_reports_no_provider_as_connected():
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/integrations/status")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["integration_count"] == 14
+    assert payload["overall_status"] == "not_ready"
+    assert payload["external_calls_enabled"] is False
+    assert {item["integration_id"] for item in payload["integrations"]} == {
+        f"INT-{number:02d}" for number in range(1, 15)
+    }
+    assert "not been verified" in payload["notice"]
