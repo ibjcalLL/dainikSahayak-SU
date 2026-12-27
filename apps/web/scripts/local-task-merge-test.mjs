@@ -31,3 +31,14 @@ const collisionSet = mergeImportedTasks([{ id: 1, title: "Existing", completed: 
 ], (reserved) => reserved.includes(42) ? 43 : 42);
 assert.deepEqual(collisionSet.map(task => task.id), [1, 43, 42], "reassigned IDs cannot collide with later imported IDs");
 console.log("PASS: 10 local-task merge integrity, collision, preservation and limit checks");
+
+const getterArray = [existing[0]];
+let getterCalls = 0;
+Object.defineProperty(getterArray, "0", { enumerable: true, get() { getterCalls += 1; return existing[0]; } });
+assert.throws(() => mergeImportedTasks(getterArray, []), /Invalid local task import merge input/);
+assert.equal(getterCalls, 0, "merge rejects accessor-backed array slots without invoking getters");
+const sparseArray = [existing[0], ,];
+assert.throws(() => mergeImportedTasks(sparseArray, []), /Invalid local task import merge input/);
+const decoratedArray = [existing[0]];
+decoratedArray.extra = true;
+assert.throws(() => mergeImportedTasks(decoratedArray, []), /Invalid local task import merge input/);
