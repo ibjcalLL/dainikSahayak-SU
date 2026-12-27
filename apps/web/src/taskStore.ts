@@ -113,6 +113,99 @@ export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: numbe
   } finally { database.close(); }
 }
 
+
+export type TaskSyncChange = {
+  kind: SyncOperation["kind"];
+  taskId: number;
+  payload: LocalTask | null;
+};
+
+/** Merge one batch of desired task states into the bounded outbox. Newest state wins per task. */
+export function mergeTaskSyncOperations(
+  existing: unknown,
+  changes: readonly TaskSyncChange[],
+  now = Date.now(),
+  createKey: () => string = () => globalThis.crypto.randomUUID(),
+): SyncOperation[] {
+  if (!isValidSyncQueue(existing) || !Array.isArray(changes)
+    || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
+    || typeof createKey !== "function") {
+    throw new Error("Invalid offline task sync batch.");
+  }
+  const byTask = new Map(existing.map(operation => [operation.taskId, operation]));
+  const seen = new Set<number>();
+  for (const change of changes) {
+    if (!change || !Number.isSafeInteger(change.taskId) || change.taskId < 0
+      || seen.has(change.taskId)
+      || (change.kind === "task-upsert"
+        ? !isValidLocalTask(change.payload) || change.payload.id !== change.taskId
+        : change.kind !== "task-delete" || change.payload !== null)) {
+      throw new Error("Offline task sync batch contains an invalid or duplicate change.");
+    }
+    seen.add(change.taskId);
+    const idempotencyKey = createKey();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)) {
+      throw new Error("Secure idempotency key generation is invalid.");
+    }
+    byTask.set(change.taskId, {
+      idempotencyKey,
+      kind: change.kind,
+      taskId: change.taskId,
+      payload: change.payload === null ? null : { ...change.payload, title: change.payload.title.trim() },
+      createdAt: now,
+      attempts: 0,
+      nextAttemptAt: 0,
+      lastError: null,
+    });
+  }
+  const merged = [...byTask.values()];
+  if (merged.length > MAX_OUTBOX_ITEMS) {
+    throw new Error("Offline sync queue is full. Reconnect before adding more pending changes.");
+  }
+  return merged;
+}
+
+/** Persist dashboard tasks and their corresponding outbox changes in one IndexedDB transaction. */
+export async function commitLocalTasksWithSync(
+  tasks: LocalTask[],
+  changes: readonly TaskSyncChange[],
+): Promise<number> {
+  validateTasks(tasks);
+  if (!Array.isArray(changes)) throw new Error("Invalid offline task sync batch.");
+  if (changes.length === 0) {
+    await writeLocalTasks(tasks);
+    return 0;
+  }
+  if (!globalThis.crypto?.randomUUID) throw new Error("Secure idempotency key generation is unavailable in this browser.");
+  const database = await openTaskDatabase();
+  try {
+    return await new Promise((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(OUTBOX_KEY);
+      let queuedCount = 0;
+      request.onsuccess = () => {
+        try {
+          const existing: unknown = request.result ?? [];
+          const merged = mergeTaskSyncOperations(existing, changes);
+          queuedCount = changes.length;
+          store.put(tasks, RECORD_KEY);
+          store.put(merged, OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to commit offline task changes."));
+        }
+      };
+      request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue."));
+      transaction.oncomplete = () => resolve(queuedCount);
+      transaction.onerror = () => reject(transaction.error ?? new Error("Unable to commit offline task changes."));
+      transaction.onabort = () => reject(transaction.error ?? new Error("Offline task transaction was aborted."));
+    });
+  } finally {
+    database.close();
+  }
+}
+
 export async function readPendingSyncOperations(): Promise<SyncOperation[]> {
   const database = await openTaskDatabase();
   try {
