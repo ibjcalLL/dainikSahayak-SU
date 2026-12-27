@@ -1,3 +1,5 @@
+import { segmentGraphemes } from "./indicSpeech";
+
 export type IndicScript = "Bengali" | "Devanagari" | "Gujarati" | "Gurmukhi" | "Odia" | "Tamil" | "Telugu" | "Kannada" | "Malayalam" | "Meetei Mayek" | "Ol Chiki" | "Sinhala" | "Latin" | "Unknown";
 
 const ranges: Array<[number, number, IndicScript]> = [
@@ -40,8 +42,8 @@ for (const [script, table] of Object.entries(tables) as Array<[IndicScript,Recor
 export function graphemeToPhoneme(value: string, script = detectIndicScript(value)): string {
   const table = tables[script];
   if (!table) return value.normalize("NFC");
-  const segments = [...new Intl.Segmenter("und",{granularity:"grapheme"}).segment(value.normalize("NFC"))];
-  return segments.map(({segment}) => {
+  const segments = segmentGraphemes(value.normalize("NFC"));
+  return segments.map(segment => {
     const chars = [...segment];
     return chars.map((char,index) => {
       const phoneme = table[char];
