@@ -16,7 +16,9 @@ export function parseLocalTaskImport(raw: string): LocalTaskExportInput[] {
   if (record.format !== "dainik-sahayak-local-task-export" || record.version !== 1
     || !Array.isArray(record.tasks) || record.tasks.length > MAX_TASKS
     || record.taskCount !== record.tasks.length
-    || typeof record.exportedAt !== "string" || !Number.isFinite(Date.parse(record.exportedAt))) {
+    || record.scope !== "This browser's local dashboard tasks only; not a full account export."
+    || typeof record.exportedAt !== "string" || !Number.isFinite(Date.parse(record.exportedAt))
+    || new Date(record.exportedAt).toISOString() !== record.exportedAt) {
     throw new Error("Import file is not a supported Dainik Sahayak task export.");
   }
   const seen = new Set<number>();
