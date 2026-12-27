@@ -1,9 +1,14 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { buildLocalTaskExport } from "./localTaskExport";
+import { parseLocalTaskImport } from "./localTaskImport";
 
 type Task = { id: number; title: string; completed: boolean };
 
-export default function PrivacyControls({ tasks, onClear }: { tasks: Task[]; onClear: () => void }) {
+export default function PrivacyControls({ tasks, onClear, onImport }: {
+  tasks: Task[];
+  onClear: () => void;
+  onImport: (tasks: Task[]) => Promise<void>;
+}) {
   const [message, setMessage] = useState("");
 
   function exportTasks() {
@@ -15,11 +20,27 @@ export default function PrivacyControls({ tasks, onClear }: { tasks: Task[]; onC
       link.href = url;
       link.download = "dainik-sahayak-local-tasks.json";
       link.click();
-      // Let the browser begin consuming the object URL before releasing it.
       window.setTimeout(() => URL.revokeObjectURL(url), 0);
       setMessage("Local task export prepared. Keep the downloaded file private.");
     } catch {
       setMessage("The local task export could not be prepared. No data was changed.");
+    }
+  }
+
+  async function importTasks(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (file.size > 256_000) {
+      setMessage("Import file exceeds the 256 KB safety limit. No data was changed.");
+      return;
+    }
+    try {
+      const imported = parseLocalTaskImport(await file.text());
+      await onImport(imported);
+      setMessage(`Imported ${imported.length} task(s). Existing local tasks were preserved.`);
+    } catch (caught) {
+      setMessage(caught instanceof Error ? caught.message : "Import failed. No data was changed.");
     }
   }
 
@@ -30,10 +51,11 @@ export default function PrivacyControls({ tasks, onClear }: { tasks: Task[]; onC
   }
 
   return <section id="privacy-controls" className="panel privacy-panel" aria-labelledby="privacy-controls-title">
-    <div className="panel-heading"><div><p className="eyebrow">SHARED PLATFORM · CAPABILITY 17</p><h2 id="privacy-controls-title">Local data controls</h2></div></div>
-    <p className="leave-description">Export or delete this browser's dashboard task list. These controls do not export or delete an account, server data, uploaded documents or other module records.</p>
+    <div className="panel-heading"><div><p className="eyebrow">SHARED PLATFORM · CAPABILITIES 17 &amp; 33</p><h2 id="privacy-controls-title">Local data controls</h2></div></div>
+    <p className="leave-description">Export, restore or delete this browser's dashboard task list. Import adds tasks without replacing existing tasks. These controls do not export or delete account, server, uploaded-document or other module records.</p>
     <div className="privacy-actions">
       <button type="button" onClick={exportTasks} disabled={tasks.length === 0}>Export local tasks</button>
+      <label className="privacy-import">Import local tasks <input type="file" accept="application/json,.json" onChange={event => void importTasks(event)} /></label>
       <button type="button" className="privacy-delete" onClick={clearTasks} disabled={tasks.length === 0}>Delete local tasks</button>
     </div>
     <p className="demo-note" role="status" aria-live="polite">{message || "Local-only controls · no server account or cloud records are affected."}</p>
