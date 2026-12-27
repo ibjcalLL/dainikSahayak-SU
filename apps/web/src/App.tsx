@@ -10,6 +10,7 @@ import KccApplicationDraft from "./KccApplicationDraft";
 import ElectricityComplaintDraft from "./ElectricityComplaintDraft";
 import RationCardMemberChangeDraft from "./RationCardMemberChangeDraft";
 import CivilRegistrationLateRequest from "./CivilRegistrationLateRequest";
+import CharacterDomicileDraft from "./CharacterDomicileDraft";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -365,6 +366,7 @@ export default function App() {
       <ElectricityComplaintDraft />
       <RationCardMemberChangeDraft />
       <CivilRegistrationLateRequest />
+      <CharacterDomicileDraft />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
