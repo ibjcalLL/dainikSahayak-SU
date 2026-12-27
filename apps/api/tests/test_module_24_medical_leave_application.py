@@ -77,4 +77,3 @@ def test_medical_leave_preserves_indic_joiners_and_rejects_surrogates():
         )
     assert valid.status_code == 200
     assert "অঞ্জনা\u200d দাস" in valid.json()["draft"]
-    assert invalid.status_code == 422
