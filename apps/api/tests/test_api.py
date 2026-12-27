@@ -228,3 +228,25 @@ def test_production_configuration_accepts_secure_postgresql_tls_modes(sslmode):
         cors_origins=["https://app.example.invalid"],
     )
     assert settings.database_ssl is True
+
+
+@pytest.mark.parametrize("sslmode", ["require", "verify-ca", "verify-full"])
+def test_database_connect_args_preserve_explicit_secure_tls_mode(sslmode):
+    from dainik_sahayak_api.database import database_connect_args
+
+    url = f"postgresql+psycopg://api_user:example@db.example.invalid/app?sslmode={sslmode}"
+    assert database_connect_args(url, True) == {}
+
+
+def test_database_connect_args_enforces_tls_when_url_has_no_sslmode():
+    from dainik_sahayak_api.database import database_connect_args
+
+    url = "postgresql+psycopg://api_user:example@db.example.invalid/app"
+    assert database_connect_args(url, True) == {"sslmode": "require"}
+
+
+def test_database_connect_args_does_not_add_tls_when_disabled_outside_production():
+    from dainik_sahayak_api.database import database_connect_args
+
+    url = "postgresql+psycopg://api_user:example@localhost/app"
+    assert database_connect_args(url, False) == {}
