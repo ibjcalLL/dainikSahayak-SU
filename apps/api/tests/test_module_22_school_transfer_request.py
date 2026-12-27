@@ -30,7 +30,6 @@ def test_transfer_request_draft_is_bounded_and_disclaims_issuance():
     assert "NOT A TRANSFER CERTIFICATE" in result["draft"]
     assert "Asha Das" in result["draft"]
     assert "\n" in result["draft"]
-    assert "\n" in result["draft"]
     assert "Lakeview School" in result["draft"]
     assert "Student identity record" in result["draft"]
     assert result["persistence"] == "not_saved"
