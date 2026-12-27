@@ -13,6 +13,10 @@ export function parseLocalTaskImport(raw: string): LocalTaskExportInput[] {
     throw new Error("Import file has an invalid structure.");
   }
   const record = value as Record<string, unknown>;
+  const allowedEnvelopeKeys = new Set(["format", "version", "exportedAt", "scope", "taskCount", "tasks"]);
+  if (Object.keys(record).some(key => !allowedEnvelopeKeys.has(key))) {
+    throw new Error("Import file contains unsupported envelope fields.");
+  }
   if (record.format !== "dainik-sahayak-local-task-export" || record.version !== 1
     || !Array.isArray(record.tasks) || record.tasks.length > MAX_TASKS
     || record.taskCount !== record.tasks.length
