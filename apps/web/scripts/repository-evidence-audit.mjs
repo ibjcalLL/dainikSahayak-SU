@@ -98,7 +98,8 @@ if (process.argv.includes("--write")) {
   console.log("Wrote " + outputPath);
 } else {
   const committed = JSON.parse(read("docs/delivery/28-repository-evidence-audit.json"));
-  if (JSON.stringify(committed) !== JSON.stringify(report)) fail.push("committed repository evidence audit is stale; run npm run audit:repository-evidence -- --write");
+  const canonical = (value) => JSON.stringify(value, (key, item) => item && typeof item === "object" && !Array.isArray(item) ? Object.fromEntries(Object.entries(item).sort(([left], [right]) => left.localeCompare(right))) : item);
+  if (canonical(committed) !== canonical(report)) fail.push("committed repository evidence audit is stale; run npm run audit:repository-evidence -- --write");
   for (const [name, passed] of Object.entries(android.checks)) if (!passed) fail.push("Android documentation/native project mismatch: " + name);
   if (modules.length !== 102 || modules.some((module) => !module.repository_evidence.specification_present)) fail.push("module specification inventory is incomplete");
   if (capabilities.length !== 38 || !capabilityRegisterMatches) fail.push("shared capability register does not match the audited capability IDs and names");
