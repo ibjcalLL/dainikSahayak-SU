@@ -4,6 +4,7 @@ import { buildLeaveDraftFilename } from "./leaveDraftFilename.ts";
 import { readLeaveDraftImport } from "./leaveDraftImport.ts";
 import { buildLeaveDraftPrintDocument } from "./leaveDraftPrint.ts";
 import { countLeaveDraftCodePoints, isLeaveDraftWithinLimit, LEAVE_DRAFT_MAX_CODE_POINTS } from "./leaveDraftLength.ts";
+import { parseLeaveDraftResponse, type LeaveDraftResponse } from "./leaveDraftResponse.ts";
 import {
   createLeaveDraftHistory,
   redoLeaveDraftHistory,
@@ -44,7 +45,7 @@ export default function LeaveApplication({ language }: { language: string }) {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [additionalDetails, setAdditionalDetails] = useState("");
-  const [result, setResult] = useState<DraftResponse | null>(null);
+  const [result, setResult] = useState<LeaveDraftResponse | null>(null);
   const [draftHistory, setDraftHistory] = useState(() => createLeaveDraftHistory(""));
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -80,7 +81,7 @@ export default function LeaveApplication({ language }: { language: string }) {
           : typeof payload.detail === "string" ? payload.detail : "Unable to create the draft.";
         throw new Error(detail);
       }
-      const draftResponse = payload as DraftResponse;
+      const draftResponse = parseLeaveDraftResponse(payload);
       setResult(draftResponse);
       setDraftHistory(createLeaveDraftHistory(draftResponse.draft));
     } catch (caught) {
