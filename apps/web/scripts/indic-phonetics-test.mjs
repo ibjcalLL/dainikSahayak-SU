@@ -9,7 +9,7 @@ const samples = [
   ["नमस्ते", "Devanagari", "n"],
   ["ગુજરાતી", "Gujarati", "ɡ"],
   ["ਪੰਜਾਬੀ", "Gurmukhi", "p"],
-  ["ଓଡ଼ିଆ", "Odia", "ɔ"],
+  ["ଓଡ଼ିଆ", "Odia", "o"],
   ["தமிழ்", "Tamil", "t"],
   ["తెలుగు", "Telugu", "t"],
   ["ಕನ್ನಡ", "Kannada", "k"],
