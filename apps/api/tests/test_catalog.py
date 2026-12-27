@@ -174,3 +174,31 @@ def test_capability_search_endpoint_enforces_query_length(monkeypatch):
     assert long.status_code == 422
     assert match.status_code == 200
     assert match.json()["results"][0]["capability_id"] == "34"
+
+def test_service_search_endpoint_trims_whitespace_before_matching(monkeypatch):
+    rows = [
+        {"module_code": "mod_10", "display_name": "Loan EMI Calculator", "lifecycle_status": "in_development"},
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/search", params={"q": "  LOAN  "})
+        whitespace = client.get("/api/v1/search", params={"q": "   "})
+    assert response.status_code == 200
+    assert [item["module_code"] for item in response.json()["results"]] == ["mod_10"]
+    assert whitespace.status_code == 200
+    assert whitespace.json() == {"results": []}
+
+
+def test_capability_search_endpoint_trims_whitespace_before_matching(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=13, display_name="Search across all services", lifecycle_status="in_development"),
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/search/capabilities", params={"q": "  SEARCH  "})
+        whitespace = client.get("/api/v1/search/capabilities", params={"q": "   "})
+    assert response.status_code == 200
+    assert [item["capability_id"] for item in response.json()["results"]] == ["13"]
+    assert whitespace.status_code == 200
+    assert whitespace.json() == {"results": []}
+
