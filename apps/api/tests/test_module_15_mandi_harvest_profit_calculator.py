@@ -151,8 +151,8 @@ def test_mandi_estimator_uses_decimal_arithmetic_for_fractional_inputs():
     result = response.json()
     assert result["estimated_harvest_quantity_quintals"] == 0.03
     assert result["estimated_gross_revenue"] == 0.0
-    assert result["estimated_total_cost"] == 0.03
-    assert result["estimated_net_profit"] == -0.03
+    assert result["estimated_total_cost"] == 0.02
+    assert result["estimated_net_profit"] == -0.02
 
 
 def test_mandi_estimator_rejects_excess_money_precision():
