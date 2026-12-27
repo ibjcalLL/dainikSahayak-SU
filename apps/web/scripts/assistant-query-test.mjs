@@ -10,4 +10,7 @@ assert.throws(() => normalizeAssistantQuery("safe\u202Equery"), /control charact
 assert.throws(() => normalizeAssistantQuery("ab" + String.fromCharCode(0xD800)), /control characters/);
 assert.throws(() => normalizeAssistantQuery("x".repeat(MAX_ASSISTANT_QUERY_LENGTH + 1)), /100 characters/);
 assert.equal(Array.from(normalizeAssistantQuery("😀".repeat(100))).length, 100, "limit counts Unicode code points");
-console.log("PASS: 8 AI Mitra query validation checks");
+assert.equal(normalizeAssistantQuery("ক্ষ".repeat(100)), "ক্ষ".repeat(100), "100 Bengali conjunct graphemes fit the query limit");
+assert.throws(() => normalizeAssistantQuery("ক্ষ".repeat(101)), /100 characters/, "101 Bengali conjunct graphemes exceed the query limit");
+assert.equal(normalizeAssistantQuery("👨‍👩‍👧‍👦".repeat(100)), "👨‍👩‍👧‍👦".repeat(100), "family emoji sequences count as one grapheme each");
+console.log("PASS: 11 AI Mitra query validation checks");
