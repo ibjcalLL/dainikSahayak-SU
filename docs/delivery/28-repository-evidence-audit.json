@@ -3576,7 +3576,5 @@
     "module_evidence": "File presence is repository-artifact evidence only; it does not prove complete journeys, production persistence, authorization, integration, accessibility or acceptance.",
     "capability_evidence": "Source/test path presence is partial evidence only; acceptance requires execution, full-contract coverage, operational/security review and end-to-end evidence.",
     "release": "No module or capability is accepted by this inventory. Android debug build evidence is not signed release or physical-device acceptance."
-  },
-  "source_commit": "28b66ce21dc91fe44b8b5c3218a5be6f77ef7217",
-  "generated_at_utc": "2026-12-27"
+  }
 }
