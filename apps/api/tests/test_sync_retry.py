@@ -26,3 +26,12 @@ def test_jitter_respects_cap_and_exhaustion():
 @pytest.mark.parametrize("kwargs",[{"random_value":-1},{"random_value":2},{"jitter_fraction":-.1},{"jitter_fraction":.6}])
 def test_invalid_jitter_rejected(kwargs):
     with pytest.raises((TypeError,ValueError)): retry_delay_with_jitter(1,random_value=.5,**kwargs)
+
+@pytest.mark.parametrize("kwargs", [
+    {"max_attempts": 0}, {"max_attempts": 21}, {"base_delay_seconds": 0},
+    {"base_delay_seconds": 3601}, {"max_delay_seconds": 1},
+    {"max_delay_seconds": 86401}, {"max_attempts": True},
+])
+def test_invalid_retry_policy_is_rejected(kwargs):
+    with pytest.raises((TypeError, ValueError)):
+        RetryPolicy(**kwargs)
