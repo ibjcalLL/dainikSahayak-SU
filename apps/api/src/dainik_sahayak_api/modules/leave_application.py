@@ -7,6 +7,32 @@ from pydantic import BaseModel, Field, ValidationInfo, field_validator, model_va
 
 router = APIRouter(prefix="/api/v1/modules/mod_01", tags=["mod_01-leave-application"])
 
+
+BIDI_FORMAT_CONTROLS = frozenset(
+    {
+        0x061C,  # Arabic Letter Mark
+        0x200E,  # Left-to-Right Mark
+        0x200F,  # Right-to-Left Mark
+        0x202A,  # Left-to-Right Embedding
+        0x202B,  # Right-to-Left Embedding
+        0x202C,  # Pop Directional Formatting
+        0x202D,  # Left-to-Right Override
+        0x202E,  # Right-to-Left Override
+        0x2066,  # Left-to-Right Isolate
+        0x2067,  # Right-to-Left Isolate
+        0x2068,  # First Strong Isolate
+        0x2069,  # Pop Directional Isolate
+    }
+)
+
+
+def contains_unsafe_layout_control(value: str) -> bool:
+    return any(
+        unicodedata.category(character) in {"Cc", "Zl", "Zp"}
+        or ord(character) in BIDI_FORMAT_CONTROLS
+        for character in value
+    )
+
 DraftLanguage = Literal["en", "bn", "bn-Latn", "hi", "hi-Latn"]
 LeaveContext = Literal["school", "office"]
 LeaveReasonCategory = Literal["personal", "family", "health", "academic", "other"]
@@ -104,7 +130,7 @@ class LeaveApplicationRequest(BaseModel):
         cleaned = value.strip()
         if not cleaned:
             raise ValueError("This field must contain non-whitespace text.")
-        if any(unicodedata.category(character) == "Cc" for character in value):
+        if contains_unsafe_layout_control(value):
             raise ValueError("Control characters are not allowed.")
         return cleaned
 
