@@ -164,3 +164,26 @@ def test_trusted_host_middleware_rejects_unapproved_host_header():
         response = client.get("/health/live", headers={"Host": "attacker.example.invalid"})
     assert response.status_code == 400
     assert response.text == "Invalid host header"
+
+
+@pytest.mark.parametrize("database_host", ["localhost", "127.0.0.1", "::1"])
+def test_production_configuration_rejects_local_database_hosts(database_host):
+    with pytest.raises(ValidationError, match="non-local database host"):
+        Settings(
+            app_env="production",
+            database_url=f"postgresql+psycopg://api_user:example@{f'[{database_host}]' if ':' in database_host else database_host}:5432/app",
+            database_ssl=True,
+            allowed_hosts=["api.example.invalid"],
+            cors_origins=["https://app.example.invalid"],
+        )
+
+
+def test_production_configuration_requires_explicit_cors_origins():
+    with pytest.raises(ValidationError, match="explicitly approved web origins"):
+        Settings(
+            app_env="production",
+            database_url="postgresql+psycopg://api_user:example@db.example.invalid/app",
+            database_ssl=True,
+            allowed_hosts=["api.example.invalid"],
+            cors_origins=[],
+        )
