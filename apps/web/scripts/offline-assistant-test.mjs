@@ -15,7 +15,7 @@ assert.throws(() => resolveOfflineAssistantReply("help", "French"), /Unsupported
 assert.throws(() => resolveOfflineAssistantReply("x".repeat(501), "English"), /too long/);
 assert.match(resolveOfflineAssistantReply("   ", "English"), /offline help mode/i);
 
-assert.throws(() => resolveOfflineAssistantReply("privacy\\u0000payment", "English"), /control characters/);
-assert.throws(() => resolveOfflineAssistantReply("\\u202Eprivacy", "English"), /control characters/);
-assert.throws(() => resolveOfflineAssistantReply("privacy\\u2066", "English"), /control characters/);
-assert.match(resolveOfflineAssistantReply("গোপনীয়তা\\u200D", "বাংলা"), /পাসওয়ার্ড/);
+assert.throws(() => resolveOfflineAssistantReply("privacy\u0000payment", "English"), /control characters/);
+assert.throws(() => resolveOfflineAssistantReply("\u202Eprivacy", "English"), /control characters/);
+assert.throws(() => resolveOfflineAssistantReply("privacy\u2066", "English"), /control characters/);
+assert.match(resolveOfflineAssistantReply("গোপনীয়তা\u200D", "বাংলা"), /পাসওয়ার্ড/);
