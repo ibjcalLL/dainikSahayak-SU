@@ -29,3 +29,6 @@ assert.throws(() => parseLeaveDraftResponse(symbolKey), /invalid leave draft res
 const hostileProxy = new Proxy(valid, { ownKeys() { throw new Error("trap"); } });
 assert.throws(() => parseLeaveDraftResponse(hostileProxy), /invalid leave draft response/);
 console.log("Leave draft response validation tests passed.");
+
+assert.throws(() => parseLeaveDraftResponse({ ...valid, internal_debug: "unexpected" }), /invalid leave draft response/);
+assert.throws(() => parseLeaveDraftResponse({ ...valid, user_id: "unexpected" }), /invalid leave draft response/);
