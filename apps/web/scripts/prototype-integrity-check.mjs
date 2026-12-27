@@ -19,7 +19,7 @@ const checks = [
   ["bilingual master wordmark includes Hindi and English brand names", brandWordmark.includes("दैनिक सहायक") && brandWordmark.includes("DAINIK") && brandWordmark.includes("DAILY HELPER")],
   ["master wordmark has accessible SVG title and description", brandWordmark.includes("<title") && brandWordmark.includes("<desc")],
   ["SVG brand favicon is declared in the HTML shell", html.includes('rel="icon" type="image/svg+xml" href="/brand/dainik-sahayak-mark.svg"')],
-  ["low-bandwidth helper detects offline, save-data and slow connection hints", network.includes("navigatorLike.onLine === false") && network.includes("connection?.saveData === true") && network.includes('["slow-2g", "2g"]')],
+  ["low-bandwidth helper detects offline, save-data and slow connection hints", network.includes("navigatorLike.onLine === false") && network.includes("connection?.saveData === true") && network.includes('effectiveType === "slow-2g"') && network.includes('effectiveType === "2g"') && network.includes('effectiveType === "3g"')],
   ["dashboard reports the current network profile", app.includes("getNetworkProfile") && app.includes("networkProfile.label") && app.includes('connection?.addEventListener("change", update)')],
   ["catalogue search receives live network profile", app.includes("<ServiceSearch networkProfile={networkProfile} />")],
   ["offline catalogue search is blocked with a clear message", serviceSearch.includes('networkProfile.label === "offline"') && serviceSearch.includes("Reconnect to search the live service catalogue")],
