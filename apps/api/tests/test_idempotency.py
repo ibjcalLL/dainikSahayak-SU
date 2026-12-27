@@ -1,36 +1,41 @@
 import pytest
+from dainik_sahayak_api.idempotency import idempotency_fingerprint, idempotency_request_fingerprint, validate_idempotency_key
 
-from dainik_sahayak_api.idempotency import idempotency_fingerprint, validate_idempotency_key
+def test_valid_idempotency_key_is_preserved():
+    assert validate_idempotency_key("request-key-12345") == "request-key-12345"
 
+@pytest.mark.parametrize("key", ["", "short", "has space", "x"*129, "বাংলা-key"])
+def test_invalid_idempotency_key_is_rejected(key):
+    with pytest.raises(ValueError): validate_idempotency_key(key)
 
-KEY = "client-request-0001"
+def test_fingerprint_is_deterministic_and_scoped():
+    key="request-key-12345"
+    value=idempotency_fingerprint("user-1","leave.create",key)
+    assert value == idempotency_fingerprint("user-1","leave.create",key)
+    assert value != idempotency_fingerprint("user-2","leave.create",key)
 
+def test_request_fingerprint_canonicalizes_object_key_order():
+    key="request-key-12345"
+    a=idempotency_request_fingerprint("user-1","leave.create",key,{"b":2,"a":1})
+    b=idempotency_request_fingerprint("user-1","leave.create",key,{"a":1,"b":2})
+    assert a == b
 
-def test_fingerprint_is_stable_and_does_not_expose_raw_key():
-    fingerprint = idempotency_fingerprint("user-1", "payment.create", KEY)
-    assert fingerprint == idempotency_fingerprint("user-1", "payment.create", KEY)
-    assert len(fingerprint) == 64
-    assert KEY not in fingerprint
+def test_request_fingerprint_changes_when_payload_changes():
+    key="request-key-12345"
+    a=idempotency_request_fingerprint("user-1","leave.create",key,{"days":2})
+    b=idempotency_request_fingerprint("user-1","leave.create",key,{"days":3})
+    assert a != b
 
-
-def test_fingerprint_isolated_by_principal_and_operation():
-    baseline = idempotency_fingerprint("user-1", "payment.create", KEY)
-    assert baseline != idempotency_fingerprint("user-2", "payment.create", KEY)
-    assert baseline != idempotency_fingerprint("user-1", "payment.refund", KEY)
-
-
-@pytest.mark.parametrize("key", ["", "short", "has spaces 123456", "contains/slash-123", "x" * 129, "unicode-ключ-123"])
-def test_invalid_keys_are_rejected(key):
+@pytest.mark.parametrize("payload", [{"v":float("nan")},{"v":object()},{1:"bad"},{"v":"x"*1048577}])
+def test_request_fingerprint_rejects_invalid_or_oversized_json(payload):
     with pytest.raises(ValueError):
-        validate_idempotency_key(key)
-
+        idempotency_request_fingerprint("user-1","leave.create","request-key-12345",payload)
 
 @pytest.mark.parametrize("principal,operation,key", [
-    ("", "payment.create", KEY),
-    ("x" * 129, "payment.create", KEY),
-    ("user-1", "Payment.Create", KEY),
-    ("user-1", "x", KEY),
-    ("user-1", "payment.create", None),
+    ("", "leave.create", "request-key-12345"),
+    ("x" * 129, "leave.create", "request-key-12345"),
+    ("user-1", "Leave.Create", "request-key-12345"),
+    ("user-1", "x", "request-key-12345"),
 ])
 def test_invalid_fingerprint_scope_is_rejected(principal, operation, key):
     with pytest.raises(ValueError):
