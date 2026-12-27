@@ -35,7 +35,7 @@ class VehicleSaleDraftRequest(BaseModel):
     sale_date: date
     consideration_amount: Decimal | None = Field(
         default=None, gt=0, le=Decimal("1000000000"),
-        max_digits=13, decimal_places=2,
+        max_digits=13, decimal_places=2, strict=True,
     )
     finance_status: Literal["unknown", "financed", "no_known_finance"] = "unknown"
 
