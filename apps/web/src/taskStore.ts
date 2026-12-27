@@ -342,7 +342,9 @@ export async function recordSyncFailure(idempotencyKey: string, message: string,
         const matching = saved.find(item => item.idempotencyKey === idempotencyKey);
         if (!matching) { transaction.abort(); reject(new Error("Sync operation was not found in the pending queue.")); return; }
         if ((matching.leaseId !== undefined && matching.leaseId !== null && matching.leaseId !== leaseId)
-          || (leaseId !== undefined && matching.leaseId !== leaseId)) {
+          || (leaseId !== undefined && matching.leaseId !== leaseId)
+          || (matching.leaseId !== undefined && matching.leaseId !== null
+            && (matching.leaseExpiresAt === undefined || matching.leaseExpiresAt === null || matching.leaseExpiresAt <= Date.now()))) {
           transaction.abort(); reject(new Error("Sync operation lease is missing, expired or no longer owned.")); return;
         }
         const updated = saved.map(item => {
@@ -376,7 +378,9 @@ export async function acknowledgeSyncOperation(idempotencyKey: string, leaseId?:
         if (!isValidSyncQueue(saved)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
         const matching = saved.find(item => item.idempotencyKey === idempotencyKey);
         if (!matching || (matching.leaseId !== undefined && matching.leaseId !== null && matching.leaseId !== leaseId)
-          || (leaseId !== undefined && matching.leaseId !== leaseId)) {
+          || (leaseId !== undefined && matching.leaseId !== leaseId)
+          || (matching.leaseId !== undefined && matching.leaseId !== null
+            && (matching.leaseExpiresAt === undefined || matching.leaseExpiresAt === null || matching.leaseExpiresAt <= Date.now()))) {
           transaction.abort(); reject(new Error("Sync operation lease is missing, expired or no longer owned.")); return;
         }
         const remaining = saved.filter(item => item.idempotencyKey !== idempotencyKey);
