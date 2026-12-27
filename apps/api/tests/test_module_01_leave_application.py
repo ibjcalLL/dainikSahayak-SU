@@ -122,9 +122,12 @@ def test_leave_application_rejects_control_characters_in_user_text():
         "institution_name": "Example" + chr(9) + "School",
         "reason": "Family" + chr(10) + "commitment",
         "additional_details": "Call" + chr(0) + "guardian",
+        "applicant_name_c1": "Asha" + chr(0x85) + "Das",
     }
     with TestClient(app) as client:
         for field, value in unsafe_fields.items():
+            if field == "applicant_name_c1":
+                field = "applicant_name"
             payload = {
                 "applicant_name": "Asha Das",
                 "recipient_name": "The Head Teacher",
