@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const auditPath = fileURLToPath(new URL("../../docs/delivery/30-module-dependency-evidence-audit.json", import.meta.url));
+const auditPath = fileURLToPath(new URL("../../../docs/delivery/30-module-dependency-evidence-audit.json", import.meta.url));
 const audit = JSON.parse(await readFile(auditPath, "utf8"));
 const ids = audit.modules.map((module) => module.module_id);
 const expectedIds = Array.from({ length: 102 }, (_, index) => `mod_${String(index + 1).padStart(2, "0")}`);
