@@ -131,3 +131,33 @@ def test_mandi_estimator_rejects_values_above_each_documented_upper_bound():
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
         assert response.status_code == 422, field
+
+ 
+def test_mandi_estimator_uses_decimal_arithmetic_for_fractional_inputs():
+    payload = _payload()
+    payload.update({
+        "land_area_acres": "0.1",
+        "yield_quintals_per_acre": "0.3",
+        "sale_price_per_quintal": "0.10",
+        "cultivation_cost_per_acre": "0.01",
+        "harvesting_cost_per_quintal": "0.01",
+        "transport_cost_per_quintal": "0.01",
+        "market_fees_total": "0.01",
+        "other_cost_total": "0.01",
+    })
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["estimated_harvest_quantity_quintals"] == 0.03
+    assert result["estimated_gross_revenue"] == 0.0
+    assert result["estimated_total_cost"] == 0.03
+    assert result["estimated_net_profit"] == -0.03
+
+
+def test_mandi_estimator_rejects_excess_money_precision():
+    payload = _payload()
+    payload["sale_price_per_quintal"] = "2500.001"
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 422
