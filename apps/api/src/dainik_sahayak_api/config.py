@@ -36,14 +36,10 @@ class Settings(BaseSettings):
                 raise ValueError("A production DATABASE_URL must be a valid PostgreSQL URL") from error
             if database_parts.scheme != "postgresql+psycopg":
                 raise ValueError("A production DATABASE_URL must use the PostgreSQL psycopg driver")
-            if (
-                database_host is None
-                or database_host.casefold() in {"localhost", "127.0.0.1", "::1"}
-                or not database_parts.netloc
-                or not database_parts.path.strip("/")
-                or database_parts.fragment
-            ):
-                raise ValueError("A production DATABASE_URL must use a non-local host and database name without a fragment")
+            if database_host is None or database_host.casefold() in {"localhost", "127.0.0.1", "::1"}:
+                raise ValueError("A production DATABASE_URL must use a non-local database host")
+            if not database_parts.netloc or not database_parts.path.strip("/") or database_parts.fragment:
+                raise ValueError("A production DATABASE_URL must include a database name and must not contain a fragment")
             ssl_modes = database_query.get("sslmode", [])
             if len(ssl_modes) > 1 or (ssl_modes and ssl_modes[0] not in {"require", "verify-ca", "verify-full"}):
                 raise ValueError("A production DATABASE_URL cannot weaken PostgreSQL TLS mode")
