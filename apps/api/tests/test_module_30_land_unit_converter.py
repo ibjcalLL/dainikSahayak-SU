@@ -102,12 +102,12 @@ def test_mutation_jurisdiction_normalizes_unicode_and_preserves_indic_joiners():
     with TestClient(app) as client:
         valid = client.post(
             "/api/v1/modules/mod_30/mutation-checklist",
-            json={"event_type": "inheritance", "jurisdiction": "পশ্চিমবঙ্গ\\u200d জেলা"},
+            json={"event_type": "inheritance", "jurisdiction": "পশ্চিমবঙ্গ\u200d জেলা"},
         )
         invalid = client.post(
             "/api/v1/modules/mod_30/mutation-checklist",
-            json={"event_type": "inheritance", "jurisdiction": "West\\u202eBengal"},
+            json={"event_type": "inheritance", "jurisdiction": "West\u202eBengal"},
         )
     assert valid.status_code == 200
-    assert valid.json()["jurisdiction_user_entered"] == "পশ্চিমবঙ্গ\\u200d জেলা"
+    assert valid.json()["jurisdiction_user_entered"] == "পশ্চিমবঙ্গ\u200d জেলা"
     assert invalid.status_code == 422
