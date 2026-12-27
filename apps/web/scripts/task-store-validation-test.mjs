@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, calculateSyncRetryAt, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, calculateSyncRetryAt, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -10,6 +10,27 @@ assert.throws(() => makeUniqueTaskId([Number.MAX_SAFE_INTEGER], Number.MAX_SAFE_
 
 const validTask = { id: 7, title: "কাজের তালিকা", completed: false };
 assert.equal(isValidLocalTask(validTask), true, "valid Bengali task text is accepted");
+assert.equal(isValidLocalTaskCollection([validTask]), true, "dense valid task collections are accepted");
+assert.equal(isValidLocalTaskCollection([]), true, "empty task collections are accepted");
+assert.equal(isValidLocalTaskCollection([validTask, { ...validTask, id: 8 }]), true, "distinct task IDs are accepted");
+assert.equal(isValidLocalTaskCollection([validTask, { ...validTask, id: 7 }]), false, "duplicate task IDs are rejected");
+const sparseTasks = [validTask, ,];
+assert.equal(isValidLocalTaskCollection(sparseTasks), false, "sparse local task collections are rejected");
+let collectionGetterInvocations = 0;
+const accessorTasks = [validTask];
+Object.defineProperty(accessorTasks, "0", { enumerable: true, get() { collectionGetterInvocations += 1; return validTask; } });
+assert.equal(isValidLocalTaskCollection(accessorTasks), false, "accessor-backed task array entries are rejected");
+assert.equal(collectionGetterInvocations, 0, "collection validation never invokes index getters");
+const decoratedTasks = [validTask];
+decoratedTasks.metadata = "unexpected";
+assert.equal(isValidLocalTaskCollection(decoratedTasks), false, "custom task array properties are rejected");
+const symbolDecoratedTasks = [validTask];
+symbolDecoratedTasks[Symbol("private")] = true;
+assert.equal(isValidLocalTaskCollection(symbolDecoratedTasks), false, "symbol-keyed task array properties are rejected");
+assert.equal(isValidLocalTaskCollection(Array.from({ length: 501 }, (_, id) => ({ id, title: "task", completed: false }))), false, "oversized task collections are rejected");
+
+
+
 assert.equal(isValidLocalTask({ ...validTask, unexpected: "untrusted" }), false, "unknown local task properties are rejected");
 assert.equal(isValidLocalTask({ ...validTask, title: "   " }), false, "blank titles are rejected");
 assert.equal(isValidLocalTask({ ...validTask, title: "A".repeat(241) }), false, "oversized titles are rejected");

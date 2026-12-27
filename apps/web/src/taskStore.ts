@@ -444,9 +444,25 @@ export function isValidLocalTask(value: unknown): value is LocalTask {
     && typeof completed.value === "boolean");
 }
 
+/** Validate a dense, plain task array without invoking untrusted index accessors. */
+export function isValidLocalTaskCollection(value: unknown): value is LocalTask[] {
+  if (!Array.isArray(value) || value.length > MAX_TASKS) return false;
+  const keys = Reflect.ownKeys(value);
+  if (keys.length !== value.length + 1
+    || keys.some(key => key !== "length"
+      && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length))) return false;
+  const ids = new Set<number>();
+  for (let index = 0; index < value.length; index += 1) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+    if (!descriptor || !descriptor.enumerable || !("value" in descriptor)
+      || !isValidLocalTask(descriptor.value) || ids.has(descriptor.value.id)) return false;
+    ids.add(descriptor.value.id);
+  }
+  return true;
+}
+
 function validateTasks(tasks: LocalTask[]): void {
-  if (!Array.isArray(tasks) || tasks.length > MAX_TASKS || !tasks.every(isValidLocalTask)
-    || new Set(tasks.map(task => task.id)).size !== tasks.length) {
+  if (!isValidLocalTaskCollection(tasks)) {
     throw new Error("Task data is invalid, duplicated or exceeds the local storage limit.");
   }
 }
@@ -486,17 +502,11 @@ export async function readLocalTasks(): Promise<LocalTask[] | null> {
           resolve(null);
           return;
         }
-        if (!Array.isArray(saved)) {
-          reject(new Error("Saved local tasks are damaged and could not be read safely."));
+        if (!isValidLocalTaskCollection(saved)) {
+          reject(new Error("Saved local tasks are invalid or damaged. Export or clear local data before continuing."));
           return;
         }
-        const valid = saved.filter(isValidLocalTask);
-        if (valid.length !== saved.length || valid.length > MAX_TASKS
-          || new Set(valid.map(task => task.id)).size !== valid.length) {
-          reject(new Error("Some saved local tasks are invalid. Export or clear local data before continuing."));
-          return;
-        }
-        resolve(valid);
+        resolve(saved);
       };
       request.onerror = () => reject(request.error ?? new Error("Unable to read local tasks."));
       transaction.onabort = () => reject(transaction.error ?? new Error("Local task read was aborted."));
