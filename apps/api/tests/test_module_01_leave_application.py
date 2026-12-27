@@ -122,12 +122,9 @@ def test_leave_application_rejects_control_characters_in_user_text():
         "institution_name": "Example" + chr(9) + "School",
         "reason": "Family" + chr(10) + "commitment",
         "additional_details": "Call" + chr(0) + "guardian",
-        "applicant_name_c1": "Asha" + chr(0x85) + "Das",
     }
     with TestClient(app) as client:
         for field, value in unsafe_fields.items():
-            if field == "applicant_name_c1":
-                field = "applicant_name"
             payload = {
                 "applicant_name": "Asha Das",
                 "recipient_name": "The Head Teacher",
@@ -176,3 +173,23 @@ def test_leave_application_validation_error_does_not_echo_submitted_personal_tex
     assert response.status_code == 422
     assert "Private Applicant" not in response.text
     assert "Injected line" not in response.text
+
+
+
+def test_leave_application_rejects_c1_unicode_controls_in_required_and_optional_fields():
+    with TestClient(app) as client:
+        for field, value in (
+            ("applicant_name", "Asha" + chr(0x85) + "Das"),
+            ("additional_details", "Contact" + chr(0x9f) + "guardian"),
+        ):
+            payload = {
+                "applicant_name": "Asha Das",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "reason": "Family commitment",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-29",
+                field: value,
+            }
+            response = client.post("/api/v1/modules/mod_01/draft", json=payload)
+            assert response.status_code == 422, field
