@@ -32,3 +32,8 @@ console.log("PASS: 24 AI Mitra sensitive-disclosure checks");
 assert.equal(detectSensitiveDisclosure("Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.payload.signature"), "access-token");
 assert.equal(detectSensitiveDisclosure("What does a bearer token do?"), null);
 assert.equal(detectSensitiveDisclosure("Bearer short"), null);
+
+assert.equal(detectSensitiveDisclosure("My key is sk-abcdefghijklmnopqrstuvwxyz123456"), "api-key");
+assert.equal(detectSensitiveDisclosure("Token ghp_abcdefghijklmnopqrstuvwxyz123456"), "api-key");
+assert.equal(detectSensitiveDisclosure("github_pat_abcdefghijklmnopqrstuvwxyz123456"), "api-key");
+assert.equal(detectSensitiveDisclosure("How do I create an API key?"), null);
