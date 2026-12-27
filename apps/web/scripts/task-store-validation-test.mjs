@@ -133,4 +133,4 @@ assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
-console.log("PASS: 42 offline task and sync queue validation checks");
+console.log("PASS: 46 offline task and sync queue validation checks");
