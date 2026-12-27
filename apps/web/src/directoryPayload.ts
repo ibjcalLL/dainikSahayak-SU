@@ -18,7 +18,7 @@ function safeText(value: unknown, maximum: number): value is string {
   return typeof value === "string"
     && value.trim().length > 0
     && value.length <= maximum
-    && !/[\\p{Cc}\\p{Cf}]/u.test(value);
+    && !/[\p{Cc}\p{Cf}]/u.test(value);
 }
 
 /** Validate full module-directory responses before displaying API-controlled content. */
@@ -29,7 +29,7 @@ export function parseModuleDirectoryPayload(payload: unknown): DirectoryModule[]
   return payload.modules.map((entry): DirectoryModule => {
     if (!isRecord(entry)
       || !safeText(entry.module_code, 32)
-      || !/^mod_\\d{2,3}$/i.test(entry.module_code)
+      || !/^mod_\d{2,3}$/i.test(entry.module_code)
       || !safeText(entry.display_name, 160)
       || !(entry.lifecycle_status === null || safeText(entry.lifecycle_status, 64))) {
       throw new Error("The module directory returned an invalid record.");
@@ -50,7 +50,7 @@ export function parseCapabilityDirectoryPayload(payload: unknown): DirectoryCapa
   return payload.capabilities.map((entry): DirectoryCapability => {
     if (!isRecord(entry)
       || !safeText(entry.capability_id, 8)
-      || !/^\\d{2}$/.test(entry.capability_id)
+      || !/^\d{2}$/.test(entry.capability_id)
       || !safeText(entry.display_name, 160)
       || !safeText(entry.lifecycle_status, 64)) {
       throw new Error("The capability directory returned an invalid record.");
