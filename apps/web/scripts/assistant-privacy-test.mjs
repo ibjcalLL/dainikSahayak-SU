@@ -28,3 +28,7 @@ assert.equal(detectSensitiveDisclosure("How do I change my PIN?"), null);
 assert.equal(detectSensitiveDisclosure(""), null);
 
 console.log("PASS: 24 AI Mitra sensitive-disclosure checks");
+
+assert.equal(detectSensitiveDisclosure("Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.payload.signature"), "access-token");
+assert.equal(detectSensitiveDisclosure("What does a bearer token do?"), null);
+assert.equal(detectSensitiveDisclosure("Bearer short"), null);
