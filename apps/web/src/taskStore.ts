@@ -50,14 +50,23 @@ export function getNextSyncRetryAt(operations: unknown, now = Date.now()): numbe
 
 export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
   if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS) return false;
-  // Array iteration helpers skip sparse slots; persisted queues must be dense.
+  // Inspect the array's own keys and slot descriptors: never invoke an untrusted
+  // accessor while validating persisted queue structure.
+  const ownKeys = Reflect.ownKeys(value);
+  if (ownKeys.length !== value.length + 1
+    || ownKeys.some(key => key !== "length"
+      && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length))) return false;
+  const operations: SyncOperation[] = [];
   for (let index = 0; index < value.length; index += 1) {
-    if (!Object.hasOwn(value, index) || !isSyncOperation(value[index])) return false;
+    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+    if (!descriptor || !descriptor.enumerable || !("value" in descriptor)
+      || !isSyncOperation(descriptor.value)) return false;
+    operations.push(descriptor.value);
   }
-  const keys = new Set(value.map(item => item.idempotencyKey));
-  const taskIds = new Set(value.map(item => item.taskId));
-  const leaseIds = value.flatMap(item => typeof item.leaseId === "string" ? [item.leaseId] : []);
-  return keys.size === value.length && taskIds.size === value.length
+  const keys = new Set(operations.map(item => item.idempotencyKey));
+  const taskIds = new Set(operations.map(item => item.taskId));
+  const leaseIds = operations.flatMap(item => typeof item.leaseId === "string" ? [item.leaseId] : []);
+  return keys.size === operations.length && taskIds.size === operations.length
     && leaseIds.length === new Set(leaseIds).size;
 }
 
