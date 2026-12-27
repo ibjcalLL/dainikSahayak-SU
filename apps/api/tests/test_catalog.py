@@ -1,6 +1,8 @@
 from contextlib import contextmanager
 from types import SimpleNamespace
 
+from fastapi.testclient import TestClient
+
 from dainik_sahayak_api import main
 
 
@@ -134,3 +136,36 @@ def test_capability_search_trims_whitespace_and_ignores_case(monkeypatch):
     payload = main.search_shared_capabilities("  LOW-BANDWIDTH ")
 
     assert [item["capability_id"] for item in payload["results"]] == ["34"]
+
+
+
+def test_service_search_endpoint_enforces_query_length_and_returns_matches(monkeypatch):
+    rows = [
+        {"module_code": "mod_10", "display_name": "Loan EMI Calculator", "lifecycle_status": "in_development"},
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    with TestClient(main.app) as client:
+        short = client.get("/api/v1/search", params={"q": "x"})
+        long = client.get("/api/v1/search", params={"q": "x" * 101})
+        match = client.get("/api/v1/search", params={"q": "LOAN"})
+
+    assert short.status_code == 422
+    assert long.status_code == 422
+    assert match.status_code == 200
+    assert match.json()["results"][0]["module_code"] == "mod_10"
+
+
+def test_capability_search_endpoint_enforces_query_length(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=34, display_name="Low-bandwidth Optimisation Engine", lifecycle_status="in_development"),
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    with TestClient(main.app) as client:
+        short = client.get("/api/v1/search/capabilities", params={"q": "x"})
+        match = client.get("/api/v1/search/capabilities", params={"q": "bandwidth"})
+
+    assert short.status_code == 422
+    assert match.status_code == 200
+    assert match.json()["results"][0]["capability_id"] == "34"
