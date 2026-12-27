@@ -7,8 +7,8 @@ router = APIRouter(prefix="/api/v1/modules/mod_10", tags=["mod_10-loan-emi-calcu
 
 
 class LoanEmiRequest(BaseModel):
-    principal_amount: float = Field(gt=0, le=1_000_000_000)
-    annual_interest_rate_percent: float = Field(ge=0, le=100)
+    principal_amount: float = Field(gt=0, le=1_000_000_000, allow_inf_nan=False)
+    annual_interest_rate_percent: float = Field(ge=0, le=100, allow_inf_nan=False)
     tenure_months: int = Field(gt=0, le=600)
 
 
