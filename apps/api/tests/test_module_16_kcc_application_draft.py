@@ -63,3 +63,16 @@ def test_kcc_draft_rejects_invalid_credit_and_non_finite_landholding():
             headers={"Content-Type": "application/json"},
         )
     assert response.status_code == 422
+
+def test_kcc_draft_rejects_blank_identity_and_unrecognised_purpose():
+    payload = _payload()
+    payload["applicant_name"] = "   "
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 422
+
+    payload = _payload()
+    payload["purpose"] = "personal_consumption"
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 422
