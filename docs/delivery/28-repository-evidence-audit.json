@@ -3561,8 +3561,8 @@
     }
   },
   "interpretation": {
-    "module_evidence": "File presence is evidence of repository artifacts only; it does not prove complete user journeys, production persistence, authorization, integration, accessibility, or acceptance.",
-    "capability_evidence": "Source and test path presence is partial evidence only; capability acceptance requires execution, coverage of the full contract, operational/security review and end-to-end evidence.",
-    "release": "No module or shared capability is marked accepted by this inventory. Android debug build evidence is not signed release or physical-device acceptance."
+    "module_evidence": "File presence is repository-artifact evidence only; it does not prove complete journeys, production persistence, authorization, integration, accessibility or acceptance.",
+    "capability_evidence": "Source/test path presence is partial evidence only; acceptance requires execution, full-contract coverage, operational/security review and end-to-end evidence.",
+    "release": "No module or capability is accepted by this inventory. Android debug build evidence is not signed release or physical-device acceptance."
   }
 }
