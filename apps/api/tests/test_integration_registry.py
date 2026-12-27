@@ -41,3 +41,14 @@ def test_integration_status_endpoint_reports_no_provider_as_connected():
         f"INT-{number:02d}" for number in range(1, 15)
     }
     assert "not been verified" in payload["notice"]
+
+
+
+def test_integration_status_endpoint_is_non_cacheable_and_security_hardened():
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/integrations/status")
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["x-frame-options"] == "DENY"
