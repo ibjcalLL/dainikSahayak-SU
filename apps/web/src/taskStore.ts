@@ -450,7 +450,7 @@ export function isValidLocalTaskCollection(value: unknown): value is LocalTask[]
   const keys = Reflect.ownKeys(value);
   if (keys.length !== value.length + 1
     || keys.some(key => key !== "length"
-      && (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length))) return false;
+      && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length))) return false;
   const ids = new Set<number>();
   for (let index = 0; index < value.length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
