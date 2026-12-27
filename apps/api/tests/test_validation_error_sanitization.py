@@ -68,5 +68,10 @@ def test_validation_error_details_are_bounded_and_control_free():
     detail = response.json()["detail"]
     assert len(detail) <= 50
     assert all(len(item["msg"]) <= 200 for item in detail)
-    assert all(not any(ord(character) < 32 or ord(character) == 127 for character in item["msg"]) for item in detail)
+    assert all(len(item["type"]) <= 80 for item in detail)
+    assert all(len(item["loc"]) <= 12 for item in detail)
+    for item in detail:
+        values = [item["msg"], item["type"], *(part for part in item["loc"] if isinstance(part, str))]
+        for value in values:
+            assert not any(ord(character) < 32 or ord(character) == 127 for character in value)
     assert "A" * 500 not in response.text
