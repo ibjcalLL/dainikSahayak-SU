@@ -5,7 +5,7 @@ const validTask = { id: 7, title: "কাজের তালিকা", complete
 assert.equal(isValidLocalTask(validTask), true, "valid Bengali task text is accepted");
 assert.equal(isValidLocalTask({ ...validTask, title: "   " }), false, "blank titles are rejected");
 assert.equal(isValidLocalTask({ ...validTask, title: "A".repeat(241) }), false, "oversized titles are rejected");
-for (const control of ["\u0000", "\n", "\r", "\u007f"]) {
+for (const control of ["\u0000", "\n", "\r", "\u007f", "\u0085", "\u009f"]) {
   assert.equal(isValidLocalTask({ ...validTask, title: `safe${control}text` }), false, "control characters are rejected");
 }
 assert.equal(isValidLocalTask({ ...validTask, id: -1 }), false, "negative task IDs are rejected");
