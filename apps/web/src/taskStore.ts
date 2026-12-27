@@ -48,6 +48,15 @@ export function getNextSyncRetryAt(operations: unknown, now = Date.now()): numbe
   return scheduled.length ? Math.min(...scheduled) : null;
 }
 
+/** Select due, currently unleased operations without mutating the persisted queue. */
+export function selectDueSyncOperations(operations: unknown, now = Date.now(), limit = 100): SyncOperation[] {
+  if (!isValidSyncQueue(operations) || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
+    || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) throw new Error("Invalid offline sync selection request.");
+  return operations.filter(operation => operation.nextAttemptAt <= now
+    && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
+    .slice().sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey)).slice(0, limit);
+}
+
 export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
   if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS) return false;
   // Inspect the array's own keys and slot descriptors: never invoke an untrusted
