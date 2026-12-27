@@ -1,4 +1,5 @@
 from datetime import date
+import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
@@ -29,9 +30,19 @@ class CharacterDomicileDraftRequest(BaseModel):
     @field_validator("applicant_name", "locality", "district", "state_or_union_territory")
     @classmethod
     def validate_required_text(cls, value: str) -> str:
-        if not value.strip():
+        cleaned = value.strip()
+        if not cleaned:
             raise ValueError("This field cannot be blank.")
-        return value.strip()
+        if any(
+            unicodedata.category(character) in {"Cc", "Cs"}
+            or (
+                unicodedata.category(character) == "Cf"
+                and character not in {"\u200c", "\u200d"}
+            )
+            for character in cleaned
+        ):
+            raise ValueError("Control and directional formatting characters are not allowed.")
+        return cleaned
 
     @field_validator("supporting_document_categories")
     @classmethod
