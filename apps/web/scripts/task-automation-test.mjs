@@ -39,5 +39,6 @@ const hostile = new Proxy({}, { ownKeys() { throw new Error("trap"); } });
 assert.throws(() => evaluateTaskAutomation([hostile], rules, now), /Invalid automation task record/);
 assert.throws(() => evaluateTaskAutomation(tasks, [{ ...rules[0], windowMinutes: 10081 }], now), /Invalid automation rule record/);
 assert.throws(() => evaluateTaskAutomation(tasks, [rules[0], rules[0]], now), /Duplicate automation rule ID/);
+assert.throws(() => evaluateTaskAutomation([tasks[0], tasks[0]], [], now), /Duplicate automation task ID/);
 assert.throws(() => evaluateTaskAutomation(tasks, rules, -1), /Invalid automation evaluation time/);
 console.log("Task automation: deterministic proposals, bounds and hostile-input assertions passed.");
