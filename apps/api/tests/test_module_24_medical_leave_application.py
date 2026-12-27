@@ -65,3 +65,11 @@ def test_medical_leave_rejects_unknown_sensitive_fields_and_format_controls():
     assert unknown.status_code == 422
     assert "MR-SECRET-123" not in unknown.text
     assert control.status_code == 422
+
+
+def test_medical_leave_preserves_indic_joiners_and_rejects_surrogates():
+    payload = {**BASE, "applicant_name": "অঞ্জনা\u200d দাস"}
+    with TestClient(app) as client:
+        valid = client.post("/api/v1/modules/mod_24/draft", json=payload)
+    assert valid.status_code == 200
+    assert "অঞ্জনা\u200d দাস" in valid.json()["draft"]

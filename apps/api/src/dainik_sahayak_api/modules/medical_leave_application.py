@@ -1,5 +1,5 @@
-from datetime import date
 import unicodedata
+from datetime import date
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -24,8 +24,12 @@ class MedicalLeaveRequest(BaseModel):
         if value is None:
             return None
         value = unicodedata.normalize("NFC", value).strip()
-        if not value or any(unicodedata.category(ch) in {"Cc", "Cf"} for ch in value):
-            raise ValueError("Enter non-blank text without control or formatting characters.")
+        if not value or any(
+            unicodedata.category(ch) in {"Cc", "Cs"}
+            or (unicodedata.category(ch) == "Cf" and ch not in (chr(0x200C), chr(0x200D)))
+            for ch in value
+        ):
+            raise ValueError("Enter non-blank text without control or directional formatting characters.")
         return value
 
     @model_validator(mode="after")
