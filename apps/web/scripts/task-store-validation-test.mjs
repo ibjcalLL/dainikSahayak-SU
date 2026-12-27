@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -35,6 +35,12 @@ assert.equal(sanitizeSyncError("retry\u009ffailed"), "retry failed", "C1 applica
 assert.equal(sanitizeSyncError("safe\u202Eforged"), "safe forged", "bidirectional formatting controls are neutralized before persistence");
 assert.equal(sanitizeSyncError("retry\nforged"), "retry forged", "line breaks are neutralized before persistence");
 assert.equal(sanitizeSyncError(""), "Sync attempt failed.", "empty sync errors receive a safe fallback");
+assert.equal(calculateSyncRetryDelay(1), 1000, "first retry waits one second");
+assert.equal(calculateSyncRetryDelay(2), 2000, "retry delay doubles");
+assert.equal(calculateSyncRetryDelay(13), 3600000, "retry delay is capped at one hour");
+assert.equal(calculateSyncRetryDelay(30), 3600000, "high retry counts remain capped at one hour");
+assert.throws(() => calculateSyncRetryDelay(0), /Invalid sync retry attempt count/, "zero retry attempts are rejected");
+assert.throws(() => calculateSyncRetryDelay(31), /Invalid sync retry attempt count/, "retry attempts above the queue limit are rejected");
 assert.equal(sanitizeSyncError("x".repeat(300)).length, 240, "persisted sync errors are bounded");
 assert.equal(isValidSyncQueue([{ ...validOperation, createdAt: Number.MAX_SAFE_INTEGER + 1 }]), false, "unsafe creation timestamps are rejected");
 assert.equal(isValidSyncQueue([{ ...validOperation, nextAttemptAt: Number.MAX_SAFE_INTEGER + 1 }]), false, "unsafe retry timestamps are rejected");
@@ -60,4 +66,4 @@ assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
-console.log("PASS: 21 offline task and sync queue validation checks");
+console.log("PASS: 27 offline task and sync queue validation checks");
