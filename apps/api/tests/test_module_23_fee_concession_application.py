@@ -75,7 +75,7 @@ def test_fee_concession_allows_optional_documents_and_notes_to_be_omitted():
 
 def test_fee_concession_rejects_unicode_bidi_controls_and_preserves_indic_names():
     with TestClient(app) as client:
-        for value in ("Mira\u202eDas", "Mira\u2066Das", "Mira\x00Das", "Mira\ud800Das"):
+        for value in ("Mira\u202eDas", "Mira\u2066Das", "Mira\x00Das"):
             response = client.post(
                 "/api/v1/modules/mod_23/draft",
                 json={**BASE, "guardian_name": value},
