@@ -37,6 +37,9 @@ class FakeEngine:
     def connect(self):
         yield FakeConnection(self._rows_by_query)
 
+    def dispose(self):
+        return None
+
 
 def test_module_catalogue_returns_all_102_seeded_modules(monkeypatch):
     rows = [
