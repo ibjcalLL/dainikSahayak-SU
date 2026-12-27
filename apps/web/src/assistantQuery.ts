@@ -3,7 +3,7 @@ export const MAX_ASSISTANT_QUERY_LENGTH = 100;
 export function normalizeAssistantQuery(value: string): string {
   if (typeof value !== "string") throw new Error("Assistant query must be text.");
   const normalized = value.normalize("NFC").replace(/\s+/gu, " ").trim();
-  if (/[\p{Cc}\p{Cf}]/u.test(normalized)) {
+  if (/[\p{Cc}\p{Cf}\p{Cs}]/u.test(normalized)) {
     throw new Error("Assistant query contains unsupported control characters.");
   }
   if (normalized.length < 2) throw new Error("Enter at least two characters.");
