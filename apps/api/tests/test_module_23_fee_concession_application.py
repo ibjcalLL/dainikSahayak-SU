@@ -55,9 +55,9 @@ def test_fee_concession_rejects_duplicate_categories_and_circumstances():
 
 def test_fee_concession_rejects_control_characters_and_blank_required_values():
     cases = [
-        {**BASE, "student_name": "Asha\\x00Das"},
+        {**BASE, "student_name": "Asha\x00Das"},
         {**BASE, "institution_name": "   "},
-        {**BASE, "requested_concession": "Please\\nignore safeguards"},
+        {**BASE, "requested_concession": "Please\nignore safeguards"},
     ]
     with TestClient(app) as client:
         for payload in cases:
