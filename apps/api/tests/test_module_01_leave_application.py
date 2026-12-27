@@ -216,6 +216,62 @@ def test_leave_application_rejects_c1_unicode_controls_in_required_and_optional_
             assert response.status_code == 422, field
 
 
+
+def test_leave_application_rejects_unicode_line_and_bidi_layout_controls():
+    unsafe_values = (
+        chr(0x2028) + "Injected line",
+        "Injected" + chr(0x2029) + "paragraph",
+        "Safe" + chr(0x202E) + "spoofed direction",
+        chr(0x2066) + "isolated text" + chr(0x2069),
+        "Name" + chr(0x200F) + "direction mark",
+    )
+    with TestClient(app) as client:
+        for field in (
+            "applicant_name",
+            "recipient_name",
+            "institution_name",
+            "reason",
+            "additional_details",
+        ):
+            for value in unsafe_values:
+                payload = {
+                    "applicant_name": "Asha Das",
+                    "context": "school",
+                    "reason_category": "family",
+                    "recipient_name": "The Head Teacher",
+                    "institution_name": "Example School",
+                    "reason": "Family commitment",
+                    "start_date": "2026-12-28",
+                    "end_date": "2026-12-29",
+                    field: value,
+                }
+                response = client.post(
+                    "/api/v1/modules/mod_01/draft",
+                    json=payload,
+                )
+                assert response.status_code == 422, (field, repr(value))
+
+
+def test_leave_application_preserves_bengali_joiner_characters():
+    applicant_name = "কি" + chr(0x200C) + "ভাবে"
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_01/draft",
+            json={
+                "applicant_name": applicant_name,
+                "context": "school",
+                "reason_category": "family",
+                "recipient_name": "The Head Teacher",
+                "institution_name": "Example School",
+                "start_date": "2026-12-28",
+                "end_date": "2026-12-28",
+                "draft_language": "bn",
+            },
+        )
+    assert response.status_code == 200
+    assert applicant_name in response.json()["draft"]
+
+
 def test_leave_application_returns_inclusive_day_count_and_context():
     with TestClient(app) as client:
         response = client.post(
