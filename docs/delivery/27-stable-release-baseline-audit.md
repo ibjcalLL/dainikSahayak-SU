@@ -1,7 +1,7 @@
 # Stable Release Baseline Audit — 2026-12-27
 
 ## Repository baseline
-- Audited source ref: `4a63e63ee3a47335010f6107baec9d347bf65b17` (`main`).
+- Audited source ref: `9d518d273f3c90d97d72d416cf7563a7973f929f` (`main`).
 - Module specification files: **102/102**.
 - Module tracker rows: **102/102**.
 - Catalogue rows: **102/102**.
@@ -15,7 +15,7 @@
 All 102 module IDs have a specification file, tracker row and catalogue row. The tracker still records 94 as Drafting and 8 as Functional prototype slice. These statuses do not constitute approved specifications or accepted modules. The row-level implementation/acceptance evidence matrix is `stable-release-module-acceptance-matrix.json`.
 
 ## Shared capability findings
-The 38-capability register and capability-to-module traceability matrix exist. The traceability document explicitly says mappings are proposed and do not prove implementation or provider availability. Previously recorded evidence baseline: 12 capabilities with source plus tests, 1 with source only, 25 with no mapped evidence; 0/38 formally accepted. This evidence inventory requires a fresh source/test/provider audit before acceptance.
+The 38-capability register and capability-to-module traceability matrix exist. The traceability document explicitly says mappings are proposed and do not prove implementation or provider availability. Refreshed source/test artifact inventory: 14 capabilities with source and test paths, 0 with source paths only, and 24 with no mapped source/test paths; 0/38 formally accepted. Capability 20 now has mapped evaluator and focused-test artifacts, but its runtime/device, notification-delivery, cross-module and formal acceptance gates remain open.
 
 ## Android/web/native reconciliation
 - Native Capacitor Android project exists under `apps/web/android/`; root and web README status text was corrected in this audit branch to remove stale claims that the native project/APK workflow did not exist and to distinguish IndexedDB-local task persistence from server sync.
@@ -30,7 +30,7 @@ The 38-capability register and capability-to-module traceability matrix exist. T
 
 ## Next work
 1. Review the 102 drafts for semantic completeness, specialist approvals and acceptance criteria.
-2. Refresh the 38-capability implementation/provider/test evidence inventory.
+2. Execute capability-specific tests and complete runtime/provider, permission, end-to-end and independent acceptance evidence for the 38 shared capabilities.
 3. Complete per-module dependency mapping and accountable ownership.
 4. Continue SR-03 hardening and then implement shared platform capabilities in dependency order.
 5. Deliver module vertical slices with real persistence, APIs, tests and integrations.
