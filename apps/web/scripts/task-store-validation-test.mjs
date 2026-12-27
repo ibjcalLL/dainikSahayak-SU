@@ -1,5 +1,14 @@
 import assert from "node:assert/strict";
-import { isValidLocalTask, isValidSyncQueue, sanitizeSyncError } from "../src/taskStore.ts";
+import { createUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError } from "../src/taskStore.ts";
+
+import { createUniqueTaskId } from "../src/taskStore.ts";
+
+assert.equal(createUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
+assert.equal(createUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
+assert.equal(createUniqueTaskId([10, 11, 12], 10), 13, "colliding timestamp IDs advance until an unused value is found");
+assert.throws(() => createUniqueTaskId([], -1), /Invalid local task ID inputs/, "negative timestamps are rejected");
+assert.throws(() => createUniqueTaskId([], Number.MAX_SAFE_INTEGER + 1), /Invalid local task ID inputs/, "unsafe timestamps are rejected");
+assert.throws(() => createUniqueTaskId([Number.MAX_SAFE_INTEGER], Number.MAX_SAFE_INTEGER), /No safe local task ID/, "ID exhaustion fails closed");
 
 const validTask = { id: 7, title: "কাজের তালিকা", completed: false };
 assert.equal(isValidLocalTask(validTask), true, "valid Bengali task text is accepted");
