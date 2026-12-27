@@ -12,7 +12,11 @@ export async function readBoundedResponseText(response: Response, maxBytes = 65_
       if (done) break;
       bytesRead += value.byteLength;
       if (bytesRead > maxBytes) {
-        await reader.cancel("Response exceeded its safety limit.");
+        try {
+          await reader.cancel("Response exceeded its safety limit.");
+        } catch {
+          // Preserve the size-limit failure even if the underlying stream refuses cancellation.
+        }
         throw new Error("Catalogue response exceeded its safety limit.");
       }
       text += decoder.decode(value, { stream: true });
