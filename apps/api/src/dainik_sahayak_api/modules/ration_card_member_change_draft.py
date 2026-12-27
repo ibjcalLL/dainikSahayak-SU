@@ -1,3 +1,4 @@
+import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
@@ -27,9 +28,19 @@ class RationCardMemberChangeRequest(BaseModel):
     )
     @classmethod
     def reject_blank_values(cls, value: str) -> str:
-        if not value.strip():
+        cleaned = value.strip()
+        if not cleaned:
             raise ValueError("This field cannot be blank.")
-        return value.strip()
+        if any(
+            unicodedata.category(character) in {"Cc", "Cs"}
+            or (
+                unicodedata.category(character) == "Cf"
+                and character not in {"\\u200c", "\\u200d"}
+            )
+            for character in cleaned
+        ):
+            raise ValueError("Control and directional formatting characters are not allowed.")
+        return cleaned
 
 
 @router.post("/draft")
