@@ -42,4 +42,8 @@ def hash_session_token(token: str) -> str:
     """Return the SHA-256 hex digest for constant-format database lookup."""
     if not isinstance(token, str) or not token or len(token) > 512:
         raise ValueError("Invalid session token")
-    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+    try:
+        encoded = token.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise ValueError("Invalid session token") from error
+    return hashlib.sha256(encoded).hexdigest()
