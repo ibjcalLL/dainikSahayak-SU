@@ -27,9 +27,9 @@
       "open": 0
     },
     "latest_main_push_workflows": {
-      "completed_success": 3,
+      "completed_success": 4,
       "failed": 0,
-      "pending": 1
+      "pending": 0
     },
     "android_reconciliation": {
       "passed": 9,
