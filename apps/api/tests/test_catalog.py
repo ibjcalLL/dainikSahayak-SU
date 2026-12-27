@@ -207,8 +207,8 @@ def test_capability_search_endpoint_trims_whitespace_before_matching(monkeypatch
 def test_catalogue_search_endpoints_reject_control_characters(monkeypatch):
     monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": []}))
     with TestClient(main.app) as client:
-        module_response = client.get("/api/v1/search", params={"q": "ab\\x00cd"})
-        capability_response = client.get("/api/v1/search/capabilities", params={"q": "ab\\x7fcd"})
+        module_response = client.get("/api/v1/search", params={"q": "ab\x00cd"})
+        capability_response = client.get("/api/v1/search/capabilities", params={"q": "ab\x7fcd"})
     assert module_response.status_code == 422
     assert capability_response.status_code == 422
     assert "ab" not in module_response.text
