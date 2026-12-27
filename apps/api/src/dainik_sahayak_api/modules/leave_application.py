@@ -8,10 +8,28 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 router = APIRouter(prefix="/api/v1/modules/mod_01", tags=["mod_01-leave-application"])
 
 DraftLanguage = Literal["en", "bn", "bn-Latn", "hi", "hi-Latn"]
+LeaveContext = Literal["school", "office"]
+LeaveReasonCategory = Literal["personal", "family", "health", "academic", "other"]
+
+CONTEXT_LABELS = {
+    "en": {"school": "School", "office": "Office"},
+    "bn": {"school": "বিদ্যালয়", "office": "অফিস"},
+    "bn-Latn": {"school": "Bidyaloy", "office": "Office"},
+    "hi": {"school": "विद्यालय", "office": "कार्यालय"},
+    "hi-Latn": {"school": "Vidyalaya", "office": "Karyalaya"},
+}
+
+REASON_LABELS = {
+    "en": {"personal": "Personal reasons", "family": "Family reasons", "health": "Health-related reasons", "academic": "Academic reasons", "other": "Other reasons"},
+    "bn": {"personal": "ব্যক্তিগত কারণ", "family": "পারিবারিক কারণ", "health": "স্বাস্থ্যজনিত কারণ", "academic": "শিক্ষাগত কারণ", "other": "অন্যান্য কারণ"},
+    "bn-Latn": {"personal": "Byaktigoto karon", "family": "Paribarik karon", "health": "Shasthyojonito karon", "academic": "Shikkhagat karon", "other": "Onnanno karon"},
+    "hi": {"personal": "व्यक्तिगत कारण", "family": "पारिवारिक कारण", "health": "स्वास्थ्य संबंधी कारण", "academic": "शैक्षणिक कारण", "other": "अन्य कारण"},
+    "hi-Latn": {"personal": "Vyaktigat karan", "family": "Parivarik karan", "health": "Swasthya sambandhi karan", "academic": "Shaikshanik karan", "other": "Anya karan"},
+}
 
 TEMPLATES = {
     "en": {
-        "subject": "Subject: Request for leave",
+        "subject": "Subject: {context} leave request",
         "salutation": "Respected Sir/Madam,",
         "opening": "I am {name}. I respectfully request leave for {dates}.",
         "reason": "Reason",
@@ -22,7 +40,7 @@ TEMPLATES = {
         "notice": "Editable draft only. Review all details before using it.",
     },
     "bn": {
-        "subject": "বিষয়: ছুটির আবেদন",
+        "subject": "বিষয়: {context}-এর ছুটির আবেদন",
         "salutation": "শ্রদ্ধেয় মহাশয়/মহাশয়া,",
         "opening": "আমি {name}। {dates} তারিখে ছুটির জন্য বিনীতভাবে আবেদন করছি।",
         "reason": "কারণ",
@@ -33,7 +51,7 @@ TEMPLATES = {
         "notice": "এটি সম্পাদনাযোগ্য খসড়া মাত্র। ব্যবহারের আগে সব তথ্য যাচাই করুন।",
     },
     "bn-Latn": {
-        "subject": "Bishoy: Chutir abedon",
+        "subject": "Bishoy: {context}-er chutir abedon",
         "salutation": "Shraddheyo Mohashoy/Mohashoya,",
         "opening": "Ami {name}. {dates} tarikh-e chutir jonno binito bhabe abedon korchi.",
         "reason": "Karon",
@@ -44,7 +62,7 @@ TEMPLATES = {
         "notice": "Eti shompadon-joggo khoshra matro. Byaboharer age shob tottho jachai korun.",
     },
     "hi": {
-        "subject": "विषय: अवकाश हेतु आवेदन",
+        "subject": "विषय: {context} हेतु अवकाश आवेदन",
         "salutation": "आदरणीय महोदय/महोदया,",
         "opening": "मैं {name} हूँ। मैं {dates} के लिए विनम्रतापूर्वक अवकाश का अनुरोध करता/करती हूँ।",
         "reason": "कारण",
@@ -55,7 +73,7 @@ TEMPLATES = {
         "notice": "यह केवल संपादन योग्य मसौदा है। उपयोग से पहले सभी विवरण जाँच लें।",
     },
     "hi-Latn": {
-        "subject": "Vishay: Chhutti ke liye aavedan",
+        "subject": "Vishay: {context} ke liye chhutti ka aavedan",
         "salutation": "Aadarniya Mahoday/Mahodaya,",
         "opening": "Main {name} hoon. Main {dates} ke liye vinamrata se chhutti ka anurodh karta/karti hoon.",
         "reason": "Karan",
@@ -72,13 +90,15 @@ class LeaveApplicationRequest(BaseModel):
     applicant_name: str = Field(min_length=1, max_length=120)
     recipient_name: str = Field(min_length=1, max_length=120)
     institution_name: str = Field(min_length=1, max_length=180)
-    reason: str = Field(min_length=3, max_length=1000)
+    context: LeaveContext
+    reason_category: LeaveReasonCategory
+    reason: str | None = Field(default=None, min_length=3, max_length=1000)
     start_date: date
     end_date: date
     draft_language: DraftLanguage = "en"
     additional_details: str | None = Field(default=None, max_length=1000)
 
-    @field_validator("applicant_name", "recipient_name", "institution_name", "reason")
+    @field_validator("applicant_name", "recipient_name", "institution_name")
     @classmethod
     def clean_required_text(cls, value: str) -> str:
         cleaned = value.strip()
@@ -120,10 +140,11 @@ def create_leave_application_draft(payload: LeaveApplicationRequest) -> dict[str
     )
     draft = (
         f"To,\n{payload.recipient_name}\n{payload.institution_name}\n\n"
-        f"{template['subject']}\n\n"
+        f"{template['subject'].format(context=CONTEXT_LABELS[payload.draft_language][payload.context])}\n\n"
         f"{template['salutation']}\n\n"
         f"{template['opening'].format(name=payload.applicant_name, dates=date_range)} "
-        f"{template['reason']}: {payload.reason}.{details}\n\n"
+        f"{template['reason']}: {REASON_LABELS[payload.draft_language][payload.reason_category]}. "
+        f"{(payload.reason + chr(46)) if payload.reason else ''}{details}\n\n"
         f"{template['closing']}\n\n"
         f"{template['thanks']}\n\n{template['signature']}\n"
         f"{payload.applicant_name}"
@@ -132,6 +153,10 @@ def create_leave_application_draft(payload: LeaveApplicationRequest) -> dict[str
         "module_code": "mod_01",
         "module_name": "Leave Application (School / Office)",
         "draft_language": payload.draft_language,
+        "context": payload.context,
+        "reason_category": payload.reason_category,
+        "inclusive_days": (payload.end_date - payload.start_date).days + 1,
+        "date_counting": "inclusive",
         "draft": draft,
         "persistence": "not_saved",
         "notice": template["notice"],
