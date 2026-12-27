@@ -71,3 +71,28 @@ def test_fee_concession_allows_optional_documents_and_notes_to_be_omitted():
     assert response.status_code == 200
     assert response.json()["supporting_document_checklist"] == []
     assert "No supporting document categories listed" in response.json()["draft"]
+
+
+def test_fee_concession_rejects_unicode_bidi_controls_and_preserves_indic_names():
+    with TestClient(app) as client:
+        for value in ("Mira\u202eDas", "Mira\u2066Das", "Mira\x00Das"):
+            response = client.post(
+                "/api/v1/modules/mod_23/draft",
+                json={**BASE, "guardian_name": value},
+            )
+            assert response.status_code == 422
+
+        valid = client.post(
+            "/api/v1/modules/mod_23/draft",
+            json={**BASE, "student_name": "অঞ্জনা\u200d দাস"},
+        )
+    assert valid.status_code == 200
+    assert "অঞ্জনা\u200d দাস" in valid.json()["draft"]
+
+
+def test_fee_concession_normalises_decomposed_unicode_in_notes():
+    payload = {**BASE, "applicant_notes": "Cafe\u0301 contribution"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_23/draft", json=payload)
+    assert response.status_code == 200
+    assert "Café contribution" in response.json()["draft"]
