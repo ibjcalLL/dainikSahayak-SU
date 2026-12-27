@@ -9,10 +9,20 @@ on:
       - ".gitignore"
       - ".editorconfig"
       - ".gitattributes"
+      - "docs/delivery/**"
+      - "docs/modules/**"
+      - "docs/platform/**"
+      - "docs/architecture/**"
+      - "apps/api/MODULE_CATALOG.md"
   pull_request:
     paths:
       - "apps/web/**"
       - ".github/workflows/verify-web.yml"
+      - "docs/delivery/**"
+      - "docs/modules/**"
+      - "docs/platform/**"
+      - "docs/architecture/**"
+      - "apps/api/MODULE_CATALOG.md"
   workflow_dispatch:
 
 permissions:

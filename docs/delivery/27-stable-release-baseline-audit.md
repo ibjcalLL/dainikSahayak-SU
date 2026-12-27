@@ -35,3 +35,15 @@ The 38-capability register and capability-to-module traceability matrix exist. T
 4. Continue SR-03 hardening and then implement shared platform capabilities in dependency order.
 5. Deliver module vertical slices with real persistence, APIs, tests and integrations.
 6. Require device/browser, security/privacy and formal release acceptance evidence.
+
+
+## Refreshed main baseline — 28b66ce21dc91fe44b8b5c3218a5be6f77ef7217
+
+- Latest audited main commit: `28b66ce21dc91fe44b8b5c3218a5be6f77ef7217`.
+- Latest main push workflows: **5/5 completed successfully** (FastAPI/PostgreSQL verification, repository integrity, dependency vulnerability audit, CodeQL and API lockfile bootstrap).
+- GitHub pull-request inventory: **104 created; 99 merged; 5 closed unmerged; 0 open**.
+- Current module artifact inventory: 102 specifications, 31 API source/test pairs, 16 module UI components; formal acceptance remains 0/102.
+- Current capability artifact inventory: 14/38 with source and test paths, 0 source-only, 24/38 without mapped source/test paths; formal acceptance remains 0/38.
+- Android documentation/native reconciliation: **9/9 checks pass**. This verifies configuration consistency only; the pipeline remains an unsigned debug APK and device acceptance is outstanding.
+- Individual module dependency edges are not yet verified. The existing dependency document is a group-level planning matrix and explicitly requires 102 specification-level dependency records.
+- The detailed structural specification audit is executed by `npm run test:stable-release-audit`; this audit PR adds documentation paths to the web verification trigger so that this gate runs for release-audit changes.
