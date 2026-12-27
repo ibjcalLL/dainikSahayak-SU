@@ -41,17 +41,29 @@ class Settings(BaseSettings):
             raise ValueError("Wildcard CORS origins are not permitted in production")
         if self.app_env == "production":
             for origin in self.cors_origins:
-                parsed_origin = urlsplit(origin)
+                try:
+                    parsed_origin = urlsplit(origin)
+                    hostname = parsed_origin.hostname
+                    port = parsed_origin.port
+                except ValueError as error:
+                    raise ValueError("Production CORS origins must be valid HTTPS origins") from error
                 if (
-                    parsed_origin.scheme != "https"
-                    or not parsed_origin.hostname
+                    origin != origin.strip()
+                    or any(character.isspace() for character in origin)
+                    or parsed_origin.scheme != "https"
+                    or not parsed_origin.netloc
+                    or not hostname
                     or parsed_origin.username is not None
                     or parsed_origin.password is not None
-                    or parsed_origin.path not in {"", "/"}
+                    or parsed_origin.path
                     or parsed_origin.query
                     or parsed_origin.fragment
+                    or (port is not None and not 1 <= port <= 65535)
                 ):
-                    raise ValueError("Production CORS origins must be HTTPS origins without credentials, paths, queries or fragments")
+                    raise ValueError(
+                        "Production CORS origins must be HTTPS origins without credentials, "
+                        "paths, queries or fragments"
+                    )
         return self
 
 
