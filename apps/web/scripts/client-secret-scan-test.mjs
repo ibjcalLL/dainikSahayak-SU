@@ -111,7 +111,29 @@ try {
     /possible Slack token/
   );
 
-  console.log("PASS client-side secret scanner fixtures: 12/12");
+
+  runFixture(
+    "gitlab-token-leak",
+    { "src/gitlab.ts": 'const token = "glpat-abcdefghijklmnopqrstuvwxyz1234";\\n' },
+    1,
+    /possible GitLab personal access token/
+  );
+
+  runFixture(
+    "google-api-key-leak",
+    { "public/maps.js": 'const key = "AIza123456789012345678901234567890123";\\n' },
+    1,
+    /possible Google API key/
+  );
+
+  runFixture(
+    "stripe-live-secret-leak",
+    { "src/payments.ts": 'const key = "' + "sk_live_" + "123456789012345678901234" + '";\\n' },
+    1,
+    /possible Stripe live secret key/
+  );
+
+  console.log("PASS client-side secret scanner fixtures: 15/15");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
