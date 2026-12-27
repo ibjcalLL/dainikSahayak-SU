@@ -27,7 +27,7 @@ export default function ModuleDirectory() {
       setCacheNotice("Showing a saved catalogue snapshot while refreshing. Cached entries may be out of date.");
     }
     setLoading(!cached);
-    const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/$/, "");
+    const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
     const request = (path: string) => fetch(`${base}${path}`, {
       signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
       headers: { Accept: "application/json" },
