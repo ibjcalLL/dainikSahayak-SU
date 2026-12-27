@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
   "generated_from_ref": "main",
-  "source_commit": "28b66ce21dc91fe44b8b5c3218a5be6f77ef7217",
+  "source_commit": "0760da9f964ced638a484bb0a703e3a4a626df95",
   "generated_at_utc": "2026-12-27",
   "scope": {
     "service_modules": 102,
@@ -19,17 +19,17 @@
     ]
   },
   "baseline": {
-    "main_sha": "28b66ce21dc91fe44b8b5c3218a5be6f77ef7217",
+    "main_sha": "0760da9f964ced638a484bb0a703e3a4a626df95",
     "pull_requests": {
-      "created": 104,
-      "merged": 99,
+      "created": 105,
+      "merged": 100,
       "closed_unmerged": 5,
       "open": 0
     },
     "latest_main_push_workflows": {
-      "completed_success": 5,
+      "completed_success": 3,
       "failed": 0,
-      "pending": 0
+      "pending": 1
     },
     "android_reconciliation": {
       "passed": 9,
@@ -102,8 +102,12 @@
     "source": "docs/architecture/03-module-dependency-and-integration-matrix.md",
     "individual_module_dependency_edges_verified": 0,
     "individual_module_dependency_edges_pending": 102,
-    "status": "incomplete",
-    "note": "The architecture document contains group-level dependency guidance. It explicitly requires specification-level direct module dependencies, capability IDs, API contracts, data ownership, permission scopes, offline tier, provider and release prerequisites for every module. These edges are not inferred from module IDs or group membership."
+    "candidate_cross_module_references": 27,
+    "modules_with_candidate_cross_module_references": 13,
+    "modules_reviewed_in_dependency_sections": 102,
+    "audit": "docs/delivery/30-module-dependency-evidence-audit.json",
+    "status": "candidate_evidence_only_incomplete",
+    "note": "Sections 10 and 16 of all 102 specifications were reviewed for explicit module references. 27 candidate references across 13 modules were extracted; references do not establish prerequisite direction or approved runtime dependencies. 0 edges are verified; all 102 module dependency contracts remain pending owner/architecture validation."
   },
   "modules": [
     {
@@ -135,6 +139,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -162,6 +171,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -189,6 +203,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -216,6 +235,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -243,6 +267,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -274,6 +303,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -301,6 +335,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -328,6 +367,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -355,6 +399,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -386,6 +435,14 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_37",
+          "mod_70"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -417,6 +474,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -448,6 +510,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -479,6 +546,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -510,6 +582,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -541,6 +618,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -572,6 +654,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -603,6 +690,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -634,6 +726,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -665,6 +762,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -696,6 +798,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -727,6 +834,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -758,6 +870,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -788,6 +905,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -818,6 +940,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -848,6 +975,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -878,6 +1010,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -908,6 +1045,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -938,6 +1080,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -968,6 +1115,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -998,6 +1150,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1028,6 +1185,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1058,6 +1220,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1088,6 +1255,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1119,6 +1291,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1149,6 +1326,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1179,6 +1361,11 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1209,6 +1396,15 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_70",
+          "mod_71",
+          "mod_66"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1239,6 +1435,14 @@
         ],
         "api_source_test_pair_present": true,
         "artifact_assessment": "partial_evidence_only"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_82",
+          "mod_83"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1266,6 +1470,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1293,6 +1502,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1320,6 +1534,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1347,6 +1566,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1374,6 +1598,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1401,6 +1630,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1428,6 +1662,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1455,6 +1694,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1482,6 +1726,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1509,6 +1758,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1536,6 +1790,16 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_29",
+          "mod_18",
+          "mod_20",
+          "mod_92"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1563,6 +1827,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1590,6 +1859,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1617,6 +1891,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1644,6 +1923,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1671,6 +1955,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1698,6 +1987,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1725,6 +2019,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1752,6 +2051,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1779,6 +2083,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1806,6 +2115,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1833,6 +2147,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1860,6 +2179,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1887,6 +2211,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1914,6 +2243,15 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_83",
+          "mod_43",
+          "mod_98"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1941,6 +2279,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1968,6 +2311,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -1995,6 +2343,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2022,6 +2375,13 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_71"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2049,6 +2409,13 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_71"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2076,6 +2443,13 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_71"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2103,6 +2477,13 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_71"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2130,6 +2511,15 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_37",
+          "mod_72",
+          "mod_76"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2157,6 +2547,13 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_71"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2184,6 +2581,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2211,6 +2613,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2238,6 +2645,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2265,6 +2677,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2292,6 +2709,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2319,6 +2741,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2346,6 +2773,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2373,6 +2805,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2400,6 +2837,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2427,6 +2869,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2454,6 +2901,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2481,6 +2933,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2508,6 +2965,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2535,6 +2997,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2562,6 +3029,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2589,6 +3061,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2616,6 +3093,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2643,6 +3125,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2670,6 +3157,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2697,6 +3189,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2724,6 +3221,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2751,6 +3253,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2778,6 +3285,15 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_04",
+          "mod_28",
+          "mod_94"
+        ],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2805,6 +3321,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2832,6 +3353,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2859,6 +3385,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2886,6 +3417,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2913,6 +3449,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2940,6 +3481,11 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+        "candidate_module_references": [],
+        "verified_dependency_edges": 0
       }
     },
     {
@@ -2967,6 +3513,14 @@
         "implementation_evidence": [],
         "api_source_test_pair_present": false,
         "artifact_assessment": "not_verified"
+      },
+      "dependency_audit": {
+        "status": "candidate_references_require_owner_review",
+        "candidate_module_references": [
+          "mod_60",
+          "mod_74"
+        ],
+        "verified_dependency_edges": 0
       }
     }
   ],
