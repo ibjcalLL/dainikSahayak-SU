@@ -274,7 +274,7 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=
 @app.get("/api/v1/search/capabilities", tags=["platform"], response_model=SharedCapabilitySearchResults)
 def search_shared_capabilities(
     q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$"),
-    limit: Annotated[int, Query(ge=1, le=38)] = 10,
+    limit: Annotated[int, Query(ge=1, le=38)] = 38,
     offset: Annotated[int, Query(ge=0, le=1000)] = 0,
 ) -> dict[str, list[dict[str, str]]]:
     """Search approved shared capability IDs and display names with bounded pagination."""
