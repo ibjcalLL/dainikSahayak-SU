@@ -73,6 +73,32 @@ def test_production_configuration_rejects_wildcard_cors_origin():
         )
 
 
+def test_security_headers_are_present_on_validation_errors_and_not_found_responses():
+    with TestClient(app) as client:
+        invalid = client.get("/api/v1/search", params={"q": "x"})
+        missing = client.get("/route-that-does-not-exist")
+    for response in (invalid, missing):
+        assert response.headers["x-content-type-options"] == "nosniff"
+        assert response.headers["x-frame-options"] == "DENY"
+        assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
+        assert response.headers["content-security-policy"].startswith("default-src 'none';")
+        assert response.headers["cross-origin-resource-policy"] == "same-site"
+
+
+def test_cors_preflight_rejects_unconfigured_origin():
+    with TestClient(app) as client:
+        response = client.options(
+            "/api/v1/modules/mod_01/draft",
+            headers={
+                "Origin": "https://untrusted.example.invalid",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+    assert response.status_code == 400
+    assert "access-control-allow-origin" not in response.headers
+
+
 def test_api_responses_include_baseline_security_headers():
     with TestClient(app) as client:
         response = client.get("/health/live")
