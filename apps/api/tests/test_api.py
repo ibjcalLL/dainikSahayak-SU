@@ -3,7 +3,7 @@ import pytest
 from pydantic import ValidationError
 
 from dainik_sahayak_api.config import Settings
-from dainik_sahayak_api.main import app
+from dainik_sahayak_api.main import app, normalize_catalogue_term
 
 
 def test_liveness_endpoint():
@@ -123,3 +123,9 @@ def test_catalogue_search_rejects_invisible_unicode_format_controls():
         response = client.get("/api/v1/search", params={"q": "leave\u202eapplication"})
     assert response.status_code == 422
     assert "leave" not in response.text
+
+
+def test_catalogue_term_normalization_is_canonical_and_whitespace_aware():
+    assert normalize_catalogue_term("  CAFÉ   Service  ") == "café service"
+    assert normalize_catalogue_term("Cafe\u0301   Service") == "café service"
+    assert normalize_catalogue_term("বাংলা   সহায়তা") == "বাংলা সহায়তা"
