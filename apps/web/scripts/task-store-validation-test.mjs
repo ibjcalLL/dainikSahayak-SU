@@ -10,6 +10,7 @@ assert.throws(() => makeUniqueTaskId([Number.MAX_SAFE_INTEGER], Number.MAX_SAFE_
 
 const validTask = { id: 7, title: "কাজের তালিকা", completed: false };
 assert.equal(isValidLocalTask(validTask), true, "valid Bengali task text is accepted");
+assert.equal(isValidLocalTask({ ...validTask, unexpected: "untrusted" }), false, "unknown local task properties are rejected");
 assert.equal(isValidLocalTask({ ...validTask, title: "   " }), false, "blank titles are rejected");
 assert.equal(isValidLocalTask({ ...validTask, title: "A".repeat(241) }), false, "oversized titles are rejected");
 for (const control of ["\u0000", "\n", "\r", "\u007f", "\u0085", "\u009f"]) {
@@ -30,6 +31,8 @@ const validOperation = {
   lastError: null
 };
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+assert.equal(isValidSyncQueue([{ ...validOperation, unexpected: "untrusted" }]), false, "unknown outbox operation properties are rejected");
+assert.equal(isValidSyncQueue([{ ...validOperation, payload: { ...validTask, privateField: "unexpected" } }]), false, "unknown task payload properties are rejected");
 assert.equal(sanitizeSyncError("retry\u0085forged"), "retry forged", "C1 controls are neutralized before persistence");
 assert.equal(sanitizeSyncError("retry\u009ffailed"), "retry failed", "C1 application controls are neutralized before persistence");
 assert.equal(sanitizeSyncError("safe\u202Eforged"), "safe forged", "bidirectional formatting controls are neutralized before persistence");
