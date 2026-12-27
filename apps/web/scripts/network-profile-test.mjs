@@ -65,5 +65,8 @@ const request = lowDataRequestInit(getNetworkProfile({
 assert.equal(request.credentials, "same-origin");
 assert.deepEqual(request.headers, { Accept: "application/json" });
 assert.equal(request.cache, "default", "reduced-data mode must preserve normal browser cache policy");
+assert.equal(request.priority, "low", "constrained requests use low fetch priority where supported");
+const standardRequest = lowDataRequestInit(getNetworkProfile({ onLine: true }));
+assert.equal(standardRequest.priority, "auto", "normal requests retain automatic fetch priority");
 
 console.log(`PASS: ${cases.length + 2} network profile and request-policy checks`);
