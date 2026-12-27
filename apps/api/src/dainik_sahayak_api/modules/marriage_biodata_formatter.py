@@ -2,7 +2,7 @@ from datetime import date
 import unicodedata
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_27", tags=["mod_27-marriage-biodata"])
 
@@ -12,7 +12,7 @@ class MarriageBiodataRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    adult_confirmed: bool
+    adult_confirmed: StrictBool
     full_name: str = Field(min_length=2, max_length=120)
     preferred_language: str = Field(default="English", min_length=2, max_length=40)
     education_summary: str | None = Field(default=None, max_length=500)
