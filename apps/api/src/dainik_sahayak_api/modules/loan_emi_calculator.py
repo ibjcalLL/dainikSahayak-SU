@@ -18,8 +18,9 @@ def calculate_loan_emi(payload: LoanEmiRequest) -> dict[str, float | int | str]:
     if monthly_rate == 0:
         monthly_emi = payload.principal_amount / payload.tenure_months
     else:
-        factor = (1 + monthly_rate) ** payload.tenure_months
-        monthly_emi = payload.principal_amount * monthly_rate * factor / (factor - 1)
+        # Inverse-power form avoids overflow at the permitted rate/tenure limits.
+        discount_factor = (1 + monthly_rate) ** (-payload.tenure_months)
+        monthly_emi = payload.principal_amount * monthly_rate / (1 - discount_factor)
 
     total_payment = monthly_emi * payload.tenure_months
     total_interest = total_payment - payload.principal_amount
