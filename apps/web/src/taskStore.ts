@@ -55,7 +55,7 @@ export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
   const ownKeys = Reflect.ownKeys(value);
   if (ownKeys.length !== value.length + 1
     || ownKeys.some(key => key !== "length"
-      && (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length))) return false;
+      && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length))) return false;
   const operations: SyncOperation[] = [];
   for (let index = 0; index < value.length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
