@@ -25,7 +25,11 @@ export function parseLeaveDraftResponse(value: unknown): LeaveDraftResponse {
       if (!descriptor.enumerable || !("value" in descriptor)) throw new Error(INVALID_RESPONSE);
       fields[key] = descriptor.value;
     }
-    if (Reflect.ownKeys(value).some(key => typeof key !== "string")) throw new Error(INVALID_RESPONSE);
+    const ownKeys = Reflect.ownKeys(value);
+    const expectedKeys = new Set(["module_code", "module_name", "draft_language", "context", "reason_category", "inclusive_days", "date_counting", "draft", "persistence", "notice"]);
+    if (ownKeys.length !== expectedKeys.size || ownKeys.some(key => typeof key !== "string" || !expectedKeys.has(key))) {
+      throw new Error(INVALID_RESPONSE);
+    }
 
     const valid = fields.module_code === "mod_01"
       && typeof fields.module_name === "string" && fields.module_name.trim().length > 0 && fields.module_name.length <= 120
