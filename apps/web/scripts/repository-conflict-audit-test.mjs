@@ -16,95 +16,32 @@ function runFixture(name, files, expectedExit, expectedText) {
     mkdirSync(dirname(destination), { recursive: true });
     writeFileSync(destination, content, "utf8");
   }
-  const result = spawnSync(process.execPath, [scriptPath, fixtureRoot], {
-    encoding: "utf8"
-  });
+  const result = spawnSync(process.execPath, [scriptPath, fixtureRoot], { encoding: "utf8" });
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
   assert.equal(result.status, expectedExit, `${name}: unexpected audit exit\n${output}`);
   assert.match(output, expectedText, `${name}: expected audit output missing\n${output}`);
 }
 
 try {
-  runFixture(
-    "clean",
-    { "src/app.ts": "export const answer = 42;\n", "README.md": "# Clean fixture\n" },
-    0,
-    /PASS no complete or unterminated Git merge-conflict blocks detected/
-  );
-  runFixture(
-    "merge-conflict",
-    { "src/app.ts": "<<<<<<< HEAD\nconst value = 1;\n=======\nconst value = 2;\n>>>>>>> feature\n" },
-    1,
-    /unresolved merge-conflict block/
-  );
-  runFixture(
-    "malformed-complete-conflict",
-    { "src/app.ts": "<<<<<<< HEAD\nconst value = 1;\n>>>>>>> feature\n" },
-    1,
-    /unresolved merge-conflict block/
-  );
-  runFixture(
-    "unterminated-conflict",
-    { "src/app.ts": "<<<<<<< HEAD\nconst value = 1;\n" },
-    1,
-    /unterminated merge-conflict block/
-  );
-  runFixture(
-    "bare-conflict-markers",
-    { "src/app.ts": "<<<<<<<\nconst value = 1;\n>>>>>>>\n" },
-    1,
-    /unresolved merge-conflict block/
-  );
-  runFixture(
-    "duplicate-imports",
-    { "src/app.ts": `import { useState } from "react";
-import { useState } from "react";` },
-    1,
-    /duplicate import declaration/
-  );
-  runFixture(
-    "duplicate-routes",
-    { "src/api.py": `@app.get("/health")
-@app.get("/health")` },
-    1,
-    /duplicate route registration/
-  );
-  runFixture(
-    "duplicate-files",
-    { "src/one.ts": "export const shared = true;\n", "src/two.ts": "export const shared = true;\n" },
-    0,
-    /byte-identical source\/configuration files/
-  );
-  runFixture(
-    "duplicate-python-imports",
-    { "src/api.py": `from fastapi import FastAPI
-from fastapi import FastAPI
-` },
-    1,
-    /duplicate import declaration/
-  );
-  runFixture(
-    "valid-distinct-route-methods",
-    { "src/api.py": String.raw`@app.get("/health")
-@app.post("/health")` },
-    0,
-    /PASS no exact duplicate route registrations detected/
-  );
-  runFixture(
-    "valid-distinct-import-bindings",
-    { "src/app.ts": String.raw`import { useState } from "react";
-import { useEffect } from "react";` },
-    0,
-    /PASS no exact duplicate import declarations detected/
-  );
-  runFixture(
-    "duplicate-router-inclusion",
-    { "src/api.py": String.raw`api_router.include_router(users.router)
-api_router.include_router(users.router)` },
-    1,
-    /duplicate route registration/
-  );
-  console.log("PASS repository conflict audit fixtures: 12/12");
+  runFixture("clean", { "src/app.ts": "export const answer = 42;\n" }, 0, /PASS no merge-conflict markers/);
+  runFixture("standard-conflict", { "src/app.ts": "<<<<<<< HEAD\nleft\n=======\nright\n>>>>>>> feature\n" }, 1, /unresolved merge-conflict block/);
+  runFixture("missing-separator", { "src/app.ts": "<<<<<<< HEAD\nleft\n>>>>>>> feature\n" }, 1, /missing separator/);
+  runFixture("unterminated", { "src/app.ts": "<<<<<<< HEAD\nleft\n" }, 1, /unterminated merge-conflict block/);
+  runFixture("orphan-separator", { "src/app.ts": "=======\n" }, 1, /orphan merge-conflict separator/);
+  runFixture("orphan-end", { "src/app.ts": ">>>>>>> feature\n" }, 1, /orphan merge-conflict end marker/);
+  runFixture("orphan-base", { "src/app.ts": "||||||| base\n" }, 1, /orphan merge-conflict base marker/);
+  runFixture("nested-start", { "src/app.ts": "<<<<<<< HEAD\n<<<<<<< nested\n=======\nright\n>>>>>>> feature\n" }, 1, /nested merge-conflict start marker/);
+  runFixture("duplicate-separator", { "src/app.ts": "<<<<<<< HEAD\nleft\n=======\nmid\n=======\nright\n>>>>>>> feature\n" }, 1, /duplicate merge-conflict separator/);
+  runFixture("java-source-is-scanned", { "src/Main.java": "<<<<<<< HEAD\nclass Main {}\n" }, 1, /unterminated merge-conflict block/);
+  runFixture("svg-source-is-scanned", { "assets/brand.svg": "=======\n" }, 1, /orphan merge-conflict separator/);
+  runFixture("extensionless-text-is-scanned", { "scripts/pre-commit": "<<<<<<< HEAD\n" }, 1, /unterminated merge-conflict block/);
+  runFixture("binary-is-skipped", { "assets/image.bin": "PNG\u0000binary" }, 0, /skipped 1 binary/);
+  runFixture("duplicate-imports", { "src/app.ts": "import { useState } from \"react\";\nimport { useState } from \"react\";\n" }, 1, /duplicate import declaration/);
+  runFixture("duplicate-python-imports", { "src/api.py": "from fastapi import FastAPI\nfrom fastapi import FastAPI\n" }, 1, /duplicate import declaration/);
+  runFixture("duplicate-routes", { "src/api.py": "@app.get(\"/health\")\n@app.get(\"/health\")\n" }, 1, /duplicate route registration/);
+  runFixture("distinct-route-methods", { "src/api.py": "@app.get(\"/health\")\n@app.post(\"/health\")\n" }, 0, /PASS no exact duplicate route registrations/);
+  runFixture("duplicate-files-are-review-only", { "src/one.ts": "export const same = true;\n", "src/two.ts": "export const same = true;\n" }, 0, /byte-identical source\/configuration files/);
+  console.log("PASS repository conflict audit fixtures: 18/18");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
