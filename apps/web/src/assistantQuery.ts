@@ -29,10 +29,13 @@ export type SensitiveDisclosureKind = "password" | "pin" | "otp" | "card-securit
 
 /** Detect likely secrets before a query is sent; returns only a category, never extracts the value. */
 export function detectSensitiveDisclosure(query: string): SensitiveDisclosureKind | null {
-  const text = query.normalize("NFC");
-  if (/(?:password|passcode|পাসওয়ার্ড|पासवर्ड)\s*(?:is|:|=|হলো|है)\s*\S+/iu.test(text)) return "password";
-  if (/(?:\b(?:upi\s*)?pin\b|পিন|पिन)\s*(?:is|:|=|হলো|है)\s*[0-9০-৯०-९]{4,6}/iu.test(text)) return "pin";
-  if (/(?:\botp\b|one[ -]?time\s+(?:password|code)|ওটিপি|ओटीपी)\s*(?:is|:|=|হলো|है)\s*[0-9০-৯०-९]{4,8}/iu.test(text)) return "otp";
-  if (/(?:\bcvv\b|\bcvc\b|security\s+code)\s*(?:(?:is|:|=)\s*)?\d{3,4}/iu.test(text)) return "card-security-code";
+  if (typeof query !== "string") return null;
+  const text = query.normalize("NFC").replace(/\s+/gu, " ").trim();
+  // Accept conversational forms ("my password abc", "PIN 1234") without
+  // flagging help-seeking phrases such as "reset password".
+  if (/(?:password|passcode|পাসওয়ার্ড|पासवर्ड)\s*(?:(?:is|:|=|হলো|है)\s*)?(?!reset\b|change\b|forgot\b|manager\b|policy\b|help\b)[^\s,;]{4,}/iu.test(text)) return "password";
+  if (/(?:\b(?:upi\s*)?pin\b|পিন|पिन)\s*(?:(?:is|:|=|হলো|है)\s*)?[0-9০-৯०-९]{4,6}/iu.test(text)) return "pin";
+  if (/(?:\botp\b|one[ -]?time\s+(?:password|code)|ওটিপি|ओटीपी)\s*(?:(?:is|:|=|হলো|है)\s*)?[0-9০-৯०-९]{4,8}/iu.test(text)) return "otp";
+  if (/(?:\bcvv\b|\bcvc\b|security\s+code)\s*(?:(?:is|:|=)\s*)?[0-9]{3,4}\b/iu.test(text)) return "card-security-code";
   return null;
 }

@@ -326,6 +326,18 @@ export function calculateSyncRetryDelay(attempts: number): number {
   return Math.min(3600000, 1000 * (2 ** Math.min(attempts - 1, 12)));
 }
 
+/** Calculate a persisted retry timestamp without allowing Date-range overflow. */
+export function calculateSyncRetryAt(attempts: number, now = Date.now()): number {
+  if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000) {
+    throw new Error("Invalid sync retry clock.");
+  }
+  const retryAt = now + calculateSyncRetryDelay(attempts);
+  if (!Number.isSafeInteger(retryAt) || retryAt > 8640000000000000) {
+    throw new Error("Sync retry timestamp exceeds the supported date range.");
+  }
+  return retryAt;
+}
+
 export async function recordSyncFailure(idempotencyKey: string, message: string, leaseId?: string): Promise<void> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)
     || typeof message !== "string") throw new Error("Invalid sync failure details.");
@@ -350,8 +362,8 @@ export async function recordSyncFailure(idempotencyKey: string, message: string,
         const updated = saved.map(item => {
           if (item.idempotencyKey !== idempotencyKey) return item;
           const attempts = Math.min(30, item.attempts + 1);
-          const delay = calculateSyncRetryDelay(attempts);
-          return { ...item, attempts, nextAttemptAt: Date.now() + delay, lastError: safeMessage, leaseId: null, leaseExpiresAt: null };
+          const nextAttemptAt = calculateSyncRetryAt(attempts);
+          return { ...item, attempts, nextAttemptAt, lastError: safeMessage, leaseId: null, leaseExpiresAt: null };
         });
         store.put(updated, OUTBOX_KEY);
       };
