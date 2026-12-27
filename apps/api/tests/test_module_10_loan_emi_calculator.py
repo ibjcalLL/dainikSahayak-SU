@@ -96,3 +96,17 @@ def test_loan_emi_calculator_handles_maximum_permitted_rate_and_tenure():
         math.isfinite(payload[key])
         for key in ("monthly_emi", "total_payment", "total_interest")
     )
+
+
+def test_loan_emi_calculator_rejects_amounts_below_one_paise():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_10/calculate",
+            json={
+                "principal_amount": 0.001,
+                "annual_interest_rate_percent": 12,
+                "tenure_months": 12,
+            },
+        )
+
+    assert response.status_code == 422
