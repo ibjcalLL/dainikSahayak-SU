@@ -2,7 +2,7 @@ import logging
 import unicodedata
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
@@ -221,6 +221,26 @@ def list_shared_capabilities() -> dict[str, list[dict[str, str]]]:
             for row in rows
         ]
     return {"capabilities": capabilities}
+
+
+@app.get("/api/v1/capabilities/{capability_id}", tags=["platform"])
+def get_shared_capability(capability_id: int = Path(ge=1, le=38)) -> dict[str, str]:
+    """Return one registered shared capability without implying it is implemented."""
+    with engine.connect() as connection:
+        row = connection.execute(
+            text(
+                "SELECT capability_id, display_name, lifecycle_status "
+                "FROM shared_capability_catalog WHERE capability_id = :capability_id"
+            ),
+            {"capability_id": capability_id},
+        ).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Shared capability not found.")
+    return {
+        "capability_id": str(row.capability_id).zfill(2),
+        "display_name": row.display_name,
+        "lifecycle_status": row.lifecycle_status,
+    }
 
 
 app.include_router(gold_loan_estimator_router)
