@@ -38,6 +38,13 @@ const replacement = mergeTaskSyncOperations([validOperation], [
 assert.equal(replacement.length, 1, "new desired state replaces the prior operation for the same task");
 assert.equal(replacement[0].payload.title, "Updated task", "replacement keeps the newest task payload");
 assert.equal(replacement[0].attempts, 0, "replacement resets retry state");
+assert.throws(() => mergeTaskSyncOperations([], [
+  { kind: "task-upsert", taskId: 7, payload: validTask },
+  { kind: "task-upsert", taskId: 8, payload: { ...validTask, id: 8 } }
+], 200, () => "123e4567-e89b-42d3-a456-426614174099"), /duplicate or invalid queue/, "duplicate generated idempotency keys are rejected across a batch");
+assert.throws(() => mergeTaskSyncOperations([validOperation], [
+  { kind: "task-upsert", taskId: 8, payload: { ...validTask, id: 8 } }
+], 200, () => validOperation.idempotencyKey), /duplicate or invalid queue/, "generated keys cannot collide with existing pending operations");
 const deletion = mergeTaskSyncOperations(replacement, [
   { kind: "task-delete", taskId: 7, payload: null }
 ], 300, () => "123e4567-e89b-42d3-a456-426614174098");
@@ -103,4 +110,4 @@ assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
-console.log("PASS: 32 offline task and sync queue validation checks");
+console.log("PASS: 34 offline task and sync queue validation checks");
