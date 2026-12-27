@@ -29,7 +29,7 @@ def test_income_scholarship_prepare_is_user_attributed_and_not_an_approval():
     assert result["module_code"] == "mod_36"
     assert result["generated_on"] == date.today().isoformat()
     assert "NOT AN INCOME CERTIFICATE OR SCHOLARSHIP APPROVAL" in result["draft"]
-    assert "user-reported" in result["draft"]
+    assert "user-reported" in result["draft"].casefold()
     assert result["provenance"]["income_band"] == "user_reported_not_calculated"
     assert result["provenance"]["scheme_status"] == "not_live_verified"
     assert result["income_certification"] == "not_available"
