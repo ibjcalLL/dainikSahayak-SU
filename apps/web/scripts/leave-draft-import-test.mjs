@@ -10,6 +10,7 @@ assert.equal(await readLeaveDraftImport(file("line one\\r\\nline two")), "line o
 await assert.rejects(readLeaveDraftImport(file(" ")), /empty|unsupported/);
 await assert.rejects(readLeaveDraftImport(file("draft", "application/octet-stream")), /plain-text/);
 await assert.rejects(readLeaveDraftImport(file("draft", "text/plain", 100001)), /plain-text/);
+await assert.rejects(readLeaveDraftImport(file("draft", "text/plain", 1)), /control characters/);
 await assert.rejects(readLeaveDraftImport(file("bad" + String.fromCharCode(0) + "text")), /control characters/);
 await assert.rejects(readLeaveDraftImport(file("bad" + String.fromCodePoint(0x202e) + "text")), /control characters/);
 await assert.rejects(readLeaveDraftImport({ type: "text/plain", size: 4, text: "not a function" }), /plain-text/);
