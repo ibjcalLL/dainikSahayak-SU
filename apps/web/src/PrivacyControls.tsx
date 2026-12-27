@@ -6,7 +6,7 @@ type Task = { id: number; title: string; completed: boolean };
 
 export default function PrivacyControls({ tasks, onClear, onImport }: {
   tasks: Task[];
-  onClear: () => void;
+  onClear: () => Promise<void>;
   onImport: (tasks: Task[]) => Promise<void>;
 }) {
   const [message, setMessage] = useState("");
@@ -44,10 +44,14 @@ export default function PrivacyControls({ tasks, onClear, onImport }: {
     }
   }
 
-  function clearTasks() {
+  async function clearTasks() {
     if (!window.confirm("Delete all dashboard tasks saved in this browser on this device? This cannot be undone.")) return;
-    onClear();
-    setMessage("Dashboard tasks cleared from this browser's local store.");
+    try {
+      await onClear();
+      setMessage("Dashboard tasks cleared from this browser's local store.");
+    } catch {
+      setMessage("Tasks could not be cleared safely. Existing local data was preserved where the transaction failed.");
+    }
   }
 
   return <section id="privacy-controls" className="panel privacy-panel" aria-labelledby="privacy-controls-title">
