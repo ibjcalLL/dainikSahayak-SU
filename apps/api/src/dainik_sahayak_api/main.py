@@ -29,6 +29,7 @@ from .modules.marriage_biodata_formatter import router as marriage_biodata_forma
 from .modules.payment_reminder_draft import router as payment_reminder_draft_router
 from .modules.identity_document_helper import router as identity_document_helper_router
 from .modules.land_unit_converter import router as land_unit_converter_router
+from .modules.vehicle_sale_noc_helper import router as vehicle_sale_noc_helper_router
 from .modules.school_transfer_request import router as school_transfer_request_router
 from .modules.gst_profit_calculator import router as gst_profit_calculator_router
 from .modules.leave_application import router as leave_application_router
@@ -225,6 +226,7 @@ app.include_router(marriage_biodata_formatter_router)
 app.include_router(payment_reminder_draft_router)
 app.include_router(identity_document_helper_router)
 app.include_router(land_unit_converter_router)
+app.include_router(vehicle_sale_noc_helper_router)
 app.include_router(gst_profit_calculator_router)
 app.include_router(leave_application_router)
 app.include_router(loan_emi_calculator_router)
