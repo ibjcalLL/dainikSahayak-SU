@@ -7,6 +7,7 @@ import GstProfitCalculator from "./GstProfitCalculator";
 import CropInputCostCalculator from "./CropInputCostCalculator";
 import MandiHarvestProfitCalculator from "./MandiHarvestProfitCalculator";
 import KccApplicationDraft from "./KccApplicationDraft";
+import ElectricityComplaintDraft from "./ElectricityComplaintDraft";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -359,6 +360,7 @@ export default function App() {
       <CropInputCostCalculator />
       <MandiHarvestProfitCalculator />
       <KccApplicationDraft />
+      <ElectricityComplaintDraft />
       <ServiceSearch networkProfile={networkProfile} />
       <ShopOfferBanner />
 
