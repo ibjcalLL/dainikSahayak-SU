@@ -2,7 +2,7 @@ import logging
 import unicodedata
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
@@ -30,6 +30,10 @@ from .modules.savings_estimator import router as savings_estimator_router
 from .modules.shop_offer_banner import router as shop_offer_banner_router
 
 logger = logging.getLogger("dainik_sahayak.api")
+
+def reject_unicode_control_characters(value: str) -> None:
+    if any(unicodedata.category(character) == "Cc" for character in value):
+        raise HTTPException(status_code=422, detail="Control characters are not allowed.")
 
 def validation_error_response(request: Request, error: RequestValidationError) -> JSONResponse:
     """Return stable validation details without echoing unsafe or sensitive input values."""
@@ -136,6 +140,7 @@ def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
 @app.get("/api/v1/search", tags=["platform"])
 def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$")) -> dict[str, list[dict[str, str | None]]]:
     """Search the approved service catalogue by module ID or exact display-name text."""
+    reject_unicode_control_characters(q)
     needle = q.strip().casefold()
     if len(needle) < 2:
         return {"results": []}
