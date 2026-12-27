@@ -5,7 +5,7 @@ import { readLeaveDraftImport } from "./leaveDraftImport.ts";
 import { buildLeaveDraftPrintDocument } from "./leaveDraftPrint.ts";
 import { countLeaveDraftCodePoints, isLeaveDraftWithinLimit, LEAVE_DRAFT_MAX_CODE_POINTS } from "./leaveDraftLength.ts";
 import { parseLeaveDraftResponse, type LeaveDraftResponse } from "./leaveDraftResponse.ts";
-import { calculateInclusiveLeaveDays } from "./leaveDraftDates.ts";
+import { reviewLeaveDraftDates, type LeaveDateSnapshot } from "./leaveDraftDateReview.ts";
 import {
   createLeaveDraftHistory,
   redoLeaveDraftHistory,
@@ -34,6 +34,7 @@ export default function LeaveApplication({ language }: { language: string }) {
   const [endDate, setEndDate] = useState("");
   const [additionalDetails, setAdditionalDetails] = useState("");
   const [result, setResult] = useState<LeaveDraftResponse | null>(null);
+  const [generatedDateSnapshot, setGeneratedDateSnapshot] = useState<LeaveDateSnapshot | null>(null);
   const [draftHistory, setDraftHistory] = useState(() => createLeaveDraftHistory(""));
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -43,6 +44,7 @@ export default function LeaveApplication({ language }: { language: string }) {
     event.preventDefault();
     setError("");
     setLoading(true);
+    const requestedDates = { startDate, endDate };
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
       const response = await fetch(`${baseUrl}/api/v1/modules/mod_01/draft`, {
@@ -70,6 +72,7 @@ export default function LeaveApplication({ language }: { language: string }) {
       }
       const draftResponse = parseLeaveDraftResponse(payload);
       setResult(draftResponse);
+      setGeneratedDateSnapshot(requestedDates);
       setDraftHistory(createLeaveDraftHistory(draftResponse.draft));
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Network error. Check the API connection and try again.");
@@ -130,7 +133,7 @@ export default function LeaveApplication({ language }: { language: string }) {
         />
         <p id="leave-draft-character-count" aria-live="polite">{countLeaveDraftCodePoints(editableDraft).toLocaleString()} / {LEAVE_DRAFT_MAX_CODE_POINTS.toLocaleString()} characters</p>
         <p className="demo-note">{result.inclusive_days} day(s), counted inclusively. {result.notice} This draft has not been saved or sent.</p>
-        {(() => { try { const calculated = calculateInclusiveLeaveDays(startDate, endDate); return calculated !== result.inclusive_days ? <p className="leave-error" role="status">Date check: the current form dates calculate to {calculated} inclusive day(s), but this draft reports {result.inclusive_days}. Regenerate and review before use.</p> : null; } catch { return null; } })()}
+        {generatedDateSnapshot && (() => { const review = reviewLeaveDraftDates(generatedDateSnapshot, { startDate, endDate }, result.inclusive_days); return review === "unchanged" ? null : <p className="leave-error" role="status">{review === "changed" ? "The form dates have changed since this draft was generated. Regenerate the draft and review it before use." : review === "mismatch" ? "The generated draft day count does not match the dates used to create it. Regenerate and review before use." : "The generated date snapshot is invalid. Regenerate and review before use."}</p>; })()}
       </section>}
     </section>
   );
