@@ -26,6 +26,7 @@ from .modules.medical_leave_application import router as medical_leave_applicati
 from .modules.employer_noc_draft import router as employer_noc_draft_router
 from .modules.resignation_letter import router as resignation_letter_router
 from .modules.marriage_biodata_formatter import router as marriage_biodata_formatter_router
+from .modules.payment_reminder_draft import router as payment_reminder_draft_router
 from .modules.school_transfer_request import router as school_transfer_request_router
 from .modules.gst_profit_calculator import router as gst_profit_calculator_router
 from .modules.leave_application import router as leave_application_router
@@ -219,6 +220,7 @@ app.include_router(medical_leave_application_router)
 app.include_router(employer_noc_draft_router)
 app.include_router(resignation_letter_router)
 app.include_router(marriage_biodata_formatter_router)
+app.include_router(payment_reminder_draft_router)
 app.include_router(gst_profit_calculator_router)
 app.include_router(leave_application_router)
 app.include_router(loan_emi_calculator_router)
