@@ -161,6 +161,7 @@ def search_service_catalog(q: str = Query(min_length=2, max_length=100, pattern=
 @app.get("/api/v1/search/capabilities", tags=["platform"])
 def search_shared_capabilities(q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$")) -> dict[str, list[dict[str, str]]]:
     """Search approved shared capability IDs and display names only."""
+    reject_unicode_control_characters(q)
     needle = q.strip().casefold()
     if len(needle) < 2:
         return {"results": []}
