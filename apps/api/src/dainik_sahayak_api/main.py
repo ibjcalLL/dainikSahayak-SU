@@ -1,7 +1,8 @@
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -23,6 +24,20 @@ from .modules.shop_offer_banner import router as shop_offer_banner_router
 
 logger = logging.getLogger("dainik_sahayak.api")
 
+def validation_error_response(request: Request, error: RequestValidationError) -> JSONResponse:
+    """Return stable validation details without echoing unsafe or sensitive input values."""
+    safe_errors = [
+        {
+            "loc": list(item.get("loc", ())),
+            "msg": str(item.get("msg", "Invalid request value")),
+            "type": str(item.get("type", "value_error")),
+        }
+        for item in error.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": safe_errors})
+
+
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
@@ -39,6 +54,7 @@ app = FastAPI(
     openapi_url=None if settings.app_env == "production" else "/openapi.json",
     lifespan=lifespan,
 )
+app.add_exception_handler(RequestValidationError, validation_error_response)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
 
 
