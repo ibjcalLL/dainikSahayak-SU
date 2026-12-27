@@ -76,3 +76,20 @@ def test_kcc_draft_rejects_blank_identity_and_unrecognised_purpose():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_16/draft", json=payload)
     assert response.status_code == 422
+
+def test_kcc_draft_maps_supported_credit_purposes():
+    import pytest
+
+    expected = {
+        "crop_cultivation": "Crop cultivation",
+        "post_harvest": "Post-harvest expenses",
+        "farm_assets": "Farm assets and maintenance",
+        "allied_activities": "Allied agricultural activities",
+    }
+    for purpose, label in expected.items():
+        payload = _payload()
+        payload["purpose"] = purpose
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+        assert response.status_code == 200
+        assert label in response.json()["draft"]
