@@ -292,7 +292,7 @@ export default function App() {
           <span className="summary-label">{text.platformStatus}</span>
           <strong className="status-word">{text.prototypeStatus}</strong>
           <small>{text.localDemo}</small>
-          <small className="network-hint" role="status">{networkProfile.label === "offline" ? "Offline · local features only" : networkProfile.label === "reduced-data" ? "Data saver · reduced network hints" : `Network profile · ${networkProfile.effectiveType}`}</small>
+          <small className="network-hint" role="status">{networkProfile.label === "offline" ? "Offline · local features only" : networkProfile.label === "reduced-data" ? `Reduced data · ${networkProfile.reason.replaceAll("-", " ")}${networkProfile.downlinkMbps === null ? "" : ` · ${networkProfile.downlinkMbps} Mbps`}${networkProfile.rttMs === null ? "" : ` · ${networkProfile.rttMs} ms RTT`}` : `Network profile · ${networkProfile.effectiveType}`}</small>
         </article>
       </section>
 
