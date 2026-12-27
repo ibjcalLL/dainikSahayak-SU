@@ -99,8 +99,8 @@ def test_validation_error_sanitizer_removes_c1_unicode_controls():
 def test_validation_error_sanitizer_removes_bidi_format_controls_but_keeps_indic_joiners():
     request = Request({"type": "http", "method": "GET", "path": "/", "headers": []})
     error = RequestValidationError([{
-        "loc": ("query", "leave\\u202eapplication"),
-        "msg": "bad\\u2066input\\u2069",
+        "loc": ("query", "leave\u202eapplication"),
+        "msg": "bad\u2066input\u2069",
         "type": "value_error",
     }])
 
@@ -111,9 +111,9 @@ def test_validation_error_sanitizer_removes_bidi_format_controls_but_keeps_indic
     assert body["detail"][0]["msg"] == "badinput"
 
     indic_error = RequestValidationError([{
-        "loc": ("query", "বাংলা\\u200dলেখা"),
+        "loc": ("query", "বাংলা\u200dলেখা"),
         "msg": "invalid",
         "type": "value_error",
     }])
     indic_body = json.loads(validation_error_response(request, indic_error).body)
-    assert indic_body["detail"][0]["loc"] == ["query", "বাংলা\\u200dলেখা"]
+    assert indic_body["detail"][0]["loc"] == ["query", "বাংলা\u200dলেখা"]
