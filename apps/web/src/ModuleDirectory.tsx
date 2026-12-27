@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { parseCapabilityDirectoryPayload, parseModuleDirectoryPayload, type DirectoryCapability, type DirectoryModule } from "./directoryPayload";
+import { readDirectoryCache, writeDirectoryCache } from "./directoryCache";
 
 type ModuleItem = DirectoryModule;
 type CapabilityItem = DirectoryCapability;
@@ -11,11 +12,19 @@ export default function ModuleDirectory() {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [cacheNotice, setCacheNotice] = useState("");
 
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
-    const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+    const cached = typeof window !== "undefined" ? readDirectoryCache(window.localStorage) : null;
+    if (cached) {
+      setModules(cached.modules);
+      setCapabilities(cached.capabilities);
+      setCacheNotice("Showing a saved catalogue snapshot while refreshing. Cached entries may be out of date.");
+    }
+    setLoading(!cached);
+    const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/$/, "");
     const request = (path: string) => fetch(`${base}${path}`, {
       signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
       headers: { Accept: "application/json" },
@@ -32,10 +41,21 @@ export default function ModuleDirectory() {
     Promise.all([request("/api/v1/modules"), request("/api/v1/capabilities")])
       .then(([moduleData, capabilityData]) => {
         if (!active) return;
-        setModules(parseModuleDirectoryPayload(moduleData));
-        setCapabilities(parseCapabilityDirectoryPayload(capabilityData));
+        const nextModules = parseModuleDirectoryPayload(moduleData);
+        const nextCapabilities = parseCapabilityDirectoryPayload(capabilityData);
+        setModules(nextModules);
+        setCapabilities(nextCapabilities);
+        setCacheNotice("");
+        if (typeof window !== "undefined") {
+          writeDirectoryCache(window.localStorage, nextModules, nextCapabilities);
+        }
       }).catch(() => {
-        if (active) setError("The catalogue could not be loaded or returned invalid data. Check the API connection and try again.");
+        if (!active) return;
+        if (cached) {
+          setCacheNotice("Offline or refresh unavailable · showing the last saved catalogue snapshot. Verify service availability before relying on an entry.");
+        } else {
+          setError("The catalogue could not be loaded or returned invalid data. Check the API connection and try again.");
+        }
       }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; controller.abort(); };
   }, []);
@@ -58,6 +78,7 @@ export default function ModuleDirectory() {
     <label className="sr-only" htmlFor="directory-search">Search directory</label>
     <input id="directory-search" className="directory-search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search by name or ID…" maxLength={100} />
     {loading && <p className="demo-note" role="status">Loading approved catalogue…</p>}
+    {cacheNotice && <p className="demo-note" role="status">{cacheNotice}</p>}
     {error && <p className="leave-error" role="alert">{error}</p>}
     {!loading && !error && tab === "modules" && <>
       <p className="demo-note">Approved catalogue entries are not necessarily implemented or available yet. Only services with a working workflow should be treated as operational.</p>
