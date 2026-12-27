@@ -46,6 +46,7 @@ const checks = [
   ["AI Mitra resets localized conversation status and aborts work on language change", aiMitra.includes("}, [language]);") && aiMitra.includes("setReply(messages[language].intro)") && aiMitra.includes(`setResults([]);\n    setReply(messages[language].intro)`) && aiMitra.includes("activeRequest.current?.abort()")],
   ["local task reads validate stored records before returning them", taskStore.includes("saved.filter(isLocalTask)") && taskStore.includes("Saved local tasks are damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],
+  ["local task records reject control characters before storage or display", taskStore.includes("!/[\\\\u0000-\\\\u001f\\\\u007f]/.test(task.title)")],
   ["IndexedDB version changes close stale connections", taskStore.includes("database.onversionchange = () => database.close()")],
   ["IndexedDB blocked upgrades expose a recoverable error", taskStore.includes("request.onblocked")],
   ["offline sync outbox persists idempotency keys and bounded operations", taskStore.includes("OUTBOX_KEY") && taskStore.includes("crypto.randomUUID") && taskStore.includes("MAX_OUTBOX_ITEMS = 1000")],
