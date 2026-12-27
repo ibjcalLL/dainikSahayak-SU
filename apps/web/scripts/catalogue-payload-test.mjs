@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  normalizeCatalogueSearchTerm,
   parseCapabilitySearchPayload,
   parseServiceSearchPayload,
 } from "../src/cataloguePayload.ts";
@@ -19,6 +20,12 @@ assert.deepEqual(parseServiceSearchPayload({ results: [service] }), [service]);
 assert.deepEqual(parseServiceSearchPayload({ results: [] }), []);
 assert.deepEqual(parseCapabilitySearchPayload({ results: [capability] }), [capability]);
 assert.deepEqual(parseCapabilitySearchPayload({ results: [] }), []);
+assert.equal(normalizeCatalogueSearchTerm("  Cafe\\u0301   Service  "), "Café Service", "search input is NFC-normalized and whitespace-collapsed");
+assert.equal(normalizeCatalogueSearchTerm("বাংলা   সহায়তা"), "বাংলা সহায়তা", "Bengali catalogue queries are preserved");
+assert.throws(() => normalizeCatalogueSearchTerm("a"), /at least two/);
+assert.throws(() => normalizeCatalogueSearchTerm("safe" + String.fromCharCode(0x202e) + "query"), /control characters/);
+assert.throws(() => normalizeCatalogueSearchTerm("x".repeat(101)), /100 characters/);
+assert.equal(normalizeCatalogueSearchTerm("  mod_26  "), "mod_26", "module IDs are trimmed before search");
 
 assert.throws(() => parseServiceSearchPayload(null), /invalid response/);
 assert.throws(() => parseServiceSearchPayload({ results: {} }), /invalid response/);
@@ -33,4 +40,4 @@ assert.throws(() => parseServiceSearchPayload({ results: [{ ...service, display_
 assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, capability_id: "3" }] }), /invalid capability record/);
 assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, display_name: "Unsafe" + String.fromCharCode(0) + "label" }] }), /invalid capability record/);
 
-console.log("PASS: 14 catalogue payload validation checks");
+console.log("PASS: 20 catalogue payload and search normalization checks");
