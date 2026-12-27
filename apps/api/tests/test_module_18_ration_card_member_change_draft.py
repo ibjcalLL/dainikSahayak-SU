@@ -104,3 +104,12 @@ def test_ration_card_draft_preserves_indic_joiners():
     assert response.status_code == 200
     assert "অঞ্জনা\u200d দাস" in response.json()["draft"]
 
+
+
+def test_ration_card_draft_normalises_decomposed_unicode_names():
+    payload = {**BASE, "household_member_name": "Cafe\u0301 Das"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_18/draft", json=payload)
+    assert response.status_code == 200
+    assert "Café Das" in response.json()["draft"]
+    assert "Cafe\u0301 Das" not in response.json()["draft"]
