@@ -24,10 +24,12 @@ export function buildLocalTaskExport(
   if (!Array.isArray(tasks) || tasks.length > 500) {
     throw new Error("Local task export exceeds the supported task limit.");
   }
-  if (typeof exportedAt !== "string" || !Number.isFinite(Date.parse(exportedAt))) {
+  if (typeof exportedAt !== "string" || !Number.isFinite(Date.parse(exportedAt))
+    || new Date(exportedAt).toISOString() !== exportedAt) {
     throw new Error("Local task export timestamp is invalid.");
   }
 
+  const seenIds = new Set<number>();
   const safeTasks = tasks.map((task) => {
     if (
       !task || typeof task !== "object"
@@ -35,10 +37,14 @@ export function buildLocalTaskExport(
       || typeof task.title !== "string" || task.title.trim().length === 0
       || task.title.length > 240
       || typeof task.completed !== "boolean"
+      || /[\\p{Cc}\\p{Cs}]/u.test(task.title)
+      || /[\\p{Cf}]/u.test(task.title.replace(/[\\u200c\\u200d]/gu, ""))
+      || seenIds.has(task.id)
     ) {
       throw new Error("Local task export contains an invalid task.");
     }
-    return { id: task.id, title: task.title, completed: task.completed };
+    seenIds.add(task.id);
+    return { id: task.id, title: task.title.trim(), completed: task.completed };
   });
 
   return {
