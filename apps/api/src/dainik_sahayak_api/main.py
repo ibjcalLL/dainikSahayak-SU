@@ -13,6 +13,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .config import settings
 from .database import check_database_connection, engine
+from .integration_registry import list_integration_readiness
 from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.crop_input_cost_calculator import router as crop_input_cost_calculator_router
 from .modules.mandi_harvest_profit_calculator import router as mandi_harvest_profit_calculator_router
@@ -146,6 +147,12 @@ def get_readiness():
         logger.warning("Database readiness check failed: %s", type(error).__name__)
         return JSONResponse(status_code=503, content={"status": "not_ready"})
     return {"status": "ready", "database": "reachable"}
+
+
+@app.get("/api/v1/integrations/status", tags=["integrations"])
+def get_integration_status() -> dict[str, object]:
+    """Expose verified integration readiness without implying provider availability."""
+    return list_integration_readiness()
 
 
 @app.get("/api/v1/meta", tags=["metadata"])
