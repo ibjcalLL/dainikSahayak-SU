@@ -35,6 +35,17 @@ export type SyncOperation = {
   lastError: string | null;
 };
 
+/** Return the earliest future retry timestamp without exposing queued payloads. */
+export function getNextSyncRetryAt(operations: unknown, now = Date.now()): number | null {
+  if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000 || !isValidSyncQueue(operations)) {
+    throw new Error("Invalid offline sync retry schedule input.");
+  }
+  const scheduled = operations
+    .map(item => item.nextAttemptAt)
+    .filter(timestamp => timestamp > now);
+  return scheduled.length ? Math.min(...scheduled) : null;
+}
+
 export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
   if (!Array.isArray(value) || value.length > MAX_OUTBOX_ITEMS || !value.every(isSyncOperation)) return false;
   const keys = new Set(value.map(item => item.idempotencyKey));
