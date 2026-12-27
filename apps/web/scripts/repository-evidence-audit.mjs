@@ -30,6 +30,9 @@ const capabilities = capabilityEvidence.map((item) => {
     implementation_assessment, acceptance_status: "not_accepted" };
 });
 const androidDoc = read("apps/web/ANDROID_BUILD.md");
+const capabilityRegister = read("docs/platform/01-shared-platform-capability-register.md");
+const registerRows = [...capabilityRegister.matchAll(/^\\|\\s*(\\d{2})\\s*\\|\\s*([^|]+)\\|/gm)];
+const capabilityRegisterMatches = registerRows.length === 38 && capabilityEvidence.every((item, index) => item.capability_id === String(index + 1).padStart(2, "0") && registerRows[index]?.[1] === item.capability_id && registerRows[index]?.[2].trim() === item.name);
 const pkg = JSON.parse(read("apps/web/package.json"));
 const variables = read("apps/web/android/variables.gradle");
 const appGradle = read("apps/web/android/app/build.gradle");
@@ -39,18 +42,18 @@ const workflow = read(".github/workflows/android-debug-apk.yml");
 const manifest = read("apps/web/android/app/src/main/AndroidManifest.xml");
 const num = (text, regex) => Number(text.match(regex)?.[1] || 0);
 const android = {
-  node_engine: pkg.engines.node, node_ci: workflow.match(/node-version:\\s*(\\d+)/)?.[1] || null,
+  node_engine: pkg.engines.node, node_ci: workflow.match(/node-version:\s*(\d+)/)?.[1] || null,
   capacitor_core: pkg.dependencies["@capacitor/core"], capacitor_android: pkg.devDependencies["@capacitor/android"],
   capacitor_cli: pkg.devDependencies["@capacitor/cli"],
   gradle_wrapper: wrapper.match(/gradle-([0-9.]+)-all/)?.[1] || null,
-  android_gradle_plugin: rootGradle.match(/com\\.android\\.tools\\.build:gradle:([0-9.]+)/)?.[1] || null,
-  min_sdk: num(variables, /minSdkVersion\\s*=\\s*(\\d+)/),
-  compile_sdk: num(variables, /compileSdkVersion\\s*=\\s*(\\d+)/),
-  target_sdk: num(variables, /targetSdkVersion\\s*=\\s*(\\d+)/),
-  ci_platform: num(workflow, /platforms;android-(\\d+)/),
+  android_gradle_plugin: rootGradle.match(/com\.android\.tools\.build:gradle:([0-9.]+)/)?.[1] || null,
+  min_sdk: num(variables, /minSdkVersion\s*=\s*(\d+)/),
+  compile_sdk: num(variables, /compileSdkVersion\s*=\s*(\d+)/),
+  target_sdk: num(variables, /targetSdkVersion\s*=\s*(\d+)/),
+  ci_platform: num(workflow, /platforms;android-(\d+)/),
   ci_build_tools: workflow.match(/build-tools;([0-9.]+)/)?.[1] || null,
-  app_id: appGradle.match(/applicationId\\s+"([^"]+)"/)?.[1] || null,
-  namespace: appGradle.match(/namespace\\s*=\\s*"([^"]+)"/)?.[1] || null,
+  app_id: appGradle.match(/applicationId\s+"([^"]+)"/)?.[1] || null,
+  namespace: appGradle.match(/namespace\s*=\s*"([^"]+)"/)?.[1] || null,
   manifest_permissions: [...manifest.matchAll(/<uses-permission android:name="([^"]+)"/g)].map((match) => match[1]),
   signed_release: "not_configured_or_verified_by_debug_workflow", device_acceptance: "not_verified"
 };
@@ -63,7 +66,6 @@ android.checks = {
   app_id_namespace_match: android.app_id === android.namespace, jdk_ci_21: workflow.includes('java-version: "21"'),
   debug_only_boundary: androidDoc.includes("unsigned debug APK") && androidDoc.includes("not a signed Stable Release package")
 };
-const specFiles = Object.keys(import.meta.glob ? {} : {});
 const treeInventory = {
   specification_files: modules.filter((module) => module.repository_evidence.specification_present).length,
   api_module_source_files: modules.filter((module) => module.repository_evidence.api_source_present).length,
@@ -92,14 +94,15 @@ const report = {
 };
 const outputPath = join(root, "docs/delivery/28-repository-evidence-audit.json");
 if (process.argv.includes("--write")) {
-  writeFileSync(outputPath, JSON.stringify(report, null, 2) + "\\n");
+  writeFileSync(outputPath, JSON.stringify(report, null, 2) + "\n");
   console.log("Wrote " + outputPath);
 } else {
   const committed = JSON.parse(read("docs/delivery/28-repository-evidence-audit.json"));
   if (JSON.stringify(committed) !== JSON.stringify(report)) fail.push("committed repository evidence audit is stale; run npm run audit:repository-evidence -- --write");
   for (const [name, passed] of Object.entries(android.checks)) if (!passed) fail.push("Android documentation/native project mismatch: " + name);
   if (modules.length !== 102 || modules.some((module) => !module.repository_evidence.specification_present)) fail.push("module specification inventory is incomplete");
-  if (capabilities.length !== 38) fail.push("shared capability inventory is incomplete");
+  if (capabilities.length !== 38 || !capabilityRegisterMatches) fail.push("shared capability register does not match the audited capability IDs and names");
+  if (capabilities.some((item) => item.source_files.length !== item.source_files_present.length || item.test_files.length !== item.test_files_present.length)) fail.push("one or more capability evidence paths are missing");
   console.log("Repository evidence audit: " + modules.length + " modules; " + capabilities.length + " capabilities.");
   console.log("Module source/test pairs: " + treeInventory.modules_with_api_source_test_pair + "; modules with any partial artifacts: " + treeInventory.modules_with_any_partial_evidence + "; accepted: 0.");
   console.log("Capabilities with source and test artifacts: " + treeInventory.capabilities_with_source_and_test_evidence + "; source only: " + treeInventory.capabilities_source_only + "; without evidence: " + treeInventory.capabilities_without_evidence + "; accepted: 0.");
