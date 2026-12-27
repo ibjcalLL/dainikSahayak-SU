@@ -128,8 +128,6 @@ def test_leave_application_draft_uses_real_line_breaks_and_optional_details():
 def test_leave_application_rejects_control_characters_in_user_text():
     unsafe_fields = {
         "applicant_name": "Asha" + chr(10) + "Das",
-            "context": "school",
-            "reason_category": "family",
         "recipient_name": "Head" + chr(0) + "Teacher",
         "institution_name": "Example" + chr(9) + "School",
         "reason": "Family" + chr(10) + "commitment",
@@ -158,6 +156,8 @@ def test_leave_application_rejects_whitespace_only_required_text():
             "/api/v1/modules/mod_01/draft",
             json={
                 "applicant_name": "   ",
+                "context": "school",
+                "reason_category": "family",
                 "recipient_name": "The Head Teacher",
                 "institution_name": "Example School",
                 "reason": "Family commitment",
