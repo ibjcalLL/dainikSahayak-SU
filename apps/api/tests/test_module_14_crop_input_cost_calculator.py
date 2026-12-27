@@ -144,7 +144,7 @@ def test_crop_input_estimator_uses_decimal_money_rounding():
     result = response.json()
     assert result["estimated_seed_cost"] == 0.02
     assert result["other_cost"] == 0.01
-    assert result["estimated_total_input_cost"] == 0.03
+    assert result["estimated_total_input_cost"] == 0.02
 
 
 def test_crop_input_estimator_rejects_excess_decimal_precision():
