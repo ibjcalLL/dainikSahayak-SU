@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -62,8 +62,16 @@ const summary = summarizeSyncQueue([
   { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", taskId: 8, payload: { ...validTask, id: 8 }, createdAt: 200, attempts: 2, nextAttemptAt: 500, lastError: "network unavailable" }
 ], 300);
 assert.deepEqual(summary, { pendingCount: 2, dueCount: 1, scheduledCount: 1, failedCount: 1, oldestPendingAt: 100 }, "outbox summary exposes safe counts and oldest timestamp only");
+assert.equal(getNextSyncRetryAt([
+  validOperation,
+  { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", taskId: 8, payload: { ...validTask, id: 8 }, createdAt: 200, nextAttemptAt: 500 }
+], 300), 500, "next retry scheduler exposes the earliest future retry only");
+assert.equal(getNextSyncRetryAt([validOperation], 300), null, "due-only queues have no scheduled future retry");
+assert.equal(getNextSyncRetryAt([], 300), null, "empty queue has no next retry");
+assert.throws(() => getNextSyncRetryAt([], -1), /Invalid offline sync retry schedule/, "invalid retry clock is rejected");
+assert.throws(() => getNextSyncRetryAt([{ ...validOperation, lastError: "unsafe\\u202Etext" }], 300), /Invalid offline sync retry schedule/, "invalid queues fail closed");
 assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\u202Etext" }], 300), /Invalid offline sync queue summary/, "invalid queues fail closed");
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
-console.log("PASS: 27 offline task and sync queue validation checks");
+console.log("PASS: 32 offline task and sync queue validation checks");
