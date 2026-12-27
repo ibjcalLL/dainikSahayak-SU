@@ -93,14 +93,15 @@ def test_control_characters_are_rejected_from_draft_fields():
         {**BASE, "current_school_name": "Lakeview School\nUnauthorised instruction"},
         {**BASE, "student_name": "Asha\x00Das"},
         {**BASE, "destination_school": "New Town\x00School"},
+        {**BASE, "guardian_name": "Mira\nDas"},
+        {**BASE, "class_or_grade": "Class VIII\x7f"},
+        {**BASE, "academic_year": "2026\x00-27"},
     ]
     with TestClient(app) as client:
         for payload in cases:
             response = client.post("/api/v1/modules/mod_22/draft", json=payload)
             assert response.status_code == 422
-        for payload in cases:
-            response = client.post("/api/v1/modules/mod_22/draft", json=payload)
-            assert response.status_code == 422
+            assert "input" not in response.json()["detail"][0]
 
 
 def test_generation_date_is_reported():
