@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "generated_from_ref": "main",
-  "source_commit": "4a63e63ee3a47335010f6107baec9d347bf65b17",
+  "source_commit": "9d518d273f3c90d97d72d416cf7563a7973f929f",
   "generated_at_utc": "2026-12-27",
   "scope": {
     "service_modules": 102,
