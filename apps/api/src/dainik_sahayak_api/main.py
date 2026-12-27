@@ -79,11 +79,27 @@ class SharedCapabilityList(BaseModel):
 
     capabilities: list[SharedCapability] = Field(max_length=38)
 
+    @field_validator("capabilities")
+    @classmethod
+    def capability_ids_must_be_unique(cls, value: list[SharedCapability]) -> list[SharedCapability]:
+        identifiers = [item.capability_id for item in value]
+        if len(identifiers) != len(set(identifiers)):
+            raise ValueError("capability IDs must be unique")
+        return value
+
 
 class SharedCapabilitySearchResults(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     results: list[SharedCapability] = Field(max_length=38)
+
+    @field_validator("results")
+    @classmethod
+    def capability_ids_must_be_unique(cls, value: list[SharedCapability]) -> list[SharedCapability]:
+        identifiers = [item.capability_id for item in value]
+        if len(identifiers) != len(set(identifiers)):
+            raise ValueError("capability IDs must be unique")
+        return value
 
 
 class SharedCapabilitySummary(BaseModel):
