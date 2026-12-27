@@ -33,7 +33,7 @@ class FakeConnection:
             if "WHERE capability_id = :capability_id" in query:
                 requested_id = params["capability_id"]
                 rows = [row for row in rows if row.capability_id == requested_id]
-            if "lifecycle_status = :lifecycle_status" in query and params.get("lifecycle_status") is not None:
+            if "CAST(:lifecycle_status AS text)" in query and params.get("lifecycle_status") is not None:
                 requested_status = params["lifecycle_status"]
                 rows = [row for row in rows if row.lifecycle_status == requested_status]
             return FakeResult(rows)
