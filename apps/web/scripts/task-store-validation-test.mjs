@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, calculateSyncRetryAt, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, calculateSyncRetryAt, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -231,3 +231,13 @@ assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summ
 assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
 console.log("PASS: 50 offline task and sync queue validation checks");
+
+const dueSelection = selectDueSyncOperations([
+{ ...validOperation, taskId: 9, payload: { ...validTask, id: 9 }, createdAt: 300 },
+{ ...validOperation, taskId: 8, payload: { ...validTask, id: 8 }, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", createdAt: 100 },
+{ ...validOperation, taskId: 10, payload: { ...validTask, id: 10 }, idempotencyKey: "123e4567-e89b-42d3-a456-426614174002", nextAttemptAt: 500 },
+{ ...validOperation, taskId: 11, payload: { ...validTask, id: 11 }, idempotencyKey: "123e4567-e89b-42d3-a456-426614174003", leaseId: "123e4567-e89b-42d3-a456-426614174004", leaseExpiresAt: 900 }
+], 300, 10);
+assert.deepEqual(dueSelection.map(item => item.taskId), [8, 9]);
+assert.throws(() => selectDueSyncOperations([], -1), /Invalid offline sync selection/);
+assert.throws(() => selectDueSyncOperations([], 0, 0), /Invalid offline sync selection/);
