@@ -32,7 +32,7 @@ const specAudit = specs.map((filename) => {
   const exactName = row?.[2].trim() ?? null;
   const sectionNumbers = [...source.matchAll(/^##\s+(\d+)\./gm)].map((match) => Number(match[1]));
   const missingSections = Array.from({ length: 17 }, (_, index) => index + 1).filter((number) => !sectionNumbers.includes(number));
-  const idPresent = id !== null && new RegExp("Module ID\\s*(?:\\||:)\\s*`?" + id + "`?", "i").test(source);
+  const idPresent = id !== null && new RegExp("Module ID\\s*:?[\\s|]+`?" + id + "`?", "i").test(source);
   const namePresent = exactName !== null && source.includes(exactName);
   return { id, filename, idPresent, namePresent, missingSections };
 });
