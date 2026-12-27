@@ -26,6 +26,15 @@ export default function AiMitra({ language }: { language: Language }) {
     activeRequest.current?.abort();
   }, []);
 
+  useEffect(() => {
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    requestSequence.current += 1;
+    setBusy(false);
+    setError("");
+    setReply(messages[language].intro);
+  }, [language]);
+
   function updateQuery(value: string) {
     activeRequest.current?.abort();
     activeRequest.current = null;
