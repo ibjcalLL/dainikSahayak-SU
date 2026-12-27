@@ -126,7 +126,7 @@ class LeaveApplicationRequest(BaseModel):
 
 
 @router.post("/draft")
-def create_leave_application_draft(payload: LeaveApplicationRequest) -> dict[str, str | None]:
+def create_leave_application_draft(payload: LeaveApplicationRequest) -> dict[str, str | int | None]:
     template = TEMPLATES[payload.draft_language]
     date_range = (
         payload.start_date.isoformat()
