@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, getNextSyncRetryAt, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -31,6 +31,32 @@ const validOperation = {
   lastError: null
 };
 assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+
+const replacement = mergeTaskSyncOperations([validOperation], [
+  { kind: "task-upsert", taskId: 7, payload: { ...validTask, title: "Updated task" } }
+], 200, () => "123e4567-e89b-42d3-a456-426614174099");
+assert.equal(replacement.length, 1, "new desired state replaces the prior operation for the same task");
+assert.equal(replacement[0].payload.title, "Updated task", "replacement keeps the newest task payload");
+assert.equal(replacement[0].attempts, 0, "replacement resets retry state");
+const deletion = mergeTaskSyncOperations(replacement, [
+  { kind: "task-delete", taskId: 7, payload: null }
+], 300, () => "123e4567-e89b-42d3-a456-426614174098");
+assert.equal(deletion.length, 1, "delete supersedes an earlier upsert for the same task");
+assert.equal(deletion[0].kind, "task-delete", "delete tombstone is retained in the outbox");
+assert.equal(deletion[0].payload, null, "delete tombstone contains no task payload");
+assert.throws(() => mergeTaskSyncOperations([validOperation], [
+  { kind: "task-upsert", taskId: 8, payload: { ...validTask, id: 8 } },
+  { kind: "task-delete", taskId: 8, payload: null }
+], 200, () => "123e4567-e89b-42d3-a456-426614174099"), /invalid or duplicate/, "conflicting duplicate changes in one batch are rejected");
+const fullQueue = Array.from({ length: 1000 }, (_, index) => ({
+  ...validOperation,
+  idempotencyKey: `123e4567-e89b-42d3-a456-${String(index + 1).padStart(12, "0")}`,
+  taskId: index + 1,
+  payload: { ...validTask, id: index + 1 }
+}));
+assert.throws(() => mergeTaskSyncOperations(fullQueue, [
+  { kind: "task-upsert", taskId: 1001, payload: { ...validTask, id: 1001 } }
+], 200, () => "123e4567-e89b-42d3-a456-426614174099"), /queue is full/, "new task changes cannot overflow the bounded outbox");
 assert.equal(isValidSyncQueue([{ ...validOperation, unexpected: "untrusted" }]), false, "unknown outbox operation properties are rejected");
 assert.equal(isValidSyncQueue([{ ...validOperation, payload: { ...validTask, privateField: "unexpected" } }]), false, "unknown task payload properties are rejected");
 assert.equal(sanitizeSyncError("retry\u0085forged"), "retry forged", "C1 controls are neutralized before persistence");
