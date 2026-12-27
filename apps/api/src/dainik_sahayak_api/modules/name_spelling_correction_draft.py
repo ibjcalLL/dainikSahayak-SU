@@ -1,10 +1,24 @@
 from datetime import date
+import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_21", tags=["mod_21-name-spelling-correction"])
+def _normalise_safe_text(value: str) -> str:
+    value = unicodedata.normalize("NFC", value).strip()
+    if any(
+        unicodedata.category(character) in {"Cc", "Cs"}
+        or (
+            unicodedata.category(character) == "Cf"
+            and character not in {"\\u200c", "\\u200d"}
+        )
+        for character in value
+    ):
+        raise ValueError("Control and directional formatting characters are not allowed.")
+    return value
+
 
 DocumentCategory = Literal[
     "identity_document", "education_record", "bank_record",
@@ -29,16 +43,18 @@ class NameSpellingCorrectionRequest(BaseModel):
     @field_validator("applicant_name", "current_name_as_recorded", "desired_name_spelling")
     @classmethod
     def required_text(cls, value: str) -> str:
-        if not value.strip():
+        cleaned = _normalise_safe_text(value)
+        if not cleaned:
             raise ValueError("This field cannot be blank.")
-        return value.strip()
+        return cleaned
 
     @field_validator("issuing_institution", mode="before")
     @classmethod
     def optional_institution(cls, value: str | None) -> str | None:
-        if value is not None and not value.strip():
+        if value is None:
             return None
-        return value.strip() if value is not None else None
+        cleaned = _normalise_safe_text(value)
+        return cleaned or None
 
     @field_validator("document_categories")
     @classmethod
