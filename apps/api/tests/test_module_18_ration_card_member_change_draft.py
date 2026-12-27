@@ -82,3 +82,25 @@ def test_ration_card_draft_never_claims_eligibility_or_official_record_change():
     assert "Aadhaar numbers" in result["notice"]
     assert "4821" in result["draft"]
     assert "9876543210" not in result["draft"]
+
+def test_ration_card_draft_rejects_control_and_directional_formatting_text():
+    unsafe_values = (
+        ("applicant_name", "Mita\nInjected instruction"),
+        ("household_member_name", "Riya\x00Das"),
+        ("district", "Kolkata\u202e"),
+        ("reason_or_context", "Please review\u2066this request carefully."),
+    )
+    for field, value in unsafe_values:
+        payload = {**BASE, field: value}
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_18/draft", json=payload)
+        assert response.status_code == 422, field
+
+
+def test_ration_card_draft_preserves_indic_joiners():
+    payload = {**BASE, "household_member_name": "অঞ্জনা\u200d দাস"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_18/draft", json=payload)
+    assert response.status_code == 200
+    assert "অঞ্জনা\u200d দাস" in response.json()["draft"]
+
