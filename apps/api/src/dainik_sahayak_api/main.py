@@ -19,6 +19,7 @@ from .modules.electricity_bill_complaint_draft import router as electricity_bill
 from .modules.ration_card_member_change_draft import router as ration_card_member_change_draft_router
 from .modules.civil_registration_late_request import router as civil_registration_late_request_router
 from .modules.character_domicile_application_draft import router as character_domicile_application_draft_router
+from .modules.name_spelling_correction_draft import router as name_spelling_correction_draft_router
 from .modules.gst_profit_calculator import router as gst_profit_calculator_router
 from .modules.leave_application import router as leave_application_router
 from .modules.loan_emi_calculator import router as loan_emi_calculator_router
@@ -179,6 +180,7 @@ app.include_router(electricity_bill_complaint_draft_router)
 app.include_router(ration_card_member_change_draft_router)
 app.include_router(civil_registration_late_request_router)
 app.include_router(character_domicile_application_draft_router)
+app.include_router(name_spelling_correction_draft_router)
 app.include_router(gst_profit_calculator_router)
 app.include_router(leave_application_router)
 app.include_router(loan_emi_calculator_router)
