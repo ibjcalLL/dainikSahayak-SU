@@ -30,7 +30,7 @@ def test_electricity_complaint_returns_editable_draft_without_submission_or_stor
     assert "Consumer number ending: 4821" in result["draft"]
     assert "reading difference: 240 kWh" in result["draft"]
     assert result["persistence"] == "not_saved"
-    assert "not been submitted" in result["notice"]
+    assert "No complaint has been submitted" in result["notice"]
 
 
 def test_electricity_complaint_rejects_reversed_bill_period():
