@@ -58,8 +58,8 @@ export function resolveOfflineAssistantReply(query: string, language: OfflineAss
   if (typeof query !== "string") throw new Error("Offline assistant query must be text.");
   if (!supportedLanguages.has(language)) throw new Error("Unsupported offline assistant language.");
   const normalized = query.normalize("NFC").trim();
-  if (/[\\p{Cc}\\p{Cs}]/u.test(normalized)
-    || /\\p{Cf}/u.test(normalized.replace(/[\\u200c\\u200d]/gu, ""))) {
+  if (/[\p{Cc}\p{Cs}]/u.test(normalized)
+    || /\p{Cf}/u.test(normalized.replace(/[\u200c\u200d]/gu, ""))) {
     throw new Error("Offline assistant query contains unsupported control characters.");
   }
   if (Array.from(normalized).length > 500) throw new Error("Offline assistant query is too long.");
