@@ -83,3 +83,25 @@ def test_unknown_registration_search_state_is_rejected():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_19/draft", json=payload)
     assert response.status_code == 422
+
+
+
+def test_draft_has_generation_date_and_rejects_duplicate_document_categories():
+    with TestClient(app) as client:
+        valid = client.post("/api/v1/modules/mod_19/draft", json=BASE)
+        duplicate = client.post(
+            "/api/v1/modules/mod_19/draft",
+            json={**BASE, "supporting_document_categories": ["other", "other"]},
+        )
+    assert valid.status_code == 200
+    assert valid.json()["generated_on"] == date.today().isoformat()
+    assert duplicate.status_code == 422
+
+
+def test_sensitive_identifiers_are_not_reflected_in_draft_or_notice():
+    payload = {**BASE, "additional_context": "Aadhaar number 123456789012"}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=payload)
+    assert response.status_code == 200
+    assert "123456789012" not in response.json()["draft"]
+    assert "123456789012" not in response.json()["notice"]
