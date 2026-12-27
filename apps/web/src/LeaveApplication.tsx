@@ -54,7 +54,6 @@ export default function LeaveApplication({ language }: { language: string }) {
   async function createDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    setResult(null);
     setLoading(true);
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
