@@ -1,53 +1,60 @@
-from math import isfinite
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 router = APIRouter(prefix="/api/v1/modules/mod_11", tags=["mod_11-savings-estimator"])
+_CENT = Decimal("0.01")
 
 
 class SipScenarioRequest(BaseModel):
-    monthly_contribution: float = Field(gt=0, le=10_000_000)
-    annual_assumed_return_percent: float = Field(ge=-100, le=100)
+    model_config = ConfigDict(extra="forbid")
+
+    monthly_contribution: Decimal = Field(gt=Decimal("0"), le=Decimal("10000000"), allow_inf_nan=False, max_digits=12, decimal_places=2)
+    annual_assumed_return_percent: Decimal = Field(ge=Decimal("-100"), le=Decimal("100"), allow_inf_nan=False, max_digits=7, decimal_places=4)
     tenure_months: int = Field(gt=0, le=600)
 
 
-def _future_value(monthly_contribution: float, annual_return_percent: float, months: int) -> float:
-    monthly_rate = annual_return_percent / 1200
+def _future_value(monthly_contribution: Decimal, annual_return_percent: Decimal, months: int) -> Decimal:
+    monthly_rate = annual_return_percent / Decimal("1200")
     if monthly_rate == 0:
         return monthly_contribution * months
-    factor = (1 + monthly_rate) ** months
-    return monthly_contribution * ((factor - 1) / monthly_rate)
+    factor = (Decimal("1") + monthly_rate) ** months
+    return monthly_contribution * ((factor - Decimal("1")) / monthly_rate)
+
+
+def _money(value: Decimal) -> Decimal:
+    return value.quantize(_CENT, rounding=ROUND_HALF_UP)
 
 
 @router.post("/sip-scenario")
-def calculate_sip_scenario(payload: SipScenarioRequest) -> dict[str, float | int | str | dict[str, float]]:
-    invested = payload.monthly_contribution * payload.tenure_months
-    projected = _future_value(
-        payload.monthly_contribution,
-        payload.annual_assumed_return_percent,
-        payload.tenure_months,
-    )
-    zero_return = _future_value(payload.monthly_contribution, 0, payload.tenure_months)
-    values = (invested, projected, zero_return, projected - invested)
-    if not all(isfinite(value) for value in values):
-        raise ValueError("The supplied savings assumptions cannot be calculated safely.")
+def calculate_sip_scenario(payload: SipScenarioRequest) -> dict[str, object]:
+    with localcontext() as context:
+        context.prec = 40
+        invested = payload.monthly_contribution * payload.tenure_months
+        projected = _future_value(payload.monthly_contribution, payload.annual_assumed_return_percent, payload.tenure_months)
+        zero_return = _future_value(payload.monthly_contribution, Decimal("0"), payload.tenure_months)
+        gain_or_loss = projected - invested
+        rounded_invested = _money(invested)
+        rounded_projected = _money(projected)
+        rounded_zero_return = _money(zero_return)
+        rounded_gain_or_loss = _money(gain_or_loss)
 
     return {
         "module_code": "mod_11",
         "module_name": "Post Office RD / SIP Savings Estimator",
         "scenario_type": "user_assumed_sip_illustration",
         "currency": "INR",
-        "monthly_contribution": round(payload.monthly_contribution, 2),
-        "annual_assumed_return_percent": payload.annual_assumed_return_percent,
+        "monthly_contribution": float(_money(payload.monthly_contribution)),
+        "annual_assumed_return_percent": float(payload.annual_assumed_return_percent),
         "tenure_months": payload.tenure_months,
-        "total_contributions": round(invested, 2),
+        "total_contributions": float(rounded_invested),
         "illustrative_scenarios": {
-            "assumed_return": round(projected, 2),
-            "zero_return": round(zero_return, 2),
+            "assumed_return": float(rounded_projected),
+            "zero_return": float(rounded_zero_return),
         },
-        "illustrative_gain_or_loss": round(projected - invested, 2),
-        "calculation": "Monthly contributions assumed at month-end; monthly rate is annual assumption divided by 12.",
+        "illustrative_gain_or_loss": float(rounded_gain_or_loss),
+        "calculation": "Monthly contributions assumed at month-end; monthly rate is annual assumption divided by 12. Decimal arithmetic and half-up paise rounding are used.",
         "persistence": "not_saved",
         "notice": "Illustration only, not investment advice or a guaranteed return. Actual market returns, fees, taxes and timing may differ. No official Post Office RD rate is applied.",
     }

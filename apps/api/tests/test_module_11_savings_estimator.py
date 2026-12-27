@@ -53,3 +53,30 @@ def test_sip_scenario_rejects_invalid_inputs():
         )
 
     assert response.status_code == 422
+
+
+def test_sip_scenario_rejects_unknown_fields_and_excess_precision():
+    with TestClient(app) as client:
+        extra = client.post(
+            "/api/v1/modules/mod_11/sip-scenario",
+            json={"monthly_contribution": 1000, "annual_assumed_return_percent": 12, "tenure_months": 12, "guaranteed": True},
+        )
+        precision = client.post(
+            "/api/v1/modules/mod_11/sip-scenario",
+            json={"monthly_contribution": "1000.001", "annual_assumed_return_percent": 12, "tenure_months": 12},
+        )
+    assert extra.status_code == 422
+    assert precision.status_code == 422
+
+
+def test_sip_scenario_uses_decimal_rounding_for_fractional_contributions():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_11/sip-scenario",
+            json={"monthly_contribution": "1000.10", "annual_assumed_return_percent": "12.0000", "tenure_months": 12},
+        )
+    assert response.status_code == 200
+    result = response.json()
+    assert result["monthly_contribution"] == 1000.1
+    assert result["total_contributions"] == 12001.2
+    assert round(result["illustrative_scenarios"]["assumed_return"], 2) == result["illustrative_scenarios"]["assumed_return"]
