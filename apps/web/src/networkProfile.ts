@@ -67,7 +67,11 @@ export function getNetworkProfile(
   };
 }
 
-/** Keep same-origin requests scoped; leave cache freshness to normal HTTP/browser policy. */
+/** Apply a conservative same-origin JSON request policy; do not disable normal browser caching. */
 export function lowDataRequestInit(_profile: NetworkProfile): RequestInit {
-  return { credentials: "same-origin" };
+  return {
+    credentials: "same-origin",
+    headers: { Accept: "application/json" },
+    cache: "default",
+  };
 }
