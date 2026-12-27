@@ -20,7 +20,7 @@
     "security:client-scan": "node scripts/client-secret-scan.mjs",
     "test:indic-smoke": "node scripts/indic-text-smoke-test.mjs",
     "test:prototype-integrity": "node scripts/prototype-integrity-check.mjs",
-    "verify:source": "npm run audit:repository-conflicts && npm run test:repository-conflict-audit && npm run test:accessibility-source && npm run typecheck && npm run test:indic-smoke && npm run test:indic-speech && npm run test:speech-transcript && npm run test:bounded-response && npm run test:indic-phonetics && npm run test:network-profile && npm run test:task-store && npm run test:local-task-export && npm run test:leave-draft-export && npm run test:leave-draft-history && npm run test:leave-draft-filename && npm run test:local-task-import && npm run test:local-task-merge && npm run test:assistant-query && npm run test:assistant-privacy && npm run test:offline-assistant && npm run test:catalogue-payload && npm run test:directory-payload && npm run test:directory-cache && npm run test:dashboard-preferences && npm run test:task-automation && npm run test:stable-release-audit && npm run test:repository-evidence-audit && npm run test:prototype-integrity && npm run test:client-secret-scan && npm run security:client-scan",
+    "verify:source": "npm run audit:repository-conflicts && npm run test:repository-conflict-audit && npm run test:accessibility-source && npm run typecheck && npm run test:indic-smoke && npm run test:indic-speech && npm run test:speech-transcript && npm run test:bounded-response && npm run test:indic-phonetics && npm run test:network-profile && npm run test:task-store && npm run test:local-task-export && npm run test:leave-draft-export && npm run test:leave-draft-history && npm run test:leave-draft-filename && npm run test:leave-draft-import && npm run test:local-task-import && npm run test:local-task-merge && npm run test:assistant-query && npm run test:assistant-privacy && npm run test:offline-assistant && npm run test:catalogue-payload && npm run test:directory-payload && npm run test:directory-cache && npm run test:dashboard-preferences && npm run test:task-automation && npm run test:stable-release-audit && npm run test:repository-evidence-audit && npm run test:prototype-integrity && npm run test:client-secret-scan && npm run security:client-scan",
     "test:accessibility-source": "node scripts/accessibility-source-contract-test.mjs",
     "test:client-secret-scan": "node scripts/client-secret-scan-test.mjs",
     "test:network-profile": "node --experimental-strip-types scripts/network-profile-test.mjs",
@@ -47,7 +47,8 @@
     "test:task-automation": "node --experimental-strip-types scripts/task-automation-test.mjs",
     "test:leave-draft-export": "node --experimental-strip-types scripts/leave-draft-export-test.mjs",
     "test:leave-draft-history": "node --experimental-strip-types scripts/leave-draft-history-test.mjs",
-    "test:leave-draft-filename": "node --experimental-strip-types scripts/leave-draft-filename-test.mjs"
+    "test:leave-draft-filename": "node --experimental-strip-types scripts/leave-draft-filename-test.mjs",
+    "test:leave-draft-import": "node --experimental-strip-types scripts/leave-draft-import-test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
