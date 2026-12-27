@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { isValidLocalTask, isValidSyncQueue } from "../src/taskStore.ts";
+
+const validTask = { id: 7, title: "কাজের তালিকা", completed: false };
+assert.equal(isValidLocalTask(validTask), true, "valid Bengali task text is accepted");
+assert.equal(isValidLocalTask({ ...validTask, title: "   " }), false, "blank titles are rejected");
+assert.equal(isValidLocalTask({ ...validTask, title: "A".repeat(241) }), false, "oversized titles are rejected");
+for (const control of ["\u0000", "\n", "\r", "\u007f"]) {
+  assert.equal(isValidLocalTask({ ...validTask, title: `safe${control}text` }), false, "control characters are rejected");
+}
+assert.equal(isValidLocalTask({ ...validTask, id: -1 }), false, "negative task IDs are rejected");
+assert.equal(isValidLocalTask({ ...validTask, completed: "false" }), false, "non-boolean completion values are rejected");
+
+const validOperation = {
+  idempotencyKey: "123e4567-e89b-42d3-a456-426614174000",
+  kind: "task-upsert",
+  taskId: 7,
+  payload: validTask,
+  createdAt: 100,
+  attempts: 0,
+  nextAttemptAt: 0,
+  lastError: null
+};
+assert.equal(isValidSyncQueue([validOperation]), true, "valid outbox operation is accepted");
+assert.equal(isValidSyncQueue([{ ...validOperation, lastError: "retry\nforged" }]), false, "persisted retry errors reject control characters");
+assert.equal(isValidSyncQueue([{ ...validOperation, idempotencyKey: "not-a-uuid" }]), false, "invalid idempotency keys are rejected");
+assert.equal(isValidSyncQueue([validOperation, { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001" }]), false, "duplicate task operations are rejected");
+assert.equal(isValidSyncQueue(Array.from({ length: 1001 }, (_, index) => ({
+  ...validOperation,
+  taskId: index + 1,
+  payload: { ...validTask, id: index + 1 },
+  idempotencyKey: `123e4567-e89b-42d3-a456-${String(index + 1).padStart(12, "0")}`
+}))), false, "oversized outbox queues are rejected");
+
+console.log("PASS: 14 offline task and sync queue validation checks");
