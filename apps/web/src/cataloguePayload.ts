@@ -13,8 +13,8 @@ export type CapabilitySearchResult = {
 /** Canonicalise catalogue search input before it is sent to the API. */
 export function normalizeCatalogueSearchTerm(value: string): string {
   if (typeof value !== "string") throw new Error("Search query must be text.");
-  const normalized = value.normalize("NFC").replace(/\\s+/gu, " ").trim();
-  if (/[\\p{Cc}\\p{Cf}\\p{Cs}]/u.test(normalized)) {
+  const normalized = value.normalize("NFC").replace(/\s+/gu, " ").trim();
+  if (/[\p{Cc}\p{Cf}\p{Cs}]/u.test(normalized)) {
     throw new Error("Search query contains unsupported control characters.");
   }
   const length = Array.from(normalized).length;
