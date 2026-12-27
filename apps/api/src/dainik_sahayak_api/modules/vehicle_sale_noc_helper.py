@@ -13,9 +13,17 @@ router = APIRouter(
 
 
 def validate_display_text(value: str) -> str:
-    if any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in value):
-        raise ValueError("Text must not contain control or formatting characters.")
-    return value
+    normalized = unicodedata.normalize("NFC", value)
+    if any(
+        unicodedata.category(character) in {"Cc", "Cs"}
+        or (
+            unicodedata.category(character) == "Cf"
+            and character not in {"\\u200c", "\\u200d"}
+        )
+        for character in normalized
+    ):
+        raise ValueError("Text must not contain unsafe control or formatting characters.")
+    return normalized
 
 
 class VehicleSaleDraftRequest(BaseModel):
