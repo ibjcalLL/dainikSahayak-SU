@@ -87,3 +87,47 @@ def test_mandi_estimator_rejects_non_finite_numeric_values():
             headers={"Content-Type": "application/json"},
         )
     assert response.status_code == 422
+
+
+def test_mandi_estimator_accepts_documented_upper_bounds_with_finite_results():
+    payload = {
+        "land_area_acres": 10_000,
+        "yield_quintals_per_acre": 100_000,
+        "sale_price_per_quintal": 10_000_000,
+        "cultivation_cost_per_acre": 100_000_000,
+        "harvesting_cost_per_quintal": 1_000_000,
+        "transport_cost_per_quintal": 1_000_000,
+        "market_fees_total": 100_000_000,
+        "other_cost_total": 100_000_000,
+    }
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+
+    assert response.status_code == 200
+    result = response.json()
+    assert result["estimated_harvest_quantity_quintals"] == 1_000_000_000
+    assert result["estimated_gross_revenue"] == 10_000_000_000_000_000
+    assert result["estimated_net_profit"] > 0
+    for key, value in result.items():
+        if key.startswith("estimated_"):
+            assert isinstance(value, (int, float))
+            assert value >= 0 or key == "estimated_net_profit"
+
+
+def test_mandi_estimator_rejects_values_above_each_documented_upper_bound():
+    upper_bounds = {
+        "land_area_acres": 10_000,
+        "yield_quintals_per_acre": 100_000,
+        "sale_price_per_quintal": 10_000_000,
+        "cultivation_cost_per_acre": 100_000_000,
+        "harvesting_cost_per_quintal": 1_000_000,
+        "transport_cost_per_quintal": 1_000_000,
+        "market_fees_total": 100_000_000,
+        "other_cost_total": 100_000_000,
+    }
+    for field, maximum in upper_bounds.items():
+        payload = _payload()
+        payload[field] = maximum + 1
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+        assert response.status_code == 422, field
