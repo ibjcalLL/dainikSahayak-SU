@@ -20,7 +20,10 @@ def hash_password(password: str) -> str:
         raise ValueError("Password must contain at least 12 characters")
     if len(password) > 1024:
         raise ValueError("Password is too long")
-    return _password_hasher.hash(password)
+    try:
+        return _password_hasher.hash(password)
+    except UnicodeError as error:
+        raise ValueError("Password contains invalid Unicode") from error
 
 
 def verify_password(password: str, password_hash: str) -> bool:
@@ -29,7 +32,7 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
     try:
         return _password_hasher.verify(password, password_hash)
-    except (ValueError, TypeError, UnknownHashError):
+    except (ValueError, TypeError, UnicodeError, UnknownHashError):
         return False
 
 
