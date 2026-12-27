@@ -45,11 +45,11 @@ const replies: Record<OfflineAssistantLanguage, Record<OfflineAssistantIntent, s
 };
 
 const patterns: Array<[OfflineAssistantIntent, RegExp]> = [
-  ["privacy", /\b(privacy|private|password|pin|otp|গোপনীয়তা|পাসওয়ার্ড|গোপনীয়তা|पासवर्ड|गोपनीयता|suraksha|niji|goponiyota)\b/i],
-  ["voice", /\b(voice|speak|microphone|mic|ভয়েস|কথা|आवाज़|बोलना|awaz|bolna|kotha)\b/i],
-  ["navigation", /\b(navigate|navigation|dashboard|menu|home|কোথায়|নেভিগেশন|डैशबोर्ड|मेनू|kothay|menu|dashboard)\b/i],
-  ["unsupported", /\b(pay|payment|submit|application status|account|পেমেন্ট|জমা|আবেদন|भुगतान|जमा|आवेदन|payment|jama|submit)\b/i],
-  ["service-search", /\b(service|catalogue|catalog|search|scheme|পরিষেবা|সেবা|খোঁজ|सेवा|योजना|खोज|service|scheme)\b/i]
+  ["privacy", /(privacy|private|password|pin|otp|গোপনীয়তা|পাসওয়ার্ড|গোপনীয়তা|पासवर्ड|गोपनीयता|suraksha|niji|goponiyota)/i],
+  ["voice", /(voice|speak|microphone|mic|ভয়েস|কথা|आवाज़|बोलना|awaz|bolna|kotha)/i],
+  ["navigation", /(navigate|navigation|dashboard|menu|home|কোথায়|নেভিগেশন|डैशबोर्ड|मेनू|kothay|menu|dashboard)/i],
+  ["unsupported", /(pay|payment|submit|application status|account|পেমেন্ট|জমা|আবেদন|भुगतान|जमा|आवेदन|payment|jama|submit)/i],
+  ["service-search", /(service|catalogue|catalog|search|scheme|পরিষেবা|সেবা|খোঁজ|सेवा|योजना|खोज|service|scheme)/i]
 ];
 
 export function resolveOfflineAssistantReply(query: string, language: OfflineAssistantLanguage): string {
