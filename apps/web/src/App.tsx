@@ -17,7 +17,7 @@ import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
-import { createUniqueTaskId, enqueueTaskSync, readLocalTasks, readPendingSyncOperations, writeLocalTasks } from "./taskStore";
+import { createUniqueTaskId, commitLocalTasksWithSync, readLocalTasks, readPendingSyncOperations, writeLocalTasks } from "./taskStore";
 import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
@@ -206,27 +206,29 @@ export default function App() {
     const title = draft.trim();
     if (!title) return;
     const task = { id: createUniqueTaskId(tasks.map(item => item.id)), title, completed: false };
+    const nextTasks = [...tasks, task];
     try {
-      await enqueueTaskSync("task-upsert", task.id, task);
+      await commitLocalTasksWithSync(nextTasks, [{ kind: "task-upsert", taskId: task.id, payload: task }]);
+      setTasks(nextTasks);
       await refreshPendingSyncCount();
+      setDraft("");
     } catch {
       setSyncQueueError(true);
     }
-    setTasks((current) => [...current, task]);
-    setDraft("");
   }
 
   async function toggleTask(id: number) {
     const existing = tasks.find((task) => task.id === id);
     if (!existing) return;
     const updated = { ...existing, completed: !existing.completed };
+    const nextTasks = tasks.map(task => task.id === id ? updated : task);
     try {
-      await enqueueTaskSync("task-upsert", updated.id, updated);
+      await commitLocalTasksWithSync(nextTasks, [{ kind: "task-upsert", taskId: updated.id, payload: updated }]);
+      setTasks(nextTasks);
       await refreshPendingSyncCount();
     } catch {
       setSyncQueueError(true);
     }
-    setTasks((current) => current.map((task) => task.id === id ? updated : task));
   }
 
   return (
@@ -360,15 +362,26 @@ export default function App() {
           usedIds.add(id);
           return { ...task, id };
         });
-        setTasks(current => [...current, ...imported]);
-        const results = await Promise.allSettled(imported.map(task => enqueueTaskSync("task-upsert", task.id, task)));
-        setSyncQueueError(results.some(result => result.status === "rejected"));
-        await refreshPendingSyncCount();
+        const nextTasks = [...tasks, ...imported];
+        try {
+          await commitLocalTasksWithSync(nextTasks, imported.map(task => ({ kind: "task-upsert" as const, taskId: task.id, payload: task })));
+          setTasks(nextTasks);
+          setSyncQueueError(false);
+          await refreshPendingSyncCount();
+        } catch {
+          setSyncQueueError(true);
+          throw new Error("Tasks could not be safely committed with their offline sync records. No imported tasks were added.");
+        }
       }} onClear={async () => {
-        const results = await Promise.allSettled(tasks.map((task) => enqueueTaskSync("task-delete", task.id, null)));
-        setSyncQueueError(results.some((result) => result.status === "rejected"));
-        await refreshPendingSyncCount();
-        setTasks([]);
+        try {
+          await commitLocalTasksWithSync([], tasks.map(task => ({ kind: "task-delete" as const, taskId: task.id, payload: null })));
+          setTasks([]);
+          setSyncQueueError(false);
+          await refreshPendingSyncCount();
+        } catch {
+          setSyncQueueError(true);
+          throw new Error("Tasks could not be safely cleared with their offline sync records.");
+        }
       }} />
       <AiMitra language={language} />
       <ResumeBuilder />
