@@ -256,6 +256,38 @@ def test_capability_search_caps_results_to_registered_capability_limit(monkeypat
 
 
 
+def test_capability_search_supports_bounded_pagination(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=number, display_name=f"Common capability {number}", lifecycle_status="planned")
+        for number in range(1, 6)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    payload = main.search_shared_capabilities("common", limit=2, offset=2)
+
+    assert [item["capability_id"] for item in payload["results"]] == ["03", "04"]
+
+
+def test_capability_search_endpoint_paginates_and_rejects_out_of_range(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=number, display_name=f"Common capability {number}", lifecycle_status="planned")
+        for number in range(1, 6)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": rows}))
+
+    with TestClient(main.app) as client:
+        page = client.get("/api/v1/search/capabilities", params={"q": "common", "limit": 2, "offset": 1})
+        invalid_limit_low = client.get("/api/v1/search/capabilities", params={"q": "common", "limit": 0})
+        invalid_limit_high = client.get("/api/v1/search/capabilities", params={"q": "common", "limit": 39})
+        invalid_offset = client.get("/api/v1/search/capabilities", params={"q": "common", "offset": 1001})
+
+    assert page.status_code == 200
+    assert [item["capability_id"] for item in page.json()["results"]] == ["02", "03"]
+    assert invalid_limit_low.status_code == 422
+    assert invalid_limit_high.status_code == 422
+    assert invalid_offset.status_code == 422
+
+
 def test_catalogue_search_endpoints_reject_c1_unicode_controls(monkeypatch):
     monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": []}))
     with TestClient(main.app) as client:
