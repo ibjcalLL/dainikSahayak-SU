@@ -26,6 +26,16 @@ export default function AiMitra({ language }: { language: Language }) {
     activeRequest.current?.abort();
   }, []);
 
+  function updateQuery(value: string) {
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    requestSequence.current += 1;
+    setBusy(false);
+    setError("");
+    setResults([]);
+    setQuery(value);
+  }
+
   async function ask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const term = query.trim();
@@ -64,16 +74,16 @@ export default function AiMitra({ language }: { language: Language }) {
     }
   }
 
-  return <section id="ai-mitra" className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title">
+  return <section id="ai-mitra" className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title" aria-busy={busy}>
     <div className="panel-heading"><div><p className="eyebrow">DAINIK SAHAYAK AI MITRA</p><h2 id="ai-mitra-title">AI Mitra · {language}</h2></div><span className="count-pill">Prototype</span></div>
     <p className="ai-mitra-reply" role="status" aria-live="polite">{reply}</p>
     <form className="task-form" onSubmit={ask}>
       <label className="sr-only" htmlFor="ai-mitra-query">{messages[language].placeholder}</label>
-      <input id="ai-mitra-query" value={query} onChange={event => setQuery(event.target.value)} placeholder={messages[language].placeholder} maxLength={100} />
+      <input id="ai-mitra-query" value={query} onChange={event => updateQuery(event.target.value)} placeholder={messages[language].placeholder} maxLength={100} minLength={2} required autoComplete="off" aria-describedby="ai-mitra-boundary" />
       <button type="submit" disabled={busy || query.trim().length < 2}>{busy ? "…" : messages[language].send}</button>
     </form>
     {error && <p className="leave-error" role="alert">{error}</p>}
     {results.length > 0 && <><h3 className="search-results-heading">{messages[language].matched}</h3><ul className="service-search-results">{results.map(item => <li key={item.module_code}><div><strong>{item.display_name}</strong><small>{item.module_code}</small></div><span>{item.lifecycle_status}</span></li>)}</ul></>}
-    <p className="demo-note">{messages[language].boundary}</p>
+    <p className="demo-note" id="ai-mitra-boundary">{messages[language].boundary}</p>
   </section>;
 }
