@@ -215,6 +215,88 @@ def test_capability_search_endpoint_trims_whitespace_before_matching(monkeypatch
 
 
 
+def test_shared_capability_list_paginates_in_stable_id_order(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=number, display_name=f"Capability {number}", lifecycle_status="planned")
+        for number in (5, 1, 4, 2, 3)
+    ]
+
+    class PaginationConnection:
+        def execute(self, statement, params=None):
+            assert "ORDER BY capability_id" in str(statement)
+            assert "LIMIT :page_limit OFFSET :page_offset" in str(statement)
+            assert params == {"lifecycle_status": None, "page_limit": 2, "page_offset": 1}
+            return FakeResult(rows[1:3])
+
+    class PaginationEngine:
+        @contextmanager
+        def connect(self):
+            yield PaginationConnection()
+
+        def dispose(self):
+            return None
+
+    monkeypatch.setattr(main, "engine", PaginationEngine())
+
+    payload = main.list_shared_capabilities(limit=2, offset=1)
+
+    assert [item["capability_id"] for item in payload["capabilities"]] == ["01", "04"]
+
+
+def test_shared_capability_list_combines_lifecycle_filter_and_pagination(monkeypatch):
+    rows = [
+        SimpleNamespace(capability_id=7, display_name="Offline mode", lifecycle_status="in_development"),
+        SimpleNamespace(capability_id=8, display_name="Voice interface", lifecycle_status="in_development"),
+    ]
+
+    class FilteredPaginationConnection:
+        def execute(self, statement, params=None):
+            assert "lifecycle_status = CAST(:lifecycle_status AS text)" in str(statement)
+            assert params == {
+                "lifecycle_status": "in_development",
+                "page_limit": 1,
+                "page_offset": 1,
+            }
+            return FakeResult(rows[1:])
+
+    class FilteredPaginationEngine:
+        @contextmanager
+        def connect(self):
+            yield FilteredPaginationConnection()
+
+        def dispose(self):
+            return None
+
+    monkeypatch.setattr(main, "engine", FilteredPaginationEngine())
+
+    payload = main.list_shared_capabilities(
+        lifecycle_status="in_development",
+        limit=1,
+        offset=1,
+    )
+
+    assert payload["capabilities"] == [{
+        "capability_id": "08",
+        "display_name": "Voice interface",
+        "lifecycle_status": "in_development",
+    }]
+
+
+def test_shared_capability_list_endpoint_rejects_invalid_pagination(monkeypatch):
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": []}))
+
+    with TestClient(main.app) as client:
+        zero_limit = client.get("/api/v1/capabilities", params={"limit": 0})
+        oversized_limit = client.get("/api/v1/capabilities", params={"limit": 39})
+        negative_offset = client.get("/api/v1/capabilities", params={"offset": -1})
+        excessive_offset = client.get("/api/v1/capabilities", params={"offset": 1001})
+
+    assert zero_limit.status_code == 422
+    assert oversized_limit.status_code == 422
+    assert negative_offset.status_code == 422
+    assert excessive_offset.status_code == 422
+
+
 def test_catalogue_search_endpoints_reject_control_characters(monkeypatch):
     monkeypatch.setattr(main, "engine", FakeEngine({"modules": [], "capabilities": []}))
     with TestClient(main.app) as client:
