@@ -23,8 +23,8 @@ class CredentialState:
     locked_until: datetime | None = None
 
     def __post_init__(self) -> None:
-        if self.failed_attempts < 0:
-            raise ValueError("failed_attempts cannot be negative")
+        if isinstance(self.failed_attempts, bool) or not isinstance(self.failed_attempts, int) or self.failed_attempts < 0:
+            raise ValueError("failed_attempts must be a non-negative integer")
         if self.locked_until is not None:
             _require_aware(self.locked_until)
 
