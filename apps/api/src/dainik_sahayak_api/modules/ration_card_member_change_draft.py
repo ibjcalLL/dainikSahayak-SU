@@ -28,7 +28,9 @@ class RationCardMemberChangeRequest(BaseModel):
         "relationship_as_declared", "reason_or_context",
     )
     @classmethod
-    def reject_blank_values(cls, value: str) -> str:
+    def reject_blank_values(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         cleaned = unicodedata.normalize("NFC", value).strip()
         if not cleaned:
             raise ValueError("This field cannot be blank.")
@@ -77,6 +79,10 @@ def create_ration_card_member_change_draft(
         "This declaration is self-reported and has not been independently verified.\n"
         if payload.representative_authority_confirmed
         else "I will confirm the required applicant/representative authority with the competent authority before proceeding.\n"
+    )
+    name_line = (
+        f"Requested corrected name (as provided): {payload.corrected_member_name}\\n"
+        if payload.change_type == "name_correction" else ""
     )
     draft = (
         "To,\nThe Designated Ration Card / Public Distribution Office\n"
