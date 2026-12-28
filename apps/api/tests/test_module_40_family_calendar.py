@@ -1,6 +1,10 @@
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from dainik_sahayak_api.main import app
+from dainik_sahayak_api.modules.family_calendar import router
+
+app = FastAPI()
+app.include_router(router)
 
 
 def test_family_calendar_preview_defaults_private_and_does_not_schedule():
