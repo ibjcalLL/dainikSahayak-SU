@@ -21,7 +21,7 @@ const localized = [
   ["bn", "ছুটির আবেদনের খসড়া"],
   ["bn-Latn", "Chhutir abedoner khosra"],
   ["hi", "अवकाश आवेदन का मसौदा"],
-  ["hi-Latn", "Avakash aavedan ka masauदा"]
+  ["hi-Latn", "Avakash aavedan ka masooda"]
 ];
 for (const [language, label] of localized) {
   const document = await buildLeaveDraftPrintDocument("A safe draft", language).text();
