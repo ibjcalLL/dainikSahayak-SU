@@ -48,6 +48,8 @@ def calculate_sip_scenario(payload: SipScenarioRequest) -> dict[str, object]:
         "monthly_contribution": float(_money(payload.monthly_contribution)),
         "annual_assumed_return_percent": float(payload.annual_assumed_return_percent),
         "tenure_months": payload.tenure_months,
+        "contribution_timing": "month_end",
+        "compounding_frequency": "monthly",
         "total_contributions": float(rounded_invested),
         "illustrative_scenarios": {
             "assumed_return": float(rounded_projected),
