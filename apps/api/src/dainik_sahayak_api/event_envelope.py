@@ -66,7 +66,7 @@ def _freeze_json(value: object, depth: int = 0, budget: list[int] | None = None)
     if isinstance(value, (list, tuple)):
         if len(value) > 100:
             raise ValueError("payload arrays exceed the permitted item count")
-        return tuple(_freeze_json(item, depth + 1) for item in value)
+        return tuple(_freeze_json(item, depth + 1, budget) for item in value)
     raise ValueError("payload values must be JSON-compatible")
 
 def create_platform_event(*, event_id: UUID, event_type: str, schema_version: int,
