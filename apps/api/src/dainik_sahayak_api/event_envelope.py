@@ -21,7 +21,12 @@ class PlatformEvent:
     occurred_at: datetime
     payload: Mapping[str, object]
 
-def _freeze_json(value: object, depth: int = 0) -> object:
+def _freeze_json(value: object, depth: int = 0, budget: list[int] | None = None) -> object:
+    if budget is None:
+        budget = [0]
+    budget[0] += 1
+    if budget[0] > 10_000:
+        raise ValueError("payload exceeds the permitted total item count")
     if depth > 8:
         raise ValueError("payload nesting exceeds the permitted depth")
     if value is None or isinstance(value, bool):
@@ -56,12 +61,12 @@ def _freeze_json(value: object, depth: int = 0) -> object:
             normalized_key = unicodedata.normalize("NFC", key)
             if normalized_key in copied:
                 raise ValueError("payload keys contain duplicate Unicode-normalized names")
-            copied[normalized_key] = _freeze_json(item, depth + 1)
+            copied[normalized_key] = _freeze_json(item, depth + 1, budget)
         return MappingProxyType(copied)
     if isinstance(value, (list, tuple)):
         if len(value) > 100:
             raise ValueError("payload arrays exceed the permitted item count")
-        return tuple(_freeze_json(item, depth + 1) for item in value)
+        return tuple(_freeze_json(item, depth + 1, budget) for item in value)
     raise ValueError("payload values must be JSON-compatible")
 
 def create_platform_event(*, event_id: UUID, event_type: str, schema_version: int,
