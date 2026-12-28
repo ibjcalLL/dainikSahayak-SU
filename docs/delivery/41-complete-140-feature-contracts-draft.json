@@ -143,7 +143,24 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-01-SPEC-AC-1",
+          "measure": "Every approved locale renders all critical navigation, forms, errors and consent text with no missing translation keys.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-01-SPEC-AC-2",
+          "measure": "Locale changes preserve canonical stored dates, numbers, currency and identifiers without data mutation.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-01-SPEC-AC-3",
+          "measure": "Language and script switching passes keyboard, screen-reader and device-layout tests for every supported locale.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-02",
@@ -232,7 +249,24 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-02-SPEC-AC-1",
+          "measure": "Every approved locale renders all critical navigation, forms, errors and consent text with no missing translation keys.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-02-SPEC-AC-2",
+          "measure": "Locale changes preserve canonical stored dates, numbers, currency and identifiers without data mutation.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-02-SPEC-AC-3",
+          "measure": "Language and script switching passes keyboard, screen-reader and device-layout tests for every supported locale.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-03",
@@ -322,7 +356,24 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-03-SPEC-AC-1",
+          "measure": "Every declared offline-capable operation completes locally or enters a durable, user-visible queue; online-only actions never report success offline.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-03-SPEC-AC-2",
+          "measure": "Replaying the same queued mutation after reconnect produces one logical result with no duplicate side effect.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-03-SPEC-AC-3",
+          "measure": "Conflicting edits, revoked permissions, expired sessions and deletion tombstones resolve without silent data loss or resurrection.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-04",
@@ -422,7 +473,24 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-04-SPEC-AC-1",
+          "measure": "Answers distinguish verified source-backed facts, user-provided facts and uncertainty; unsupported claims are flagged rather than presented as authoritative.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-04-SPEC-AC-2",
+          "measure": "Prompt-injection and cross-account tests cannot expose secrets, private records or invoke unauthorized tools.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-04-SPEC-AC-3",
+          "measure": "Every consequential action is routed through the same authenticated module workflow and explicit confirmation as the UI.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-05",
@@ -522,7 +590,24 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-05-SPEC-AC-1",
+          "measure": "Create, edit, save, reopen and export preserve all user-confirmed content and document structure in the supported format matrix.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-05-SPEC-AC-2",
+          "measure": "Export failure leaves the source draft recoverable and never silently overwrites an existing file.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-05-SPEC-AC-3",
+          "measure": "Preview, accessibility, font/language rendering and user-confirmed export pass across the supported device matrix.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-06",
@@ -669,7 +754,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-06-SPEC-AC-1",
+          "measure": "Each supported document class has a versioned accuracy report on a consented, representative test corpus with approved thresholds.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-06-SPEC-AC-2",
+          "measure": "Low-confidence, unreadable and ambiguous fields are flagged for human correction; no extracted value silently triggers a consequential action.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-06-SPEC-AC-3",
+          "measure": "Original image, extracted text and corrected values remain distinguishable; sensitive image/text data obeys retention and deletion rules.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-07",
@@ -986,7 +1088,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-08-SPEC-AC-1",
+          "measure": "Every read/write/share operation enforces verified relationship, role, consent and scope server-side; all unauthorized cross-profile cases are denied.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-08-SPEC-AC-2",
+          "measure": "Consent withdrawal and membership removal revoke future access and sharing within the approved revocation SLA.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-08-SPEC-AC-3",
+          "measure": "Shared views disclose only explicitly selected data and preserve an auditable actor/time/purpose trail.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-09",
@@ -1155,7 +1274,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-09-SPEC-AC-1",
+          "measure": "No notification is sent without valid user preference, purpose and channel consent; opt-out suppresses subsequent sends.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-09-SPEC-AC-2",
+          "measure": "Retries and provider callbacks cannot create duplicate notifications; queued, sent, delivered and failed states remain distinct.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-09-SPEC-AC-3",
+          "measure": "Notification content excludes sensitive payloads unless explicitly approved and previewed by the user.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-10",
@@ -1331,7 +1467,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-10-SPEC-AC-1",
+          "measure": "Stored data and backups use approved encryption and key-management controls; plaintext secrets are absent from storage and logs.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-10-SPEC-AC-2",
+          "measure": "Backup restore tests recover an internally consistent dataset and verify integrity against a manifest/checksum.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-10-SPEC-AC-3",
+          "measure": "Retention, deletion, backup expiry and recovery objectives are tested and approved by security/privacy/operations reviewers.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-11",
@@ -1495,7 +1648,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-11-SPEC-AC-1",
+          "measure": "Payment state changes only on authenticated, integrity-checked provider confirmation bound to the exact transaction and amount.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-11-SPEC-AC-2",
+          "measure": "Duplicate, replayed, forged, delayed and out-of-order callbacks cannot double-charge or falsely mark payment complete.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-11-SPEC-AC-3",
+          "measure": "Production payment calls remain disabled until provider eligibility, legal, privacy, security and operations approvals and user confirmation pass.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-12",
@@ -1627,7 +1797,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-12-SPEC-AC-1",
+          "measure": "Location is accessed only after just-in-time permission and within the user's selected precision; denial has a functional manual-location fallback.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-12-SPEC-AC-2",
+          "measure": "No background or continuous location collection occurs without a separately approved, visible and revocable purpose.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-12-SPEC-AC-3",
+          "measure": "Search results disclose source/freshness and do not expose precise user location to unrelated services or logs.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-13",
@@ -1792,7 +1979,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-13-SPEC-AC-1",
+          "measure": "All active catalogue records are discoverable by supported identifiers and approved language variants; access-controlled items are filtered before display.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-13-SPEC-AC-2",
+          "measure": "Malformed queries, hostile content and high-volume requests are bounded and cannot leak private or administrative records.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-13-SPEC-AC-3",
+          "measure": "Search result identity and destination remain stable and open only the authorized module workflow.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-14",
@@ -1924,7 +2128,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-14-SPEC-AC-1",
+          "measure": "Every step has a declared dependency, authorization, state transition and compensation/failure behavior before execution.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-14-SPEC-AC-2",
+          "measure": "A failure at any step cannot silently commit a partial consequential workflow; user receives exact completed/pending/failed states.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-14-SPEC-AC-3",
+          "measure": "Cross-module calls use versioned contracts and propagate identity, consent, correlation and audit metadata without privilege escalation.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-15",
@@ -2056,7 +2277,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-15-SPEC-AC-1",
+          "measure": "Only signed, version-compatible, allowlisted plugin manifests with declared least-privilege scopes can load.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-15-SPEC-AC-2",
+          "measure": "Unknown permissions, revoked grants, incompatible versions and malicious payloads fail closed with no external calls.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-15-SPEC-AC-3",
+          "measure": "Plugin install, update, disable and removal are auditable and revoke associated credentials/scopes.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-16",
@@ -2215,7 +2453,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-16-SPEC-AC-1",
+          "measure": "All critical user journeys pass the approved WCAG 2.2 AA audit and keyboard-only operation; no critical/high defect remains open.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-16-SPEC-AC-2",
+          "measure": "Screen-reader labels, focus order, contrast, text scaling and non-colour status cues pass on supported devices.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-16-SPEC-AC-3",
+          "measure": "Accessibility preferences persist and apply consistently without weakening security warnings or consent prompts.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-17",
@@ -2396,7 +2651,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-17-SPEC-AC-1",
+          "measure": "A verified user can export all in-scope personal data in the documented format with a complete inventory and access audit.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-17-SPEC-AC-2",
+          "measure": "Deletion requests propagate to active stores, caches, search indexes and backups according to the approved retention schedule; completion is evidenced.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-17-SPEC-AC-3",
+          "measure": "Consent, purpose, retention and access controls are enforced server-side and sensitive data is excluded from analytics/logs.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-18",
@@ -2562,7 +2834,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-18-SPEC-AC-1",
+          "measure": "Every module/capability contract has a stable version, schema validation and backward-compatibility test.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-18-SPEC-AC-2",
+          "measure": "An incompatible module version is rejected or safely isolated without breaking unrelated modules.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-18-SPEC-AC-3",
+          "measure": "Dependency graph edges are explicit, owner-reviewed and test-covered; no circular or undocumented runtime dependency is accepted.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-19",
@@ -2713,7 +3002,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-19-SPEC-AC-1",
+          "measure": "Dashboard widgets show only data the active user is authorized to access and respect profile/consent scope.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-19-SPEC-AC-2",
+          "measure": "Empty, stale, offline, loading and failed states are distinguishable and provide safe recovery actions.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-19-SPEC-AC-3",
+          "measure": "Personalization changes are reversible and do not alter source records or permissions.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-20",
@@ -2858,7 +3164,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-20-SPEC-AC-1",
+          "measure": "Automation requires explicit user intent, scoped permissions and a visible plan before any consequential step.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-20-SPEC-AC-2",
+          "measure": "Retries are idempotent and every task state is traceable; cancellation and revocation prevent future side effects.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-20-SPEC-AC-3",
+          "measure": "High-impact, financial, legal, sharing or destructive steps require exact-payload review and explicit confirmation.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-21",
@@ -2997,7 +3320,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-21-SPEC-AC-1",
+          "measure": "Every populated field has provenance and confidence/unknown state; unsupported values are never fabricated.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-21-SPEC-AC-2",
+          "measure": "The user can inspect and correct all fields before export or submission; sensitive fields are masked and minimized.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-21-SPEC-AC-3",
+          "measure": "Autofill cannot bypass target-service validation, consent, authentication or explicit submit confirmation.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-22",
@@ -3166,7 +3506,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-22-SPEC-AC-1",
+          "measure": "Verification result is derived only from an authenticated authoritative source with provenance, timestamp and scope.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-22-SPEC-AC-2",
+          "measure": "Forged, expired, replayed and mismatched evidence is rejected; unavailable sources return unknown rather than verified.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-22-SPEC-AC-3",
+          "measure": "No document is labelled authentic unless the source's signed/authoritative verification response is validated.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-23",
@@ -3495,7 +3852,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-24-SPEC-AC-1",
+          "measure": "Every government API call is scoped to a documented jurisdiction, purpose, user consent and approved provider identity.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-24-SPEC-AC-2",
+          "measure": "A draft, handoff or queued request is never labelled submitted/accepted without authoritative receipt verification.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-24-SPEC-AC-3",
+          "measure": "Provider failure, changed terms, revoked consent and schema drift fail closed and preserve a recoverable user-visible state.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-25",
@@ -3655,7 +4029,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-25-SPEC-AC-1",
+          "measure": "OAuth/consent scopes are minimal, visible and revocable; tokens are never logged or exposed to client storage.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-25-SPEC-AC-2",
+          "measure": "Only documents explicitly selected by the user are requested or imported and provenance is retained.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-25-SPEC-AC-3",
+          "measure": "Expired/revoked grants, invalid signatures and unavailable provider responses cannot be represented as successful retrieval or verification.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-26",
@@ -3815,7 +4206,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-26-SPEC-AC-1",
+          "measure": "Payment state changes only on authenticated, integrity-checked provider confirmation bound to the exact transaction and amount.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-26-SPEC-AC-2",
+          "measure": "Duplicate, replayed, forged, delayed and out-of-order callbacks cannot double-charge or falsely mark payment complete.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-26-SPEC-AC-3",
+          "measure": "Production payment calls remain disabled until provider eligibility, legal, privacy, security and operations approvals and user confirmation pass.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-27",
@@ -4120,7 +4528,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-28-SPEC-AC-1",
+          "measure": "Alert recipients and message content are explicitly selected and confirmed by the user before sending.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-28-SPEC-AC-2",
+          "measure": "Delivery states distinguish queued, sent, delivered and failed; retries cannot create duplicate alerts.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-28-SPEC-AC-3",
+          "measure": "No alert is sent to an unapproved recipient or after consent/access revocation; no emergency response is claimed without confirmation.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-29",
@@ -4410,7 +4835,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-30-SPEC-AC-1",
+          "measure": "Recommendations expose their input factors, data freshness and uncertainty and allow the user to dismiss or correct them.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-30-SPEC-AC-2",
+          "measure": "Sensitive attributes and protected characteristics are not inferred or used for consequential ranking.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-30-SPEC-AC-3",
+          "measure": "Recommendations never autonomously execute financial, legal, health or irreversible actions.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-31",
@@ -4540,7 +4982,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-31-SPEC-AC-1",
+          "measure": "Feedback is tied to an authorized service interaction and duplicate/spam submissions are rate-limited.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-31-SPEC-AC-2",
+          "measure": "Private personal content is removed or redacted from public feedback and moderation decisions are auditable.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-31-SPEC-AC-3",
+          "measure": "Users can correct/delete feedback within the approved policy and no feedback changes access rights.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-32",
@@ -4670,7 +5129,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-32-SPEC-AC-1",
+          "measure": "Support cases have authenticated ownership, explicit data-sharing scope and user-visible status history.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-32-SPEC-AC-2",
+          "measure": "Sensitive records are not exposed to support agents by default; any elevated access is time-bound, justified and audited.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-32-SPEC-AC-3",
+          "measure": "Case creation, escalation, closure and deletion preserve audit and retention rules.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-33",
@@ -4843,7 +5319,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-33-SPEC-AC-1",
+          "measure": "Imported files are type/size/content validated, malware-scanned where applicable and rejected safely on malformed input.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-33-SPEC-AC-2",
+          "measure": "Exported data includes only the authorized scope and has integrity/checksum verification.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-33-SPEC-AC-3",
+          "measure": "Duplicate imports, interrupted transfers and retries are idempotent and preserve a recoverable original.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-34",
@@ -5001,7 +5494,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-34-SPEC-AC-1",
+          "measure": "Critical journeys remain usable under the approved low-bandwidth profile with measured payload and latency budgets.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-34-SPEC-AC-2",
+          "measure": "Retries, partial downloads and interrupted sync resume safely without duplicate or corrupt data.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-34-SPEC-AC-3",
+          "measure": "The user sees data freshness and sync status; no stale value is presented as current.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-35",
@@ -5161,7 +5671,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-35-SPEC-AC-1",
+          "measure": "Detection outputs are explainable, traceable to approved signals and labelled as risk indicators rather than proof of wrongdoing.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-35-SPEC-AC-2",
+          "measure": "False-positive, false-negative, bias and drift test sets are reviewed by independent specialists before production use.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-35-SPEC-AC-3",
+          "measure": "No account block, payment denial or other high-impact decision is made solely by an unreviewed model score.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-36",
@@ -5306,7 +5833,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-36-SPEC-AC-1",
+          "measure": "Stored data and backups use approved encryption and key-management controls; plaintext secrets are absent from storage and logs.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-36-SPEC-AC-2",
+          "measure": "Backup restore tests recover an internally consistent dataset and verify integrity against a manifest/checksum.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-36-SPEC-AC-3",
+          "measure": "Retention, deletion, backup expiry and recovery objectives are tested and approved by security/privacy/operations reviewers.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-37",
@@ -5438,7 +5982,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-37-SPEC-AC-1",
+          "measure": "Service metrics and traces use bounded, privacy-safe labels with no user identifiers, tokens or content.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-37-SPEC-AC-2",
+          "measure": "Alert thresholds, escalation ownership and incident runbooks are tested against simulated outages.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-37-SPEC-AC-3",
+          "measure": "Availability and latency reports are reproducible from documented measurement windows and SLO definitions.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-38",
@@ -5598,7 +6159,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-38-SPEC-AC-1",
+          "measure": "Privileged operations require phishing-resistant MFA, step-up authentication, server-side RBAC and least privilege.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-38-SPEC-AC-2",
+          "measure": "No administrator can self-approve security/legal/privacy/domain gates; all privileged actions are append-only audited.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-38-SPEC-AC-3",
+          "measure": "Break-glass access is time-limited, reason-bound, alerted and independently reviewed; admin profile remains disabled until gates pass.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR04-mod_01",
