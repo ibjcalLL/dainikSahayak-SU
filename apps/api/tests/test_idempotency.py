@@ -64,3 +64,8 @@ def test_operation_scope_rejects_invisible_or_control_characters(operation):
 def test_request_fingerprint_rejects_unsafe_unicode_in_object_keys(key):
     with pytest.raises(ValueError, match="object keys cannot contain"):
         idempotency_request_fingerprint("user-1", "leave.create", "request-key-12345", {key: "value"})
+
+
+def test_idempotency_key_rejects_unpaired_surrogate_values():
+    with pytest.raises(ValueError):
+        validate_idempotency_key("request-" + chr(0xD800) + "-key")
