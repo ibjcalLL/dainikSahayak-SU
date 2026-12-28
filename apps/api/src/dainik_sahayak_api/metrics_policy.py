@@ -32,7 +32,7 @@ def sanitize_metric_labels(metric_name: str, labels: Mapping[str, str]) -> dict[
             raise ValueError("metric label key is not allowlisted")
         if key in safe:
             raise ValueError("duplicate metric label")
-        if not isinstance(value, str) or not _TOKEN.fullmatch(value):
+        if not isinstance(value, str) or "://" in value or value.isdigit() or not _TOKEN.fullmatch(value):
             raise ValueError("metric label values must be bounded machine-readable tokens")
         if key == "module_code" and not _MODULE.fullmatch(value):
             raise ValueError("module_code label must use a registered module-code shape")
