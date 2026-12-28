@@ -57,7 +57,7 @@ class KccApplicationDraftRequest(BaseModel):
 
 
 @router.post("/draft")
-def create_kcc_application_draft(payload: KccApplicationDraftRequest) -> dict[str, str]:
+def create_kcc_application_draft(payload: KccApplicationDraftRequest) -> dict[str, object]:
     purpose_labels = {
         "crop_cultivation": "Crop cultivation",
         "post_harvest": "Post-harvest expenses",
