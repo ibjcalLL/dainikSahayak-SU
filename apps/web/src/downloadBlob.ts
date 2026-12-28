@@ -25,7 +25,7 @@ const browserEnvironment: BlobDownloadEnvironment = {
 /** Download a generated Blob and release its object URL after the click has been dispatched. */
 export function downloadBlob(blob: Blob, filename: string, environment: BlobDownloadEnvironment = browserEnvironment): void {
   if (!(blob instanceof Blob)) throw new Error("A generated document is required for download.");
-  if (typeof filename !== "string" || filename.trim().length === 0 || /[\\u0000-\\u001f\\u007f/\\\\]/.test(filename)) {
+  if (typeof filename !== "string" || filename.trim().length === 0 || /[\u0000-\u001f\u007f/\\]/.test(filename)) {
     throw new Error("A safe download filename is required.");
   }
 
