@@ -52,6 +52,7 @@ def estimate_mandi_harvest_profit(payload: MandiHarvestProfitRequest) -> dict[st
         "estimated_total_cost": _rounded(total_cost),
         "estimated_net_profit": _rounded(net_profit),
         "estimated_profit_per_acre": _rounded(profit_per_acre),
+        "profit_status": "profit" if net_profit > 0 else "break_even" if net_profit == 0 else "loss",
         "persistence": "not_saved",
         "notice": (
             "Illustrative planning estimate only. Actual yield, quality deductions, "
