@@ -148,3 +148,9 @@ def test_offer_draft_normalizes_decomposed_unicode_in_copy_fields():
     assert response.status_code == 200
     assert response.json()["editable_copy"].startswith("Café Store\n")
     assert "Terms: Réserve stock" in response.json()["editable_copy"]
+
+
+def test_offer_draft_rejects_boolean_date_values():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_34/draft", json=_valid_offer(valid_from=True))
+    assert response.status_code == 422
