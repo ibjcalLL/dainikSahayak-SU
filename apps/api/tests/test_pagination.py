@@ -41,3 +41,12 @@ def test_pagination_does_not_mutate_source():
     source.append(4)
     assert page.items == (1, 2)
     assert page.total == 3
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"max_limit": 101}, {"max_limit": 1000},
+    {"max_offset": 1_000_001}, {"max_offset": 10_000_000},
+])
+def test_pagination_rejects_resource_bounds_above_hard_ceilings(kwargs):
+    with pytest.raises(ValueError, match="resource ceilings"):
+        paginate([1, 2], limit=1, **kwargs)

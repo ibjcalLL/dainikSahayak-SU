@@ -32,8 +32,8 @@ def paginate(
     for name, value in (("limit", limit), ("offset", offset), ("max_limit", max_limit), ("max_offset", max_offset)):
         if isinstance(value, bool) or not isinstance(value, int):
             raise TypeError(f"{name} must be an integer")
-    if max_limit < 1 or max_offset < 0:
-        raise ValueError("pagination bounds are invalid")
+    if not 1 <= max_limit <= 100 or not 0 <= max_offset <= 1_000_000:
+        raise ValueError("pagination bounds exceed the permitted resource ceilings")
     if not 1 <= limit <= max_limit:
         raise ValueError("limit is outside the permitted range")
     if not 0 <= offset <= max_offset:
