@@ -69,3 +69,12 @@ def test_request_fingerprint_rejects_unsafe_unicode_in_object_keys(key):
 def test_idempotency_key_rejects_unpaired_surrogate_values():
     with pytest.raises(ValueError):
         validate_idempotency_key("request-" + chr(0xD800) + "-key")
+
+
+
+def test_request_fingerprint_rejects_unicode_equivalent_object_keys():
+    with pytest.raises(ValueError, match="duplicate Unicode-normalized"):
+        idempotency_request_fingerprint(
+            "user-1", "leave.create", "request-key-12345",
+            {"Café": "first", "Cafe\\u0301": "second"},
+        )
