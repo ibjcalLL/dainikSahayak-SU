@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_14", tags=["mod_14-crop-input-cost-calculator"])
 _CENT = Decimal("0.01")
@@ -16,6 +16,13 @@ class CropInputCostRequest(BaseModel):
     fertilizer_rate_kg_per_acre: Decimal = Field(ge=0, le=100_000, max_digits=12, decimal_places=4)
     fertilizer_price_per_kg: Decimal = Field(ge=0, le=1_000_000, max_digits=12, decimal_places=2)
     other_cost_per_acre: Decimal = Field(default=Decimal("0"), ge=0, le=10_000_000, max_digits=12, decimal_places=2)
+
+    @field_validator("land_area_acres", "seed_rate_kg_per_acre", "seed_price_per_kg", "fertilizer_rate_kg_per_acre", "fertilizer_price_per_kg", "other_cost_per_acre", mode="before")
+    @classmethod
+    def reject_boolean_decimal_inputs(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not valid crop input assumptions.")
+        return value
 
 
 def _rounded(value: Decimal) -> float:
