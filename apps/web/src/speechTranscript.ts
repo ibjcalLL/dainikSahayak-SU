@@ -28,10 +28,10 @@ function limitTranscript(value: string): string {
  * without cutting an Indic conjunct or emoji grapheme in half.
  */
 export function collectSpeechTranscript(results: ArrayLike<SpeechResultLike>): SpeechTranscript {
-  const entries = Array.from(results, result => ({
-    text: result[0]?.transcript?.trim() ?? "",
-    isFinal: result.isFinal
-  })).filter(result => result.text.length > 0);
+  const entries = Array.from(results, result => {
+    const transcript = result?.[0]?.transcript;
+    return { text: typeof transcript === "string" ? transcript.trim() : "", isFinal: result?.isFinal === true };
+  }).filter(result => result.text.length > 0);
   const preview = limitTranscript(entries.map(result => result.text).join(" "));
   const last = entries[entries.length - 1];
   const final = last?.isFinal
