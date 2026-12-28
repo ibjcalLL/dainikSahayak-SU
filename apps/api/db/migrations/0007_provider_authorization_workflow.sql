@@ -40,6 +40,83 @@ CREATE INDEX IF NOT EXISTS provider_authorization_workflows_status_idx
 
 -- Append-only journal; callers must insert each event in the same transaction as
 -- its state/review change. Store evidence references, never secrets or payloads.
+
+-- Enforce live account status and server-assigned roles at the database boundary.
+CREATE OR REPLACE FUNCTION validate_provider_authorization_reviewer()
+RETURNS trigger LANGUAGE plpgsql AS $
+DECLARE
+  selecting_admin uuid;
+  current_cycle integer;
+  required_role text;
+  reviewer_status text;
+BEGIN
+  SELECT selected_by_admin_id, review_cycle
+    INTO selecting_admin, current_cycle
+    FROM provider_authorization_workflows
+    WHERE integration_id = NEW.integration_id
+    FOR KEY SHARE;
+  IF selecting_admin IS NULL OR NEW.reviewer_user_id = selecting_admin THEN
+    RAISE EXCEPTION 'selecting administrator cannot review provider authorization';
+  END IF;
+  IF NEW.review_cycle <> current_cycle THEN
+    RAISE EXCEPTION 'provider review must belong to current review cycle';
+  END IF;
+  required_role := CASE NEW.review_type
+    WHEN 'eligibility' THEN 'provider_eligibility_reviewer'
+    WHEN 'legal' THEN 'provider_legal_reviewer'
+    WHEN 'privacy' THEN 'provider_privacy_reviewer'
+    WHEN 'security' THEN 'provider_security_reviewer'
+    WHEN 'operations' THEN 'provider_operations_reviewer'
+  END;
+  SELECT account_status INTO reviewer_status FROM user_accounts WHERE id = NEW.reviewer_user_id;
+  IF reviewer_status IS DISTINCT FROM 'active'
+    OR NOT EXISTS (SELECT 1 FROM role_assignments
+      WHERE user_id = NEW.reviewer_user_id AND role_code = required_role) THEN
+    RAISE EXCEPTION 'reviewer must have an active account and assigned specialist role';
+  END IF;
+  RETURN NEW;
+END;
+$;
+DROP TRIGGER IF EXISTS provider_authorization_reviewer_validate ON provider_authorization_reviews;
+CREATE TRIGGER provider_authorization_reviewer_validate
+  BEFORE INSERT OR UPDATE ON provider_authorization_reviews
+  FOR EACH ROW EXECUTE FUNCTION validate_provider_authorization_reviewer();
+
+CREATE OR REPLACE FUNCTION validate_provider_authorization_workflow()
+RETURNS trigger LANGUAGE plpgsql AS $
+DECLARE
+  admin_status text;
+  review_type_count integer;
+  reviewer_count integer;
+BEGIN
+  SELECT account_status INTO admin_status FROM user_accounts WHERE id = NEW.selected_by_admin_id;
+  IF admin_status IS DISTINCT FROM 'active'
+    OR NOT EXISTS (SELECT 1 FROM role_assignments
+      WHERE user_id = NEW.selected_by_admin_id AND role_code = 'administrator') THEN
+    RAISE EXCEPTION 'provider control head must be an active assigned administrator';
+  END IF;
+  IF NEW.external_calls_enabled THEN
+    SELECT count(DISTINCT review_type), count(DISTINCT reviewer_user_id)
+      INTO review_type_count, reviewer_count
+      FROM provider_authorization_reviews
+      WHERE integration_id = NEW.integration_id
+        AND review_cycle = NEW.review_cycle
+        AND decision = 'approved';
+    IF NEW.workflow_status <> 'production_approved'
+      OR NEW.production_enabled_at IS NULL
+      OR NEW.production_enabled_by_admin_id <> NEW.selected_by_admin_id
+      OR review_type_count <> 5 OR reviewer_count <> 5 THEN
+      RAISE EXCEPTION 'production activation requires five distinct approved reviewer seats and selecting administrator';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$;
+DROP TRIGGER IF EXISTS provider_authorization_workflow_validate ON provider_authorization_workflows;
+CREATE TRIGGER provider_authorization_workflow_validate
+  BEFORE INSERT OR UPDATE ON provider_authorization_workflows
+  FOR EACH ROW EXECUTE FUNCTION validate_provider_authorization_workflow();
+
 CREATE TABLE IF NOT EXISTS provider_authorization_events (
  id uuid PRIMARY KEY,
  integration_id text NOT NULL REFERENCES provider_authorization_workflows(integration_id) ON DELETE RESTRICT,
