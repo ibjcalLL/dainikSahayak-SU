@@ -1,3 +1,5 @@
+import pytest
+
 from fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
@@ -101,4 +103,13 @@ def test_pension_preparation_exposes_document_count_and_notes_presence():
 def test_pension_preparation_rejects_blank_document_labels():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_32/prepare", json={"jurisdiction": "West Bengal", "scheme_label": "Pension", "document_labels": ["   "]})
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("label", [123, True, None])
+def test_pension_preparation_rejects_non_string_document_labels(label):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_32/prepare", json={
+            "jurisdiction": "West Bengal", "scheme_label": "Pension", "document_labels": [label],
+        })
     assert response.status_code == 422
