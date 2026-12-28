@@ -28,6 +28,8 @@ const searchCopy: Record<SearchLanguage, {
 export default function ServiceSearch({ networkProfile, language }: { networkProfile: NetworkProfile; language: SearchLanguage }) {
   const copy = searchCopy[language];
   const [query, setQuery] = useState("");
+  const [lifecycleFilter, setLifecycleFilter] = useState("");
+  const [kindFilter, setKindFilter] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [capabilities, setCapabilities] = useState<CapabilityResult[]>([]);
   const [suggestions, setSuggestions] = useState<UnifiedCatalogueResult[]>([]);
@@ -57,17 +59,18 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
     const controller = new AbortController();
     const timeout = window.setTimeout(async () => {
       try {
-        const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "";
-        const baseUrl = configuredBaseUrl.endsWith("/") ? configuredBaseUrl.slice(0, -1) : configuredBaseUrl;
+        const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/$/, "");
         const response = await fetch(
-          `${baseUrl}/api/v1/catalog/suggestions?q=${encodeURIComponent(term)}&limit=8`,
+          `${baseUrl}/api/v1/catalog/suggestions?${new URLSearchParams({
+            q: term, limit: "8", ...(kindFilter ? { kind: kindFilter } : {}),
+          }).toString()}`,
           { ...lowDataRequestInit(networkProfile), signal: controller.signal },
         );
         if (!response.ok) throw new Error("Suggestions unavailable.");
         const responseText = await readBoundedResponseText(response, 16_384);
         const payload: unknown = JSON.parse(responseText);
         if (!controller.signal.aborted) setSuggestions(parseCatalogueSuggestionsPayload(payload));
-      } catch {
+      } catch (caught) {
         if (!controller.signal.aborted) setSuggestions([]);
       }
     }, 250);
@@ -75,7 +78,7 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [query, networkProfile.label, networkProfile.constrained]);
+  }, [query, kindFilter, networkProfile.label, networkProfile.constrained]);
 
   function updateQuery(value: string) {
     activeRequest.current?.abort();
@@ -118,7 +121,12 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
       }
       const requestInit = { ...lowDataRequestInit(networkProfile), signal: controller.signal };
       const response = await fetch(
-        `${baseUrl}/api/v1/catalog/search?q=${encodeURIComponent(term)}&limit=100`,
+        `${baseUrl}/api/v1/catalog/search?${new URLSearchParams({
+          q: term,
+          limit: "100",
+          ...(lifecycleFilter ? { lifecycle_status: lifecycleFilter } : {}),
+          ...(kindFilter ? { kind: kindFilter } : {}),
+        }).toString()}`,
         requestInit,
       );
       if (!response.ok) throw new Error("Catalogue search is temporarily unavailable.");
@@ -159,6 +167,16 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
       <form className="task-form" onSubmit={search}>
         <label className="sr-only" htmlFor="service-search-query">Service name or module ID</label>
         <input id="service-search-query" type="search" list="service-search-suggestions" required minLength={2} autoComplete="off" aria-describedby="service-search-help" value={query} onChange={event => updateQuery(event.target.value)} placeholder={copy.placeholder} maxLength={100} />
+        <label className="sr-only" htmlFor="service-search-kind">Catalogue item type</label>
+        <select id="service-search-kind" value={kindFilter} onChange={event => setKindFilter(event.target.value)} aria-label="Filter by catalogue item type">
+          <option value="">All types</option><option value="module">Services</option><option value="capability">Capabilities</option>
+        </select>
+        <label className="sr-only" htmlFor="service-search-lifecycle">Lifecycle status</label>
+        <select id="service-search-lifecycle" value={lifecycleFilter} onChange={event => setLifecycleFilter(event.target.value)} aria-label="Filter by lifecycle status">
+          <option value="">All lifecycle statuses</option>
+          <option value="planned">Planned</option><option value="in_development">In development</option>
+          <option value="implemented">Implemented</option><option value="deprecated">Deprecated</option>
+        </select>
         <datalist id="service-search-suggestions">
           {suggestions.map(item => <option key={item.kind + ":" + item.id} value={item.display_name} label={item.kind === "module" ? item.id : `Capability ${item.id}`} />)}
         </datalist>
