@@ -115,3 +115,23 @@ def test_malformed_actor_or_action_fails_closed():
                                   provider_name="Candidate Provider")
     with pytest.raises(ValueError):
         apply_provider_action(ProviderAuthorization("INT-01"), ADMIN, "unknown_action")
+
+def test_one_person_cannot_fill_all_independent_review_roles():
+    reviewer = ProviderActor(
+        "single-reviewer",
+        frozenset({
+            "provider_eligibility_reviewer", "provider_legal_reviewer",
+            "provider_privacy_reviewer", "provider_security_reviewer",
+            "provider_operations_reviewer",
+        }),
+        True, True,
+    )
+    item = candidate()
+    item = apply_provider_action(item, reviewer, "approve_eligibility", evidence_reference="eligibility:1")
+    item = apply_provider_action(item, reviewer, "approve_legal", evidence_reference="legal:1")
+    item = apply_provider_action(item, reviewer, "approve_privacy", evidence_reference="privacy:1")
+    item = apply_provider_action(item, ADMIN, "authorize_sandbox", evidence_reference="sandbox:1")
+    item = apply_provider_action(item, reviewer, "approve_security", evidence_reference="security:1")
+    item = apply_provider_action(item, reviewer, "approve_operations", evidence_reference="operations:1")
+    with pytest.raises(ValueError, match="Five distinct independent specialist approvals"):
+        apply_provider_action(item, ADMIN, "enable_production")
