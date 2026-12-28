@@ -53,10 +53,14 @@ def estimate_crop_input_cost(payload: CropInputCostRequest) -> dict[str, float |
         "estimated_seed_quantity_kg": _rounded(seed_quantity),
         "estimated_fertilizer_quantity_kg": _rounded(fertilizer_quantity),
         "estimated_seed_cost": _rounded(seed_cost),
+        "estimated_seed_cost_exact_inr": format(seed_cost.quantize(_CENT, rounding=ROUND_HALF_UP), ".2f"),
         "estimated_fertilizer_cost": _rounded(fertilizer_cost),
+        "estimated_fertilizer_cost_exact_inr": format(fertilizer_cost.quantize(_CENT, rounding=ROUND_HALF_UP), ".2f"),
         "other_cost": _rounded(other_cost),
         "estimated_total_input_cost": _rounded(total_cost),
+        "estimated_total_input_cost_exact_inr": format(total_cost.quantize(_CENT, rounding=ROUND_HALF_UP), ".2f"),
         "estimated_cost_per_acre": _rounded(cost_per_acre),
+        "estimated_cost_per_acre_exact_inr": format(cost_per_acre.quantize(_CENT, rounding=ROUND_HALF_UP), ".2f"),
         "persistence": "not_saved",
         "notice": (
             "Illustrative input-cost estimate only. Confirm crop-specific seed and fertilizer "
