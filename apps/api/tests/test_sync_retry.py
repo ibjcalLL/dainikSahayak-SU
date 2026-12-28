@@ -35,3 +35,13 @@ def test_invalid_jitter_rejected(kwargs):
 def test_invalid_retry_policy_is_rejected(kwargs):
     with pytest.raises((TypeError, ValueError)):
         RetryPolicy(**kwargs)
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"random_value": float("nan")}, {"random_value": float("inf")},
+    {"random_value": float("-inf")}, {"jitter_fraction": float("nan")},
+    {"jitter_fraction": float("inf")},
+])
+def test_non_finite_jitter_inputs_are_rejected(kwargs):
+    with pytest.raises(ValueError):
+        retry_delay_with_jitter(1, random_value=kwargs.pop("random_value", 0.5), **kwargs)
