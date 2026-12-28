@@ -13,6 +13,8 @@ def sanitize_audit_metadata(metadata: Mapping[str, object]) -> dict[str, str]:
     """Return only reviewed, bounded string fields; reject secrets and invisible controls."""
     if not isinstance(metadata, Mapping):
         raise ValueError("Audit metadata must be a mapping")
+    if len(metadata) > 64:
+        raise ValueError("Audit metadata exceeds the permitted field count")
     safe: dict[str, str] = {}
     for raw_key, raw_value in metadata.items():
         if not isinstance(raw_key, str):
