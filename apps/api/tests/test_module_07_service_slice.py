@@ -32,7 +32,7 @@ def test_cash_memo_calculates_decimal_totals_without_claiming_gst_compliance(cli
 def test_line_rounding_is_deterministic(client):
     response = client.post("/api/v1/modules/mod_07/preview", json={
         "seller_name": "Example Store",
-        "lines": [{"description": "Item", "quantity": "3", "unit_price_inr": "0.335"}],
+        "lines": [{"description": "Item", "quantity": "1.5", "unit_price_inr": "0.67"}],
     })
     assert response.status_code == 200
     assert response.json()["line_items"][0]["line_total_inr"] == "1.01"
