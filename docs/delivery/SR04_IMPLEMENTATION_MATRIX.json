@@ -65,7 +65,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_01-leave-application-school-office.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/leave_application.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_01_leave_application.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/LeaveApplication.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 523,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 2,
+          "web_render_line": 388,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Backend creates a bounded draft only; persistence, version history, edit/reopen lifecycle and deletion are not implemented in this route.",
+          "No verified document/PDF byte export or external share delivery; draft generation is not submission.",
+          "Privacy, consent, localisation, accessibility, offline-sync and runtime/device acceptance remain unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_02",
@@ -90,7 +166,68 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_02-bank-kyc-update-mobile-number-change.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [],
+          "test_paths": [],
+          "ui_paths": [],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "not_verified",
+          "tests_execution_status": "no_dedicated_module_test_artifact_mapped"
+        },
+        "integration_evidence": {
+          "api_router_registered": false,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": null,
+          "web_component_imported_and_rendered": false,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": null,
+          "web_render_line": null,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_no_module_implementation_found",
+        "explicit_gaps": [
+          "No module-specific backend source, test or UI path found; no API router registration.",
+          "Bank checklist/source freshness and bank-specific authorised handoff are not implemented.",
+          "No bank/provider approval, identity verification or account-update API; credentials/OTP must remain out of scope."
+        ]
+      }
     },
     {
       "module_id": "mod_03",
@@ -115,7 +252,68 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_03-lost-cheque-atm-card-block-request.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [],
+          "test_paths": [],
+          "ui_paths": [],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "not_verified",
+          "tests_execution_status": "no_dedicated_module_test_artifact_mapped"
+        },
+        "integration_evidence": {
+          "api_router_registered": false,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": null,
+          "web_component_imported_and_rendered": false,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": null,
+          "web_render_line": null,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_no_module_implementation_found",
+        "explicit_gaps": [
+          "No module-specific backend source, test or UI path found; no API router registration.",
+          "No verified bank/card issuer emergency contact directory or user-directed block-request workflow.",
+          "No bank/provider authorisation, status confirmation, audit trail or incident-response E2E evidence."
+        ]
+      }
     },
     {
       "module_id": "mod_04",
@@ -140,7 +338,68 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_04-house-shop-rent-agreement-draft.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [],
+          "test_paths": [],
+          "ui_paths": [],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "not_verified",
+          "tests_execution_status": "no_dedicated_module_test_artifact_mapped"
+        },
+        "integration_evidence": {
+          "api_router_registered": false,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": null,
+          "web_component_imported_and_rendered": false,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": null,
+          "web_render_line": null,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_no_module_implementation_found",
+        "explicit_gaps": [
+          "No module-specific backend source, test or UI path found; no API router registration.",
+          "No jurisdiction-reviewed lease clauses/templates, tenancy-law source governance or legal review.",
+          "No draft lifecycle, safe export, consent/privacy review or specialist acceptance evidence."
+        ]
+      }
     },
     {
       "module_id": "mod_05",
@@ -165,7 +424,68 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_05-lost-mobile-document-police-complaint-draft.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [],
+          "test_paths": [],
+          "ui_paths": [],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "not_verified",
+          "tests_execution_status": "no_dedicated_module_test_artifact_mapped"
+        },
+        "integration_evidence": {
+          "api_router_registered": false,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": null,
+          "web_component_imported_and_rendered": false,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": null,
+          "web_render_line": null,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_no_module_implementation_found",
+        "explicit_gaps": [
+          "No module-specific backend source, test or UI path found; no API router registration.",
+          "No verified police/public-safety source directory, jurisdiction-specific procedure or official-channel handoff.",
+          "No emergency workflow validation, draft lifecycle, privacy/security review or public-safety specialist approval."
+        ]
+      }
     },
     {
       "module_id": "mod_06",
@@ -205,7 +525,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_06-job-biodata-resume-builder.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/resume_builder.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_06_resume_builder.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ResumeBuilder.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 525,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 18,
+          "web_render_line": 387,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Backend generates editable resume text only; tests explicitly assert that no PDF file is generated.",
+          "No durable resume library, versioning, deletion lifecycle, template catalogue or actual PDF/document export.",
+          "No verified end-to-end editor, accessibility/localisation and device/runtime acceptance."
+        ]
+      }
     },
     {
       "module_id": "mod_07",
@@ -230,7 +626,68 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_07-cash-memo-gst-ready-retail-bill.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [],
+          "test_paths": [],
+          "ui_paths": [],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "not_verified",
+          "tests_execution_status": "no_dedicated_module_test_artifact_mapped"
+        },
+        "integration_evidence": {
+          "api_router_registered": false,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": null,
+          "web_component_imported_and_rendered": false,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": null,
+          "web_render_line": null,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_no_module_implementation_found",
+        "explicit_gaps": [
+          "No module-specific backend source, test or UI path found; no API router registration.",
+          "No GST-ready invoice/cash-memo engine, compliant numbering/record lifecycle or validated tax-rule source.",
+          "No accounting/tax specialist review, persistence, export/reconciliation or legal compliance evidence."
+        ]
+      }
     },
     {
       "module_id": "mod_08",
@@ -255,7 +712,68 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_08-customer-udhaar-credit-ledger-reminder.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [],
+          "test_paths": [],
+          "ui_paths": [],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "not_verified",
+          "tests_execution_status": "no_dedicated_module_test_artifact_mapped"
+        },
+        "integration_evidence": {
+          "api_router_registered": false,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": null,
+          "web_component_imported_and_rendered": false,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": null,
+          "web_render_line": null,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_no_module_implementation_found",
+        "explicit_gaps": [
+          "No module-specific backend source, test or UI path found; no API router registration.",
+          "No durable customer ledger, balance reconciliation, payment recording or customer-level access controls.",
+          "No compliant reminder delivery, dispute/consumer-rights workflow, audit or accounting review."
+        ]
+      }
     },
     {
       "module_id": "mod_09",
@@ -280,7 +798,68 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_09-staff-worker-monthly-salary-slip.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [],
+          "test_paths": [],
+          "ui_paths": [],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "not_verified",
+          "tests_execution_status": "no_dedicated_module_test_artifact_mapped"
+        },
+        "integration_evidence": {
+          "api_router_registered": false,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": null,
+          "web_component_imported_and_rendered": false,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": null,
+          "web_render_line": null,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_no_module_implementation_found",
+        "explicit_gaps": [
+          "No module-specific backend source, test or UI path found; no API router registration.",
+          "No payroll calculation, statutory deduction/benefit rules, payslip persistence or employee access controls.",
+          "No payroll/legal/accounting validation, source-date governance or export/approval evidence."
+        ]
+      }
     },
     {
       "module_id": "mod_10",
@@ -320,7 +899,86 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/loan_emi_calculator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_10_loan_emi_calculator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/LoanEmiCalculator.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 524,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 3,
+          "web_render_line": 389,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_37",
+            "mod_70"
+          ],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API provides EMI/interest calculation only; no lender offer, rate feed, application or repayment-account integration.",
+          "No provider-verified loan terms, amortisation/fee/penalty schedule or independent financial-domain approval.",
+          "Tests are present but execution, E2E, runtime and consumer-risk acceptance are not evidenced."
+        ]
+      }
     },
     {
       "module_id": "mod_11",
@@ -360,7 +1018,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_11-post-office-rd-sip-savings-estimator.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/savings_estimator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_11_savings_estimator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/SavingsEstimator.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 526,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 5,
+          "web_render_line": 391,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API produces illustrative SIP scenarios only; it does not implement Post Office RD product rules or live rates.",
+          "No provider-verified rates, tax/fee/lock-in/eligibility rules or product recommendation/advice workflow.",
+          "Tests are present but execution, financial-domain review, source freshness and E2E evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_12",
@@ -400,7 +1134,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_12-gst-tax-shop-profit-margin-calculator.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/gst_profit_calculator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_12_gst_profit_calculator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/GstProfitCalculator.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 522,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 6,
+          "web_render_line": 392,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API calculates illustrative GST and shop margin from user inputs; no GST invoice or official tax filing integration.",
+          "No versioned/verified tax-rate and classification source, statutory rule updates or accountant review.",
+          "Tests are present but execution, compliance, persistence and E2E evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_13",
@@ -440,7 +1250,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_13-gold-loan-value-interest-estimator.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/gold_loan_estimator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_13_gold_loan_estimator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/GoldLoanEstimator.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 502,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 4,
+          "web_render_line": 390,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API estimates gold value and simple interest from user assumptions; no live market-price feed or lender offer.",
+          "No verified purity/assay, lender-specific valuation/LTV/fees or provider integration.",
+          "Tests are present but execution, financial-domain review, market-source freshness and runtime evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_14",
@@ -480,7 +1366,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_14-crop-fertilizer-seed-cost-calculator.md",
+          "exists_on_baseline": true,
+          "status": "Drafting",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/crop_input_cost_calculator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_14_crop_input_cost_calculator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/CropInputCostCalculator.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 503,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 7,
+          "web_render_line": 393,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API estimates seed/fertilizer quantities and costs from user inputs only.",
+          "No validated crop/season agronomy recommendations, current local input prices or agricultural specialist review.",
+          "Tests are present but execution, locality/units review, UI E2E and device evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_15",
@@ -520,7 +1482,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_15-mandi-harvest-profit-transport-calculator.md",
+          "exists_on_baseline": true,
+          "status": "Functional prototype slice",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/mandi_harvest_profit_calculator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_15_mandi_harvest_profit_calculator.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/MandiHarvestProfitCalculator.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 504,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 8,
+          "web_render_line": 394,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API estimates harvest quantity, revenue, costs and profit from user assumptions only.",
+          "No live mandi price/arrival source, verified market fees, transport quotation or logistics provider integration.",
+          "Tests are present but execution, agricultural-domain review, price freshness and runtime evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_16",
@@ -560,7 +1598,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_16-kisan-credit-card-application-draft.md",
+          "exists_on_baseline": true,
+          "status": "Functional prototype slice",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/kcc_application_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_16_kcc_application_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/KccApplicationDraft.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 505,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 9,
+          "web_render_line": 395,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API prepares a KCC application draft only; it does not determine eligibility, sanction credit or submit to a bank.",
+          "No authorised bank/provider API, current scheme/rule source, document verification or application-status confirmation.",
+          "Tests are present but execution, banking/agriculture specialist approval and secure E2E evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_17",
@@ -600,7 +1714,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_17-electricity-bill-meter-complaint-draft.md",
+          "exists_on_baseline": true,
+          "status": "Functional prototype slice",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/electricity_bill_complaint_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_17_electricity_bill_complaint_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ElectricityComplaintDraft.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 506,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 10,
+          "web_render_line": 396,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API prepares an electricity complaint draft only; it does not verify utility account data or submit a complaint.",
+          "No utility provider integration, official complaint channel verification, ticket tracking or resolution-status confirmation.",
+          "Tests are present but execution, provider authorisation, privacy review and E2E evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_18",
@@ -640,7 +1830,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_18-ration-card-member-add-name-correction.md",
+          "exists_on_baseline": true,
+          "status": "Functional prototype slice",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/ration_card_member_change_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_18_ration_card_member_change_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/RationCardMemberChangeDraft.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 507,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 11,
+          "web_render_line": 397,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API prepares a ration-card change draft only; it does not verify household eligibility or submit to a government portal.",
+          "No current jurisdictional source registry, authorised state/central API or official status tracking.",
+          "Tests are present but execution, legal/public-distribution review, consent and E2E evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_19",
@@ -680,7 +1946,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_19-birth-death-certificate-late-registration-request.md",
+          "exists_on_baseline": true,
+          "status": "Functional prototype slice",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/civil_registration_late_request.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_19_civil_registration_late_request.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/CivilRegistrationLateRequest.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 508,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 12,
+          "web_render_line": 398,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API prepares a late-registration request draft only; it does not verify civil records or register an event.",
+          "No verified jurisdictional statutory timeline/source, authorised registrar API or official application tracking.",
+          "Tests are present but execution, legal/domain review, sensitive-data lifecycle and E2E evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_20",
@@ -720,7 +2062,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_20-character-domicile-certificate-application.md",
+          "exists_on_baseline": true,
+          "status": "Functional prototype slice",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/character_domicile_application_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_20_character_domicile_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/CharacterDomicileDraft.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 509,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 13,
+          "web_render_line": 399,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API prepares a character/domicile certificate application draft only; no certificate issuance or eligibility determination.",
+          "No verified jurisdiction-specific document checklist/source, public-authority integration or application tracking.",
+          "Tests are present but execution, legal/public-service review, source freshness and E2E evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_21",
@@ -760,7 +2178,83 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/modules/specifications/mod_21-name-spelling-correction-affidavit-draft.md",
+          "exists_on_baseline": true,
+          "status": "Functional prototype slice",
+          "reviewed_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "content_reviewed": true,
+          "approval_status": "draft_or_pending_independent_domain_security_privacy_review"
+        },
+        "implementation_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/modules/name_spelling_correction_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_module_21_name_spelling_correction_draft.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/NameSpellingCorrectionDraft.tsx",
+              "exists_on_baseline": true
+            }
+          ],
+          "source_test_ui_presence_confirmed_against_repository_tree": true,
+          "implementation_status_assessment": "partial_evidence_only",
+          "tests_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "api_router_registered": true,
+          "api_router_registration_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "api_router_registration_line": 510,
+          "web_component_imported_and_rendered": true,
+          "web_integration_path": "apps/web/src/App.tsx",
+          "web_import_line": 14,
+          "web_render_line": 400,
+          "external_provider_authorisation": "not_approved_or_not_verified",
+          "end_to_end_runtime_verification": "not_verified"
+        },
+        "dependency_evidence": {
+          "audit_path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "reference_audit_status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false,
+          "shared_capability_dependencies": "proposed_in_draft_specification_pending_WP03_owner_and_architecture_validation"
+        },
+        "mapping_status": "mapped_partial_evidence_only",
+        "explicit_gaps": [
+          "Current API prepares a name/spelling correction request draft; it explicitly is not a sworn affidavit.",
+          "No notarisation/e-stamp/legal validation, issuing-institution integration or official record update.",
+          "Tests are present but execution, legal/identity specialist review, privacy lifecycle and E2E evidence are unverified."
+        ]
+      }
     },
     {
       "module_id": "mod_22",
@@ -5121,13 +6615,14 @@
     }
   ],
   "mapping_progress": {
-    "total": 102,
-    "mapped_before_window": 31,
-    "mapped_this_command": 11,
-    "mapped_total": 102,
-    "remaining": 0,
-    "command_window": "5/5",
+    "total_modules": 102,
+    "evidence_complete_before_window": 60,
+    "evidence_completed_this_command": 21,
+    "evidence_complete_total": 81,
+    "remaining_evidence_gaps": 21,
+    "command_window": "1/2",
     "mapping_is_not_implementation_or_acceptance": true,
-    "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance."
+    "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded.",
+    "reconciliation_note": "Previous aggregate 102/102 counter was inconsistent with 42 module records lacking mapping_evidence. This command adds evidence for mod_01–mod_21 only; 21 records remain for command 2."
   }
 }
