@@ -87,6 +87,6 @@ def test_request_fingerprint_rejects_oversized_or_surrogate_nested_strings(value
 
 
 def test_request_fingerprint_rejects_excessive_aggregate_json_items():
-    payload = {"items": [{"value": index} for index in range(10_001)]}
+    payload = {"items": [{"values": list(range(200))} for _ in range(100)]}
     with pytest.raises(ValueError, match="total item count"):
         idempotency_request_fingerprint("user-1", "leave.create", "request-key-12345", payload)
