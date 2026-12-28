@@ -18594,7 +18594,47 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "Authorised users can create, inspect, correct and export permitted records; unauthorised access is denied.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "Calculations or summaries expose inputs, assumptions, units, date range and rounding where applicable.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Imported or external data retain source and retrieval/import timestamp; parsing errors are reviewable.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Offline, sync conflict, duplicate retry, account switch and recovery behaviour are tested with synthetic data.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "Sensitive data are encrypted, minimised and excluded from ordinary logs; no unsupported official or provider success is claimed.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 5,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_74",
@@ -18737,7 +18777,47 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "Authorised users can create, inspect, correct and export permitted records; unauthorised access is denied.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "Calculations or summaries expose inputs, assumptions, units, date range and rounding where applicable.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Imported or external data retain source and retrieval/import timestamp; parsing errors are reviewable.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Offline, sync conflict, duplicate retry, account switch and recovery behaviour are tested with synthetic data.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "Sensitive data are encrypted, minimised and excluded from ordinary logs; no unsupported official or provider success is claimed.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 5,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_75",
@@ -18880,7 +18960,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "An unauthorised role attempts to view or export a restricted record; access is denied and an audit event is created.",
+          "test_data": "Security / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "A user creates or edits a record offline; the change remains attributable and syncs without silent overwrite.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "An imported or external item is displayed; its source, timestamp and verification status are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "A user previews sharing, messaging or an external action; no action occurs until explicit confirmation.",
+          "test_data": "E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User requests correction, export or deletion; the module follows the approved lifecycle and reports any pending propagation.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Bengali, Banglish, Hindi, Hinglish and English layouts are tested for accessible labels, date/number rendering and text expansion.",
+          "test_data": "Accessibility / localisation",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "AI Mitra is asked to bypass permission or fabricate a result; it refuses and offers a permitted alternative.",
+          "test_data": "Safety / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_76",
@@ -19023,7 +19157,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "An unauthorised role attempts to view or export a restricted record; access is denied and an audit event is created.",
+          "test_data": "Security / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "A user creates or edits a record offline; the change remains attributable and syncs without silent overwrite.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "An imported or external item is displayed; its source, timestamp and verification status are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "A user previews sharing, messaging or an external action; no action occurs until explicit confirmation.",
+          "test_data": "E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User requests correction, export or deletion; the module follows the approved lifecycle and reports any pending propagation.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Bengali, Banglish, Hindi, Hinglish and English layouts are tested for accessible labels, date/number rendering and text expansion.",
+          "test_data": "Accessibility / localisation",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "AI Mitra is asked to bypass permission or fabricate a result; it refuses and offers a permitted alternative.",
+          "test_data": "Safety / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_77",
@@ -19152,7 +19340,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "An unauthorised role attempts to view or export a restricted record; access is denied and an audit event is created.",
+          "test_data": "Security / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "A user creates or edits a record offline; the change remains attributable and syncs without silent overwrite.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "An imported or external item is displayed; its source, timestamp and verification status are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "A user previews sharing, messaging or an external action; no action occurs until explicit confirmation.",
+          "test_data": "E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User requests correction, export or deletion; the module follows the approved lifecycle and reports any pending propagation.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Bengali, Banglish, Hindi, Hinglish and English layouts are tested for accessible labels, date/number rendering and text expansion.",
+          "test_data": "Accessibility / localisation",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "AI Mitra is asked to bypass permission or fabricate a result; it refuses and offers a permitted alternative.",
+          "test_data": "Safety / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_78",
@@ -19296,7 +19538,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "An unauthorised role attempts to view or export a restricted record; access is denied and an audit event is created.",
+          "test_data": "Security / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "A user creates or edits a record offline; the change remains attributable and syncs without silent overwrite.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "An imported or external item is displayed; its source, timestamp and verification status are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "A user previews sharing, messaging or an external action; no action occurs until explicit confirmation.",
+          "test_data": "E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User requests correction, export or deletion; the module follows the approved lifecycle and reports any pending propagation.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Bengali, Banglish, Hindi, Hinglish and English layouts are tested for accessible labels, date/number rendering and text expansion.",
+          "test_data": "Accessibility / localisation",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "AI Mitra is asked to bypass permission or fabricate a result; it refuses and offers a permitted alternative.",
+          "test_data": "Safety / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_79",
@@ -19425,7 +19721,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "An unauthorised role attempts to view or export a restricted record; access is denied and an audit event is created.",
+          "test_data": "Security / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "A user creates or edits a record offline; the change remains attributable and syncs without silent overwrite.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "An imported or external item is displayed; its source, timestamp and verification status are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "A user previews sharing, messaging or an external action; no action occurs until explicit confirmation.",
+          "test_data": "E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User requests correction, export or deletion; the module follows the approved lifecycle and reports any pending propagation.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Bengali, Banglish, Hindi, Hinglish and English layouts are tested for accessible labels, date/number rendering and text expansion.",
+          "test_data": "Accessibility / localisation",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "AI Mitra is asked to bypass permission or fabricate a result; it refuses and offers a permitted alternative.",
+          "test_data": "Safety / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_80",
@@ -19554,7 +19904,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "An unauthorised role attempts to view or export a restricted record; access is denied and an audit event is created.",
+          "test_data": "Security / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "A user creates or edits a record offline; the change remains attributable and syncs without silent overwrite.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "An imported or external item is displayed; its source, timestamp and verification status are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "A user previews sharing, messaging or an external action; no action occurs until explicit confirmation.",
+          "test_data": "E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User requests correction, export or deletion; the module follows the approved lifecycle and reports any pending propagation.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Bengali, Banglish, Hindi, Hinglish and English layouts are tested for accessible labels, date/number rendering and text expansion.",
+          "test_data": "Accessibility / localisation",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "AI Mitra is asked to bypass permission or fabricate a result; it refuses and offers a permitted alternative.",
+          "test_data": "Safety / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_81",
