@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, calculateSyncRetryAt, applySyncOperationFailure, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, calculateSyncRetryAt, applySyncOperationFailure, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease, releaseSyncOperationLease, retryDeadLetteredSyncOperation, discardDeadLetteredSyncOperation, retrySyncOperationNow, getSyncQueueOperationStatuses } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -281,3 +281,24 @@ assert.equal(isValidSyncQueue([throwingOperationProxy]), false, "hostile operati
 const revokedQueue = Proxy.revocable([], {});
 revokedQueue.revoke();
 assert.equal(isValidSyncQueue(revokedQueue.proxy), false, "revoked queue proxies fail closed");
+
+const releasable = {
+  ...validOperation,
+  leaseId: "123e4567-e89b-42d3-a456-426614174052",
+  leaseExpiresAt: 900,
+};
+const released = releaseSyncOperationLease(
+  [releasable],
+  releasable.idempotencyKey,
+  releasable.leaseId,
+);
+assert.equal(released[0].leaseId, null, "owned leases can be released after a worker abort");
+assert.equal(released[0].leaseExpiresAt, null, "lease release clears the expiry");
+assert.equal(released[0].attempts, releasable.attempts, "lease release does not consume a retry attempt");
+assert.throws(() => releaseSyncOperationLease(
+  [releasable], releasable.idempotencyKey, "123e4567-e89b-42d3-a456-426614174053"
+), /no longer owned/, "a stale worker cannot release another worker's lease");
+assert.throws(() => releaseSyncOperationLease(
+  [validOperation], validOperation.idempotencyKey, "123e4567-e89b-42d3-a456-426614174052"
+), /no longer owned/, "an unleased operation cannot be released");
+console.log("Sync lease release: ownership and retry-state assertions passed.");
