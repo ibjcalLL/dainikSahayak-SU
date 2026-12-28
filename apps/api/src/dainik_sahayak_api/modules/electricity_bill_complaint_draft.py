@@ -33,6 +33,13 @@ class ElectricityComplaintRequest(BaseModel):
     meter_reading_previous: Decimal | None = Field(default=None, ge=0, le=1_000_000_000, max_digits=14, decimal_places=3)
     meter_reading_current: Decimal | None = Field(default=None, ge=0, le=1_000_000_000, max_digits=14, decimal_places=3)
 
+    @field_validator("billed_units_kwh", "billed_amount_inr", "meter_reading_previous", "meter_reading_current", mode="before")
+    @classmethod
+    def reject_boolean_meter_and_billing_values(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not valid meter or billing inputs.")
+        return value
+
     @field_validator("applicant_name", "provider_name", "service_area", "issue_description")
     @classmethod
     def reject_blank_text(cls, value: str) -> str:
