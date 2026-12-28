@@ -1,4 +1,5 @@
-import pytest\nfrom fastapi.testclient import TestClient
+import pytest
+from fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
 
