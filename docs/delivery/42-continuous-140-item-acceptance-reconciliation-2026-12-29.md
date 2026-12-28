@@ -38,11 +38,11 @@ Created `docs/delivery/41-complete-140-feature-contracts-draft.json`:
 - 102 SR-04 contract records.
 - 10 pre-existing detailed draft contracts retained.
 - 130 additional contract drafts created with source references, measurable cross-cutting acceptance gates, risk-based reviewer roles, negative/boundary controls and explicit evidence requirements.
-- 81 of 102 module specifications yielded structured acceptance-criteria rows that were linked into their contract records.
-- 21 module records still require manual extraction/validation or authoring of specification-specific criteria.
-- All 38 SR-03 items still need approved detailed capability specifications beyond the shared-capability register.
+- All 102 module records now include source-specification acceptance criteria (552 criteria total): 81 specifications supplied structured acceptance tables and 21 supplied narrative acceptance bullets, transcribed with traceable IDs.
+- All 38 SR-03 records have draft measurable contract criteria; the shared-capability register remains their only approved identity source, and no separate detailed capability specification has yet been independently approved.
+- All 140 contracts remain pending independent specialist approval. Narrative criteria still require specialist normalization of test fixtures, thresholds and evidence references before approval.
 
-**Contract status remains draft/pending independent specialist review.** The 130 new drafts are a traceable baseline, not 130 approved specifications. The generic measurable gates do not replace module-specific acceptance criteria, domain thresholds or reviewer approval.
+**Contract status remains draft/pending independent specialist review.** The 130 new drafts are a traceable baseline, not 130 approved specifications. The common measurable gates do not replace domain-specific thresholds, approved test vectors or reviewer approval.
 
 ## 4. Independent reviewer assignment
 
@@ -82,7 +82,7 @@ A merged PR, green repository-wide CI, source/test path presence, dashboard or c
 
 ## 7. Exact open gaps
 
-1. Approve detailed contracts for all 140 items; SR-03 detailed specs and 21 SR-04 criteria records remain incomplete.
+1. Independently review and approve all 140 draft contracts; approve detailed SR-03 specifications and normalize the 21 narrative SR-04 criteria records.
 2. Appoint named independent reviewers to the risk-based role slots; verify competence, conflicts and independence.
 3. Convert each contract criterion into executable item-specific tests and evidence links.
 4. Implement the missing module/capability behaviour, persistence, auth/RBAC and end-to-end integrations.
