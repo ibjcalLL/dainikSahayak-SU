@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_10", tags=["mod_10-loan-emi-calculator"])
 _CENT = Decimal("0.01")
@@ -12,7 +12,7 @@ class LoanEmiRequest(BaseModel):
 
     principal_amount: Decimal = Field(ge=Decimal("0.01"), le=Decimal("1000000000"), allow_inf_nan=False, max_digits=15, decimal_places=2)
     annual_interest_rate_percent: Decimal = Field(ge=Decimal("0"), le=Decimal("100"), allow_inf_nan=False, max_digits=7, decimal_places=4)
-    tenure_months: int = Field(gt=0, le=600)
+    tenure_months: int = Field(gt=0, le=600)\n\n    @field_validator("principal_amount", "annual_interest_rate_percent", mode="before")\n    @classmethod\n    def require_decimal_strings(cls, value):\n        if not isinstance(value, str):\n            raise ValueError("Enter monetary and rate values as decimal strings.")\n        return value
 
 
 @router.post("/calculate")
