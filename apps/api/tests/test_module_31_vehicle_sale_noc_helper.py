@@ -143,3 +143,13 @@ def test_vehicle_sale_rejects_boolean_consideration_amount():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_31/draft", json={"seller_name": "A Seller", "buyer_name": "B Buyer", "vehicle_description": "Car", "sale_date": "2026-12-27", "consideration_amount": True})
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize("sale_date", [True, False, 20261228])
+def test_vehicle_sale_draft_rejects_non_string_sale_dates(sale_date):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_31/draft", json={
+            "seller_name": "Seller Name", "buyer_name": "Buyer Name",
+            "vehicle_description": "Passenger vehicle", "sale_date": sale_date,
+        })
+    assert response.status_code == 422
