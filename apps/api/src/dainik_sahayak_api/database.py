@@ -10,8 +10,15 @@ def database_connect_args(database_url: str, database_ssl: bool) -> dict[str, st
     if not database_ssl:
         return {}
     query = parse_qs(urlsplit(database_url).query, keep_blank_values=True)
-    # Preserve an explicitly configured secure mode such as verify-ca or verify-full.
-    return {} if "sslmode" in query else {"sslmode": "require"}
+    configured_modes = query.get("sslmode", [])
+    if len(configured_modes) > 1:
+        raise ValueError("DATABASE_URL must contain at most one PostgreSQL sslmode")
+    if configured_modes:
+        if configured_modes[0] not in {"require", "verify-ca", "verify-full"}:
+            raise ValueError("DATABASE_SSL cannot be combined with a disabled or invalid PostgreSQL sslmode")
+        # Preserve an explicitly configured secure mode such as verify-ca or verify-full.
+        return {}
+    return {"sslmode": "require"}
 
 
 def create_database_engine() -> Engine:
