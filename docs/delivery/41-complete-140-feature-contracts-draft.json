@@ -22550,10 +22550,53 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "SPEC-SR04-mod_91-AC-01",
+          "given_when_then": "A member cannot access a group before accepting an invitation.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_91-AC-02",
+          "given_when_then": "Role permissions are enforced server-side and offline.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_91-AC-03",
+          "given_when_then": "Every ledger correction preserves prior value, actor, time and reason.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_91-AC-04",
+          "given_when_then": "Reports distinguish submitted, reviewed, disputed and verified data.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_91-AC-05",
+          "given_when_then": "Conflicts affecting membership or financial records require explicit resolution.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_91-AC-06",
+          "given_when_then": "Exited members lose future access while retention obligations are preserved.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
+      "contract_review_note": "Acceptance criteria transcribed from the module specification; reviewer approval and test execution evidence pending."
     },
     {
       "item_id": "SR04-mod_92",
@@ -22898,10 +22941,53 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "SPEC-SR04-mod_93-AC-01",
+          "given_when_then": "Every procedural claim displays an authoritative source and checked date or is marked unverified.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_93-AC-02",
+          "given_when_then": "Export is never represented as official submission.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_93-AC-03",
+          "given_when_then": "Applicant can edit all generated content before export.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_93-AC-04",
+          "given_when_then": "No credentials or unnecessary identity data are requested.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_93-AC-05",
+          "given_when_then": "Conflicting offline edits are resolved explicitly.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_93-AC-06",
+          "given_when_then": "The system never fabricates facts, citations, receipts or filing status.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
+      "contract_review_note": "Acceptance criteria transcribed from the module specification; reviewer approval and test execution evidence pending."
     },
     {
       "item_id": "SR04-mod_94",
@@ -23047,10 +23133,53 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "SPEC-SR04-mod_94-AC-01",
+          "given_when_then": "Drafts distinguish facts from opinions and unresolved allegations.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_94-AC-02",
+          "given_when_then": "No guarantee of refund, replacement or compensation is made.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_94-AC-03",
+          "given_when_then": "Sensitive payment credentials are never collected.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_94-AC-04",
+          "given_when_then": "Official channel guidance includes source and checked date.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_94-AC-05",
+          "given_when_then": "Export/submission states are not conflated.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_94-AC-06",
+          "given_when_then": "Every correction and external share is auditable.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
+      "contract_review_note": "Acceptance criteria transcribed from the module specification; reviewer approval and test execution evidence pending."
     },
     {
       "item_id": "SR04-mod_95",
@@ -23388,10 +23517,53 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "SPEC-SR04-mod_96-AC-01",
+          "given_when_then": "Every published listing has provenance and a verification state.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_96-AC-02",
+          "given_when_then": "Unverified submissions are visibly distinguished from official records.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_96-AC-03",
+          "given_when_then": "Stale listings show a warning and last-checked date.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_96-AC-04",
+          "given_when_then": "Corrections are reviewed and auditable.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_96-AC-05",
+          "given_when_then": "No unsupported real-time or emergency-response claim is shown.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_96-AC-06",
+          "given_when_then": "Location is not collected beyond the user's chosen search precision.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
+      "contract_review_note": "Acceptance criteria transcribed from the module specification; reviewer approval and test execution evidence pending."
     },
     {
       "item_id": "SR04-mod_97",
@@ -23522,10 +23694,53 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "SPEC-SR04-mod_97-AC-01",
+          "given_when_then": "Generated drafts preserve supplied facts and flag unknowns.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_97-AC-02",
+          "given_when_then": "No message is sent without explicit final confirmation.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_97-AC-03",
+          "given_when_then": "Connected-provider scopes are visible and revocable.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_97-AC-04",
+          "given_when_then": "Draft saved, sent, failed and delivered states are not conflated.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_97-AC-05",
+          "given_when_then": "Offline edits never silently overwrite another version.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_97-AC-06",
+          "given_when_then": "Credentials and one-time codes are never requested.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
+      "contract_review_note": "Acceptance criteria transcribed from the module specification; reviewer approval and test execution evidence pending."
     },
     {
       "item_id": "SR04-mod_98",
@@ -23671,10 +23886,53 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "SPEC-SR04-mod_98-AC-01",
+          "given_when_then": "Original files remain recoverable after editing/export failure.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_98-AC-02",
+          "given_when_then": "Redaction tests confirm hidden content cannot be extracted from output.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_98-AC-03",
+          "given_when_then": "Unsupported formats are rejected safely.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_98-AC-04",
+          "given_when_then": "Export clearly identifies edited copies and applied transformations.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_98-AC-05",
+          "given_when_then": "Cloud processing never occurs without explicit consent.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_98-AC-06",
+          "given_when_then": "Temporary sensitive files are removed according to documented lifecycle.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
+      "contract_review_note": "Acceptance criteria transcribed from the module specification; reviewer approval and test execution evidence pending."
     },
     {
       "item_id": "SR04-mod_99",
@@ -23805,10 +24063,53 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "SPEC-SR04-mod_99-AC-01",
+          "given_when_then": "No decoded URL opens automatically.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_99-AC-02",
+          "given_when_then": "Camera is inactive outside an explicit scan session.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_99-AC-03",
+          "given_when_then": "Generated payload matches user input exactly after defined encoding normalization.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_99-AC-04",
+          "given_when_then": "Wi-Fi secret exposure warning is shown when relevant.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_99-AC-05",
+          "given_when_then": "Utility never represents decode as payment or destination verification.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_99-AC-06",
+          "given_when_then": "Offline generation works for the supported baseline formats.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
+      "contract_review_note": "Acceptance criteria transcribed from the module specification; reviewer approval and test execution evidence pending."
     },
     {
       "item_id": "SR04-mod_100",
@@ -24168,10 +24469,67 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "SPEC-SR04-mod_101-AC-01",
+          "given_when_then": "Unsupported or malformed files fail safely without corrupting originals.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_101-AC-02",
+          "given_when_then": "File parsing is isolated and bounded by size, time, memory and expansion limits.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_101-AC-03",
+          "given_when_then": "Output is written separately and validated before being marked ready.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_101-AC-04",
+          "given_when_then": "Compression warnings disclose potential quality/metadata loss.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_101-AC-05",
+          "given_when_then": "No remote processing occurs without explicit consent.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_101-AC-06",
+          "given_when_then": "Temporary data cleanup and failure recovery are documented and tested.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_101-AC-07",
+          "given_when_then": "Format support and library licences are recorded and reviewed.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        },
+        {
+          "id": "SPEC-SR04-mod_101-AC-08",
+          "given_when_then": "Partial batch failure is accurately represented.",
+          "test_level": "Unit / integration / E2E / manual specialist review as applicable",
+          "test_data": "Synthetic and boundary fixtures; source and stale-data variants where applicable.",
+          "evidence": "Pending executable test IDs, review record and exact commit SHA."
+        }
+      ],
+      "specification_acceptance_criteria_count": 8,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
+      "contract_review_note": "Acceptance criteria transcribed from the module specification; reviewer approval and test execution evidence pending."
     },
     {
       "item_id": "SR04-mod_102",
