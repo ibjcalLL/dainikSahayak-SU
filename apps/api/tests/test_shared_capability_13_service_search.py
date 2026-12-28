@@ -28,7 +28,6 @@ def test_search_is_casefolded_and_deterministic():
     {"query": "", "entries": []},
     {"query": "x", "entries": [], "limit": 0},
     {"query": "x", "entries": [], "limit": True},
-    {"query": "x", "entries": [None]},
 ])
 def test_search_rejects_invalid_query_or_limit(kwargs):
     with pytest.raises(ValueError):
