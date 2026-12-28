@@ -44,3 +44,25 @@ assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, ca
 assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, display_name: "Unsafe" + String.fromCharCode(0) + "label" }] }), /invalid capability record/);
 
 console.log("PASS: 23 catalogue payload and search normalization checks");
+
+
+import {
+  parseCatalogueSuggestionsPayload,
+  parseUnifiedCataloguePayload,
+} from "../src/cataloguePayload.ts";
+
+const unifiedPage = {
+  results: [
+    { kind: "module", id: "mod_10", display_name: "Loan EMI Calculator", lifecycle_status: "planned" },
+    { kind: "capability", id: "13", display_name: "Unified catalogue search", lifecycle_status: "implemented" },
+  ],
+  pagination: { limit: 20, offset: 0, total: 2, has_more: false, next_offset: null },
+};
+assert.deepEqual(parseUnifiedCataloguePayload(unifiedPage), unifiedPage);
+assert.deepEqual(parseCatalogueSuggestionsPayload({ results: unifiedPage.results }), unifiedPage.results);
+assert.throws(() => parseUnifiedCataloguePayload({ ...unifiedPage, pagination: { ...unifiedPage.pagination, has_more: true } }), /inconsistent pagination/);
+assert.throws(() => parseUnifiedCataloguePayload({ ...unifiedPage, pagination: { ...unifiedPage.pagination, total: 141 } }), /invalid pagination/);
+assert.throws(() => parseUnifiedCataloguePayload({ ...unifiedPage, results: [{ ...unifiedPage.results[0], id: "mod_1000" }] }), /unsupported result kind/);
+assert.throws(() => parseUnifiedCataloguePayload({ ...unifiedPage, results: [unifiedPage.results[0], unifiedPage.results[0]] }), /duplicate results/);
+assert.throws(() => parseCatalogueSuggestionsPayload({ results: Array.from({ length: 21 }, () => unifiedPage.results[0]) }), /invalid response/);
+console.log("PASS: unified catalogue response, pagination and suggestion contract checks");
