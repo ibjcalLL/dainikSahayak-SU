@@ -13,6 +13,6 @@ assert.throws(() => buildPrintableTextDocument({title:"x".repeat(161),content:"x
 assert.throws(() => buildPrintableTextDocument({title:"x",content:" "}), /100 KB/);
 assert.throws(() => buildPrintableTextDocument({title:"x",content:"x".repeat(100_001)}), /100 KB/);
 assert.throws(() => buildPrintableTextDocument({title:"x",content:"draft",language:"xx"}), /supported document language/);
-for (const unsafe of ["bad\\u0000text","bad\\u007ftext","bad\\u202etext","bad\\u2066text"]) assert.throws(() => buildPrintableTextDocument({title:"title",content:unsafe}), /control or directional override/);
+for (const unsafe of [0, 0x7f, 0x202e, 0x2066].map(code => "bad" + String.fromCodePoint(code) + "text")) assert.throws(() => buildPrintableTextDocument({title:"title",content:unsafe}), /control or directional override/);
 assert.doesNotThrow(() => buildPrintableTextDocument({title:"A safe title",content:"বাংলা\\nहिन्दी\\tעברית"}));
 console.log("Reusable printable text document tests passed.");
