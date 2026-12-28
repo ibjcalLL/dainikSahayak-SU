@@ -100,8 +100,14 @@ def test_identity_document_guide_requires_json_boolean_for_adult_confirmation():
 
 
 def test_module_exposes_reviewable_assumption_metadata():
+    payload = {
+        "document_type": "aadhaar",
+        "task": "update_contact",
+        "language": "en",
+        "applicant_is_adult": True,
+    }
     with TestClient(app) as client:
-        result = client.post("/api/v1/modules/mod_29/draft", json=BASE).json()
+        result = client.post("/api/v1/modules/mod_29/guide", json=payload).json()
     assert result["module_code"] == "mod_29"
     assert result["adult_confirmation"] == "confirmed"
     assert result["guidance_scope"] == "general_preparation_checklist"
