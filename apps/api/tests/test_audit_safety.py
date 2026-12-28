@@ -35,3 +35,9 @@ def test_metadata_is_unicode_normalized_and_bounded():
 def test_control_characters_are_rejected():
     with pytest.raises(ValueError, match="control"):
         sanitize_audit_metadata({"reason_code": "ok\nsecret"})
+
+
+@pytest.mark.parametrize("value", ["safe\u202ehidden", "line\u2028break", "line\u2029break", "zero\u200bwidth"])
+def test_invisible_unicode_formatting_and_line_controls_are_rejected(value):
+    with pytest.raises(ValueError, match="invisible formatting"):
+        sanitize_audit_metadata({"reason_code": value})
