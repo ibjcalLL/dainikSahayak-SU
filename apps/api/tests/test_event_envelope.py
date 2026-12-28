@@ -95,6 +95,6 @@ def test_event_payload_keys_at_utf8_byte_ceiling_are_accepted():
 
 
 def test_event_payload_enforces_a_total_nested_item_budget():
-    payload = {"items": [{"value": index} for index in range(5_001)]}
+    payload = {"items": [{"values": list(range(200))} for _ in range(100)]}
     with pytest.raises(ValueError, match="total item count"):
         event(payload=payload)
