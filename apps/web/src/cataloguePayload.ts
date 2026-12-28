@@ -89,3 +89,80 @@ export function parseCapabilitySearchPayload(payload: unknown): CapabilitySearch
     };
   });
 }
+
+
+export type UnifiedCatalogueResult =
+  | { kind: "module"; id: string; display_name: string; lifecycle_status: string }
+  | { kind: "capability"; id: string; display_name: string; lifecycle_status: string };
+
+export type CataloguePagination = {
+  limit: number;
+  offset: number;
+  total: number;
+  has_more: boolean;
+  next_offset: number | null;
+};
+
+export type UnifiedCataloguePage = {
+  results: UnifiedCatalogueResult[];
+  pagination: CataloguePagination;
+};
+
+/** Validate the unified API contract before rendering or paging through catalogue results. */
+export function parseUnifiedCataloguePayload(payload: unknown): UnifiedCataloguePage {
+  if (!isRecord(payload) || !Array.isArray(payload.results) || payload.results.length > 100
+    || !isRecord(payload.pagination)) {
+    throw new Error("The unified catalogue returned an invalid response.");
+  }
+  const page = payload.pagination;
+  if (!Number.isInteger(page.limit) || (page.limit as number) < 1 || (page.limit as number) > 100
+    || !Number.isInteger(page.offset) || (page.offset as number) < 0 || (page.offset as number) > 1000
+    || !Number.isInteger(page.total) || (page.total as number) < 0 || (page.total as number) > 140
+    || typeof page.has_more !== "boolean"
+    || !(page.next_offset === null || (Number.isInteger(page.next_offset)
+      && (page.next_offset as number) >= 0 && (page.next_offset as number) <= 1000))) {
+    throw new Error("The unified catalogue returned invalid pagination metadata.");
+  }
+  if (page.has_more !== (page.next_offset !== null)
+    || (page.next_offset !== null && page.next_offset !== (page.offset as number) + (page.limit as number))) {
+    throw new Error("The unified catalogue returned inconsistent pagination metadata.");
+  }
+  const results = payload.results.map((item): UnifiedCatalogueResult => {
+    if (!isRecord(item) || !boundedString(item.id, 32)
+      || !boundedString(item.display_name, 160)
+      || !boundedString(item.lifecycle_status, 64)) {
+      throw new Error("The unified catalogue returned an invalid result.");
+    }
+    if (item.kind === "module" && item.id.toLowerCase().startsWith("mod_")
+      && item.id.slice(4).length >= 2 && item.id.slice(4).length <= 3
+      && [...item.id.slice(4)].every(character => character >= "0" && character <= "9")) {
+      return { kind: "module", id: item.id, display_name: item.display_name, lifecycle_status: item.lifecycle_status };
+    }
+    if (item.kind === "capability" && item.id.length >= 1 && item.id.length <= 2
+      && [...item.id].every(character => character >= "0" && character <= "9")) {
+      return { kind: "capability", id: item.id, display_name: item.display_name, lifecycle_status: item.lifecycle_status };
+    }
+    throw new Error("The unified catalogue returned an unsupported result kind or identifier.");
+  });
+  const keys = results.map(item => item.kind + ":" + item.id);
+  if (new Set(keys).size !== keys.length) throw new Error("The unified catalogue returned duplicate results.");
+  return {
+    results,
+    pagination: {
+      limit: page.limit as number, offset: page.offset as number, total: page.total as number,
+      has_more: page.has_more, next_offset: page.next_offset as number | null,
+    },
+  };
+}
+
+/** Validate bounded prefix suggestions from the unified catalogue endpoint. */
+export function parseCatalogueSuggestionsPayload(payload: unknown): UnifiedCatalogueResult[] {
+  if (!isRecord(payload) || !Array.isArray(payload.results) || payload.results.length > 20) {
+    throw new Error("The catalogue suggestions returned an invalid response.");
+  }
+  return parseUnifiedCataloguePayload({
+    results: payload.results,
+    pagination: { limit: Math.max(1, payload.results.length), offset: 0, total: payload.results.length,
+      has_more: false, next_offset: null },
+  }).results;
+}
