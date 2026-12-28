@@ -85,3 +85,14 @@ def test_gst_profit_uses_decimal_paise_rounding_and_rejects_extra_fields():
     assert result["total_cost"] == 0.12
     assert result["profit_before_tax_adjustments"] == 0.03
     assert extra.status_code == 422
+
+
+def test_gst_profit_response_classifies_profit_break_even_and_loss():
+    cases = [(600, 1000, "profit"), (500, 500, "break_even"), (700, 500, "loss")]
+    with TestClient(app) as client:
+        for cost, sale, expected in cases:
+            response = client.post("/api/v1/modules/mod_12/calculate", json={
+                "purchase_cost": cost, "selling_price_before_tax": sale, "gst_rate_percent": 0,
+            })
+            assert response.status_code == 200
+            assert response.json()["profit_status"] == expected
