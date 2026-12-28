@@ -590,5 +590,7 @@
         "No emergency response, police filing, FIR registration, device tracking, SIM block or recovery guarantee."
       ]
     }
-  ]
+  ],
+  "superseded_by": "docs/delivery/41-complete-140-feature-contracts-draft.json",
+  "supersession_note": "This initial 10-item draft is retained for historical traceability. The 140-item consolidated draft is the active contract baseline; none of the 140 contracts is approved until independent specialist review."
 }
