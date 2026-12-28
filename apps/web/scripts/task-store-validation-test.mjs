@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, calculateSyncRetryAt, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, calculateSyncRetryAt, applySyncOperationFailure, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -126,6 +126,19 @@ assert.throws(() => renewSyncOperationLease([validOperation], validOperation.ide
 assert.throws(() => renewSyncOperationLease([renewableLease], renewableLease.idempotencyKey, renewableLease.leaseId, 400, 999), /Invalid offline sync lease renewal/, "lease renewal duration is bounded");
 assert.throws(() => renewSyncOperationLease([renewableLease], "not-a-uuid", renewableLease.leaseId, 400, 60000), /Invalid offline sync lease renewal/, "lease renewal requires a canonical idempotency key");
 
+
+const retryCeilingOperation = { ...validOperation, attempts: 29, nextAttemptAt: 0 };
+const quarantinedQueue = applySyncOperationFailure([retryCeilingOperation], validOperation.idempotencyKey, "final delivery failure", 9000);
+assert.equal(quarantinedQueue[0].attempts, 30, "the retry ceiling is recorded exactly");
+assert.equal(quarantinedQueue[0].deadLetteredAt, 9000, "the terminal failure is retained with a quarantine timestamp");
+assert.equal(quarantinedQueue[0].leaseId, null, "terminal failure releases the worker lease");
+assert.deepEqual(selectDueSyncOperations(quarantinedQueue, 9000), [], "quarantined operations are never automatically replayed");
+assert.equal(summarizeSyncQueue(quarantinedQueue, 9000).deadLetterCount, 1, "queue summary exposes terminal count without payloads");
+assert.equal(summarizeSyncQueue(quarantinedQueue, 9000).pendingCount, 0, "quarantined work is not counted as automatically pending");
+assert.throws(() => applySyncOperationFailure(quarantinedQueue, validOperation.idempotencyKey, "again", 10000), /already quarantined/, "terminal failures cannot silently re-enter retry");
+assert.equal(isValidSyncQueue([{ ...quarantinedQueue[0], deadLetteredAt: -1 }]), false, "invalid quarantine timestamps fail closed");
+assert.equal(isValidSyncQueue([{ ...quarantinedQueue[0], attempts: 29 }]), false, "quarantine requires the retry ceiling");
+
 const replacement = mergeTaskSyncOperations([validOperation], [
   { kind: "task-upsert", taskId: 7, payload: { ...validTask, title: "Updated task" } }
 ], 200, () => "123e4567-e89b-42d3-a456-426614174099");
@@ -229,7 +242,7 @@ const summary = summarizeSyncQueue([
   validOperation,
   { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", taskId: 8, payload: { ...validTask, id: 8 }, createdAt: 200, attempts: 2, nextAttemptAt: 500, lastError: "network unavailable" }
 ], 300);
-assert.deepEqual(summary, { pendingCount: 2, dueCount: 1, scheduledCount: 1, failedCount: 1, oldestPendingAt: 100 }, "outbox summary exposes safe counts and oldest timestamp only");
+assert.deepEqual(summary, { pendingCount: 2, dueCount: 1, scheduledCount: 1, failedCount: 1, deadLetterCount: 0, oldestPendingAt: 100 }, "outbox summary exposes safe counts and oldest timestamp only");
 assert.equal(getNextSyncRetryAt([
   validOperation,
   { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001", taskId: 8, payload: { ...validTask, id: 8 }, createdAt: 200, nextAttemptAt: 500 }
@@ -240,7 +253,7 @@ assert.throws(() => getNextSyncRetryAt([], -1), /Invalid offline sync retry sche
 assert.throws(() => getNextSyncRetryAt([{ ...validOperation, lastError: "unsafe\u202Etext" }], 300), /Invalid offline sync retry schedule/, "invalid queues fail closed");
 assert.throws(() => summarizeSyncQueue([{ ...validOperation, lastError: "unsafe\u202Etext" }], 300), /Invalid offline sync queue summary/, "invalid queues fail closed");
 assert.throws(() => summarizeSyncQueue([], -1), /Invalid offline sync queue summary/, "invalid summary clocks are rejected");
-assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
+assert.deepEqual(summarizeSyncQueue([], 300), { pendingCount: 0, dueCount: 0, scheduledCount: 0, failedCount: 0, deadLetterCount: 0, oldestPendingAt: null }, "empty outbox has a stable zero summary");
 
 console.log("PASS: 50 offline task and sync queue validation checks");
 
