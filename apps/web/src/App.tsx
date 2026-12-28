@@ -20,6 +20,7 @@ import AiMitra from "./AiMitra";
 import { createUniqueTaskId, commitLocalTasksWithSync, readLocalTasks, readPendingSyncOperations, writeLocalTasks } from "./taskStore";
 import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
+import BankKycUpdate from "./BankKycUpdate";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
 import { readDashboardPreferences, writeDashboardPreferences } from "./dashboardPreferences";
 import { mergeImportedTasks } from "./localTaskMerge";
@@ -358,6 +359,7 @@ export default function App() {
         </div>
       </section>
       <ModuleDirectory />
+      <BankKycUpdate />
       <PrivacyControls tasks={tasks} onImport={async (incoming) => {
         if (!storageWritable) throw new Error("Local storage could not be read safely. Existing data was preserved; reload after resolving the storage issue.");
         const nextTasks = mergeImportedTasks(tasks, incoming);
