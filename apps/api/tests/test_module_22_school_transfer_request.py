@@ -127,3 +127,15 @@ def test_transfer_request_rejects_bidi_controls_and_preserves_indic_joiners():
         )
     assert valid.status_code == 200
     assert "অঞ্জনা\u200d দাস" in valid.json()["draft"]
+
+
+def test_school_transfer_response_exposes_declared_request_context():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_22/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["transfer_reason"] == BASE["transfer_reason"]
+    assert result["purpose"] == BASE["purpose"]
+    assert result["last_attendance_date"] == BASE["last_attendance_date"]
+    assert result["destination_school"] == BASE["destination_school"]
+    assert result["document_category_count"] == str(len(BASE["document_categories"]))
