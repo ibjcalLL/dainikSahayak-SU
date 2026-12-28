@@ -121,3 +121,9 @@ def test_land_conversion_exposes_factor_for_reproducible_review():
         )
     assert response.status_code == 200
     assert response.json()["conversion_factor"] == "0.404685642240"
+
+
+def test_land_area_conversion_rejects_boolean_numeric_input():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_30/convert", json={"area": True, "source_unit": "acre", "target_unit": "hectare"})
+    assert response.status_code == 422
