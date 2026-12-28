@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_15", tags=["mod_15-mandi-harvest-profit-calculator"])
 _CENT = Decimal("0.01")
