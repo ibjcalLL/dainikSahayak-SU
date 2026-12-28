@@ -107,7 +107,7 @@ export default function ModuleDirectory() {
     setLifecycle("all");
   }
 
-  return <section className="panel module-directory" id="services" aria-labelledby="module-directory-title">
+  return <section className="panel module-directory" aria-labelledby="module-directory-title">
     <div className="directory-hero">
       <div>
         <p className="eyebrow">SUPREME ULTRA · CONTROL CENTRE</p>
