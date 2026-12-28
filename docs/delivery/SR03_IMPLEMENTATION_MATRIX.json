@@ -1254,14 +1254,35 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No emergency alert engine, trigger evaluation, recipient consent workflow, dispatch, delivery receipt or escalation implementation found.",
+        "No reliable emergency response provider is approved; the specification explicitly disclaims guaranteed dispatch."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "docs/modules/specifications/mod_62-family-emergency-contact-manager.md",
+          "role": "related_domain_specification",
+          "limitation": "Draft specification describes user-controlled emergency contacts and alert states; no alert engine source or executable tests are present."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "role": "related_notification_provider_inventory",
+          "limitation": "INT-09 is unidentified and external calls are disabled; registry is not an emergency alert engine."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "role": "related_provider_gate_test",
+          "limitation": "Tests fail-closed provider inventory only; no emergency alert triggers, consent, delivery or escalation are exercised."
+        }
+      ]
     },
     {
       "capability_id": "29",
@@ -1271,14 +1292,45 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No voice intent classifier/router, typed action contract, permission re-check, preview/confirmation, cancellation or execution receipt found.",
+        "Speech transcript collection and local reminder proposals are adjacent primitives, not a command workflow engine."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "docs/ux/05-ai-mitra-conversational-and-voice-ux.md",
+          "role": "related_interaction_specification",
+          "limitation": "Proposes voice interaction, intent confirmation and guided workflows; it is a UX specification, not an executable workflow engine."
+        },
+        {
+          "path": "apps/web/src/speechTranscript.ts",
+          "role": "adjacent_speech_input",
+          "limitation": "Collects and bounds browser speech transcripts; it does not classify intents, resolve module actions or execute workflows."
+        },
+        {
+          "path": "apps/web/scripts/speech-transcript-test.mjs",
+          "role": "adjacent_speech_input_test",
+          "limitation": "Tests transcript accumulation and grapheme-safe truncation only; no command routing or workflow execution."
+        },
+        {
+          "path": "apps/web/src/taskAutomation.ts",
+          "role": "adjacent_local_task_rule_evaluator",
+          "limitation": "Evaluates bounded local task rules and emits reminder proposals only; no voice intent routing or multi-module execution."
+        },
+        {
+          "path": "apps/web/scripts/task-automation-test.mjs",
+          "role": "adjacent_rule_evaluator_test",
+          "limitation": "Tests deterministic reminder proposals and hostile inputs only; no voice command workflow."
+        }
+      ]
     },
     {
       "capability_id": "30",
@@ -1288,14 +1340,35 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No recommendation service, user preference/signal model, opt-out, explanation, fairness evaluation or recommendation-specific tests found.",
+        "Catalogue query ranking is search relevance only and must not be counted as recommendation implementation."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/catalogue_search.py",
+          "role": "adjacent_deterministic_catalogue_ranking",
+          "limitation": "Ranks catalogue name/code matches for a user-entered query; it does not personalise recommendations or use consented preference signals."
+        },
+        {
+          "path": "apps/api/tests/test_catalogue_search.py",
+          "role": "adjacent_search_ranking_test",
+          "limitation": "Tests Unicode search normalisation, token matching and deterministic ranking, not recommendation quality or personalisation."
+        },
+        {
+          "path": "apps/web/src/ServiceSearch.tsx",
+          "role": "adjacent_catalogue_search_ui",
+          "limitation": "Searches approved service and capability catalogue entries; it is not a recommendation feed or personalisation engine."
+        }
+      ]
     },
     {
       "capability_id": "31",
@@ -1305,14 +1378,19 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No in-product feedback/rating API, submission UI, consent model, moderation, abuse handling, retention policy or feedback-specific tests found.",
+        "No feedback ownership, response state or rating publication controls are implemented."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": []
     },
     {
       "capability_id": "32",
@@ -1322,14 +1400,25 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No in-product support intake, case ID/state model, staff access controls, consented diagnostic attachments, escalation or closure workflow found.",
+        "Repository-level issue guidance is not an operational helpdesk engine; no helpdesk-specific source or tests were found."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "SUPPORT.md",
+          "role": "repository_project_support_guidance",
+          "limitation": "Documents how repository users can file project issues and redact secrets; it is not an in-product user helpdesk, case-management or support workflow."
+        }
+      ]
     },
     {
       "capability_id": "33",
@@ -1409,14 +1498,40 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No fraud/risk signal collection, feature/provenance model, anomaly scoring, explainability, human review queue, appeal workflow or dedicated risk tests found.",
+        "Audit metadata sanitisation and access control are security foundations, not an advanced fraud/risk detector."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_complete_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/audit_safety.py",
+          "role": "adjacent_audit_metadata_sanitisation",
+          "limitation": "Allow-lists and redacts sensitive audit metadata; it does not score fraud/risk signals, detect anomalies, explain risk decisions or support appeals."
+        },
+        {
+          "path": "apps/api/tests/test_audit_safety.py",
+          "role": "adjacent_audit_metadata_sanitisation_test",
+          "limitation": "Tests metadata allow-listing, secret rejection and bounded Unicode-safe values only; no fraud/risk detection behaviour is tested."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/authorization.py",
+          "role": "adjacent_deny_by_default_authorization",
+          "limitation": "Enforces exact resource grants and deny-by-default access; it is not a fraud detection or risk scoring engine."
+        },
+        {
+          "path": "apps/api/tests/test_authorization.py",
+          "role": "adjacent_authorization_test",
+          "limitation": "Tests access-control decisions and malformed grants; not fraud detection."
+        }
+      ]
     },
     {
       "capability_id": "36",
@@ -1426,14 +1541,30 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No automated backup orchestration, encrypted snapshot job, immutable backup store, key recovery mechanism, restore validator or disaster-recovery drill implementation found.",
+        "RPO/RTO, retention, cadence, recovery region and provider choices remain open; no execution evidence."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_complete_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "docs/security/07-backup-disaster-recovery-and-continuity.md",
+          "role": "backup_disaster_recovery_design",
+          "limitation": "Proposes backup controls, recovery sequence and restore drills; explicitly leaves provider, cadence, retention, key recovery and RPO/RTO undecided."
+        },
+        {
+          "path": "docs/security/14-security-verification-test-catalog-and-release-gates.md",
+          "role": "planned_security_verification_catalog",
+          "limitation": "Defines future evidence discipline and planned security tests; does not evidence backup execution or a restore drill."
+        }
+      ]
     },
     {
       "capability_id": "37",
@@ -1441,16 +1572,34 @@
       "implementation_status": "not_verified",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "Only basic liveness and database-readiness endpoints are present; no service-level indicators/objectives, error taxonomy, metrics export, alert routing, trace redaction or incident management found.",
+        "No dedicated health/monitoring tests or operational SLO evidence found."
+      ],
+      "notes": "mapping_complete_partial_liveness_readiness_source_only_no_dedicated_monitoring_tests_or_full_slo_telemetry_alerting",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "role": "partial_liveness_readiness_endpoints",
+          "limitation": "Implements /health/live and /health/ready; readiness checks database reachability only. No SLO metrics, telemetry pipeline, alerting, distributed traces, incident links or privacy-redaction verification."
+        },
+        {
+          "path": "docs/security/14-security-verification-test-catalog-and-release-gates.md",
+          "role": "related_release_verification_plan",
+          "limitation": "Describes future security/release evidence requirements, not monitoring/availability acceptance or executed monitoring tests."
+        }
+      ]
     },
     {
       "capability_id": "38",
@@ -1460,23 +1609,54 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No active admin console, administrator authentication/MFA, privileged RBAC, approval separation, break-glass process, audited admin actions or dedicated admin tests found.",
+        "Admin profile is expressly inactive; identity and resource-authorization primitives must not be represented as admin-console implementation."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_complete_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "docs/security/11-wp-08-inactive-admin-profile-and-activation-security-boundary.md",
+          "role": "admin_console_inactive_placeholder_specification",
+          "limitation": "Explicitly states the admin profile is inactive and no admin login, admin API, RBAC or privileged operations exist."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/auth.py",
+          "role": "adjacent_identity_security_primitives",
+          "limitation": "Provides password hashing and opaque session-token primitives; public authentication routes remain disabled and this is not an admin console."
+        },
+        {
+          "path": "apps/api/tests/test_auth.py",
+          "role": "adjacent_identity_primitive_tests",
+          "limitation": "Tests password/token primitives only; no administrator login, MFA, role management or console workflow."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/authorization.py",
+          "role": "adjacent_resource_authorization_primitives",
+          "limitation": "Provides deny-by-default resource authorization; does not implement privileged admin roles, approvals, break-glass or admin UI."
+        },
+        {
+          "path": "apps/api/tests/test_authorization.py",
+          "role": "adjacent_resource_authorization_tests",
+          "limitation": "Tests resource grants and denial boundaries; no admin control-plane tests."
+        }
+      ]
     }
   ],
   "mapping_progress": {
     "total_capabilities": 38,
-    "previously_mapped": 24,
-    "mapped_this_command": 5,
-    "mapped_total": 29,
-    "remaining_unmapped": 9,
-    "command_window": "3 of 5",
+    "previously_mapped": 34,
+    "mapped_this_command": 4,
+    "mapped_total": 38,
+    "remaining_unmapped": 0,
+    "command_window": "5 of 5",
     "mapping_is_not_implementation_or_acceptance": true
   }
 }
