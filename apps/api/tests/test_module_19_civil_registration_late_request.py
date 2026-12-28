@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
+from dainik_sahayak_api.modules import civil_registration_late_request as civil_registration_module
 
 
 BASE = {
@@ -44,7 +45,7 @@ def test_death_late_request_has_distinct_subject():
 
 
 def test_future_event_date_is_rejected():
-    payload = {**BASE, "event_date": (date.today() + timedelta(days=1)).isoformat()}
+    payload = {**BASE, "event_date": (civil_registration_module.india_today() + timedelta(days=1)).isoformat()}
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_19/draft", json=payload)
     assert response.status_code == 422
@@ -150,3 +151,13 @@ def test_civil_registration_response_exposes_structured_request_context():
     assert result["event_date"] == "2020-04-12"
     assert result["registration_search_status"] == "not_checked"
     assert result["supporting_document_category_count"] == "2"
+
+
+def test_civil_registration_uses_india_local_date_for_future_check_and_generation(monkeypatch):
+    monkeypatch.setattr(civil_registration_module, "india_today", lambda: date(2026, 12, 29))
+    with TestClient(app) as client:
+        today = client.post("/api/v1/modules/mod_19/draft", json={**BASE, "event_date": "2026-12-29"})
+        future = client.post("/api/v1/modules/mod_19/draft", json={**BASE, "event_date": "2026-12-30"})
+    assert today.status_code == 200
+    assert today.json()["generated_on"] == "2026-12-29"
+    assert future.status_code == 422
