@@ -29,5 +29,7 @@ def sanitize_audit_metadata(metadata: Mapping[str, object]) -> dict[str, str]:
             raise ValueError("Audit metadata cannot contain control or invisible formatting characters")
         if len(value) > _MAX_VALUE_LENGTH:
             raise ValueError("Audit metadata value exceeds the length limit")
+        if key in safe:
+            raise ValueError("Audit metadata contains duplicate normalized field names")
         safe[key] = value
     return safe
