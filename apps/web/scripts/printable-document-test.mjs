@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { buildPrintableTextDocument } from "../src/printableDocument.ts";
+const html = await buildPrintableTextDocument({title:"Quarterly report <draft>",content:"বাংলা আবেদন\\n<script>alert(1)</script> & 'quoted'",language:"bn"}).text();
+assert.ok(html.includes('<html lang="bn">'));
+assert.ok(html.includes("<title>Quarterly report &lt;draft&gt;</title>"));
+assert.ok(html.includes("<h1>Quarterly report &lt;draft&gt;</h1>"));
+assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+assert.ok(html.includes("&amp; &#39;quoted&#39;"));
+assert.ok(html.includes("default-src 'none'"));
+assert.ok(!html.includes("<script>"));
+assert.throws(() => buildPrintableTextDocument({title:" ",content:"x"}), /title/);
+assert.throws(() => buildPrintableTextDocument({title:"x".repeat(161),content:"x"}), /160/);
+assert.throws(() => buildPrintableTextDocument({title:"x",content:" "}), /100 KB/);
+assert.throws(() => buildPrintableTextDocument({title:"x",content:"x".repeat(100_001)}), /100 KB/);
+assert.throws(() => buildPrintableTextDocument({title:"x",content:"draft",language:"xx"}), /supported document language/);
+for (const unsafe of [0, 0x7f, 0x202e, 0x2066].map(code => "bad" + String.fromCodePoint(code) + "text")) assert.throws(() => buildPrintableTextDocument({title:"title",content:unsafe}), /control or directional override/);
+assert.doesNotThrow(() => buildPrintableTextDocument({title:"A safe title",content:"বাংলা\\nहिन्दी\\tעברית"}));
+console.log("Reusable printable text document tests passed.");
