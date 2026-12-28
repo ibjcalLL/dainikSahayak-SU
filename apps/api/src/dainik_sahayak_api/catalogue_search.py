@@ -41,3 +41,27 @@ def rank_catalogue_items(
         ranked.append((score, code, name, item))
     ranked.sort(key=lambda entry: (entry[0], entry[1], entry[2]))
     return [entry[3] for entry in ranked]
+
+
+def suggest_catalogue_items(
+    items: Sequence[Mapping[str, Any]],
+    query: str,
+    *,
+    code_key: str,
+    name_key: str,
+) -> list[Mapping[str, Any]]:
+    """Return prefix-only suggestions; every typed token must start a catalogue word."""
+    tokens = normalize_search_text(query).split()
+    if not tokens:
+        return []
+    ranked: list[tuple[int, str, str, Mapping[str, Any]]] = []
+    for item in items:
+        code = normalize_search_text(item.get(code_key, ""))
+        name = normalize_search_text(item.get(name_key, ""))
+        words = (code + " " + name).split()
+        if not all(any(word.startswith(token) for word in words) for token in tokens):
+            continue
+        exact_prefix = int(any(field.startswith(normalize_search_text(query)) for field in (code, name)))
+        ranked.append((0 if exact_prefix else 1, code, name, item))
+    ranked.sort(key=lambda entry: (entry[0], entry[1], entry[2]))
+    return [entry[3] for entry in ranked]
