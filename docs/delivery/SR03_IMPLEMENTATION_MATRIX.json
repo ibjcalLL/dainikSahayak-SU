@@ -1,0 +1,984 @@
+{
+  "schema_version": 1,
+  "programme": "Dainik Sahayak Supreme Ultra",
+  "matrix": "SR03_IMPLEMENTATION_MATRIX",
+  "baseline": {
+    "branch": "main",
+    "commit": "30adbb6d833607dd654cf03a033d25adc6983d3b",
+    "audit_date": "2026-12-28",
+    "source_register": "docs/platform/01-shared-platform-capability-register.md"
+  },
+  "scope": {
+    "target": 38,
+    "formally_accepted": 0
+  },
+  "status_legend": {
+    "not_verified": "No complete implementation verification",
+    "partial_evidence_only": "Mapped source/test evidence exists but completeness is unproven",
+    "implemented": "All specified requirements coded",
+    "integrated": "Required consumers and workflows wired",
+    "verified": "Required tests and checks passed",
+    "accepted": "Formal acceptance approved"
+  },
+  "rules": [
+    "A path mapping is evidence of an artifact only, not proof of behaviour or completion.",
+    "Criteria remain pending until capability-specific requirements are decomposed and reviewed.",
+    "Test execution, runtime/device checks, provider authorization and end-to-end integration are not inferred."
+  ],
+  "capabilities": [
+    {
+      "capability_id": "01",
+      "name": "Multilingual voice assistant",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/indicSpeech.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/speechTranscript.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/indic-speech-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/speech-transcript-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "02",
+      "name": "Bengali, Banglish, Hindi, Hinglish and English interface",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/indic-fonts.css",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/indicSpeech.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/indic-text-smoke-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/indic-phonetics-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "03",
+      "name": "Offline and online operating modes",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/networkProfile.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/taskStore.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/localTaskImport.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/localTaskExport.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/offlineAssistant.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/network-profile-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/task-store-validation-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/local-task-import-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/local-task-export-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/offline-assistant-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "04",
+      "name": "AI-powered question-answering assistant",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/AiMitra.tsx",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/assistantQuery.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/boundedResponse.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/offlineAssistant.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/assistant-query-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/bounded-response-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/assistant-privacy-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/offline-assistant-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "05",
+      "name": "Document creation, editing and PDF export",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "06",
+      "name": "OCR and document scanning",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "07",
+      "name": "Speech-to-text and text-to-speech",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/indicSpeech.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/speechTranscript.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/indic-speech-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/speech-transcript-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "08",
+      "name": "Family profiles and controlled sharing",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "09",
+      "name": "Daily reminders and intelligent notifications",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "10",
+      "name": "Secure local database and backup",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/taskStore.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/localTaskImport.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/localTaskExport.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/task-store-validation-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/local-task-import-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/local-task-export-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "11",
+      "name": "Verified UPI payment integration",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "12",
+      "name": "Location-aware service discovery",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "13",
+      "name": "Search across all services",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/ServiceSearch.tsx",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/directoryPayload.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/cataloguePayload.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/directory-payload-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/catalogue-payload-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/tests/test_catalog.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "14",
+      "name": "One-command workflows across multiple services",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "15",
+      "name": "Plugin architecture for future expansion",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "16",
+      "name": "Accessibility support for senior citizens",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/styles.css",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/accessibility-source-contract-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "17",
+      "name": "Data export, deletion and privacy controls",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/PrivacyControls.tsx",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/localTaskExport.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/localTaskImport.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/assistant-privacy-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/local-task-export-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/local-task-import-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "18",
+      "name": "Modular architecture for future expansion to 100+ services",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/directoryPayload.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/directory-payload-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/tests/test_catalog.py",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/tests/test_platform_contracts.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "19",
+      "name": "Personalised Smart Dashboard",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/dashboardPreferences.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/dashboard-preferences-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "20",
+      "name": "Intelligent Task Automation",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/taskAutomation.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/task-automation-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "21",
+      "name": "Universal Form Autofill Engine",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "22",
+      "name": "Document Authenticity & Verification Adapter",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "23",
+      "name": "Digital Signature & eSign Integration",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "24",
+      "name": "Government Integration Gateway",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "25",
+      "name": "DigiLocker Integration Adapter",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "26",
+      "name": "UPI Payment Gateway Adapter",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "27",
+      "name": "Smart Notification Delivery (push, SMS, email)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "28",
+      "name": "Family Emergency Alert Engine",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "29",
+      "name": "Voice Command Workflow Engine",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "30",
+      "name": "Intelligent Recommendation Engine",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "31",
+      "name": "User Feedback & Rating Engine",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "32",
+      "name": "Helpdesk & Support Engine",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "33",
+      "name": "Data Import & Export Engine",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/localTaskImport.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/localTaskExport.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/local-task-import-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/local-task-export-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "34",
+      "name": "Low-Bandwidth Optimisation Engine",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/web/src/networkProfile.ts",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/src/boundedResponse.ts",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/web/scripts/network-profile-test.mjs",
+          "exists_on_baseline": true
+        },
+        {
+          "path": "apps/web/scripts/bounded-response-test.mjs",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "partial_evidence_only"
+    },
+    {
+      "capability_id": "35",
+      "name": "Advanced Fraud & Risk Detection",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "36",
+      "name": "Automated Backup & Disaster Recovery",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "37",
+      "name": "Service Quality & Availability Monitoring",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    },
+    {
+      "capability_id": "38",
+      "name": "Admin & Platform Management Console",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "tests_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "runtime_device_status": "not_verified",
+      "provider_authorisation_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "notes": "not_verified"
+    }
+  ]
+}
