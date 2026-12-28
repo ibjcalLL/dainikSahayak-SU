@@ -60,7 +60,7 @@ def _reviewer(actor: ProviderActor, role: str, record: ProviderAuthorization) ->
     return actor.user_id not in prior
 
 def _validate_record(record: ProviderAuthorization) -> None:
-    if record.integration_id not in INTEGRATION_IDS:
+    if not isinstance(record.integration_id, str) or record.integration_id not in INTEGRATION_IDS:
         raise ValueError("Unsupported integration identifier")
     if record.external_calls_enabled is not False and record.status != "production_approved":
         raise ValueError("External calls may only be enabled in production-approved state")
