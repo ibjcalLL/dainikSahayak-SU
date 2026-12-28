@@ -1,0 +1,4156 @@
+{
+  "schema_version": "1.0.0",
+  "programme": "Dainik Sahayak Supreme Ultra",
+  "created_from_main": "0a6d452356b4212ce132c5e65e17c1447a57d162",
+  "generated_at_utc": "2026-12-28",
+  "interpretation": "Planning and evidence reconciliation artifact. No item is claimed implemented or accepted by presence of a path, test file, dashboard, PR or mapping.",
+  "owner": "Dr. Patitpaban Pal",
+  "targets": {
+    "sr03": {
+      "items": 38,
+      "accepted": 0
+    },
+    "sr04": {
+      "items": 102,
+      "accepted": 0
+    }
+  },
+  "baseline": {
+    "sr03": {
+      "mapped_rows": 38,
+      "rows_with_source_and_test_paths": 14,
+      "rows_without_any_mapped_source_or_test": 24,
+      "accepted": 0
+    },
+    "sr04": {
+      "specifications_present": 102,
+      "api_source_paths": 31,
+      "dedicated_api_test_paths": 31,
+      "ui_paths": 16,
+      "accepted": 0
+    },
+    "dependencies": {
+      "candidate_references": 27,
+      "verified_edges": 0,
+      "owner_validated_edges": 0,
+      "modules_with_candidates": 13,
+      "modules_reviewed": 102,
+      "review_limit": "Existing audit inspected only sections 10 and 16; other specification sections are not yet fully audited."
+    }
+  },
+  "capability_mapping": [
+    {
+      "id": "01",
+      "name": "Multilingual voice assistant",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/indicSpeech.ts",
+        "apps/web/src/speechTranscript.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/indic-speech-test.mjs",
+        "apps/web/scripts/speech-transcript-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "02",
+      "name": "Bengali, Banglish, Hindi, Hinglish and English interface",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/indic-fonts.css",
+        "apps/web/src/indicSpeech.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/indic-text-smoke-test.mjs",
+        "apps/web/scripts/indic-phonetics-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "03",
+      "name": "Offline and online operating modes",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/networkProfile.ts",
+        "apps/web/src/taskStore.ts",
+        "apps/web/src/localTaskImport.ts",
+        "apps/web/src/localTaskExport.ts",
+        "apps/web/src/offlineAssistant.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/network-profile-test.mjs",
+        "apps/web/scripts/task-store-validation-test.mjs",
+        "apps/web/scripts/local-task-import-test.mjs",
+        "apps/web/scripts/local-task-export-test.mjs",
+        "apps/web/scripts/offline-assistant-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "04",
+      "name": "AI-powered question-answering assistant",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/AiMitra.tsx",
+        "apps/web/src/assistantQuery.ts",
+        "apps/web/src/boundedResponse.ts",
+        "apps/web/src/offlineAssistant.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/assistant-query-test.mjs",
+        "apps/web/scripts/bounded-response-test.mjs",
+        "apps/web/scripts/assistant-privacy-test.mjs",
+        "apps/web/scripts/offline-assistant-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "05",
+      "name": "Document creation, editing and PDF export",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "06",
+      "name": "OCR and document scanning",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "07",
+      "name": "Speech-to-text and text-to-speech",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/indicSpeech.ts",
+        "apps/web/src/speechTranscript.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/indic-speech-test.mjs",
+        "apps/web/scripts/speech-transcript-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "08",
+      "name": "Family profiles and controlled sharing",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "09",
+      "name": "Daily reminders and intelligent notifications",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "10",
+      "name": "Secure local database and backup",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/taskStore.ts",
+        "apps/web/src/localTaskImport.ts",
+        "apps/web/src/localTaskExport.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/task-store-validation-test.mjs",
+        "apps/web/scripts/local-task-import-test.mjs",
+        "apps/web/scripts/local-task-export-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "11",
+      "name": "Verified UPI payment integration",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "provider/official-channel approval required before activation",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "12",
+      "name": "Location-aware service discovery",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "13",
+      "name": "Search across all services",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/ServiceSearch.tsx",
+        "apps/web/src/directoryPayload.ts",
+        "apps/web/src/cataloguePayload.ts",
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/directory-payload-test.mjs",
+        "apps/web/scripts/catalogue-payload-test.mjs",
+        "apps/api/tests/test_catalog.py"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "14",
+      "name": "One-command workflows across multiple services",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "15",
+      "name": "Plugin architecture for future expansion",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "16",
+      "name": "Accessibility support for senior citizens",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/styles.css"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/accessibility-source-contract-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "17",
+      "name": "Data export, deletion and privacy controls",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/PrivacyControls.tsx",
+        "apps/web/src/localTaskExport.ts",
+        "apps/web/src/localTaskImport.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/assistant-privacy-test.mjs",
+        "apps/web/scripts/local-task-export-test.mjs",
+        "apps/web/scripts/local-task-import-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "18",
+      "name": "Modular architecture for future expansion to 100+ services",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#original-shared-capabilities-01-18",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/ModuleDirectory.tsx",
+        "apps/web/src/directoryPayload.ts",
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/directory-payload-test.mjs",
+        "apps/api/tests/test_catalog.py",
+        "apps/api/tests/test_platform_contracts.py"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "19",
+      "name": "Personalised Smart Dashboard",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/dashboardPreferences.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/dashboard-preferences-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "20",
+      "name": "Intelligent Task Automation",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/taskAutomation.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/task-automation-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "21",
+      "name": "Universal Form Autofill Engine",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "22",
+      "name": "Document Authenticity & Verification Adapter",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "provider/official-channel approval required before activation",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "23",
+      "name": "Digital Signature & eSign Integration",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "provider/official-channel approval required before activation",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "24",
+      "name": "Government Integration Gateway",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "provider/official-channel approval required before activation",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "25",
+      "name": "DigiLocker Integration Adapter",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "provider/official-channel approval required before activation",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "26",
+      "name": "UPI Payment Gateway Adapter",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "provider/official-channel approval required before activation",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "27",
+      "name": "Smart Notification Delivery (push, SMS, email)",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "provider/official-channel approval required before activation",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "28",
+      "name": "Family Emergency Alert Engine",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "provider/official-channel approval required before activation",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "29",
+      "name": "Voice Command Workflow Engine",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "30",
+      "name": "Intelligent Recommendation Engine",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "31",
+      "name": "User Feedback & Rating Engine",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "32",
+      "name": "Helpdesk & Support Engine",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "33",
+      "name": "Data Import & Export Engine",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/localTaskImport.ts",
+        "apps/web/src/localTaskExport.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/local-task-import-test.mjs",
+        "apps/web/scripts/local-task-export-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "34",
+      "name": "Low-Bandwidth Optimisation Engine",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [
+        "apps/web/src/networkProfile.ts",
+        "apps/web/src/boundedResponse.ts"
+      ],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [
+        "apps/web/scripts/network-profile-test.mjs",
+        "apps/web/scripts/bounded-response-test.mjs"
+      ],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "partial_evidence_only",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "35",
+      "name": "Advanced Fraud & Risk Detection",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "36",
+      "name": "Automated Backup & Disaster Recovery",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "37",
+      "name": "Service Quality & Availability Monitoring",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    },
+    {
+      "id": "38",
+      "name": "Admin & Platform Management Console",
+      "specification": {
+        "path": "docs/platform/01-shared-platform-capability-register.md",
+        "anchor": "#additional-shared-capabilities-19-38",
+        "detail_status": "register-level-only; capability-specific approved contract and measurable criteria still required"
+      },
+      "mapped_source_paths": [],
+      "missing_or_stale_source_paths": [],
+      "mapped_test_paths": [],
+      "missing_or_stale_test_paths": [],
+      "evidence_assessment": "not_verified",
+      "source_test_execution": "not individually verified by this mapping",
+      "runtime_integration": "not verified",
+      "external_provider_gate": "assess per approved capability contract",
+      "implementation_status": "not accepted",
+      "formal_acceptance": "not_accepted",
+      "owner": "Dr. Patitpaban Pal"
+    }
+  ],
+  "module_mapping": [
+    {
+      "id": "mod_01",
+      "name": "Leave Application (School / Office)",
+      "specification_path": "docs/modules/specifications/mod_01-leave-application-school-office.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/leave_application.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_01_leave_application.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/LeaveApplication.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_02",
+      "name": "Bank KYC Update / Mobile Number Change",
+      "specification_path": "docs/modules/specifications/mod_02-bank-kyc-update-mobile-number-change.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_03",
+      "name": "Lost Cheque / ATM Card Block Request",
+      "specification_path": "docs/modules/specifications/mod_03-lost-cheque-atm-card-block-request.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_04",
+      "name": "House / Shop Rent Agreement Draft",
+      "specification_path": "docs/modules/specifications/mod_04-house-shop-rent-agreement-draft.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_95",
+          "target": "mod_04",
+          "specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_05",
+      "name": "Lost Mobile / Document Police Complaint Draft",
+      "specification_path": "docs/modules/specifications/mod_05-lost-mobile-document-police-complaint-draft.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_06",
+      "name": "Job Biodata / Resume Builder",
+      "specification_path": "docs/modules/specifications/mod_06-job-biodata-resume-builder.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/resume_builder.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_06_resume_builder.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/ResumeBuilder.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_07",
+      "name": "Cash Memo / GST-Ready Retail Bill",
+      "specification_path": "docs/modules/specifications/mod_07-cash-memo-gst-ready-retail-bill.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_08",
+      "name": "Customer Udhaar (Credit) Ledger & Reminder",
+      "specification_path": "docs/modules/specifications/mod_08-customer-udhaar-credit-ledger-reminder.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_09",
+      "name": "Staff / Worker Monthly Salary Slip",
+      "specification_path": "docs/modules/specifications/mod_09-staff-worker-monthly-salary-slip.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_10",
+      "name": "Loan EMI & Total Interest Calculator",
+      "specification_path": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/07-module-to-capability-traceability-batch-01.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/loan_emi_calculator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_10_loan_emi_calculator.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/LoanEmiCalculator.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [
+        {
+          "source": "mod_10",
+          "target": "mod_37",
+          "specification": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_10",
+          "target": "mod_70",
+          "specification": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_11",
+      "name": "Post Office RD / SIP Savings Estimator",
+      "specification_path": "docs/modules/specifications/mod_11-post-office-rd-sip-savings-estimator.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/savings_estimator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_11_savings_estimator.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/SavingsEstimator.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_12",
+      "name": "GST Tax & Shop Profit Margin Calculator",
+      "specification_path": "docs/modules/specifications/mod_12-gst-tax-shop-profit-margin-calculator.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/gst_profit_calculator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_12_gst_profit_calculator.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/GstProfitCalculator.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_13",
+      "name": "Gold Loan Value & Interest Estimator",
+      "specification_path": "docs/modules/specifications/mod_13-gold-loan-value-interest-estimator.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/gold_loan_estimator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_13_gold_loan_estimator.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/GoldLoanEstimator.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_14",
+      "name": "Crop Fertilizer & Seed Cost Calculator",
+      "specification_path": "docs/modules/specifications/mod_14-crop-fertilizer-seed-cost-calculator.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/crop_input_cost_calculator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_14_crop_input_cost_calculator.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/CropInputCostCalculator.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_15",
+      "name": "Mandi Harvest Profit & Transport Calculator",
+      "specification_path": "docs/modules/specifications/mod_15-mandi-harvest-profit-transport-calculator.md",
+      "specification_status": "Functional prototype slice",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/mandi_harvest_profit_calculator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_15_mandi_harvest_profit_calculator.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/MandiHarvestProfitCalculator.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_16",
+      "name": "Kisan Credit Card (KCC) Application Draft",
+      "specification_path": "docs/modules/specifications/mod_16-kisan-credit-card-application-draft.md",
+      "specification_status": "Functional prototype slice",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/kcc_application_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_16_kcc_application_draft.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/KccApplicationDraft.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_17",
+      "name": "Electricity Bill / Meter Complaint Draft",
+      "specification_path": "docs/modules/specifications/mod_17-electricity-bill-meter-complaint-draft.md",
+      "specification_status": "Functional prototype slice",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/electricity_bill_complaint_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_17_electricity_bill_complaint_draft.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/ElectricityComplaintDraft.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_18",
+      "name": "Ration Card Member Add / Name Correction",
+      "specification_path": "docs/modules/specifications/mod_18-ration-card-member-add-name-correction.md",
+      "specification_status": "Functional prototype slice",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/ration_card_member_change_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_18_ration_card_member_change_draft.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/RationCardMemberChangeDraft.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [
+        {
+          "source": "mod_49",
+          "target": "mod_18",
+          "specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_19",
+      "name": "Birth / Death Certificate Late Registration Request",
+      "specification_path": "docs/modules/specifications/mod_19-birth-death-certificate-late-registration-request.md",
+      "specification_status": "Functional prototype slice",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/civil_registration_late_request.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_19_civil_registration_late_request.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/CivilRegistrationLateRequest.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_20",
+      "name": "Character / Domicile Certificate Application",
+      "specification_path": "docs/modules/specifications/mod_20-character-domicile-certificate-application.md",
+      "specification_status": "Functional prototype slice",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/08-module-to-capability-traceability-batch-02.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/character_domicile_application_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_20_character_domicile_draft.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/CharacterDomicileDraft.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [
+        {
+          "source": "mod_49",
+          "target": "mod_20",
+          "specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_21",
+      "name": "Name / Spelling Correction Affidavit Draft",
+      "specification_path": "docs/modules/specifications/mod_21-name-spelling-correction-affidavit-draft.md",
+      "specification_status": "Functional prototype slice",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/name_spelling_correction_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_21_name_spelling_correction_draft.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/NameSpellingCorrectionDraft.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_22",
+      "name": "School Transfer Certificate (TC) Request",
+      "specification_path": "docs/modules/specifications/mod_22-school-transfer-certificate-tc-request.md",
+      "specification_status": "Functional prototype slice",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/school_transfer_request.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_22_school_transfer_request.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/SchoolTransferRequest.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_23",
+      "name": "School / College Fee Concession Application",
+      "specification_path": "docs/modules/specifications/mod_23-school-college-fee-concession-application.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/fee_concession_application.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_23_fee_concession_application.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_24",
+      "name": "Medical Leave Application",
+      "specification_path": "docs/modules/specifications/mod_24-medical-leave-application.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/medical_leave_application.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_24_medical_leave_application.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_25",
+      "name": "Employer No Objection Certificate (NOC)",
+      "specification_path": "docs/modules/specifications/mod_25-employer-no-objection-certificate-noc.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/employer_noc_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_25_employer_noc_draft.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_26",
+      "name": "Job Resignation Letter",
+      "specification_path": "docs/modules/specifications/mod_26-job-resignation-letter.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/resignation_letter.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_26_resignation_letter.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_27",
+      "name": "Traditional Marriage Biodata Formatter",
+      "specification_path": "docs/modules/specifications/mod_27-traditional-marriage-biodata-formatter.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/marriage_biodata_formatter.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_27_marriage_biodata_formatter.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_28",
+      "name": "Money Recovery / Cheque Bounce Reminder",
+      "specification_path": "docs/modules/specifications/mod_28-money-recovery-cheque-bounce-reminder.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_28_payment_reminder.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [
+        {
+          "source": "mod_95",
+          "target": "mod_28",
+          "specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_29",
+      "name": "Aadhaar / PAN / Voter ID Helper",
+      "specification_path": "docs/modules/specifications/mod_29-aadhaar-pan-voter-id-helper.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_29_identity_document_helper.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [
+        {
+          "source": "mod_49",
+          "target": "mod_29",
+          "specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_30",
+      "name": "Land Unit Converter & Mutation Draft",
+      "specification_path": "docs/modules/specifications/mod_30-land-unit-converter-mutation-draft.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/09-module-to-capability-traceability-batch-03.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/land_unit_converter.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_30_land_unit_converter.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_31",
+      "name": "Vehicle Sale NOC & RC Helper",
+      "specification_path": "docs/modules/specifications/mod_31-vehicle-sale-noc-rc-helper.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/vehicle_sale_noc_helper.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_32",
+      "name": "Old Age / Widow Pension Application",
+      "specification_path": "docs/modules/specifications/mod_32-old-age-widow-pension-application.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/pension_application_preparation.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_32_pension_application_preparation.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_33",
+      "name": "Small Shop / Udyam MSME Helper",
+      "specification_path": "docs/modules/specifications/mod_33-small-shop-udyam-msme-helper.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/udyam_msme_helper.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_33_udyam_msme_helper.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_34",
+      "name": "Shop Offer & Festival WhatsApp Banner",
+      "specification_path": "docs/modules/specifications/mod_34-shop-offer-festival-whatsapp-banner.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/shop_offer_banner.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_34_shop_offer_banner.py"
+      ],
+      "ui_paths": [
+        "apps/web/src/ShopOfferBanner.tsx"
+      ],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_35",
+      "name": "LPG Gas & Water Connection Helper",
+      "specification_path": "docs/modules/specifications/mod_35-lpg-gas-water-connection-helper.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/utility_connection_helper.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_35_utility_connection_helper.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_36",
+      "name": "Income & Scholarship Certificate Draft",
+      "specification_path": "docs/modules/specifications/mod_36-income-scholarship-certificate-draft.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/income_scholarship_certificate.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_36_income_scholarship_certificate.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_37",
+      "name": "Family Budget & Expense Manager",
+      "specification_path": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/family_budget_expense_manager.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_37_family_budget_expense_manager.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [
+        {
+          "source": "mod_10",
+          "target": "mod_37",
+          "specification": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_37",
+          "target": "mod_70",
+          "specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_37",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_37",
+          "target": "mod_66",
+          "specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_71",
+          "target": "mod_37",
+          "specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_38",
+      "name": "Medicine & Health Reminder",
+      "specification_path": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_38_medicine_health_reminder.py"
+      ],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "partial source/test pair only; test execution and completeness unverified",
+      "candidate_module_references": [
+        {
+          "source": "mod_38",
+          "target": "mod_82",
+          "specification": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_38",
+          "target": "mod_83",
+          "specification": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_39",
+      "name": "Grocery & Household Shopping Manager",
+      "specification_path": "docs/modules/specifications/mod_39-grocery-household-shopping-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_40",
+      "name": "Family Calendar & Reminder Centre",
+      "specification_path": "docs/modules/specifications/mod_40-family-calendar-reminder-centre.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/10-module-to-capability-traceability-batch-04.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_41",
+      "name": "All-in-One Bill Reminder",
+      "specification_path": "docs/modules/specifications/mod_41-all-in-one-bill-reminder.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_42",
+      "name": "Government Scheme Discovery Assistant",
+      "specification_path": "docs/modules/specifications/mod_42-government-scheme-discovery-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_43",
+      "name": "Document Expiry & Renewal Reminder",
+      "specification_path": "docs/modules/specifications/mod_43-document-expiry-renewal-reminder.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_63",
+          "target": "mod_43",
+          "specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_44",
+      "name": "Public Grievance & Complaint Assistant",
+      "specification_path": "docs/modules/specifications/mod_44-public-grievance-complaint-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_45",
+      "name": "Senior Citizen Assistance",
+      "specification_path": "docs/modules/specifications/mod_45-senior-citizen-assistance.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_46",
+      "name": "Job Vacancy Finder",
+      "specification_path": "docs/modules/specifications/mod_46-job-vacancy-finder.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_47",
+      "name": "Exam & Admit Card Reminder",
+      "specification_path": "docs/modules/specifications/mod_47-exam-admit-card-reminder.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_48",
+      "name": "Student Study Assistant",
+      "specification_path": "docs/modules/specifications/mod_48-student-study-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_49",
+      "name": "Online Application Assistant",
+      "specification_path": "docs/modules/specifications/mod_49-online-application-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_49",
+          "target": "mod_29",
+          "specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_49",
+          "target": "mod_18",
+          "specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_49",
+          "target": "mod_20",
+          "specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_49",
+          "target": "mod_92",
+          "specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_50",
+      "name": "Translation & Letter Assistant",
+      "specification_path": "docs/modules/specifications/mod_50-translation-letter-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/11-module-to-capability-traceability-batch-05.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_51",
+      "name": "OCR Document Reader",
+      "specification_path": "docs/modules/specifications/mod_51-ocr-document-reader.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_52",
+      "name": "Voice Typing & Dictation",
+      "specification_path": "docs/modules/specifications/mod_52-voice-typing-dictation.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_53",
+      "name": "Digital Safety Assistant",
+      "specification_path": "docs/modules/specifications/mod_53-digital-safety-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_54",
+      "name": "Phone & Internet Troubleshooter",
+      "specification_path": "docs/modules/specifications/mod_54-phone-internet-troubleshooter.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_55",
+      "name": "Crop Disease Identification Assistant",
+      "specification_path": "docs/modules/specifications/mod_55-crop-disease-identification-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_56",
+      "name": "Weather & Rainfall Alert",
+      "specification_path": "docs/modules/specifications/mod_56-weather-rainfall-alert.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_57",
+      "name": "Seed & Fertilizer Market Comparison",
+      "specification_path": "docs/modules/specifications/mod_57-seed-fertilizer-market-comparison.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_58",
+      "name": "Farm Equipment Rental Manager",
+      "specification_path": "docs/modules/specifications/mod_58-farm-equipment-rental-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_59",
+      "name": "Dairy & Livestock Manager",
+      "specification_path": "docs/modules/specifications/mod_59-dairy-livestock-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_60",
+      "name": "Farmer Marketplace",
+      "specification_path": "docs/modules/specifications/mod_60-farmer-marketplace.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/12-module-to-capability-traceability-batch-06.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_102",
+          "target": "mod_60",
+          "specification": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_61",
+      "name": "Fisheries & Poultry Manager",
+      "specification_path": "docs/modules/specifications/mod_61-fisheries-poultry-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_62",
+      "name": "Family Emergency Contact Manager",
+      "specification_path": "docs/modules/specifications/mod_62-family-emergency-contact-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_63",
+      "name": "Family Document Vault",
+      "specification_path": "docs/modules/specifications/mod_63-family-document-vault.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_63",
+          "target": "mod_83",
+          "specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_63",
+          "target": "mod_43",
+          "specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_63",
+          "target": "mod_98",
+          "specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_64",
+      "name": "Household Maintenance Manager",
+      "specification_path": "docs/modules/specifications/mod_64-household-maintenance-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_65",
+      "name": "Home Inventory Manager",
+      "specification_path": "docs/modules/specifications/mod_65-home-inventory-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_66",
+      "name": "Family Task & Responsibility Manager",
+      "specification_path": "docs/modules/specifications/mod_66-family-task-responsibility-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_37",
+          "target": "mod_66",
+          "specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_67",
+      "name": "Travel & Journey Planner",
+      "specification_path": "docs/modules/specifications/mod_67-travel-journey-planner.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_67",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_67-travel-journey-planner.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_68",
+      "name": "Personal Goal & Habit Tracker",
+      "specification_path": "docs/modules/specifications/mod_68-personal-goal-habit-tracker.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_68",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_68-personal-goal-habit-tracker.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_69",
+      "name": "Birthday, Anniversary & Occasion Manager",
+      "specification_path": "docs/modules/specifications/mod_69-birthday-anniversary-occasion-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_69",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_69-birthday-anniversary-occasion-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_70",
+      "name": "Personal Loan & Debt Manager",
+      "specification_path": "docs/modules/specifications/mod_70-personal-loan-debt-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/13-module-to-capability-traceability-batch-07.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_10",
+          "target": "mod_70",
+          "specification": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_37",
+          "target": "mod_70",
+          "specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_70",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_70-personal-loan-debt-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_71",
+      "name": "Bank Transaction & Account Book",
+      "specification_path": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_37",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_67",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_67-travel-journey-planner.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_68",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_68-personal-goal-habit-tracker.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_69",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_69-birthday-anniversary-occasion-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_70",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_70-personal-loan-debt-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_71",
+          "target": "mod_37",
+          "specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_71",
+          "target": "mod_72",
+          "specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_71",
+          "target": "mod_76",
+          "specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_72",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_72-personal-income-tax-record-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_72",
+      "name": "Personal Income & Tax Record Manager",
+      "specification_path": "docs/modules/specifications/mod_72-personal-income-tax-record-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_71",
+          "target": "mod_72",
+          "specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_72",
+          "target": "mod_71",
+          "specification": "docs/modules/specifications/mod_72-personal-income-tax-record-manager.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_73",
+      "name": "Small Business Stock & Inventory Manager",
+      "specification_path": "docs/modules/specifications/mod_73-small-business-stock-inventory-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_74",
+      "name": "Supplier & Vendor Management",
+      "specification_path": "docs/modules/specifications/mod_74-supplier-vendor-management.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_102",
+          "target": "mod_74",
+          "specification": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_75",
+      "name": "Business Customer CRM",
+      "specification_path": "docs/modules/specifications/mod_75-business-customer-crm.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_76",
+      "name": "Business Sales & Performance Dashboard",
+      "specification_path": "docs/modules/specifications/mod_76-business-sales-performance-dashboard.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_71",
+          "target": "mod_76",
+          "specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_77",
+      "name": "Online Learning & Course Tracker",
+      "specification_path": "docs/modules/specifications/mod_77-online-learning-course-tracker.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_78",
+      "name": "Competitive Exam Preparation Centre",
+      "specification_path": "docs/modules/specifications/mod_78-competitive-exam-preparation-centre.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_79",
+      "name": "Interview Preparation Assistant",
+      "specification_path": "docs/modules/specifications/mod_79-interview-preparation-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_80",
+      "name": "Skill Development & Career Planner",
+      "specification_path": "docs/modules/specifications/mod_80-skill-development-career-planner.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/14-module-to-capability-traceability-batch-08.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_81",
+      "name": "Student Attendance & Academic Record Manager",
+      "specification_path": "docs/modules/specifications/mod_81-student-attendance-academic-record-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_82",
+      "name": "Doctor Appointment & Visit Manager",
+      "specification_path": "docs/modules/specifications/mod_82-doctor-appointment-visit-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_38",
+          "target": "mod_82",
+          "specification": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_83",
+      "name": "Health Record & Medical Report Vault",
+      "specification_path": "docs/modules/specifications/mod_83-health-record-medical-report-vault.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_38",
+          "target": "mod_83",
+          "specification": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_63",
+          "target": "mod_83",
+          "specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_84",
+      "name": "Family Health & Vaccination Tracker",
+      "specification_path": "docs/modules/specifications/mod_84-family-health-vaccination-tracker.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_85",
+      "name": "Health Insurance & Claim Assistant",
+      "specification_path": "docs/modules/specifications/mod_85-health-insurance-claim-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_86",
+      "name": "Fitness, Water & Wellness Tracker",
+      "specification_path": "docs/modules/specifications/mod_86-fitness-water-wellness-tracker.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_87",
+      "name": "Farm Land & Crop Planning Manager",
+      "specification_path": "docs/modules/specifications/mod_87-farm-land-crop-planning-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_88",
+      "name": "Irrigation & Water Management Assistant",
+      "specification_path": "docs/modules/specifications/mod_88-irrigation-water-management-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_89",
+      "name": "Farm Labour & Work Management",
+      "specification_path": "docs/modules/specifications/mod_89-farm-labour-work-management.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_90",
+      "name": "Agricultural Insurance & Claim Assistant",
+      "specification_path": "docs/modules/specifications/mod_90-agricultural-insurance-claim-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/15-module-to-capability-traceability-batch-09.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_91",
+      "name": "Farmer Cooperative & Group Manager",
+      "specification_path": "docs/modules/specifications/mod_91-farmer-cooperative-group-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_92",
+      "name": "Government Application Status Tracker",
+      "specification_path": "docs/modules/specifications/mod_92-government-application-status-tracker.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_49",
+          "target": "mod_92",
+          "specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_93",
+      "name": "RTI Application Drafting Assistant",
+      "specification_path": "docs/modules/specifications/mod_93-rti-application-drafting-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_94",
+      "name": "Consumer Rights & Complaint Assistant",
+      "specification_path": "docs/modules/specifications/mod_94-consumer-rights-complaint-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_95",
+          "target": "mod_94",
+          "specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_95",
+      "name": "Legal Notice & Reply Draft Assistant",
+      "specification_path": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_95",
+          "target": "mod_04",
+          "specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_95",
+          "target": "mod_28",
+          "specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_95",
+          "target": "mod_94",
+          "specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_96",
+      "name": "Public Service Directory",
+      "specification_path": "docs/modules/specifications/mod_96-public-service-directory.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_97",
+      "name": "Email & Message Drafting Assistant",
+      "specification_path": "docs/modules/specifications/mod_97-email-message-drafting-assistant.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_98",
+      "name": "Image & Document Editing Studio",
+      "specification_path": "docs/modules/specifications/mod_98-image-document-editing-studio.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_63",
+          "target": "mod_98",
+          "specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_99",
+      "name": "QR Code & Barcode Utility",
+      "specification_path": "docs/modules/specifications/mod_99-qr-code-barcode-utility.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_100",
+      "name": "Password & Digital Account Safety Manager",
+      "specification_path": "docs/modules/specifications/mod_100-password-digital-account-safety-manager.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/16-module-to-capability-traceability-batch-10.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_101",
+      "name": "Digital File Converter & Compressor",
+      "specification_path": "docs/modules/specifications/mod_101-digital-file-converter-compressor.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/17-module-to-capability-traceability-batch-11.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    },
+    {
+      "id": "mod_102",
+      "name": "Village-Specific Products & Artisan Marketplace",
+      "specification_path": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+      "specification_status": "Drafting",
+      "capability_mapping": {
+        "proposal_path": "docs/platform/17-module-to-capability-traceability-batch-11.md",
+        "classification": "R/O/C/N proposed; product/domain and architecture approval pending"
+      },
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "stale_or_missing_evidence_paths": [],
+      "source_test_status": "no verified dedicated source/test pair in current inventory",
+      "candidate_module_references": [
+        {
+          "source": "mod_102",
+          "target": "mod_60",
+          "specification": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        },
+        {
+          "source": "mod_102",
+          "target": "mod_74",
+          "specification": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+          "review_status": "unverified_requires_owner_review",
+          "dependency_direction": "not established; reference may be optional/adjacent/data-sharing"
+        }
+      ],
+      "verified_module_dependencies": [],
+      "owner": "Dr. Patitpaban Pal",
+      "implementation_status": "not accepted",
+      "integration_status": "not verified",
+      "formal_acceptance": "not_accepted"
+    }
+  ],
+  "candidate_dependency_edges": [
+    {
+      "source_module": "mod_10",
+      "target_module": "mod_37",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_10",
+      "target_module": "mod_70",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_37",
+      "target_module": "mod_70",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_37",
+      "target_module": "mod_71",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_37",
+      "target_module": "mod_66",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_38",
+      "target_module": "mod_82",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_38",
+      "target_module": "mod_83",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_49",
+      "target_module": "mod_29",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_49",
+      "target_module": "mod_18",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_49",
+      "target_module": "mod_20",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_49",
+      "target_module": "mod_92",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_49-online-application-assistant.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_63",
+      "target_module": "mod_83",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_63",
+      "target_module": "mod_43",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_63",
+      "target_module": "mod_98",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_63-family-document-vault.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_67",
+      "target_module": "mod_71",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_67-travel-journey-planner.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_68",
+      "target_module": "mod_71",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_68-personal-goal-habit-tracker.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_69",
+      "target_module": "mod_71",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_69-birthday-anniversary-occasion-manager.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_70",
+      "target_module": "mod_71",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_70-personal-loan-debt-manager.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_71",
+      "target_module": "mod_37",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_71",
+      "target_module": "mod_72",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_71",
+      "target_module": "mod_76",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_72",
+      "target_module": "mod_71",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_72-personal-income-tax-record-manager.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_95",
+      "target_module": "mod_04",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_95",
+      "target_module": "mod_28",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_95",
+      "target_module": "mod_94",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_102",
+      "target_module": "mod_60",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    },
+    {
+      "source_module": "mod_102",
+      "target_module": "mod_74",
+      "relationship": "candidate_cross_module_reference",
+      "verification_status": "unverified_requires_owner_review",
+      "source_specification": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+      "source_sections_reviewed": [
+        10,
+        16
+      ],
+      "dependency_direction": "unknown",
+      "status": "candidate_only",
+      "required_decision": "owner + architecture must classify as hard prerequisite, optional handoff, shared-data contract, or not a dependency"
+    }
+  ],
+  "dependency_stabilisation_gates": [
+    {
+      "gate": "D0 - canonical contract",
+      "exit": "Approve item purpose, scope, measurable acceptance criteria, data classification, risk tier, owner and specialist reviewers for all 140."
+    },
+    {
+      "gate": "D1 - shared platform foundations",
+      "exit": "Versioned identity/authz, consent, audit, API/error conventions, encrypted storage, privacy lifecycle, offline queue/idempotency, observability and backup contracts have passing contract/security/recovery tests."
+    },
+    {
+      "gate": "D2 - edge validation",
+      "exit": "Review all 27 candidate references in source-spec context; inspect all remaining sections of 102 specifications; classify each reference; approve direction and owner. Only then publish hard prerequisite DAG and reject/resolve cycles."
+    },
+    {
+      "gate": "D3 - capability contracts",
+      "exit": "For each SR-03 capability approve API/event schema, owner boundary, permissions, persistence, offline class, failure semantics, external-provider gate, measurable tests and consumer contract."
+    },
+    {
+      "gate": "D4 - module implementation",
+      "exit": "Implement SR-04 modules against approved capability contracts; verify caller/provider wiring and data ownership; no direct cross-module DB writes."
+    },
+    {
+      "gate": "D5 - formal acceptance",
+      "exit": "Independent acceptance on exact commit SHA with unit, negative, boundary, regression, contract, integration, E2E, security/privacy, accessibility/localisation, performance, operations and domain review as applicable."
+    }
+  ],
+  "capability_backlog": [
+    {
+      "wave": 0,
+      "name": "Platform trust and data foundations",
+      "capability_ids": [
+        "02",
+        "03",
+        "10",
+        "16",
+        "17",
+        "18",
+        "34",
+        "36",
+        "37"
+      ],
+      "prerequisite": "D0; identity/authentication/authorisation and audit controls; no module feature claims until contracts and tests pass."
+    },
+    {
+      "wave": 1,
+      "name": "Reusable local platform services",
+      "capability_ids": [
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "12",
+        "13",
+        "15",
+        "19",
+        "31",
+        "32",
+        "33"
+      ],
+      "prerequisite": "Wave 0 contracts; explicit opt-in and data boundaries; local-first implementations before provider dependencies."
+    },
+    {
+      "wave": 2,
+      "name": "AI, workflow and automation",
+      "capability_ids": [
+        "01",
+        "04",
+        "14",
+        "20",
+        "21",
+        "29",
+        "30"
+      ],
+      "prerequisite": "Wave 0/1; scoped tool registry, permission re-check, preview/confirmation, provenance, evaluation and rollback/compensation."
+    },
+    {
+      "wave": 3,
+      "name": "High-assurance external and privileged services",
+      "capability_ids": [
+        "11",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "35",
+        "38"
+      ],
+      "prerequisite": "Approved provider/official-channel eligibility, legal basis, consent, sandbox, security review, audit, incident and human escalation. Keep disabled until all gates pass."
+    }
+  ],
+  "module_backlog_groups": [
+    {
+      "wave": 1,
+      "ids": "mod_01–mod_09",
+      "domain": "documents, applications, household/business records and finance utilities",
+      "entry": "D0 + Wave 0; each module's own spec, risk and specialist gates"
+    },
+    {
+      "wave": 2,
+      "ids": "mod_10–mod_17",
+      "domain": "calculators, agriculture and small-business workflows",
+      "entry": "Wave 0; deterministic formula golden vectors and offline/idempotency contracts"
+    },
+    {
+      "wave": 3,
+      "ids": "mod_18–mod_26",
+      "domain": "government, identity-adjacent, education and school workflows",
+      "entry": "Wave 0/1; official channel and identity proof only where explicitly authorised"
+    },
+    {
+      "wave": 4,
+      "ids": "mod_27–mod_36",
+      "domain": "personal records, identity helpers, land, vehicle and schemes",
+      "entry": "Wave 0/1; privacy, document and government-provider review"
+    },
+    {
+      "wave": 5,
+      "ids": "mod_37–mod_45",
+      "domain": "family, household, health reminders and public assistance",
+      "entry": "Wave 0/1; scoped family grants; health/legal specialist review where applicable"
+    },
+    {
+      "wave": 6,
+      "ids": "mod_46–mod_54",
+      "domain": "jobs, exams, study, applications, translation and document utilities",
+      "entry": "Wave 0/1; content provenance, age/accessibility and user-confirmed extraction"
+    },
+    {
+      "wave": 7,
+      "ids": "mod_55–mod_61",
+      "domain": "agriculture, weather, market, inputs, livestock and commerce",
+      "entry": "Wave 0/1; timestamped source freshness and seller/provider gates"
+    },
+    {
+      "wave": 8,
+      "ids": "mod_62–mod_69",
+      "domain": "family, household, travel, goals and occasions",
+      "entry": "Wave 0/1; location minimisation, sharing scopes and notification contracts"
+    },
+    {
+      "wave": 9,
+      "ids": "mod_70–mod_76",
+      "domain": "debt, account book, tax records, stock, suppliers, CRM and sales",
+      "entry": "Wave 0/1; financial data isolation, audit, idempotency and domain specialist review"
+    },
+    {
+      "wave": 10,
+      "ids": "mod_77–mod_86",
+      "domain": "learning, exam preparation, interviews, careers, attendance, appointments and health",
+      "entry": "Wave 0/1; sensitive data boundaries and education/health specialist review"
+    },
+    {
+      "wave": 11,
+      "ids": "mod_87–mod_96",
+      "domain": "land, crop, irrigation, labour, insurance, cooperatives and government/legal services",
+      "entry": "Wave 0/1; official source provenance, legal/insurance/agriculture specialist gates"
+    },
+    {
+      "wave": 12,
+      "ids": "mod_97–mod_102",
+      "domain": "email/messages, editing, QR/barcode, account safety, file conversion and artisan marketplace",
+      "entry": "Wave 0/1; connected-account consent, security, moderation, seller verification and commerce controls"
+    }
+  ],
+  "critical_rule": "The module group waves are a provisional delivery grouping from the architecture matrix, not a topological sort. The 27 references are not prerequisite edges. No hard dependency ordering may be asserted until D2 validates direction and cycle status."
+}
