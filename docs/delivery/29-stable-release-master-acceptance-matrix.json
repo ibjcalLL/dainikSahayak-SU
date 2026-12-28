@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
   "generated_from_ref": "main",
-  "source_commit": "a3d0f2dae56f12da4f4c7b13849b46b10fd18e35",
-  "generated_at_utc": "2026-12-28T05:43:51Z",
+  "source_commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
+  "generated_at_utc": "2026-12-29",
   "scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38,
@@ -19,17 +19,18 @@
     ]
   },
   "baseline": {
-    "main_sha": "a3d0f2dae56f12da4f4c7b13849b46b10fd18e35",
+    "main_sha": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
     "pull_requests": {
-      "created": 160,
-      "merged": 151,
-      "closed_unmerged": 8,
-      "open": 1
+      "created": 358,
+      "merged": 343,
+      "closed_unmerged": 15,
+      "open": 0
     },
     "latest_main_push_workflows": {
-      "completed_success": 5,
+      "completed_success": 7,
       "failed": 0,
-      "pending": 0
+      "pending": 1,
+      "status": "7 of 8 commit checks completed successfully; lockfiles check in progress at reconciliation time."
     },
     "android_reconciliation": {
       "passed": 9,
@@ -49,19 +50,19 @@
       "formal_module_acceptance_count": 0,
       "formal_capability_acceptance_count": 0,
       "module_artifact_evidence": {
-        "modules_with_api_source": 31,
-        "modules_with_dedicated_api_test": 31,
-        "modules_with_api_source_test_pair": 31,
+        "modules_with_api_source": 36,
+        "modules_with_dedicated_api_test": 36,
+        "modules_with_api_source_test_pair": 36,
         "modules_with_ui_component": 16,
-        "modules_with_any_partial_evidence": 31,
-        "modules_without_mapped_module_source_test_or_ui_artifacts": 71,
+        "modules_with_any_partial_evidence": 36,
+        "modules_without_mapped_module_source_test_or_ui_artifacts": 66,
         "formally_accepted": 0
       }
     },
     "capability_inventory": {
-      "capabilities_with_source_and_test_paths": 15,
-      "capabilities_with_source_paths_only": 0,
-      "capabilities_with_no_mapped_source_or_test_paths": 23,
+      "capabilities_with_source_and_test_paths": 17,
+      "capabilities_with_source_paths_only": 1,
+      "capabilities_with_no_mapped_source_or_test_paths": 20,
       "formally_accepted": 0
     },
     "android": {
@@ -77,8 +78,8 @@
       "target_sdk": 36,
       "ci_platform": 36,
       "ci_build_tools": "36.0.0",
-      "app_id": "in.dainiksahayak.supremeultra.prototype",
-      "namespace": "in.dainiksahayak.supremeultra.prototype",
+      "app_id": "in.dainiksahayak.supremeultra",
+      "namespace": "in.dainiksahayak.supremeultra",
       "manifest_permissions": [
         "android.permission.INTERNET"
       ],
@@ -599,7 +600,7 @@
       "shared_capability_mapping": "API estimate and dashboard form implemented; CI/device acceptance and independent agriculture/security/privacy approval pending; no persistence or live mandi feed",
       "release_decision": "Open",
       "implementation_status": "partial_evidence_only",
-      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "test_status": "focused_regression_tests_passed_in_pull_request_ci",
       "integration_status": "not_verified_by_repository_inventory",
       "formal_acceptance": "not_accepted",
       "repository_evidence": {
@@ -623,6 +624,21 @@
         "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
         "candidate_module_references": [],
         "verified_dependency_edges": 0
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 347,
+        "head_sha": "195e1eccd181ba2bffe67a60fed27df80f59bd1e",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification",
+          "Web verification",
+          "Android debug APK"
+        ],
+        "scope": "Exact Decimal outputs returned as fixed two-decimal strings; UI formats without converting to binary floating point.",
+        "test_evidence": "focused_regression_tests_passed_in_pull_request_ci",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -635,7 +651,7 @@
       "shared_capability_mapping": "Bounded editable request-letter endpoint and dashboard form added; CI, device acceptance and independent banking/legal/security/privacy approval pending; no eligibility decision, persistence or bank submission",
       "release_decision": "Open",
       "implementation_status": "partial_evidence_only",
-      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "test_status": "focused_regression_tests_passed_in_pull_request_ci",
       "integration_status": "not_verified_by_repository_inventory",
       "formal_acceptance": "not_accepted",
       "repository_evidence": {
@@ -659,6 +675,21 @@
         "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
         "candidate_module_references": [],
         "verified_dependency_edges": 0
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 348,
+        "head_sha": "1f3460b98ac4588f8e8b4553b747d8d452dc964e",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification",
+          "Web verification",
+          "Android debug APK"
+        ],
+        "scope": "Mobile number omitted from KCC draft unless user explicitly opts in.",
+        "test_evidence": "focused_regression_tests_passed_in_pull_request_ci",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -695,6 +726,20 @@
         "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
         "candidate_module_references": [],
         "verified_dependency_edges": 0
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 349,
+        "head_sha": "f507ec0252115ad773d409d26e7085727d2aa9af",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "Web verification",
+          "Android debug APK"
+        ],
+        "scope": "Electricity complaint UI sends decimal strings without JavaScript Number coercion.",
+        "test_evidence": "UI-only change; FastAPI suite not rerun in this PR.",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -707,7 +752,7 @@
       "shared_capability_mapping": "Separate add-member/name-correction editable draft journeys implemented; self-declared facts only; no eligibility, jurisdiction-verified checklist, persistence or official submission; independent West Bengal/public-distribution, legal, security, privacy and QA approval plus CI pending",
       "release_decision": "Open",
       "implementation_status": "partial_evidence_only",
-      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "test_status": "focused_regression_tests_passed_in_pull_request_ci",
       "integration_status": "not_verified_by_repository_inventory",
       "formal_acceptance": "not_accepted",
       "repository_evidence": {
@@ -731,6 +776,21 @@
         "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
         "candidate_module_references": [],
         "verified_dependency_edges": 0
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 350,
+        "head_sha": "1f951bb2d7e46ffcefe9933ad198daa31c373080",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification",
+          "Web verification",
+          "Android debug APK"
+        ],
+        "scope": "Name-correction workflow captures distinct current and requested names.",
+        "test_evidence": "focused_regression_tests_passed_in_pull_request_ci",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -743,7 +803,7 @@
       "shared_capability_mapping": "Privacy-minimised birth/death request-for-guidance draft implemented; no jurisdictional checklist, deadline calculation, event verification, legal determination, persistence or official submission; domain specialist, privacy/security, accessibility, CI and release reviews pending",
       "release_decision": "Open",
       "implementation_status": "partial_evidence_only",
-      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
+      "test_status": "focused_regression_tests_passed_in_pull_request_ci",
       "integration_status": "not_verified_by_repository_inventory",
       "formal_acceptance": "not_accepted",
       "repository_evidence": {
@@ -767,6 +827,19 @@
         "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
         "candidate_module_references": [],
         "verified_dependency_edges": 0
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 357,
+        "head_sha": "aed4adfba429305a877080848161a878be6665d6",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "scope": "Civil-registration date checks and generated-on date use Asia/Kolkata local calendar.",
+        "test_evidence": "focused_regression_tests_passed_in_pull_request_ci",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -3840,69 +3913,145 @@
       "capability_id": "19",
       "name": "Personalised Smart Dashboard",
       "source_files": [
-        "apps/web/src/dashboardPreferences.ts"
+        "apps/web/src/dashboardPreferences.ts",
+        "apps/api/src/dainik_sahayak_api/dashboard_personalization.py"
       ],
       "test_files": [
-        "apps/web/scripts/dashboard-preferences-test.mjs"
+        "apps/web/scripts/dashboard-preferences-test.mjs",
+        "apps/api/tests/test_sr03_19_dashboard_personalization.py"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "focused_tests_passed_in_pull_request_ci_on_exact_head",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
-      "formal_acceptance": "not_accepted"
+      "end_to_end_integration": "bounded_api_route_mounted_full_end_to_end_not_verified",
+      "formal_acceptance": "not_accepted",
+      "recent_engineering_evidence": {
+        "pull_request": 342,
+        "head_sha": "de42a68bed9e2905eb3e6c9339a8f6d781dbdcbc",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "scope": "Allowlisted user-selected dashboard layout preview only.",
+        "formal_acceptance": "not_accepted"
+      }
     },
     {
       "capability_id": "20",
       "name": "Intelligent Task Automation",
       "source_files": [
-        "apps/web/src/taskAutomation.ts"
+        "apps/web/src/taskAutomation.ts",
+        "apps/api/src/dainik_sahayak_api/task_automation.py"
       ],
       "test_files": [
-        "apps/web/scripts/task-automation-test.mjs"
+        "apps/web/scripts/task-automation-test.mjs",
+        "apps/api/tests/test_sr03_20_task_automation.py"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "focused_tests_passed_in_pull_request_ci_on_exact_head",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
-      "formal_acceptance": "not_accepted"
+      "end_to_end_integration": "bounded_api_route_mounted_full_end_to_end_not_verified",
+      "formal_acceptance": "not_accepted",
+      "recent_engineering_evidence": {
+        "pull_request": 353,
+        "head_sha": "595e86bab4c416657ba6ea205ff62a69512bfe71",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "scope": "Due-window reminder proposal preview only; no scheduler or notification delivery.",
+        "formal_acceptance": "not_accepted"
+      }
     },
     {
       "capability_id": "21",
       "name": "Universal Form Autofill Engine",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/form_autofill_preview.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_21_form_autofill_preview.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "focused_tests_passed_in_pull_request_ci_on_exact_head",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
-      "formal_acceptance": "not_accepted"
+      "end_to_end_integration": "application_route_mounted_full_end_to_end_not_verified",
+      "formal_acceptance": "not_accepted",
+      "recent_engineering_evidence": {
+        "pull_request": 354,
+        "head_sha": "4a67cc761f7b1cc4e17be2deb16c312910ac8843",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "scope": "Consent-gated non-sensitive profile-to-form preview only; no persistence or submission.",
+        "formal_acceptance": "not_accepted"
+      }
     },
     {
       "capability_id": "22",
       "name": "Document Authenticity & Verification Adapter",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/document_verification_readiness.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_22_document_verification_readiness.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "focused_tests_passed_in_pull_request_ci_on_exact_head",
       "runtime_or_device_verification": "not_verified",
-      "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
-      "formal_acceptance": "not_accepted"
+      "provider_or_authorisation_status": "unidentified_external_calls_disabled",
+      "end_to_end_integration": "application_route_mounted_full_end_to_end_not_verified",
+      "formal_acceptance": "not_accepted",
+      "recent_engineering_evidence": {
+        "pull_request": 355,
+        "head_sha": "5f89876ed6e5f0cd5bd36049166e56f9aafb26ce",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "scope": "Fail-closed INT-05 readiness; no issuer verification provider.",
+        "formal_acceptance": "not_accepted"
+      }
     },
     {
       "capability_id": "23",
       "name": "Digital Signature & eSign Integration",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/esign_readiness.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_23_esign_readiness.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "focused_tests_passed_in_pull_request_ci_on_exact_head",
       "runtime_or_device_verification": "not_verified",
-      "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
-      "formal_acceptance": "not_accepted"
+      "provider_or_authorisation_status": "unidentified_external_calls_disabled",
+      "end_to_end_integration": "application_route_mounted_full_end_to_end_not_verified",
+      "formal_acceptance": "not_accepted",
+      "recent_engineering_evidence": {
+        "pull_request": 356,
+        "head_sha": "3f4064c80b8d8066ef29d405ec05e88441c222ad",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "scope": "Fail-closed INT-04 readiness; no eSign provider or signing operation.",
+        "formal_acceptance": "not_accepted"
+      }
     },
     {
       "capability_id": "24",
@@ -4111,12 +4260,12 @@
     {
       "track": "SR-03",
       "status": "incomplete",
-      "acceptance": "15/38 capabilities have mapped source/test path pairs; capabilities 05 and 13 have partial source/test and web/API integration evidence; capability 03 now includes offline queue lease recovery, manual dead-letter recovery/discard, retry-now and payload-free diagnostics; 0/38 accepted; full sync protocol, broader integration and runtime/device verification remain pending."
+      "acceptance": "17/38 capabilities have mapped source/test path pairs; SR03-19 to SR03-23 now have bounded API implementation evidence; 0/38 accepted. Capability 22 and 23 remain provider-unavailable; full functionality, E2E and device verification remain pending."
     },
     {
       "track": "SR-04",
       "status": "incomplete",
-      "acceptance": "31/102 modules have partial API source/test pairs; 0/102 accepted"
+      "acceptance": "36/102 modules have mapped API source/test path pairs; mod_15 to mod_19 received bounded engineering improvements; 0/102 accepted."
     },
     {
       "track": "SR-05",
