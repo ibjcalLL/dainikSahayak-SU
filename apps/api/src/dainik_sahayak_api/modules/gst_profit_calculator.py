@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_12", tags=["mod_12-gst-profit-calculator"])
 _CENT = Decimal("0.01")
@@ -14,6 +14,13 @@ class GstProfitRequest(BaseModel):
     selling_price_before_tax: Decimal = Field(gt=0, le=Decimal("1000000000"), max_digits=14, decimal_places=2)
     additional_expenses: Decimal = Field(default=Decimal("0"), ge=0, le=Decimal("1000000000"), max_digits=14, decimal_places=2)
     gst_rate_percent: Decimal = Field(ge=0, le=100, max_digits=7, decimal_places=4)
+
+    @field_validator("purchase_cost", "selling_price_before_tax", "additional_expenses", "gst_rate_percent", mode="before")
+    @classmethod
+    def reject_boolean_amounts(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not valid monetary or rate inputs.")
+        return value
 
 
 def _rounded(value: Decimal) -> float:
