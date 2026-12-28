@@ -1,7 +1,7 @@
 export type DownloadAnchor = {
   href: string;
   download: string;
-  hidden: boolean;
+  hidden: boolean | string;
   click(): void;
   remove(): void;
 };
