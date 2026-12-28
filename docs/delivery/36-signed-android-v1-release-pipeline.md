@@ -3,13 +3,13 @@
 Status: **pipeline prepared; stable release not authorized or published**.
 
 Product display name: **Dainik Sahayak Supreme Ultra - Daily Helper**.
-Approved Android application ID and namespace: **`in.dainiksahayak.supremeultra.stable`**.
+Approved permanent Android application ID and namespace: **`in.dainiksahayak.supremeultra`**.
 
 ## What this pipeline does
 
 The manually dispatched `.github/workflows/android-signed-release.yml` workflow is a production-signing candidate pipeline. It:
 
-1. Requires explicit workflow inputs confirming that the v1.0.0 feature scope and approved production application ID have been confirmed.
+1. Requires explicit workflow inputs confirming that the v1.0.0 feature scope and approved permanent application ID have been confirmed.
 2. Requires four protected GitHub Actions secrets and reconstructs the signing keystore only in the ephemeral runner's temporary directory.
 3. Runs the web source verification suite and production web build.
 4. Synchronizes Capacitor, verifies Android project policy, and runs release unit tests.
@@ -40,7 +40,7 @@ Never commit a keystore, passwords, signing properties, or decoded key material.
 
 ## Versioning and package identity
 
-Android `namespace`, `applicationId`, Capacitor `appId`, and the MainActivity package are set to `in.dainiksahayak.supremeultra.stable`. The Java activity source path and package declaration are aligned with that namespace. `versionName` is `1.0.0`; `versionCode` remains `1` for the initial release candidate. Increment versionCode for every subsequent Play-distributed build. Treat this application ID as immutable after first public distribution.
+Android `namespace`, `applicationId`, Capacitor `appId`, and the MainActivity package are set to `in.dainiksahayak.supremeultra`. The Java activity source path and package declaration are aligned with that namespace. `versionName` is `1.0.0`; `versionCode` remains `1` for the initial release candidate. Increment versionCode for every subsequent Play-distributed build. Treat this application ID as immutable after first public distribution.
 
 ## Formal acceptance is independent
 
