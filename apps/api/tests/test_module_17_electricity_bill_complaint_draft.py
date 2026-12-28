@@ -153,10 +153,10 @@ def test_electricity_response_exposes_structured_bill_and_reading_details():
     result = response.json()
     assert result["bill_period_start"] == "2026-11-01"
     assert result["bill_period_end"] == "2026-11-30"
-    assert result["billed_units_kwh"] == 240
-    assert result["billed_amount_inr"] == 1850.5
+    assert result["billed_units_kwh"] == "240"
+    assert result["billed_amount_inr"] == "1850.50"
     assert result["issue_type"] == "unexpected_bill_amount"
-    assert result["reported_meter_reading_difference_kwh"] == 240
+    assert result["reported_meter_reading_difference_kwh"] == "240"
 
 
 def test_electricity_response_uses_null_when_meter_readings_are_omitted():
