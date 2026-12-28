@@ -28,3 +28,7 @@ storageValues.set("dainik-sahayak-dashboard-preferences", "{bad json");
 assert.deepEqual(readDashboardPreferences(), defaults);
 delete globalThis.localStorage;
 console.log("Dashboard preferences: hostile-input and persistence assertions passed.");
+
+assert.equal(writeDashboardPreferences(defaults), false,
+  "preference writes must report failure when browser storage is unavailable");
+console.log("PASS: dashboard preference writes report unavailable storage accurately");
