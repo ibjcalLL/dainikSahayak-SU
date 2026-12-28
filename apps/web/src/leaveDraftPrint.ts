@@ -3,7 +3,7 @@ const PRINT_DOCUMENT_LABELS: Record<string, string> = {
   bn: "ছুটির আবেদনের খসড়া",
   "bn-Latn": "Chhutir abedoner khosra",
   hi: "अवकाश आवेदन का मसौदा",
-  "hi-Latn": "Avakash aavedan ka masauदा"
+  "hi-Latn": "Avakash aavedan ka masooda"
 };
 const SUPPORTED_PRINT_LANGUAGES = new Set(Object.keys(PRINT_DOCUMENT_LABELS));
 
