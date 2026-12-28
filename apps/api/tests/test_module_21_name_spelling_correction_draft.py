@@ -158,3 +158,14 @@ def test_name_correction_rejects_bidi_controls_and_surrogates():
                 json={**BASE, "applicant_name": value},
             )
             assert response.status_code == 422
+
+
+def test_name_correction_response_exposes_user_supplied_change_context():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_21/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["correction_type"] == BASE["correction_type"]
+    assert result["purpose"] == BASE["purpose"]
+    assert result["current_name_as_recorded"] == BASE["current_name_as_recorded"]
+    assert result["desired_name_spelling"] == BASE["desired_name_spelling"]
