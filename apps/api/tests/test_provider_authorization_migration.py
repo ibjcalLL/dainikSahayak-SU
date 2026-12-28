@@ -16,6 +16,8 @@ def test_provider_workflow_is_fail_closed_and_auditable():
     assert "CREATE TABLE IF NOT EXISTS provider_authorization_workflows" in sql
     assert "selected_by_admin_id uuid NOT NULL REFERENCES user_accounts(id)" in sql
     assert "external_calls_enabled boolean NOT NULL DEFAULT false" in sql
+    assert "production_enabled_by_admin_id uuid REFERENCES user_accounts(id)" in sql
+    assert "production_enabled_by_admin_id = selected_by_admin_id" in sql
     assert "workflow_status = 'production_approved' AND production_enabled_at IS NOT NULL" in sql
     assert "CREATE TABLE IF NOT EXISTS provider_authorization_reviews" in sql
     assert "reviewer_user_id uuid NOT NULL REFERENCES user_accounts(id)" in sql
