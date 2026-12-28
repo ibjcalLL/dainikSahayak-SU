@@ -398,7 +398,7 @@ def search_unified_catalogue(
             if needle in normalize_catalogue_term(code) or needle in normalize_catalogue_term(name):
                 matches.append({"kind": "capability", "id": code, "display_name": name,
                                 "lifecycle_status": str(capability["lifecycle_status"])})
-    matches.sort(key=lambda item: (item["kind"], item["id"]))
+    matches.sort(key=lambda item: (0 if item["kind"] == "module" else 1, item["id"]))
     page = paginate(matches, limit=limit, offset=offset, max_limit=100, max_offset=1000)
     return {"results": list(page.items), "pagination": {
         "limit": page.limit, "offset": page.offset, "total": page.total,
