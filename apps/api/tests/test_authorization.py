@@ -80,3 +80,18 @@ def test_naive_clock_and_unknown_action_fail_closed():
     assert not authorize_resource_action(DELEGATE, RESOURCE, "read", now=datetime(2026, 12, 28), grant=grant(), purpose_code="family_assistance")
     assert not authorize_resource_action(OWNER, RESOURCE, "admin", now=NOW)
     assert not authorize_resource_action(OWNER, RESOURCE, "read", now=datetime(2026, 12, 28))
+
+
+def test_malformed_grant_fields_fail_closed_without_raising():
+    malformed = [
+        grant(actions={"read"}),
+        grant(actions=frozenset({"admin"})),
+        grant(purpose_code=None),
+        grant(expires_at="tomorrow"),
+        grant(revoked_at="yesterday"),
+    ]
+    for candidate in malformed:
+        assert not authorize_resource_action(
+            DELEGATE, RESOURCE, "read", now=NOW, grant=candidate,
+            purpose_code="family_assistance",
+        )

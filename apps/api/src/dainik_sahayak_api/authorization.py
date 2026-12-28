@@ -73,6 +73,14 @@ def authorize_resource_action(
         return False
     if action not in grant.actions or not grant.purpose_code or purpose_code != grant.purpose_code:
         return False
+    if not isinstance(grant.actions, frozenset) or not grant.actions or not grant.actions.issubset(_ALLOWED_ACTIONS):
+        return False
+    if not isinstance(grant.purpose_code, str) or not grant.purpose_code:
+        return False
+    if not isinstance(grant.expires_at, datetime):
+        return False
+    if grant.revoked_at is not None and not isinstance(grant.revoked_at, datetime):
+        return False
     if grant.revoked_at is not None:
         return False
     if grant.expires_at.tzinfo is None or grant.expires_at.utcoffset() is None:
