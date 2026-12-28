@@ -243,8 +243,9 @@ export default function App() {
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="topbar">
         <a className="brand" href="/" aria-label={text.homeLabel}>
-          <img className="brand-mark" src="/brand/dainik-sahayak-mark.svg" alt="" aria-hidden="true" />
-          <span><strong>Dainik Sahayak</strong><small>দৈনিক সহায়ক · Daily Helper · Supreme Ultra</small></span>
+          <img className="brand-mark" src="/brand/dainik-sahayak-global-mark.svg" alt="" aria-hidden="true" />
+          <span className="brand-copy"><strong>Dainik Sahayak <i>| Daily Helper</i></strong><small>দৈনিক সহায়ক · Your Life • Our Support • A Better Tomorrow</small></span>
+          <span className="brand-edition">SUPREME ULTRA</span>
         </a>
         <div className="accessibility-tools" role="group" aria-label="Text size controls">
           <button type="button" onClick={() => setTextScale(value => Math.max(0.9, Math.round((value - 0.1) * 10) / 10))} aria-label="Decrease text size" disabled={textScale <= 0.9}>A−</button>
@@ -261,19 +262,19 @@ export default function App() {
 
       <nav className="dashboard-nav" aria-label="Main navigation">
         <a href="#home" className="nav-active">⌂ <span>Home</span></a>
-        <a href="#module-directory-title">▦ <span>All dashboards</span></a>
+        <a href="#module-directory-title">▦ <span>102 Services</span></a>
         <a href="#my-tasks">✓ <span>My tasks</span></a>
         <a href="#ai-mitra">✦ <span>AI Mitra</span></a>
-        <a href="#privacy-controls">♙ <span>Data &amp; privacy</span></a>
+        <a href="#privacy-controls">♙ <span>Privacy</span></a><a href="#admin-panel-title">⚙ <span>Settings</span></a>
       </nav>
 
       <section className="global-hero" id="home" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <span className="hero-kicker">ONE PLATFORM · LOCAL SUPPORT · GLOBAL VISION</span>
-          <h1 id="hero-title">Your world.<br /><em>Made simpler.</em></h1>
+          <span className="hero-kicker">ONE PLATFORM · INDIA ROOTED · GLOBALLY WELCOMING</span>
+          <h1 id="hero-title">Everyday life.<br /><em>Made simpler.</em></h1>
           <p>Meet Dainik Sahayak AI Mitra — your digital companion for discovering services, organising everyday tasks and finding guided support.</p>
-          <a className="hero-cta" href="#ai-mitra">✦ Explore AI Mitra <span aria-hidden="true">→</span></a>
-          <div className="hero-trust"><span>✓ Multilingual experience</span><span>✓ Privacy-aware design</span><span>✓ Built for local and global reach</span></div>
+          <a className="hero-cta" href="#ai-mitra">✦ Meet AI Mitra <span aria-hidden="true">→</span></a>
+          <div className="hero-trust"><span>✓ Multilingual interface</span><span>✓ Privacy controls</span><span>✓ Designed for local and global needs</span></div>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
@@ -281,6 +282,13 @@ export default function App() {
           <span className="float-chip chip-india">🇮🇳 India</span><span className="float-chip chip-world">🌍 Global</span>
           <span className="float-chip chip-spark">✧</span>
         </div>
+      </section>
+
+      <section className="global-trust-strip" aria-label="Platform principles">
+        <div><span className="trust-symbol">✦</span><span><strong>India rooted</strong><small>Local-first service discovery</small></span></div>
+        <div><span className="trust-symbol">◎</span><span><strong>Globally welcoming</strong><small>Designed for diverse communities</small></span></div>
+        <div><span className="trust-symbol">⌑</span><span><strong>Privacy in your hands</strong><small>Clear controls and honest boundaries</small></span></div>
+        <div><span className="trust-symbol">文</span><span><strong>Language friendly</strong><small>English, বাংলা, हिन्दी and more</small></span></div>
       </section>
 
       <section className="welcome">
@@ -305,6 +313,13 @@ export default function App() {
           <small>{text.localDemo}</small>
           <small className="network-hint" role="status">{networkProfile.label === "offline" ? "Offline · local features only" : networkProfile.label === "reduced-data" ? `Reduced data · ${networkProfile.reason.replaceAll("-", " ")}${networkProfile.downlinkMbps === null ? "" : ` · ${networkProfile.downlinkMbps} Mbps`}${networkProfile.rttMs === null ? "" : ` · ${networkProfile.rttMs} ms RTT`}` : `Network profile · ${networkProfile.effectiveType}`}</small>
         </article>
+      </section>
+
+      <section className="dashboard-counts" aria-label="Platform catalogue overview">
+        <article><strong>102</strong><span>Service modules listed</span></article>
+        <article><strong>38</strong><span>Shared capabilities catalogued</span></article>
+        <article><strong>5</strong><span>Interface languages</span></article>
+        <article><strong>1</strong><span>Unified service workspace</span></article>
       </section>
 
       <section className="content-grid">
@@ -344,7 +359,7 @@ export default function App() {
       </section>
 
       <section id="services" className="service-showcase" aria-label="Featured service shortcuts">
-        <div className="showcase-heading"><div><p className="eyebrow">A SMARTER EVERYDAY</p><h2>Services at your fingertips</h2><p>Quick access to the workflows currently available in this prototype.</p></div><a href="#module-directory-title">Browse all 102 services →</a></div>
+        <div className="showcase-heading"><div><p className="eyebrow">YOUR EVERYDAY, ONE PLACE</p><h2>Explore your services</h2><p>Quick access to the workflows currently available in this prototype.</p></div><a href="#module-directory-title">Browse all 102 services →</a></div>
         <div className="showcase-grid">
           <a className="showcase-card card-resume" href="#resume-title"><span>▤</span><strong>Job Biodata / Resume</strong><small>Create an editable resume draft</small></a>
           <a className="showcase-card card-leave" href="#leave-title"><span>✉</span><strong>Leave Application</strong><small>Prepare a multilingual leave letter</small></a>
@@ -420,8 +435,8 @@ export default function App() {
       </section>
 
       <footer className="footer">
-        <span>{text.owner}</span>
-        <span>{text.developer}</span>
+        <div className="footer-brand"><img src="/brand/dainik-sahayak-global-mark.svg" alt="" /><span><strong>Dainik Sahayak | Daily Helper</strong><small>Supreme Ultra · Your Life • Our Support • A Better Tomorrow</small></span></div>
+        <div className="footer-meta"><span>{text.owner}</span><span>{text.developer}</span><span>India rooted · Globally welcoming</span></div>
       </footer>
     </main>
   );
