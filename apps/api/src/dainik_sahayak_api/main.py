@@ -21,6 +21,9 @@ from .catalogue_search import rank_catalogue_items, suggest_catalogue_items
 from .request_context import RequestIdLogFilter, reset_current_request_id, resolve_request_id, set_current_request_id
 from .dashboard_personalization import router as dashboard_personalization_router
 from .task_automation import router as task_automation_router
+from .document_verification_readiness import router as document_verification_readiness_router
+from .esign_readiness import router as esign_readiness_router
+from .form_autofill_preview import router as form_autofill_preview_router
 from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.crop_input_cost_calculator import router as crop_input_cost_calculator_router
 from .modules.mandi_harvest_profit_calculator import router as mandi_harvest_profit_calculator_router
@@ -514,6 +517,9 @@ def get_shared_capability(capability_id: int = Path(ge=1, le=38)) -> dict[str, s
 
 app.include_router(dashboard_personalization_router)
 app.include_router(task_automation_router)
+app.include_router(form_autofill_preview_router)
+app.include_router(document_verification_readiness_router)
+app.include_router(esign_readiness_router)
 app.include_router(gold_loan_estimator_router)
 app.include_router(crop_input_cost_calculator_router)
 app.include_router(mandi_harvest_profit_calculator_router)
