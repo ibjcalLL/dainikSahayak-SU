@@ -64,3 +64,14 @@ def test_event_payload_rejects_canonically_equivalent_object_keys():
 def test_event_payload_rejects_unbounded_integer_values(value):
     with pytest.raises(ValueError, match="signed 64-bit"):
         event(payload={"count": value})
+
+
+@pytest.mark.parametrize("value", ["line\nbreak", "hidden\u202evalue", "invalid" + chr(0xD800)])
+def test_event_payload_rejects_control_formatting_and_surrogate_string_values(value):
+    with pytest.raises(ValueError, match="control or formatting"):
+        event(payload={"description": value})
+
+
+def test_event_payload_preserves_indic_joiners_in_string_values():
+    result = event(payload={"description": "কর্মী\u200dপরীক্ষা"})
+    assert result.payload["description"] == "কর্মী\u200dপরীক্ষা"
