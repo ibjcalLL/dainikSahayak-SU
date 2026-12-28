@@ -37,7 +37,13 @@ def idempotency_fingerprint(principal_id: str, operation: str, key: str) -> str:
 def _validate_json(value: object, depth: int = 0) -> None:
     if depth > 16:
         raise ValueError("request payload nesting exceeds the permitted depth")
-    if value is None or isinstance(value, (str, bool, int)):
+    if isinstance(value, str):
+        if len(value) > 65536:
+            raise ValueError("request payload string exceeds the permitted length")
+        if any(unicodedata.category(char) == "Cs" for char in value):
+            raise ValueError("request payload strings cannot contain invalid Unicode surrogates")
+        return
+    if value is None or isinstance(value, (bool, int)):
         return
     if isinstance(value, float):
         if not math.isfinite(value):

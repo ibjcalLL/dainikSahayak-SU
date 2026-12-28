@@ -78,3 +78,9 @@ def test_request_fingerprint_rejects_unicode_equivalent_object_keys():
             "user-1", "leave.create", "request-key-12345",
             {"Café": "first", "Cafe" + chr(0x0301): "second"},
         )
+
+
+@pytest.mark.parametrize("value", ["x" * 65537, "invalid" + chr(0xD800)])
+def test_request_fingerprint_rejects_oversized_or_surrogate_nested_strings(value):
+    with pytest.raises(ValueError):
+        idempotency_request_fingerprint("user-1", "leave.create", "request-key-12345", {"nested": {"value": value}})
