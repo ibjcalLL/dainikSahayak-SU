@@ -376,8 +376,6 @@ def test_invalid_request_id_is_generated_and_attached_to_log_context(monkeypatch
 
 
 def test_module_catalogue_page_endpoint_returns_bounded_continuation_metadata(monkeypatch):
-    import dainik_sahayak_api.main as api_main
-
     monkeypatch.setattr(api_main, "list_service_modules", lambda: {
         "modules": [
             {"module_code": "mod_01", "display_name": "Leave", "lifecycle_status": "in_development"},
@@ -403,8 +401,6 @@ def test_module_catalogue_page_endpoint_rejects_out_of_bounds_parameters(params)
 
 
 def test_module_catalogue_page_endpoint_marks_next_page_when_more_results_exist(monkeypatch):
-    import dainik_sahayak_api.main as api_main
-
     monkeypatch.setattr(api_main, "list_service_modules", lambda: {
         "modules": [{"module_code": f"mod_{index:02}", "display_name": f"Module {index}", "lifecycle_status": "planned"}
                     for index in range(1, 5)]
