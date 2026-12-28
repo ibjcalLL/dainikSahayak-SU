@@ -65,7 +65,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_01-leave-application-school-office.md",
+        "specification_review": "Reviewed the complete detailed specification blob e64345af26c9101221e820244ae029291c0ff2c2 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "e64345af26c9101221e820244ae029291c0ff2c2",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/leave_application.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_01_leave_application.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/LeaveApplication.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API only produces a bounded leave-request draft; no durable draft/version lifecycle, deletion propagation or actual PDF/document-byte export.",
+          "No verified email/share delivery; opening a handoff is not proof of submission or receipt.",
+          "Tests are present but execution, E2E, runtime/device, privacy, accessibility and localisation evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_02",
@@ -90,7 +129,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_02-bank-kyc-update-mobile-number-change.md",
+        "specification_review": "Reviewed the complete detailed specification blob 1c85a17e767563c38bcc64b2dd1fd611d7a72d91 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "1c85a17e767563c38bcc64b2dd1fd611d7a72d91",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No module-specific backend source, test or UI component found; no API router or web registration.",
+          "No bank-specific current checklist source or authorised bank channel integration; no identity verification/account change capability.",
+          "Critical-risk banking/privacy/domain review and provider authorisation remain pending; secrets/OTP must remain excluded.",
+          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_03",
@@ -115,7 +184,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_03-lost-cheque-atm-card-block-request.md",
+        "specification_review": "Reviewed the complete detailed specification blob 821b6330aebd55b0b439e1415eccc851a4a813b0 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "821b6330aebd55b0b439e1415eccc851a4a813b0",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No module-specific backend source, test or UI component found; no API router or web registration.",
+          "No verified issuer emergency directory or card-block workflow/handoff; no provider confirmation or transaction/status evidence.",
+          "Critical-risk banking/security review, incident-response tests and provider authorisation remain pending.",
+          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_04",
@@ -140,7 +239,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_04-house-shop-rent-agreement-draft.md",
+        "specification_review": "Reviewed the complete detailed specification blob 3eecce5c9b0aa4fb901dfad7135f53140e59b03c and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "3eecce5c9b0aa4fb901dfad7135f53140e59b03c",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No module-specific backend source, test or UI component found; no API router or web registration.",
+          "No jurisdiction-reviewed rental agreement templates/clauses, legal source governance or legal review.",
+          "No draft lifecycle/export workflow, privacy review or legal-specialist acceptance evidence.",
+          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_05",
@@ -165,7 +294,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_05-lost-mobile-document-police-complaint-draft.md",
+        "specification_review": "Reviewed the complete detailed specification blob 82438fde2576b25005c7cf4e4852379d18f3c024 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "82438fde2576b25005c7cf4e4852379d18f3c024",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No module-specific backend source, test or UI component found; no API router or web registration.",
+          "No verified police/public-safety source directory, jurisdiction-specific guidance or official-channel handoff.",
+          "No public-safety/legal review, privacy controls, draft lifecycle or end-to-end evidence.",
+          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_06",
@@ -205,7 +364,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_06-job-biodata-resume-builder.md",
+        "specification_review": "Reviewed the complete detailed specification blob bc80ecf737d6bcf1a4663cea4668c5aac34bc204 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "bc80ecf737d6bcf1a4663cea4668c5aac34bc204",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/resume_builder.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_06_resume_builder.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/ResumeBuilder.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API produces editable resume text only; the dedicated test explicitly asserts that no PDF file is generated.",
+          "No durable resume library/version history, full editor/template catalogue or actual PDF/document export.",
+          "Tests are present but execution, E2E, accessibility/localisation and runtime evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_07",
@@ -230,7 +428,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_07-cash-memo-gst-ready-retail-bill.md",
+        "specification_review": "Reviewed the complete detailed specification blob 9c74b765915e4579eb5cff78544008df21945d64 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "9c74b765915e4579eb5cff78544008df21945d64",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No module-specific backend source, test or UI component found; no API router or web registration.",
+          "No GST-ready invoice/cash-memo engine, compliant numbering/records or verified tax-rule source.",
+          "No tax/accounting specialist review, persistence, export/reconciliation or legal compliance evidence.",
+          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_08",
@@ -255,7 +483,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_08-customer-udhaar-credit-ledger-reminder.md",
+        "specification_review": "Reviewed the complete detailed specification blob 28da117de8a6f98e2e21a493ce2b202fd516a00c and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "28da117de8a6f98e2e21a493ce2b202fd516a00c",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No module-specific backend source, test or UI component found; no API router or web registration.",
+          "No durable customer ledger, balance reconciliation, payment recording or customer-level access controls.",
+          "No compliant reminder delivery, dispute/consumer-rights workflow or accounting review.",
+          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_09",
@@ -280,7 +538,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_09-staff-worker-monthly-salary-slip.md",
+        "specification_review": "Reviewed the complete detailed specification blob a56b5c13f704875398cf24fbb359b3ce663e07e8 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "a56b5c13f704875398cf24fbb359b3ce663e07e8",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No module-specific backend source, test or UI component found; no API router or web registration.",
+          "No payroll calculation, statutory deduction/benefit rules, payslip persistence or employee access controls.",
+          "No payroll/legal/accounting validation, source-date governance or export/approval evidence.",
+          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_10",
@@ -320,7 +608,49 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+        "specification_review": "Reviewed the complete detailed specification blob 56ee0ff06a987d6caccffd3def7602b9fc3b3340 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "56ee0ff06a987d6caccffd3def7602b9fc3b3340",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/loan_emi_calculator.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_10_loan_emi_calculator.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/LoanEmiCalculator.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_37",
+            "mod_70"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API provides an EMI calculation only; no lender offer, rate feed, application or repayment-account integration.",
+          "No provider-verified loan terms, fees/penalties, amortisation schedule or independent financial-domain approval.",
+          "Tests are present but execution, E2E, runtime and consumer-risk acceptance remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "Candidate module dependencies require owner validation; no dependency edge is verified.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_11",
@@ -360,7 +690,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_11-post-office-rd-sip-savings-estimator.md",
+        "specification_review": "Reviewed the complete detailed specification blob dff650742fda728f2e00e3a4dc6b8c3c13a84a93 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "dff650742fda728f2e00e3a4dc6b8c3c13a84a93",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/savings_estimator.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_11_savings_estimator.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/SavingsEstimator.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API produces illustrative SIP scenarios only; it does not implement Post Office RD product rules or verified live rates.",
+          "No provider-verified rates, tax/fee/lock-in/eligibility rules or product recommendation workflow.",
+          "Tests are present but execution, financial-domain review, source freshness and E2E evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_12",
@@ -400,7 +769,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_12-gst-tax-shop-profit-margin-calculator.md",
+        "specification_review": "Reviewed the complete detailed specification blob 827a601dc665f77c220ed821fb8ff5ffc9c34c63 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "827a601dc665f77c220ed821fb8ff5ffc9c34c63",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/gst_profit_calculator.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_12_gst_profit_calculator.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/GstProfitCalculator.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API calculates illustrative GST and shop margin from user inputs; no GST invoice or tax filing integration.",
+          "No versioned/verified tax-rate/classification source, statutory update governance or accountant review.",
+          "Tests are present but execution, compliance, persistence and E2E evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_13",
@@ -440,7 +848,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_13-gold-loan-value-interest-estimator.md",
+        "specification_review": "Reviewed the complete detailed specification blob 28cac509aa1e39a3df80c07644d06acd23709507 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "28cac509aa1e39a3df80c07644d06acd23709507",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/gold_loan_estimator.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_13_gold_loan_estimator.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/GoldLoanEstimator.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API estimates gold value/simple interest from user assumptions; no live market-price feed or lender offer.",
+          "No verified purity/assay, lender-specific valuation/LTV/fees or provider integration.",
+          "Tests are present but execution, financial-domain review, market-source freshness and runtime evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_14",
@@ -480,7 +927,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_14-crop-fertilizer-seed-cost-calculator.md",
+        "specification_review": "Reviewed the complete detailed specification blob 3b055096cf1bb71b432ed66172f4e7c99da877d8 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "3b055096cf1bb71b432ed66172f4e7c99da877d8",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/crop_input_cost_calculator.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_14_crop_input_cost_calculator.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/CropInputCostCalculator.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API estimates seed/fertilizer quantities and costs from user inputs only.",
+          "No validated crop/season agronomy recommendations, current local input prices or agricultural specialist review.",
+          "Tests are present but execution, locality/units review, UI E2E and device evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_15",
@@ -520,7 +1006,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_15-mandi-harvest-profit-transport-calculator.md",
+        "specification_review": "Reviewed the complete detailed specification blob ac08bf13f7d5d268969ad057de2ebcb000156bfc and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Functional prototype slice; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "ac08bf13f7d5d268969ad057de2ebcb000156bfc",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/mandi_harvest_profit_calculator.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_15_mandi_harvest_profit_calculator.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/MandiHarvestProfitCalculator.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API estimates harvest quantity, revenue, costs and profit from user assumptions only.",
+          "No live mandi price/arrival source, verified market fees, transport quotation or logistics provider integration.",
+          "Tests are present but execution, agricultural-domain review, price freshness and runtime evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_16",
@@ -560,7 +1085,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_16-kisan-credit-card-application-draft.md",
+        "specification_review": "Reviewed the complete detailed specification blob cbaa3ba40a327493de0ff3321f73639b442b7435 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Functional prototype slice; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "cbaa3ba40a327493de0ff3321f73639b442b7435",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/kcc_application_draft.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_16_kcc_application_draft.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/KccApplicationDraft.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API prepares a KCC application draft only; it does not determine eligibility, sanction credit or submit to a bank.",
+          "No authorised bank/provider API, current scheme/rule source, document verification or application-status confirmation.",
+          "Tests are present but execution, banking/agriculture specialist approval and secure E2E evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_17",
@@ -600,7 +1164,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_17-electricity-bill-meter-complaint-draft.md",
+        "specification_review": "Reviewed the complete detailed specification blob 536a8aa56fca1589a2dfc69b88ec0ebd51d5d0fa and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Functional prototype slice; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "536a8aa56fca1589a2dfc69b88ec0ebd51d5d0fa",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/electricity_bill_complaint_draft.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_17_electricity_bill_complaint_draft.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/ElectricityComplaintDraft.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API prepares an electricity complaint draft only; it does not verify utility account data or submit a complaint.",
+          "No utility provider integration, official complaint channel verification, ticket tracking or resolution-status confirmation.",
+          "Tests are present but execution, provider authorisation, privacy review and E2E evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_18",
@@ -640,7 +1243,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_18-ration-card-member-add-name-correction.md",
+        "specification_review": "Reviewed the complete detailed specification blob eafc41fc933826f75c4e207433c6a7dcce2e9654 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Functional prototype slice; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "eafc41fc933826f75c4e207433c6a7dcce2e9654",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/ration_card_member_change_draft.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_18_ration_card_member_change_draft.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/RationCardMemberChangeDraft.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API prepares a ration-card change draft only; it does not verify household eligibility or submit to a government portal.",
+          "No current jurisdictional source registry, authorised state/central API or official status tracking.",
+          "Tests are present but execution, legal/public-distribution review, consent and E2E evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_19",
@@ -680,7 +1322,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_19-birth-death-certificate-late-registration-request.md",
+        "specification_review": "Reviewed the complete detailed specification blob 7221f473da54497a4bb4a25450058d9a01ac1d84 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Functional prototype slice; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "7221f473da54497a4bb4a25450058d9a01ac1d84",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/civil_registration_late_request.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_19_civil_registration_late_request.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/CivilRegistrationLateRequest.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API prepares a late-registration request draft only; it does not verify civil records or register an event.",
+          "No verified jurisdictional statutory timeline/source, authorised registrar API or official application tracking.",
+          "Tests are present but execution, legal/domain review, sensitive-data lifecycle and E2E evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_20",
@@ -720,7 +1401,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_20-character-domicile-certificate-application.md",
+        "specification_review": "Reviewed the complete detailed specification blob 8cb91d901a5bcd1f8ae1c78b89c561b47a551f28 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Functional prototype slice; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "8cb91d901a5bcd1f8ae1c78b89c561b47a551f28",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/character_domicile_application_draft.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_20_character_domicile_draft.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/CharacterDomicileDraft.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API prepares a character/domicile certificate application draft only; no certificate issuance or eligibility determination.",
+          "No verified jurisdiction-specific document checklist/source, public-authority integration or application tracking.",
+          "Tests are present but execution, legal/public-service review, source freshness and E2E evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_21",
@@ -760,7 +1480,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_21-name-spelling-correction-affidavit-draft.md",
+        "specification_review": "Reviewed the complete detailed specification blob 7c2badd43b2657fd005d8651a89f512bc09dc86d and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Functional prototype slice; independent domain/security/privacy approval is pending.",
+        "specification_commit_blob": "7c2badd43b2657fd005d8651a89f512bc09dc86d",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/name_spelling_correction_draft.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_21_name_spelling_correction_draft.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/NameSpellingCorrectionDraft.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx"
+        ],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "API prepares a name/spelling correction request draft; it explicitly is not a sworn affidavit.",
+          "No notarisation/e-stamp/legal validation, issuing-institution integration or official record update.",
+          "Tests are present but execution, legal/identity specialist review, privacy lifecycle and E2E evidence remain unverified.",
+          "API router registration and App.tsx component rendering are static integration evidence only; end-to-end execution and provider authorisation are not verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
+          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
+          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_22",
@@ -5122,12 +5881,13 @@
   ],
   "mapping_progress": {
     "total": 102,
-    "mapped_before_window": 31,
-    "mapped_this_command": 11,
-    "mapped_total": 102,
-    "remaining": 0,
-    "command_window": "5/5",
+    "evidence_complete_before_window": 71,
+    "evidence_completed_this_command": 21,
+    "evidence_complete_total": 92,
+    "remaining_evidence_gaps": 10,
+    "command_window": "1/2",
     "mapping_is_not_implementation_or_acceptance": true,
-    "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance."
+    "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance.",
+    "reconciliation_note": "The live main matrix contained 71/102 mapping_evidence records and 31 missing records (mod_01–mod_31), not 42. This command maps mod_01–mod_21; command 2 must map the remaining mod_22–mod_31. Older 42-gap count was stale."
   }
 }
