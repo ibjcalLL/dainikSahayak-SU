@@ -115,7 +115,7 @@ def create_civil_registration_late_request(payload: CivilRegistrationLateRequest
         "event_type": payload.event_type,
         "event_date": payload.event_date.isoformat(),
         "registration_search_status": payload.registration_search_status,
-        "supporting_document_category_count": len(payload.supporting_document_categories),
+        "supporting_document_category_count": str(len(payload.supporting_document_categories)),
         "draft": draft,
         "persistence": "not_saved",
         "submission": "not_submitted",
