@@ -53,3 +53,8 @@ def test_event_payload_rejects_unsafe_object_keys(key):
 def test_event_payload_rejects_unpaired_unicode_surrogate_values():
     with pytest.raises(ValueError, match="invalid Unicode surrogates"):
         event(payload={"description": "invalid" + chr(0xD800)})
+
+
+def test_event_payload_rejects_canonically_equivalent_object_keys():
+    with pytest.raises(ValueError, match="duplicate Unicode-normalized"):
+        event(payload={"Café": "first", "Cafe\u0301": "second"})
