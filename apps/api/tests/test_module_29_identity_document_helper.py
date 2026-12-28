@@ -97,3 +97,12 @@ def test_identity_document_guide_requires_json_boolean_for_adult_confirmation():
                 },
             )
         assert response.status_code == 422, repr(value)
+
+
+def test_module_exposes_reviewable_assumption_metadata():
+    with TestClient(app) as client:
+        result = client.post("/api/v1/modules/mod_29/draft", json=BASE).json()
+    assert result["module_code"] == "mod_29"
+    assert result["adult_confirmation"] == "confirmed"
+    assert result["guidance_scope"] == "general_preparation_checklist"
+    assert result["issuer_status_checked"] is False
