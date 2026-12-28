@@ -373,6 +373,39 @@ def list_shared_capabilities(
     return {"capabilities": capabilities}
 
 
+
+
+@app.get("/api/v1/catalog/search", tags=["platform"])
+def search_unified_catalogue(
+    q: str = Query(min_length=2, max_length=100, pattern=r"^[^\\x00-\\x1f\\x7f]+$"),
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0, le=1000)] = 0,
+) -> dict[str, object]:
+    """Search service modules and shared capabilities in one bounded result set."""
+    reject_unicode_control_characters(q)
+    needle = normalize_catalogue_term(q)
+    modules = list_service_modules()["modules"]
+    capabilities = list_shared_capabilities()["capabilities"]
+    matches: list[dict[str, str]] = []
+    if len(needle) >= 2:
+        for module in modules:
+            code, name = str(module["module_code"]), str(module["display_name"] or "")
+            if needle in normalize_catalogue_term(code) or needle in normalize_catalogue_term(name):
+                matches.append({"kind": "module", "id": code, "display_name": name,
+                                "lifecycle_status": str(module["lifecycle_status"])})
+        for capability in capabilities:
+            code, name = str(capability["capability_id"]), str(capability["display_name"])
+            if needle in normalize_catalogue_term(code) or needle in normalize_catalogue_term(name):
+                matches.append({"kind": "capability", "id": code, "display_name": name,
+                                "lifecycle_status": str(capability["lifecycle_status"])})
+    matches.sort(key=lambda item: (0 if item["kind"] == "module" else 1, item["id"]))
+    page = paginate(matches, limit=limit, offset=offset, max_limit=100, max_offset=1000)
+    return {"results": list(page.items), "pagination": {
+        "limit": page.limit, "offset": page.offset, "total": page.total,
+        "has_more": page.has_more, "next_offset": page.next_offset,
+    }}
+
+
 @app.get("/api/v1/capabilities/summary", tags=["platform"], response_model=SharedCapabilitySummary)
 def get_shared_capability_summary() -> dict[str, int | float | str]:
     """Summarise catalogue lifecycle only; this is not test or release verification."""
