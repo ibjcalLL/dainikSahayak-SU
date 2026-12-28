@@ -4,6 +4,8 @@ Status: **pipeline prepared; stable release not authorized or published**.
 
 Product display name: **Dainik Sahayak Supreme Ultra - Daily Helper**.
 
+Permanent Android application ID and namespace: `in.dainiksahayak.supremeultra.stable`.
+
 ## What this pipeline does
 
 The manually dispatched `.github/workflows/android-signed-release.yml` workflow is a production-signing candidate pipeline. It:
@@ -30,9 +32,8 @@ Configure these in the repository's protected release environment (or repository
 
 Never commit a keystore, passwords, signing properties, or decoded key material. Restrict access to the release environment and rotate/revoke credentials if exposure is suspected. Back up the keystore securely outside GitHub; loss of the signing key can prevent future updates under the same Android identity.
 
-## Mandatory blockers before running
+## Remaining blockers before running
 
-- **Production application ID is unresolved.** The current Gradle application ID is `in.dainiksahayak.supremeultra.prototype`. The workflow deliberately refuses to build a stable candidate while this prototype ID remains. Select and approve the permanent ID before changing Gradle namespace/application ID, Java package paths, manifests, Capacitor config, and any provider/store registrations. Do not change this identity casually after distribution.
 - **Release scope is unresolved.** Approve a bounded v1.0.0 feature list with working functionality and per-feature acceptance evidence. The 140-item programme is not automatically the v1.0.0 release scope.
 - **Signing secrets are not configured by this code change.** They must be added securely by an authorized repository/environment administrator.
 - **Release QA is outstanding.** Complete physical-device installation/upgrade testing, supported Android matrix, accessibility/localisation, privacy/security, data migration/backup/restore, crash/monitoring, operational support and release-note checks.
@@ -40,7 +41,7 @@ Never commit a keystore, passwords, signing properties, or decoded key material.
 
 ## Versioning
 
-The Android `versionName` is set to `1.0.0`; `versionCode` remains `1` for the initial release candidate. Increment versionCode for every subsequent Play-distributed build. The existing prototype application ID is intentionally unchanged in this preparatory change.
+The Android `versionName` is set to `1.0.0`; `versionCode` remains `1` for the initial release candidate. Increment versionCode for every subsequent Play-distributed build.
 
 ## Formal acceptance is independent
 
