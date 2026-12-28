@@ -32,7 +32,7 @@ def test_add_member_draft_is_separate_and_disclaims_verification_and_submission(
 
 
 def test_name_correction_uses_distinct_subject_and_action():
-    payload = {**BASE, "change_type": "name_correction"}
+    payload = {**BASE, "change_type": "name_correction", "corrected_member_name": "Riya Kumari Das"}
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_18/draft", json=payload)
     assert response.status_code == 200
@@ -128,3 +128,19 @@ def test_ration_card_response_exposes_change_and_authority_status():
     assert unconfirmed.status_code == 200
     assert unconfirmed.json()["representative_authority_status"] == "not_confirmed"
     assert unconfirmed.json()["card_reference_provided"] == "false"
+
+
+def test_name_correction_requires_distinct_current_and_corrected_names():
+    with TestClient(app) as client:
+        missing = client.post("/api/v1/modules/mod_18/draft", json={**BASE, "change_type": "name_correction"})
+        same = client.post("/api/v1/modules/mod_18/draft", json={
+            **BASE, "change_type": "name_correction", "corrected_member_name": BASE["household_member_name"],
+        })
+        valid = client.post("/api/v1/modules/mod_18/draft", json={
+            **BASE, "change_type": "name_correction", "corrected_member_name": "Riya Kumari Das",
+        })
+    assert missing.status_code == 422
+    assert same.status_code == 422
+    assert valid.status_code == 200
+    assert "Household member name (as provided): Riya Das" in valid.json()["draft"]
+    assert "Requested corrected name (as provided): Riya Kumari Das" in valid.json()["draft"]
