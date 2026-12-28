@@ -89,3 +89,11 @@ Every capability must have a named accountable role-holder and deputy, contract 
 - **Developed by:** Owner
 
 These are the project-level ownership and attribution labels supplied by the app owner. “Developed by: Owner” is retained verbatim as the requested attribution; it does not imply that separate engineering staff have been appointed. The named app owner is not automatically the independent security/privacy approver, QA lead, engineering lead or architecture reviewer. Those role assignments and acceptance records remain separately required under WP-08 gates P-02 and P-07.
+
+
+## Application-owner sign-off record
+
+- Date: 2026-12-28
+- Application/programme owner: Dr. Patitpaban Pal
+- Scope approved: all 38 SR-03 shared capabilities and all 102 SR-04 service modules (140 items total).
+- Effect: application/programme owner sign-off only. This is not formal technical acceptance, does not waive any implementation, test, integration, security, privacy, domain or release evidence gate, and does not authorise external provider access or production release.
