@@ -1,6 +1,7 @@
 """Bounded retry scheduling policy for offline-first sync workers."""
 from __future__ import annotations
 from dataclasses import dataclass
+from math import isfinite
 
 @dataclass(frozen=True, slots=True)
 class RetryPolicy:
@@ -23,9 +24,9 @@ def retry_delay_seconds(attempt_number:int,policy:RetryPolicy=RetryPolicy())->in
 def retry_delay_with_jitter(attempt_number:int,*,random_value:float,jitter_fraction:float=0.2,policy:RetryPolicy=RetryPolicy())->int|None:
     """Apply reproducible symmetric jitter; caller supplies the random sample."""
     if isinstance(random_value,bool) or not isinstance(random_value,(int,float)): raise TypeError("random_value must be a number")
-    if not 0<=random_value<=1: raise ValueError("random_value must be between zero and one")
+    if not isfinite(random_value) or not 0<=random_value<=1: raise ValueError("random_value must be finite and between zero and one")
     if isinstance(jitter_fraction,bool) or not isinstance(jitter_fraction,(int,float)): raise TypeError("jitter_fraction must be a number")
-    if not 0<=jitter_fraction<=0.5: raise ValueError("jitter_fraction must be between zero and 0.5")
+    if not isfinite(jitter_fraction) or not 0<=jitter_fraction<=0.5: raise ValueError("jitter_fraction must be finite and between zero and 0.5")
     base=retry_delay_seconds(attempt_number,policy)
     if base is None: return None
     multiplier=1-jitter_fraction+2*jitter_fraction*random_value
