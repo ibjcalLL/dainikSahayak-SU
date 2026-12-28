@@ -45,3 +45,9 @@ def test_invalid_retry_policy_is_rejected(kwargs):
 def test_non_finite_jitter_inputs_are_rejected(kwargs):
     with pytest.raises(ValueError):
         retry_delay_with_jitter(1, random_value=kwargs.pop("random_value", 0.5), **kwargs)
+
+
+@pytest.mark.parametrize("policy", [None, {}, "default", True])
+def test_retry_scheduler_rejects_non_policy_objects(policy):
+    with pytest.raises(TypeError, match="RetryPolicy"):
+        retry_delay_seconds(1, policy)
