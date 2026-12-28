@@ -630,5 +630,16 @@
       "owner": "Dr. Patitpaban Pal"
     }
   ],
-  "source_commit": "28b66ce21dc91fe44b8b5c3218a5be6f77ef7217"
+  "source_commit": "28b66ce21dc91fe44b8b5c3218a5be6f77ef7217",
+  "application_owner_sign_off": {
+    "status": "approved",
+    "owner": "Dr. Patitpaban Pal",
+    "approved_on": "2026-12-28",
+    "scope": {
+      "shared_platform_capabilities": 38,
+      "service_modules": 102,
+      "total_items": 140
+    },
+    "effect": "Application/programme owner sign-off only. This does not constitute formal technical acceptance, waive evidence gates, change implementation or integration status, or authorise provider access or release."
+  }
 }
