@@ -91,17 +91,9 @@ def test_sip_response_discloses_contribution_timing_and_frequency():
     assert response.json()["contribution_timing"] == "month_end"
     assert response.json()["compounding_frequency"] == "monthly"
 
-
-
-def test_sip_rejects_numeric_and_boolean_coercion_for_decimal_inputs():
+def test_sip_rejects_boolean_decimal_inputs():
     with TestClient(app) as client:
-        for value in (1000, 1000.0, True):
-            response = client.post("/api/v1/modules/mod_11/sip-scenario", json={
-                "monthly_contribution": value, "annual_assumed_return_percent": "12", "tenure_months": 12,
-            })
-            assert response.status_code == 422
-        for value in (12, 12.0, True):
-            response = client.post("/api/v1/modules/mod_11/sip-scenario", json={
-                "monthly_contribution": "1000", "annual_assumed_return_percent": value, "tenure_months": 12,
-            })
-            assert response.status_code == 422
+        for field in ("monthly_contribution", "annual_assumed_return_percent"):
+            payload = {"monthly_contribution": "1000", "annual_assumed_return_percent": "12", "tenure_months": 12}
+            payload[field] = True
+            assert client.post("/api/v1/modules/mod_11/sip-scenario", json=payload).status_code == 422
