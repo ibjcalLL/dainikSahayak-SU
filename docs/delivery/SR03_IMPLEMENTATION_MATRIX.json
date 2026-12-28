@@ -4,10 +4,10 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
+    "commit": "351792d72f2e9e29d5458bc07e69f07de359bae3",
     "audit_date": "2026-12-29",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0"
+    "main_commit": "351792d72f2e9e29d5458bc07e69f07de359bae3"
   },
   "scope": {
     "target": 38,
@@ -4039,7 +4039,7 @@
     "reconciliation_note": "All 38 capability records now have mapping status, mapping note and explicit requirements/gaps. The 14 mapped_with_gaps records (23–32, 35–38) have now been enriched with related-artifact inventory, negative implementation evidence, integration/provider boundaries and explicit missing requirements. The other 24 records retain their earlier mapping details; the 14 originally unmapped capabilities were mapped across the two commands."
   },
   "reconciliation": {
-    "audited_against_main_sha": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
+    "audited_against_main_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
     "audited_at_utc": "2026-12-29",
     "inventory_items": 38,
     "formal_acceptance_count": 0,
@@ -4069,6 +4069,7 @@
     "implementation_status_counts": {
       "partial_evidence_only": 20,
       "not_verified": 18
-    }
+    },
+    "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted."
   }
 }
