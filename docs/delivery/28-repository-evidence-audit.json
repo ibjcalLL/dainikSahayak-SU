@@ -3553,8 +3553,8 @@
     "target_sdk": 36,
     "ci_platform": 36,
     "ci_build_tools": "36.0.0",
-    "app_id": "in.dainiksahayak.supremeultra.prototype",
-    "namespace": "in.dainiksahayak.supremeultra.prototype",
+    "app_id": "in.dainiksahayak.supremeultra",
+    "namespace": "in.dainiksahayak.supremeultra",
     "manifest_permissions": [
       "android.permission.INTERNET"
     ],
