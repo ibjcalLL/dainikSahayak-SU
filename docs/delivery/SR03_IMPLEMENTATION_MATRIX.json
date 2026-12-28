@@ -7,7 +7,7 @@
     "commit": "60d65e2fb0974ab61609697f593d503293289ec3",
     "audit_date": "2026-12-28",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "60d65e2fb0974ab61609697f593d503293289ec3"
+    "main_commit": "48734460e02c6beadee7186da835b9b004194a3d"
   },
   "scope": {
     "target": 38,
@@ -575,14 +575,52 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified"
+      "notes": "not_verified",
+      "related_artifacts": [
+        {
+          "path": "apps/web/src/ServiceSearch.tsx",
+          "exists_on_baseline": true,
+          "scope": "Catalogue search UI only; searches approved module/capability names and IDs, not geospatially nearby services."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/catalogue_search.py",
+          "exists_on_baseline": true,
+          "scope": "Unicode-aware catalogue term ranking only; no coordinates, geocoding, distance or location filters."
+        },
+        {
+          "path": "apps/api/tests/test_catalogue_search.py",
+          "exists_on_baseline": true,
+          "scope": "Tests catalogue text matching/ranking, not location-aware discovery."
+        },
+        {
+          "path": "docs/platform/02-capability-to-module-traceability-matrix.md",
+          "exists_on_baseline": true,
+          "scope": "Defines coarse location, permission, manual-region fallback and mapped module scope."
+        },
+        {
+          "path": "docs/platform/04-external-provider-eligibility-and-integration-register.md",
+          "exists_on_baseline": true,
+          "scope": "INT-08 maps/geocoding/routing remains Unidentified with manual-location fallback."
+        }
+      ],
+      "mapping_status": "mapped_no_geospatial_implementation_found",
+      "mapping_confidence": "high",
+      "missing_requirements": [
+        "Location permission and purpose-specific consent UX",
+        "Manual region/address selection and persistence",
+        "Geocoding or local geographic index",
+        "Distance/region-aware service query and ranking",
+        "Location precision minimisation, retention and cache freshness",
+        "Location-specific unit, integration and device tests"
+      ],
+      "mapping_note": "The existing ServiceSearch and catalogue search are text-only. They are not evidence of geospatial discovery. INT-08 provider remains unidentified."
     },
     {
       "capability_id": "13",
@@ -639,14 +677,47 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified"
+      "notes": "not_verified",
+      "related_artifacts": [
+        {
+          "path": "apps/web/src/taskAutomation.ts",
+          "exists_on_baseline": true,
+          "scope": "Single local task due-window rule evaluator; action is suggest-reminder, not multi-module orchestration."
+        },
+        {
+          "path": "apps/web/scripts/task-automation-test.mjs",
+          "exists_on_baseline": true,
+          "scope": "Tests deterministic single-task reminder proposals and hostile-input validation, not cross-service workflows."
+        },
+        {
+          "path": "docs/platform/02-capability-to-module-traceability-matrix.md",
+          "exists_on_baseline": true,
+          "scope": "Defines multi-module orchestration contract, authenticated APIs and module ownership."
+        },
+        {
+          "path": "docs/platform/03-shared-api-and-event-contract-standards.md",
+          "exists_on_baseline": true,
+          "scope": "Proposed typed workflow/tool contracts, confirmation, idempotency and compensation rules."
+        }
+      ],
+      "mapping_status": "mapped_no_cross_service_orchestrator_found",
+      "mapping_confidence": "high",
+      "missing_requirements": [
+        "Workflow definition/registry and typed multi-step plans",
+        "Authenticated, versioned module API invocation and per-step permission re-check",
+        "Preview and explicit confirmation of consequential steps",
+        "Idempotency, durable execution state, retry and cancellation",
+        "Compensation/rollback and partial-failure handling",
+        "Cross-module audit trail and end-to-end tests"
+      ],
+      "mapping_note": "A bounded client-side task reminder proposal exists, but it does not call multiple service modules or execute multi-step workflows. No orchestration engine or cross-module workflow tests found."
     },
     {
       "capability_id": "15",
@@ -656,14 +727,47 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified"
+      "notes": "not_verified",
+      "related_artifacts": [
+        {
+          "path": "docs/platform/03-shared-api-and-event-contract-standards.md",
+          "exists_on_baseline": true,
+          "scope": "Proposed API/event/tool contract governance; not a plugin runtime."
+        },
+        {
+          "path": "docs/platform/04-external-provider-eligibility-and-integration-register.md",
+          "exists_on_baseline": true,
+          "scope": "Provider approval lifecycle; not an extension/plugin registry."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "exists_on_baseline": true,
+          "scope": "Static fail-closed list of external integration families; no plugin manifests, loading or sandbox."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "exists_on_baseline": true,
+          "scope": "Tests provider-readiness inventory only."
+        }
+      ],
+      "mapping_status": "mapped_no_plugin_framework_found",
+      "mapping_confidence": "high",
+      "missing_requirements": [
+        "Plugin/extension manifest schema and registry",
+        "Signed package or publisher verification",
+        "Sandboxed execution and capability-scoped permissions",
+        "Version compatibility and dependency resolution",
+        "Install, enable, disable, revoke and update lifecycle",
+        "Resource limits, audit and plugin security test suite"
+      ],
+      "mapping_note": "Existing integration registry is a static provider eligibility inventory and explicitly disables external calls. It is not a plugin architecture; no plugin loader, manifest, sandbox or plugin-specific tests found."
     },
     {
       "capability_id": "16",
@@ -844,14 +948,43 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified"
+      "notes": "not_verified",
+      "related_artifacts": [
+        {
+          "path": "apps/web/src/LeaveApplication.tsx",
+          "exists_on_baseline": true,
+          "scope": "A module-specific leave application input form and editable draft workflow; no profile-driven field mapping or universal autofill."
+        },
+        {
+          "path": "docs/platform/02-capability-to-module-traceability-matrix.md",
+          "exists_on_baseline": true,
+          "scope": "Defines local field mapping, target schema ownership, provenance, preview and explicit submit boundary."
+        },
+        {
+          "path": "docs/platform/03-shared-api-and-event-contract-standards.md",
+          "exists_on_baseline": true,
+          "scope": "Proposed API contract rules; no autofill service implementation."
+        }
+      ],
+      "mapping_status": "mapped_no_universal_autofill_engine_found",
+      "mapping_confidence": "high",
+      "missing_requirements": [
+        "Reusable form schema/field identifier registry",
+        "User-controlled profile field store with classification and consent",
+        "Schema-to-profile mapping and compatibility/versioning",
+        "Field provenance, confidence and conflict handling",
+        "Per-form preview, edit and explicit confirmation",
+        "No silent submission; sensitive-field safeguards and audit",
+        "Web/Android integration and cross-form tests"
+      ],
+      "mapping_note": "The leave-application component is a conventional module-specific form. It does not populate arbitrary forms from a reusable profile or implement a universal autofill engine."
     },
     {
       "capability_id": "22",
@@ -861,14 +994,52 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified"
+      "notes": "not_verified",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
+          "exists_on_baseline": true,
+          "scope": "General issuer-guidance checklist only; response explicitly sets document_verified=false and issuer_status_checked=false."
+        },
+        {
+          "path": "apps/api/tests/test_module_29_identity_document_helper.py",
+          "exists_on_baseline": true,
+          "scope": "Tests safe guidance and explicit non-verification; not issuer authenticity verification."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "exists_on_baseline": true,
+          "scope": "INT-05 issuer verification provider is unidentified and external calls disabled."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "exists_on_baseline": true,
+          "scope": "Asserts all provider integrations remain unidentified and disabled."
+        },
+        {
+          "path": "docs/platform/04-external-provider-eligibility-and-integration-register.md",
+          "exists_on_baseline": true,
+          "scope": "Defines issuer-authorised verification evidence, response signature, source and timestamp gates."
+        }
+      ],
+      "mapping_status": "mapped_no_authenticity_adapter_found",
+      "mapping_confidence": "high",
+      "missing_requirements": [
+        "Issuer-authorised verification provider/API and eligibility evidence",
+        "Document/issuer reference submission with explicit consent and data minimisation",
+        "Cryptographic/provider response authenticity validation",
+        "Evidence provenance, timestamp and verification status semantics",
+        "False-positive/negative and unavailable-provider handling",
+        "Security/privacy review, audit and issuer-specific integration tests"
+      ],
+      "mapping_note": "The identity document helper is intentionally guidance-only and explicitly says it does not verify documents. INT-05 remains Unidentified; no issuer verification adapter or authenticity test suite found."
     },
     {
       "capability_id": "23",
@@ -1181,11 +1352,11 @@
   ],
   "mapping_progress": {
     "total_capabilities": 38,
-    "previously_mapped": 14,
+    "previously_mapped": 19,
     "mapped_this_command": 5,
-    "mapped_total": 19,
-    "remaining_unmapped": 19,
-    "command_window": "1 of 5",
+    "mapped_total": 24,
+    "remaining_unmapped": 14,
+    "command_window": "2 of 5",
     "mapping_is_not_implementation_or_acceptance": true
   }
 }
