@@ -36,7 +36,7 @@ def evaluate_offline_operation(
     """
     if offline_class not in {"fully_offline", "cached_read_only", "queued_mutation", "online_only"}:
         return OfflineDecision(False, "deny", "unknown_offline_class")
-    if type(online) is not bool or type(mutation) is not bool or type(external) is not bool:
+    if any(type(flag) is not bool for flag in (online, mutation, external, cache_available, durable_queue_available, idempotency_key_present, user_confirmed)):
         return OfflineDecision(False, "deny", "invalid_operation_flags")
     if external and (not online or not user_confirmed):
         return OfflineDecision(False, "deny", "external_action_requires_online_confirmation")
