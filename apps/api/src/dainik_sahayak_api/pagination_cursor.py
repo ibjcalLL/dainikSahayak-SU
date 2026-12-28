@@ -37,6 +37,6 @@ def decode_page_cursor(*, token: str, scope: str, secret: bytes) -> int:
     except (ValueError,UnicodeDecodeError,json.JSONDecodeError) as error: raise ValueError("cursor token is invalid") from error
     if not isinstance(data,dict) or set(data)!={"v","o","s"}: raise ValueError("cursor payload schema is invalid")
     offset=data["o"]
-    if data["v"]!=1 or isinstance(offset,bool) or not isinstance(offset,int): raise ValueError("cursor payload version or offset is invalid")
+    if isinstance(data["v"], bool) or not isinstance(data["v"], int) or data["v"] != 1 or isinstance(offset,bool) or not isinstance(offset,int): raise ValueError("cursor payload version or offset is invalid")
     if not 0<=offset<=_MAX_OFFSET or data["s"]!=scope: raise ValueError("cursor does not match the requested page scope")
     return offset
