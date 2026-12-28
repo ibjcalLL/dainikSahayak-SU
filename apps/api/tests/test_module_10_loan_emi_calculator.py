@@ -142,3 +142,13 @@ def test_loan_emi_calculator_uses_decimal_paise_rounding_for_fractional_inputs()
     assert round(result["monthly_emi"], 2) == result["monthly_emi"]
     assert round(result["total_payment"], 2) == result["total_payment"]
     assert round(result["total_interest"], 2) == result["total_interest"]
+
+
+def test_loan_emi_response_discloses_rate_and_repayment_frequency():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_10/calculate", json={
+            "principal_amount": 50000, "annual_interest_rate_percent": 10, "tenure_months": 24,
+        })
+    assert response.status_code == 200
+    assert response.json()["annual_interest_rate_percent"] == 10
+    assert response.json()["repayment_frequency"] == "monthly"
