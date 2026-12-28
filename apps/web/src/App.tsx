@@ -13,6 +13,8 @@ import CivilRegistrationLateRequest from "./CivilRegistrationLateRequest";
 import CharacterDomicileDraft from "./CharacterDomicileDraft";
 import NameSpellingCorrectionDraft from "./NameSpellingCorrectionDraft";
 import SchoolTransferRequest from "./SchoolTransferRequest";
+import FeeConcessionApplication from "./FeeConcessionApplication";
+import MedicalLeaveApplication from "./MedicalLeaveApplication";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import ResumeBuilder from "./ResumeBuilder";
@@ -421,6 +423,8 @@ export default function App() {
       <CharacterDomicileDraft />
       <NameSpellingCorrectionDraft />
       <SchoolTransferRequest />
+      <FeeConcessionApplication />
+      <MedicalLeaveApplication />
       <ServiceSearch networkProfile={networkProfile} language={languageTag[language] as "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn"} />
       <ShopOfferBanner />
 
