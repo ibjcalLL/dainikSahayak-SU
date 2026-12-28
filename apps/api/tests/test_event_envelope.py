@@ -85,5 +85,5 @@ def test_event_payload_keys_are_bounded_by_utf8_bytes():
     with pytest.raises(ValueError, match="bounded non-empty strings"):
         create_platform_event(
             event_id=uuid4(), event_type="record.created", schema_version=1,
-            producer="test", occurred_at=NOW, payload=payload,
+            producer="test", occurred_at=datetime(2026, 12, 28, tzinfo=timezone.utc), payload=payload,
         )
