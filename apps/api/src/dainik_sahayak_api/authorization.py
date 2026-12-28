@@ -55,13 +55,23 @@ def authorize_resource_action(
     """
     if not isinstance(principal, Principal) or not isinstance(resource, ProtectedResource):
         return False
-    if not principal.user_id or not principal.authenticated or not principal.session_active:
+    if (
+        not isinstance(principal.user_id, str) or not principal.user_id
+        or not isinstance(principal.roles, frozenset)
+        or any(not isinstance(role, str) or not role for role in principal.roles)
+        or not isinstance(principal.authenticated, bool)
+        or not isinstance(principal.session_active, bool)
+        or not principal.authenticated or not principal.session_active
+    ):
         return False
     if action not in _ALLOWED_ACTIONS:
         return False
     if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
         return False
-    if not resource.resource_type or not resource.resource_id or not resource.owner_id:
+    if any(
+        not isinstance(value, str) or not value
+        for value in (resource.resource_type, resource.resource_id, resource.owner_id)
+    ):
         return False
     if principal.user_id == resource.owner_id:
         return True
