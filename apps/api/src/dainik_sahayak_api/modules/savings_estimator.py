@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_11", tags=["mod_11-savings-estimator"])
 _CENT = Decimal("0.01")
@@ -13,6 +13,13 @@ class SipScenarioRequest(BaseModel):
     monthly_contribution: Decimal = Field(gt=Decimal("0"), le=Decimal("10000000"), allow_inf_nan=False, max_digits=12, decimal_places=2)
     annual_assumed_return_percent: Decimal = Field(ge=Decimal("-100"), le=Decimal("100"), allow_inf_nan=False, max_digits=7, decimal_places=4)
     tenure_months: int = Field(gt=0, le=600)
+
+    @field_validator("monthly_contribution", "annual_assumed_return_percent", mode="before")
+    @classmethod
+    def require_decimal_strings(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not valid numeric inputs.")
+        return value
 
 
 def _future_value(monthly_contribution: Decimal, annual_return_percent: Decimal, months: int) -> Decimal:
