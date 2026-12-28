@@ -51,7 +51,10 @@ def _validate_json(value: object, depth: int = 0) -> None:
     if isinstance(value, Mapping):
         if len(value) > 10000 or any(not isinstance(key, str) for key in value):
             raise ValueError("request payload object keys must be bounded strings")
-        for item in value.values(): _validate_json(item, depth + 1)
+        for key, item in value.items():
+            if any(unicodedata.category(char) in {"Cc", "Cf", "Cs"} for char in key):
+                raise ValueError("request payload object keys cannot contain control or invisible formatting characters")
+            _validate_json(item, depth + 1)
         return
     raise ValueError("request payload must contain only JSON values")
 
