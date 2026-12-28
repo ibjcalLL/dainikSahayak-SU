@@ -70,3 +70,14 @@ def test_password_verification_rejects_empty_short_and_oversized_inputs_before_h
     assert not verify_password("short", valid_hash)
     assert not verify_password("x" * 1025, valid_hash)
     assert not verify_password("Correct-Horse-Battery-42!", "x" * 513)
+
+
+@pytest.mark.parametrize("password", ["valid-length-\n-password", "valid-length-\x00-password"])
+def test_password_hash_rejects_control_characters(password):
+    with pytest.raises(ValueError, match="control characters"):
+        hash_password(password)
+
+
+def test_password_verification_fails_closed_for_control_characters():
+    password_hash = hash_password("Correct-Horse-Battery-42!")
+    assert not verify_password("Correct-Horse-\nBattery-42!", password_hash)
