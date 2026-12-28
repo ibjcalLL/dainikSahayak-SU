@@ -2,6 +2,7 @@
 from __future__ import annotations
 import math
 import re
+import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
@@ -40,6 +41,8 @@ def _freeze_json(value: object, depth: int = 0) -> object:
         for key, item in value.items():
             if not isinstance(key, str) or not key or len(key) > 80:
                 raise ValueError("payload keys must be bounded non-empty strings")
+            if any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in key):
+                raise ValueError("payload keys must not contain control or formatting characters")
             copied[key] = _freeze_json(item, depth + 1)
         return MappingProxyType(copied)
     if isinstance(value, (list, tuple)):
