@@ -59,3 +59,10 @@ def test_pagination_page_uses_an_immutable_snapshot_of_sequence_contents():
     assert page.items == (1, 2)
     assert page.total == 3
     assert page.next_offset == 2
+
+
+def test_pagination_rejects_boolean_resource_ceiling_values():
+    with pytest.raises((TypeError, ValueError)):
+        paginate([1], limit=1, max_limit=True)
+    with pytest.raises((TypeError, ValueError)):
+        paginate([1], limit=1, max_offset=False)
