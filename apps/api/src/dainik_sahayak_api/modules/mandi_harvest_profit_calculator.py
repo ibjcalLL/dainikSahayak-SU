@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_15", tags=["mod_15-mandi-harvest-profit-calculator"])
 _CENT = Decimal("0.01")
@@ -18,6 +18,13 @@ class MandiHarvestProfitRequest(BaseModel):
     transport_cost_per_quintal: Decimal = Field(ge=0, le=1_000_000, max_digits=12, decimal_places=2)
     market_fees_total: Decimal = Field(ge=0, le=100_000_000, max_digits=14, decimal_places=2)
     other_cost_total: Decimal = Field(default=Decimal("0"), ge=0, le=100_000_000, max_digits=14, decimal_places=2)
+
+    @field_validator("land_area_acres", "yield_quintals_per_acre", "sale_price_per_quintal", "cultivation_cost_per_acre", "harvesting_cost_per_quintal", "transport_cost_per_quintal", "market_fees_total", "other_cost_total", mode="before")
+    @classmethod
+    def reject_boolean_decimal_inputs(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not valid mandi estimate assumptions.")
+        return value
 
 
 def _rounded(value: Decimal) -> float:

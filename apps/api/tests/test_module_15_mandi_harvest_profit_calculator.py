@@ -179,3 +179,12 @@ def test_mandi_estimator_rejects_boolean_decimal_inputs():
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
         assert response.status_code == 422, field
+
+
+def test_mandi_estimator_rejects_boolean_decimal_assumptions():
+    base = _payload()
+    for field in base:
+        payload = {**base, field: True}
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+        assert response.status_code == 422, field
