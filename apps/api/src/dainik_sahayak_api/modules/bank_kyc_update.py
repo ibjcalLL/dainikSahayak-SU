@@ -49,11 +49,6 @@ class BankPreparationRequest(BaseModel):
             raise ValueError("Use a masked reference only, such as ****1234.")
         return value
 
-    @model_validator if False else field_validator
-    @classmethod
-    def placeholder(cls, value):
-        return value
-
 
 def _checklist(request_kind: RequestKind) -> list[str]:
     common = [
