@@ -4,7 +4,7 @@
 - Work package: WP-03 — Shared capability ownership
 - Version: 0.1
 - Status: Draft / provisional; review pending
-- Important: Roles below describe intended accountability. No individual or team has been appointed. This document does not authorise implementation, provider access or release.
+- Important: Dr. Patitpaban Pal is the named application/programme owner across all platform domains. Specialist platform role-holders, independent reviewers and operational deputies are not thereby appointed. This document does not authorise implementation, provider access or release.
 
 ## 1. Ownership principles
 
@@ -13,32 +13,32 @@
 3. Platform owners own reusable service contracts, security controls, compatibility, reliability and operations—not module data.
 4. Specialist security, privacy, legal, clinical, financial, accessibility and language review remains independent where required.
 5. Support/admin access is limited to operational metadata by default; private content requires an authorised, audited exception.
-6. Until staffing decisions are made, role-holders remain Unassigned.
+6. The named application owner is Dr. Patitpaban Pal across all platform domains. Specialist platform role-holders and deputies remain Unassigned until separately appointed.
 
 ## 2. Platform domain ownership
 
-| Platform domain | Capability IDs | Accountable role (unassigned) | Responsible delivery roles | Consulted / independent review | Operational responsibility |
+| Platform domain | Capability IDs | Accountable platform role | Named application owner | Responsible delivery roles | Consulted / independent review | Operational responsibility |
 |---|---|---|---|---|---|
-| AI Mitra and speech | 01, 04, 07, 29 | AI Platform Owner | AI/application and speech engineering | Module owners, privacy/security, language and accessibility reviewers | Model/provider configuration, tool registry, safety evaluation, speech adapter health and disable switch |
-| Experience, localisation and accessibility | 02, 16, 19 | Product Experience Owner | UX/design system, frontend and localisation engineering | Module owners, native-language reviewers, accessibility specialist, user research | Design system, locale catalogue, accessibility standards and dashboard shell |
-| Discovery and search | 12, 13 | Discovery Platform Owner | Search/geospatial engineering | Module owners, privacy/security, data governance | Index freshness, permission filtering, location precision, cache expiry and deletion propagation |
-| Offline, client data and sync | 03, 10, 34 | Client Data & Sync Owner | Android/web client and data engineering | Module owners, security/key management, privacy, QA | Local persistence, encryption integration, durable queue, conflict/recovery, bandwidth budgets |
-| Document intelligence and rendering | 05, 06 | Document Platform Owner | Document/OCR engineering | Module owners, privacy/security, accessibility, legal as needed | Templates, OCR quality/retention, file validation and export pipeline |
-| Identity, family access and consent | 08 | Identity & Access Owner | Identity/backend engineering | Module owners, privacy/legal, safeguarding specialist | Invitations, record-level grants, consent, revocation, session controls and access audit |
-| Reminder scheduling and notification delivery | 09, 27, 28 | Notification & Safety Owner | Scheduling and channel-adapter engineering | Source-module owners, privacy/security, safeguarding/emergency-safety reviewer | Local scheduler, channel routing, delivery receipts, retries, opt-outs and emergency-flow limits |
-| Privacy rights and lifecycle | 17 | Privacy Platform Owner | Privacy workflow and data engineering | Data owners, legal/privacy counsel, security | Export/deletion orchestration, retention/hold policy and request evidence |
-| Architecture and extensibility | 14, 15, 18, 20 | Platform Architecture Owner | Architecture and workflow engineering | Module owners, security, operations, product | Module registry, contracts, orchestration, plugin sandbox/revocation and ADRs |
-| Forms and workflow assistance | 21 | Forms Platform Owner | Forms/workflow engineering | Module owners, privacy/security, accessibility, legal as applicable | Schema registry, provenance, autofill scope, preview and submission boundary |
-| Trust, verification and government adapters | 22, 24, 25 | Trust & Government Integration Owner | Integration engineering | Legal/regulatory, privacy/security, agency/provider owners, modules | Eligibility, authorisation, token lifecycle, evidence provenance and adapter suspension |
-| eSign and signature evidence | 23 | Trust & Government Integration Owner | Signature integration engineering | Legal counsel, security, module owners | Signer/consent flow, document hash, provider receipt, validation and revocation |
-| Payments | 11, 26 | Payments Platform Owner | Payment product/backend and adapter engineering | Finance/compliance, security, legal, commerce modules | Merchant onboarding, payment intents, signed callbacks, reconciliation, refunds and incidents |
-| Recommendations and personalisation | 30 | Personalisation Platform Owner | Data/product engineering | Product owners, privacy, fairness reviewer | Purpose-bound signals, explanations, opt-out, model/version review and retention |
-| Feedback, helpdesk and support | 31, 32 | Trust & Support Operations Owner | Support product/backend and moderation operations | Module owners, privacy/security, consumer protection | Case lifecycle, redaction, attachment consent, moderation and escalation |
-| Data import/export | 33 | Data Exchange Platform Owner | Import/export and file-processing engineering | Module data owners, privacy/security, records governance | Format allowlists, malware checks, preview, mapping, provenance and job recovery |
-| Fraud/risk signals | 35 | Risk Governance Owner | Risk engineering/analyst function | Module owners, legal/compliance, privacy, fairness/appeal reviewer | Signal quality, human review, false-positive monitoring, appeals and kill switch |
-| Backup and disaster recovery | 36 | Reliability & Recovery Owner | Infrastructure/SRE and data engineering | Data owners, security/key management, privacy | Backup isolation, integrity, restore drills, key recovery, RPO/RTO and expiry alignment |
-| Service quality monitoring | 37 | Reliability & Observability Owner | SRE/operations engineering | Security/privacy, platform and module owners | SLOs, alerts, incident linkage, trace/log redaction and capacity |
-| Admin/control plane | 38 | Platform Operations Owner | Admin-console and operations engineering | Security, privacy, compliance, moderation owners | RBAC/MFA, privileged access reviews, break-glass approval/audit and separation of duties |
+| AI Mitra and speech | 01, 04, 07, 29 | AI Platform Owner | Dr. Patitpaban Pal | AI/application and speech engineering | Module owners, privacy/security, language and accessibility reviewers | Model/provider configuration, tool registry, safety evaluation, speech adapter health and disable switch |
+| Experience, localisation and accessibility | 02, 16, 19 | Product Experience Owner | Dr. Patitpaban Pal | UX/design system, frontend and localisation engineering | Module owners, native-language reviewers, accessibility specialist, user research | Design system, locale catalogue, accessibility standards and dashboard shell |
+| Discovery and search | 12, 13 | Discovery Platform Owner | Dr. Patitpaban Pal | Search/geospatial engineering | Module owners, privacy/security, data governance | Index freshness, permission filtering, location precision, cache expiry and deletion propagation |
+| Offline, client data and sync | 03, 10, 34 | Client Data & Sync Owner | Dr. Patitpaban Pal | Android/web client and data engineering | Module owners, security/key management, privacy, QA | Local persistence, encryption integration, durable queue, conflict/recovery, bandwidth budgets |
+| Document intelligence and rendering | 05, 06 | Document Platform Owner | Dr. Patitpaban Pal | Document/OCR engineering | Module owners, privacy/security, accessibility, legal as needed | Templates, OCR quality/retention, file validation and export pipeline |
+| Identity, family access and consent | 08 | Identity & Access Owner | Dr. Patitpaban Pal | Identity/backend engineering | Module owners, privacy/legal, safeguarding specialist | Invitations, record-level grants, consent, revocation, session controls and access audit |
+| Reminder scheduling and notification delivery | 09, 27, 28 | Notification & Safety Owner | Dr. Patitpaban Pal | Scheduling and channel-adapter engineering | Source-module owners, privacy/security, safeguarding/emergency-safety reviewer | Local scheduler, channel routing, delivery receipts, retries, opt-outs and emergency-flow limits |
+| Privacy rights and lifecycle | 17 | Privacy Platform Owner | Dr. Patitpaban Pal | Privacy workflow and data engineering | Data owners, legal/privacy counsel, security | Export/deletion orchestration, retention/hold policy and request evidence |
+| Architecture and extensibility | 14, 15, 18, 20 | Platform Architecture Owner | Dr. Patitpaban Pal | Architecture and workflow engineering | Module owners, security, operations, product | Module registry, contracts, orchestration, plugin sandbox/revocation and ADRs |
+| Forms and workflow assistance | 21 | Forms Platform Owner | Dr. Patitpaban Pal | Forms/workflow engineering | Module owners, privacy/security, accessibility, legal as applicable | Schema registry, provenance, autofill scope, preview and submission boundary |
+| Trust, verification and government adapters | 22, 24, 25 | Trust & Government Integration Owner | Dr. Patitpaban Pal | Integration engineering | Legal/regulatory, privacy/security, agency/provider owners, modules | Eligibility, authorisation, token lifecycle, evidence provenance and adapter suspension |
+| eSign and signature evidence | 23 | Trust & Government Integration Owner | Dr. Patitpaban Pal | Signature integration engineering | Legal counsel, security, module owners | Signer/consent flow, document hash, provider receipt, validation and revocation |
+| Payments | 11, 26 | Payments Platform Owner | Dr. Patitpaban Pal | Payment product/backend and adapter engineering | Finance/compliance, security, legal, commerce modules | Merchant onboarding, payment intents, signed callbacks, reconciliation, refunds and incidents |
+| Recommendations and personalisation | 30 | Personalisation Platform Owner | Dr. Patitpaban Pal | Data/product engineering | Product owners, privacy, fairness reviewer | Purpose-bound signals, explanations, opt-out, model/version review and retention |
+| Feedback, helpdesk and support | 31, 32 | Trust & Support Operations Owner | Dr. Patitpaban Pal | Support product/backend and moderation operations | Module owners, privacy/security, consumer protection | Case lifecycle, redaction, attachment consent, moderation and escalation |
+| Data import/export | 33 | Data Exchange Platform Owner | Dr. Patitpaban Pal | Import/export and file-processing engineering | Module data owners, privacy/security, records governance | Format allowlists, malware checks, preview, mapping, provenance and job recovery |
+| Fraud/risk signals | 35 | Risk Governance Owner | Dr. Patitpaban Pal | Risk engineering/analyst function | Module owners, legal/compliance, privacy, fairness/appeal reviewer | Signal quality, human review, false-positive monitoring, appeals and kill switch |
+| Backup and disaster recovery | 36 | Reliability & Recovery Owner | Dr. Patitpaban Pal | Infrastructure/SRE and data engineering | Data owners, security/key management, privacy | Backup isolation, integrity, restore drills, key recovery, RPO/RTO and expiry alignment |
+| Service quality monitoring | 37 | Reliability & Observability Owner | Dr. Patitpaban Pal | SRE/operations engineering | Security/privacy, platform and module owners | SLOs, alerts, incident linkage, trace/log redaction and capacity |
+| Admin/control plane | 38 | Platform Operations Owner | Dr. Patitpaban Pal | Admin-console and operations engineering | Security, privacy, compliance, moderation owners | RBAC/MFA, privileged access reviews, break-glass approval/audit and separation of duties |
 
 ## 3. Module versus platform responsibility
 
@@ -70,6 +70,8 @@ Every capability must have a named accountable role-holder and deputy, contract 
 
 ## 6. Open decisions
 
+- The application owner for every platform domain is Dr. Patitpaban Pal. This assignment covers application/programme ownership and does not replace independent specialist review or specialist operational roles.
+
 1. Assign actual people/teams and deputies to every role.
 2. Decide whether domains should be combined/split after staffing and scale are known.
 3. Confirm local-device versus hosted-service operational ownership.
@@ -78,7 +80,7 @@ Every capability must have a named accountable role-holder and deputy, contract 
 6. Approve specialist review and escalation roster.
 7. Reconcile roles with the final organisation and delivery structure.
 
-**Disposition:** Proposed ownership model only. All role-holders remain unassigned; formal architecture, security/privacy and product review pending.
+**Disposition:** Named application owner: Dr. Patitpaban Pal for all 19 platform domains. Specialist platform role-holders, deputies and independent reviewers remain unassigned pending separate appointment; formal architecture, security/privacy and product review remain pending.
 
 
 ## 4. App ownership and development attribution
