@@ -116,8 +116,12 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
     const controller = new AbortController();
     activeRequest.current = controller;
     setLoading(true);
+    setPageLoading(false);
     setError("");
     setSearched(false);
+    setResults([]);
+    setCapabilities([]);
+    setPagination(null);
     try {
       const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
       if (networkProfile.label === "offline") {
