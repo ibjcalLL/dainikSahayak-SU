@@ -18,6 +18,8 @@ def paginate_with_cursor(items: Sequence[T], *, limit: int, scope: str, secret: 
     """Page a stable snapshot with a signed cursor and a hard resource ceiling."""
     if isinstance(items, (str, bytes, bytearray)) or not isinstance(items, Sequence):
         raise ValueError("items must be a non-text sequence snapshot")
+    # Validate cursor configuration even when this page has no continuation token.
+    encode_page_cursor(offset=0, scope=scope, secret=secret)
     if isinstance(max_limit, bool) or not isinstance(max_limit, int) or not 1 <= max_limit <= 100:
         raise ValueError("max_limit must be an integer between 1 and 100")
     if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= max_limit:
