@@ -57,3 +57,17 @@ Before a real account is provisioned:
 ## 6. Verification status
 
 The source UI and documentation placeholder are committed. No authentication, OTP, backend, admin RBAC, security test, Android build or APK has been implemented or verified by this change.
+
+## 7. Provider authorization control-plane extension
+
+The inactive Admin User Control Panel is the intended operator surface for external-provider governance. Once the admin identity and server-side RBAC are independently accepted, it may allow the administrator to:
+
+- Select a provider candidate for an existing integration family.
+- View provider eligibility, legal, privacy, security and operations review states and evidence references.
+- Record a provider-granted sandbox authorization.
+- Activate production only after five distinct specialist approvals.
+- Suspend or revoke provider authorization and inspect the audit history.
+
+The admin must not be able to approve their own specialist reviews, edit reviewer decisions, bypass missing evidence, or enable an unidentified provider. A security reviewer may suspend an integration immediately. Every state transition must be server-authorized and auditable.
+
+Current state remains inactive. The backend policy state machine and database migration are an implementation foundation only; no authenticated admin endpoint, live provider credential, external provider call or active admin UI control is enabled by this extension. Activation remains blocked by the requirements in Sections 4–6.
