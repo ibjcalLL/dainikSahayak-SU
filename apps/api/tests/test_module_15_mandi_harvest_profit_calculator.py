@@ -172,9 +172,7 @@ def test_mandi_estimator_classifies_profit_break_even_and_loss():
         assert response.status_code == 200
         assert response.json()["profit_status"] == expected
 
-
-
-def test_mandi_estimator_rejects_numeric_and_boolean_coercion_for_decimal_fields():
+def test_mandi_estimator_rejects_boolean_decimal_inputs():
     for field in _payload():
         payload = _payload()
         payload[field] = True
