@@ -5,7 +5,7 @@ type Result = { draft: string; notice: string; persistence: "not_saved"; submiss
 export default function RationCardMemberChangeDraft() {
   const [form, setForm] = useState({
     change_type: "add_member", applicant_name: "", state: "West Bengal", district: "",
-    household_member_name: "", relationship_as_declared: "", reason_or_context: "",
+    household_member_name: "", corrected_member_name: "", relationship_as_declared: "", reason_or_context: "",
     card_reference_last_four: "", representative_authority_confirmed: false
   });
   const [result, setResult] = useState<Result | null>(null);
@@ -23,7 +23,8 @@ export default function RationCardMemberChangeDraft() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          card_reference_last_four: form.card_reference_last_four || null
+          card_reference_last_four: form.card_reference_last_four || null,
+          corrected_member_name: form.corrected_member_name || null
         })
       });
       const payload = await response.json();
@@ -52,7 +53,8 @@ export default function RationCardMemberChangeDraft() {
           <label>State<input required minLength={2} maxLength={100} value={form.state} onChange={e => change("state", e.target.value)} /></label>
           <label>District<input required minLength={2} maxLength={120} value={form.district} onChange={e => change("district", e.target.value)} /></label>
         </div>
-        <label>Household member name (as provided)<input required minLength={2} maxLength={120} value={form.household_member_name} onChange={e => change("household_member_name", e.target.value)} /></label>
+        <label>{form.change_type === "name_correction" ? "Current member name on record (as provided)" : "Household member name (as provided)"}<input required minLength={2} maxLength={120} value={form.household_member_name} onChange={e => change("household_member_name", e.target.value)} /></label>
+        {form.change_type === "name_correction" && <label>Corrected member name requested<input required minLength={2} maxLength={120} value={form.corrected_member_name} onChange={e => change("corrected_member_name", e.target.value)} /></label>}
         <label>Relationship (as declared)<input required minLength={2} maxLength={80} value={form.relationship_as_declared} onChange={e => change("relationship_as_declared", e.target.value)} /></label>
         <label>{form.change_type === "add_member" ? "Addition context" : "Name correction context"}<textarea required minLength={10} maxLength={1000} rows={3} value={form.reason_or_context} onChange={e => change("reason_or_context", e.target.value)} placeholder="Describe only the facts you want included in the request." /></label>
         <label>Ration-card reference — last 4 digits only (optional)<input inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={form.card_reference_last_four} onChange={e => change("card_reference_last_four", e.target.value)} /></label>
