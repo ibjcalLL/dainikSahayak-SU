@@ -142,9 +142,28 @@ assert.equal(isValidSyncQueue([{ ...quarantinedQueue[0], attempts: 29 }]), false
 const replacement = mergeTaskSyncOperations([validOperation], [
   { kind: "task-upsert", taskId: 7, payload: { ...validTask, title: "Updated task" } }
 ], 200, () => "123e4567-e89b-42d3-a456-426614174099");
-assert.equal(replacement.length, 1, "new desired state replaces the prior operation for the same task");
+assert.equal(replacement.length, 1, "new desired state replaces an unleased prior operation");
 assert.equal(replacement[0].payload.title, "Updated task", "replacement keeps the newest task payload");
 assert.equal(replacement[0].attempts, 0, "replacement resets retry state");
+const inFlight = { ...validOperation, leaseId: "123e4567-e89b-42d3-a456-426614174080", leaseExpiresAt: 900 };
+const superseding = mergeTaskSyncOperations([inFlight], [
+  { kind: "task-upsert", taskId: 7, payload: { ...validTask, title: "Newest desired state" } }
+], 200, () => "123e4567-e89b-42d3-a456-426614174081");
+assert.equal(isValidSyncQueue(superseding), true, "leased and replacement generations may coexist");
+assert.equal(superseding.length, 2, "an active in-flight operation is retained beside its replacement");
+assert.equal(superseding[0].leaseId, inFlight.leaseId, "the original worker keeps its fencing token");
+assert.equal(superseding[1].payload.title, "Newest desired state", "the latest desired state is queued separately");
+assert.deepEqual(leaseDueSyncOperations(superseding, 300, 10, 60000,
+  () => "123e4567-e89b-42d3-a456-426614174082"), superseding,
+  "a replacement cannot be claimed while an older generation is actively leased");
+const failedSuperseded = applySyncOperationFailure(superseding, inFlight.idempotencyKey,
+  "stale request failed", 400, inFlight.leaseId);
+assert.deepEqual(failedSuperseded, [superseding[1]], "failure of an obsolete in-flight generation drops it without retrying stale state");
+const acknowledgedSuperseded = superseding.filter(item => item.idempotencyKey !== inFlight.idempotencyKey);
+assert.deepEqual(acknowledgedSuperseded, [superseding[1]], "acknowledging an older generation leaves the newer desired state queued");
+const claimedReplacement = leaseDueSyncOperations(failedSuperseded, 500, 10, 60000,
+  () => "123e4567-e89b-42d3-a456-426614174083");
+assert.equal(claimedReplacement[0].leaseId, "123e4567-e89b-42d3-a456-426614174083", "replacement becomes claimable after old generation settles");
 
 const validChange = { kind: "task-upsert", taskId: 8, payload: { ...validTask, id: 8 } };
 let changeSlotGetterInvocations = 0;
@@ -228,7 +247,7 @@ assert.equal(isValidSyncQueue([{ ...validOperation, nextAttemptAt: Number.MAX_SA
 assert.equal(isValidSyncQueue([{ ...validOperation, lastError: "retry\nforged" }]), false, "persisted retry errors reject control characters");
 assert.equal(isValidSyncQueue([{ ...validOperation, lastError: "safe\u202Eforged" }]), false, "persisted retry errors reject invisible bidirectional formatting controls");
 assert.equal(isValidSyncQueue([{ ...validOperation, idempotencyKey: "not-a-uuid" }]), false, "invalid idempotency keys are rejected");
-assert.equal(isValidSyncQueue([validOperation, { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001" }]), false, "duplicate task operations are rejected");
+assert.equal(isValidSyncQueue([validOperation, { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174001" }]), true, "distinct operation generations for one task are valid");
 assert.equal(isValidSyncQueue(Array.from({ length: 1001 }, (_, index) => ({
   ...validOperation,
   taskId: index + 1,
