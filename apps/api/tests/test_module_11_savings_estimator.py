@@ -107,3 +107,16 @@ def test_sip_scenario_rejects_boolean_tenure():
             "tenure_months": True,
         })
     assert response.status_code == 422
+
+
+def test_sip_scenario_exposes_exact_paise_strings_and_disclaims_guarantee():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_11/sip-scenario", json={
+            "monthly_contribution": "1000.10", "annual_assumed_return_percent": "12.0000", "tenure_months": 12,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["total_contributions_exact_inr"] == "12001.20"
+    assert result["illustrative_scenarios"]["assumed_return_exact_inr"] == f'{result["illustrative_scenarios"]["assumed_return"]:.2f}'
+    assert result["illustrative_scenarios"]["zero_return_exact_inr"] == "12001.20"
+    assert "not a guaranteed return" in result["notice"]
