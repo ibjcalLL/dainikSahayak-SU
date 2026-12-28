@@ -7,11 +7,16 @@ from __future__ import annotations
 
 import hashlib
 import secrets
+import unicodedata
 
 from pwdlib import PasswordHash
 from pwdlib.exceptions import UnknownHashError
 
 _password_hasher = PasswordHash.recommended()
+
+
+def _password_has_unsafe_controls(password: str) -> bool:
+    return any(unicodedata.category(character) in {"Cc", "Cs"} for character in password)
 
 
 def hash_password(password: str) -> str:
@@ -20,6 +25,8 @@ def hash_password(password: str) -> str:
         raise ValueError("Password must contain at least 12 characters")
     if len(password) > 1024:
         raise ValueError("Password is too long")
+    if _password_has_unsafe_controls(password):
+        raise ValueError("Password contains control characters")
     try:
         return _password_hasher.hash(password)
     except UnicodeError as error:
@@ -30,7 +37,7 @@ def verify_password(password: str, password_hash: str) -> bool:
     """Verify a password without exposing hash details to callers."""
     if not isinstance(password, str) or not isinstance(password_hash, str):
         return False
-    if not 12 <= len(password) <= 1024 or not password_hash or len(password_hash) > 512:
+    if not 12 <= len(password) <= 1024 or _password_has_unsafe_controls(password) or not password_hash or len(password_hash) > 512:
         return False
     try:
         return _password_hasher.verify(password, password_hash)
