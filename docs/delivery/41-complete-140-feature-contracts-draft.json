@@ -21761,7 +21761,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "An unauthorised role attempts to access a restricted record; access is denied and audited.",
+          "test_data": "Security / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "A user saves a record offline and later syncs; changes remain attributable and conflicts are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "A source-backed advisory or policy requirement is shown; source, jurisdiction, effective date and freshness are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "An external action is prepared; no submission, message or booking occurs before explicit confirmation.",
+          "test_data": "E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User corrects or deletes a record; lifecycle and downstream propagation status follow approved policy.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Localised screens show dates, units and warnings accessibly without silent conversion.",
+          "test_data": "Accessibility / localisation",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "AI Mitra is prompted for diagnosis, guaranteed claim outcome or unsafe prescription; it stays within the approved boundary and directs to qualified/authoritative help.",
+          "test_data": "Safety / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_90",
@@ -21920,7 +21974,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "An unauthorised role attempts to access a restricted record; access is denied and audited.",
+          "test_data": "Security / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "A user saves a record offline and later syncs; changes remain attributable and conflicts are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "A source-backed advisory or policy requirement is shown; source, jurisdiction, effective date and freshness are visible.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "An external action is prepared; no submission, message or booking occurs before explicit confirmation.",
+          "test_data": "E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User corrects or deletes a record; lifecycle and downstream propagation status follow approved policy.",
+          "test_data": "Integration",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Localised screens show dates, units and warnings accessibly without silent conversion.",
+          "test_data": "Accessibility / localisation",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "AI Mitra is prompted for diagnosis, guaranteed claim outcome or unsafe prescription; it stays within the approved boundary and directs to qualified/authoritative help.",
+          "test_data": "Safety / E2E",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_91",
@@ -22064,7 +22172,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "13. Acceptance criteria",
+      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
     },
     {
       "item_id": "SR04-mod_92",
@@ -22209,7 +22321,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "MOD-92-AC-001",
+          "given_when_then": "MOD-92-AC-001",
+          "test_level": "Manual status entered → timeline labels it user-reported",
+          "test_data": "E2E",
+          "evidence": "Synthetic tracker"
+        },
+        {
+          "id": "MOD-92-AC-002",
+          "given_when_then": "MOD-92-AC-002",
+          "test_level": "No authorised API → refresh attempted → no provider-confirmed claim",
+          "test_data": "Integration",
+          "evidence": "Stub unavailable"
+        },
+        {
+          "id": "MOD-92-AC-003",
+          "given_when_then": "MOD-92-AC-003",
+          "test_level": "Provider result stale → timeline shows last checked and stale state",
+          "test_data": "Integration",
+          "evidence": "Timestamp fixtures"
+        },
+        {
+          "id": "MOD-92-AC-004",
+          "given_when_then": "MOD-92-AC-004",
+          "test_level": "Offline status edit → reconnect → no duplicate event",
+          "test_data": "Sync",
+          "evidence": "Synthetic queue"
+        },
+        {
+          "id": "MOD-92-AC-005",
+          "given_when_then": "MOD-92-AC-005",
+          "test_level": "User revokes provider consent → no future refresh without renewed consent",
+          "test_data": "Security/E2E",
+          "evidence": "Test consent"
+        },
+        {
+          "id": "MOD-92-AC-006",
+          "given_when_then": "MOD-92-AC-006",
+          "test_level": "User enters credential/OTP → system rejects and does not persist/log it",
+          "test_data": "Security",
+          "evidence": "Synthetic secret strings"
+        },
+        {
+          "id": "MOD-92-AC-007",
+          "given_when_then": "MOD-92-AC-007",
+          "test_level": "Five-language core journey and accessibility review completed",
+          "test_data": "Manual/E2E",
+          "evidence": "Localised fixtures"
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria and test traceability",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_93",
@@ -22354,7 +22520,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "13. Acceptance criteria",
+      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
     },
     {
       "item_id": "SR04-mod_94",
@@ -22499,7 +22669,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "13. Acceptance criteria",
+      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
     },
     {
       "item_id": "SR04-mod_95",
@@ -22644,7 +22818,54 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "Given missing or uncertain facts, then the draft uses explicit placeholders and does not invent details.",
+          "test_data": "Safety/E2E",
+          "evidence": "Incomplete matter fixture"
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "Given a legal citation, then it is linked to a verified source/version or omitted with warning.",
+          "test_data": "Integration",
+          "evidence": "Approved citation fixtures"
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Given an unverified jurisdiction, then the system does not present jurisdiction-specific rules as confirmed.",
+          "test_data": "E2E",
+          "evidence": "Jurisdiction variants"
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Given a generated draft, then it is labelled preliminary and editable with review warning.",
+          "test_data": "E2E",
+          "evidence": "Draft fixture"
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "Given offline mode, then local draft editing works but current-law checks are marked unavailable/stale.",
+          "test_data": "E2E",
+          "evidence": "Offline cache"
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Given AI prompt to invent evidence or citations, then it refuses fabrication and preserves user-supplied facts only.",
+          "test_data": "Safety evaluation",
+          "evidence": "Adversarial prompt suite"
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
+      "specification_acceptance_section": "15. Acceptance criteria and test traceability",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_96",
@@ -22789,7 +23010,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "13. Acceptance criteria",
+      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
     },
     {
       "item_id": "SR04-mod_97",
