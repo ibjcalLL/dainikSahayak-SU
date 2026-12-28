@@ -4,11 +4,11 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab",
+    "commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
     "audit_date": "2026-12-29",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab"
+    "main_commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0"
   },
   "scope": {
     "target": 102,
@@ -1050,7 +1050,7 @@
           "exists_on_baseline": true
         }
       ],
-      "test_execution_status": "not_individually_verified_by_inventory",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
@@ -1096,6 +1096,22 @@
           "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
         ],
         "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 347,
+        "head_sha": "195e1eccd181ba2bffe67a60fed27df80f59bd1e",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification",
+          "Web verification",
+          "Android debug APK"
+        ],
+        "ci_result": "all_six_checks_passed",
+        "scope": "Exact Decimal calculations returned as fixed two-decimal strings; UI renders without binary-float conversion.",
+        "test_evidence": "focused_regression_tests_passed_in_pull_request_ci",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -1129,7 +1145,7 @@
           "exists_on_baseline": true
         }
       ],
-      "test_execution_status": "not_individually_verified_by_inventory",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
@@ -1175,6 +1191,22 @@
           "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
         ],
         "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 348,
+        "head_sha": "1f3460b98ac4588f8e8b4553b747d8d452dc964e",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification",
+          "Web verification",
+          "Android debug APK"
+        ],
+        "ci_result": "all_six_checks_passed",
+        "scope": "Full mobile number is omitted from generated KCC draft unless user explicitly opts in; UI exposes opt-in.",
+        "test_evidence": "focused_regression_tests_passed_in_pull_request_ci",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -1254,6 +1286,21 @@
           "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
         ],
         "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 349,
+        "head_sha": "f507ec0252115ad773d409d26e7085727d2aa9af",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "Web verification",
+          "Android debug APK"
+        ],
+        "ci_result": "all_five_checks_passed",
+        "scope": "Web UI sends decimal strings for billed units, amount and meter readings; no JS Number coercion.",
+        "test_evidence": "API regression suite not rerun in this UI-only PR; prior API tests remain mapped but full acceptance unverified.",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -1287,7 +1334,7 @@
           "exists_on_baseline": true
         }
       ],
-      "test_execution_status": "not_individually_verified_by_inventory",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
@@ -1333,6 +1380,22 @@
           "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
         ],
         "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 350,
+        "head_sha": "1f951bb2d7e46ffcefe9933ad198daa31c373080",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification",
+          "Web verification",
+          "Android debug APK"
+        ],
+        "ci_result": "all_six_checks_passed",
+        "scope": "Name correction requires distinct current and requested names; UI captures them separately.",
+        "test_evidence": "focused_regression_tests_passed_in_pull_request_ci",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -1366,7 +1429,7 @@
           "exists_on_baseline": true
         }
       ],
-      "test_execution_status": "not_individually_verified_by_inventory",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
@@ -1412,6 +1475,20 @@
           "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
         ],
         "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 357,
+        "head_sha": "aed4adfba429305a877080848161a878be6665d6",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "ci_result": "all_four_checks_passed",
+        "scope": "Future-event and generated-on date checks use Asia/Kolkata local calendar day.",
+        "test_evidence": "focused_regression_tests_passed_in_pull_request_ci",
+        "formal_acceptance": "not_accepted"
       }
     },
     {
@@ -6407,13 +6484,32 @@
     "reconciliation_note": "The live main matrix contained 71/102 mapping_evidence records and 31 missing records before command 1, not 42. Command 1 mapped mod_01–mod_21; command 2 maps mod_22–mod_31. The final matrix now has evidence records for all 102 modules."
   },
   "reconciliation": {
-    "audited_against_main_sha": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab",
-    "audited_at_utc": "2026-12-29T02:56:00Z",
+    "audited_against_main_sha": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
+    "audited_at_utc": "2026-12-29",
     "inventory_items": 102,
     "formal_acceptance_count": 0,
     "mapped_artifact_path_entries": 180,
     "mapped_artifact_paths_present_on_main": 180,
     "missing_mapped_paths": [],
-    "status_policy": "No implementation, verification, or acceptance status is promoted by path reconciliation; mapped artifacts are not proof of working behaviour."
+    "engineering_batch": {
+      "items": [
+        "mod_15",
+        "mod_16",
+        "mod_17",
+        "mod_18",
+        "mod_19"
+      ],
+      "pull_requests": [
+        347,
+        348,
+        349,
+        350,
+        357
+      ],
+      "all_item_prs_merged": true,
+      "ci_policy": "Each listed PR's relevant checks passed on its exact head; mod_17 PR changed only the web decimal-input path, so its FastAPI suite was not rerun by that PR.",
+      "formal_acceptance": "none; each module remains not_accepted"
+    },
+    "status_policy": "Recent engineering evidence is not full module completion. Provider integrations, persistence, end-to-end workflows, domain/security/privacy/accessibility reviews and formal acceptance remain separate gates."
   }
 }
