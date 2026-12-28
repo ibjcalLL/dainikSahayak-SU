@@ -9,11 +9,15 @@
 
 ## 1. Decision
 
-Activate the v2.0.0 speech and voice-command programme as a first-class AI Mitra capability. This is a v2.0.0 target and does not silently change the v1.0.0 release acceptance baseline or imply that speech, native Android microphone integration, or voice-to-action is already production-ready.
+The application owner's release split is: basic, working speech and safe read-only voice commands belong in v1.0.0; this v2.0.0 document covers the advanced expansion only. v2.0.0 adds richer contextual conversation, broader cross-module voice-to-action orchestration, stronger code-switching and offline speech where verified. It must not defer or replace the v1.0.0 minimum speech requirements. Neither release may claim voice functionality as complete until its own implementation and acceptance evidence passes. The current Android microphone/native speech integration remains unverified.
 
 Existing source includes an AI Mitra browser speech-recognition / speech-synthesis path, language-specific recognition locales, transcript bounding, Indic speech helpers and focused transcript tests. The current Android manifest declares INTERNET but does not declare RECORD_AUDIO or speech-recognition service package visibility. Therefore browser/WebView voice behaviour on Android is not yet established by repository evidence.
 
-## 2. User-facing scope
+## 2. v2.0.0 advanced user-facing scope
+
+The v1.0.0 minimum is maintained in the all-140 release-scope document and includes user-invoked speech input, spoken replies where supported, transcript review/correction/cancellation, safe read-only navigation/search commands, visible listening state, microphone permission/disclosure and text fallback. This v2.0.0 scope extends those basics rather than moving them out of v1.0.0.
+
+## 3. Advanced user-facing scope
 
 AI Mitra will provide:
 - Voice input and spoken replies alongside full text alternatives.
@@ -24,7 +28,7 @@ AI Mitra will provide:
 - Progressive onboarding that explains permissions, network use, local versus provider processing, limitations and how to stop or correct speech input.
 - A limited, explicitly enumerated offline command set only after on-device language/model availability is verified.
 
-## 3. Shared capability traceability
+## 4. Shared capability traceability
 
 - Capability 01: Multilingual voice assistant.
 - Capability 02: Bengali, Banglish, Hindi, Hinglish and English interface.
@@ -37,7 +41,7 @@ AI Mitra will provide:
 
 Traceability is not acceptance. Each capability/module retains its own implementation, integration, evidence and formal acceptance status.
 
-## 4. Architecture and delivery stages
+## 5. Architecture and delivery stages
 
 ### Stage A — Android speech foundation
 - Verify Capacitor/WebView microphone permission lifecycle and the exact runtime permission prompt behaviour on supported Android versions.
@@ -68,7 +72,7 @@ Traceability is not acceptance. Each capability/module retains its own implement
 - Add responsive web speech support through shared contracts after Android behaviour is stable.
 - Do not rely on audio alone for status or critical information.
 
-## 5. Privacy and safety requirements
+## 6. Privacy and safety requirements
 
 - Just-in-time microphone permission; no hidden, continuous or background recording.
 - Separate disclosure and retention rules for raw audio, temporary buffers, transcripts and derived assistant content.
@@ -80,7 +84,7 @@ Traceability is not acceptance. Each capability/module retains its own implement
 - Ambiguous names, dates, amounts, account references and destinations must be repeated in readable text for confirmation.
 - No voice biometrics, speaker identification, call recording or covert listening in this scope.
 
-## 6. Acceptance gates
+## 7. Acceptance gates
 
 The v2.0.0 voice feature is not accepted until evidence on exact commits demonstrates:
 1. Android runtime permission grant, deny, revoke and retry paths on supported API levels.
@@ -95,7 +99,7 @@ The v2.0.0 voice feature is not accepted until evidence on exact commits demonst
 10. Unit, integration, Android instrumentation, accessibility, security/privacy, regression and physical-device evidence.
 11. Voice/text parity and truthful failure/provider-status reporting.
 
-## 7. Explicit non-goals
+## 8. Explicit non-goals
 
 - Always-on wake-word listening.
 - Voice identity or biometric authentication.
@@ -104,11 +108,11 @@ The v2.0.0 voice feature is not accepted until evidence on exact commits demonst
 - Claiming offline speech support without installed model and device evidence.
 - Claiming all languages or accents are supported based solely on locale labels.
 
-## 8. Release and acceptance status
+## 9. Release and acceptance status
 
-This document establishes the v2.0.0 implementation target only. It does not grant formal acceptance to capabilities 01, 02, 03, 04, 07 or 29, AI-02, or mod_52. It does not authorize a provider integration, production audio processing, or public release. Record each item independently in the authoritative matrices after evidence passes.
+This document establishes the advanced v2.0.0 implementation target only. Basic v1.0.0 speech and safe voice-command requirements remain separately tracked in the all-140 release scope. This document does not grant formal acceptance to capabilities 01, 02, 03, 04, 07 or 29, AI-02, or mod_52. It does not authorize a provider integration, production audio processing, or public release. Record each item independently in the authoritative matrices after evidence passes.
 
-## 9. Technical reference
+## 10. Technical reference
 
 Android SpeechRecognizer requires RECORD_AUDIO, must be used on the main application thread, and must be destroyed when no longer needed. The default recognition implementation may stream audio to remote servers; it is not suitable for continuous recognition. On-device recognition availability must be checked and handled explicitly.
 
