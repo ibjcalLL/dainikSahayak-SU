@@ -38,3 +38,8 @@ assert.throws(() => buildLocalTaskExport(Array.from({ length: 501 }, (_, id) => 
 const oversized = Array.from({ length: 500 }, (_, id) => ({ id, title: "😀".repeat(120), completed: false }));
 assert.throws(() => buildLocalTaskExport(oversized), /file size/, "UTF-8 byte size is bounded independently of task count");
 console.log("PASS: local-task export projection, structure, Unicode, timestamp, count and UTF-8 size integrity checks");
+
+const hostileTask = new Proxy({ id: 99, title: "Safe", completed: false }, {
+  getOwnPropertyDescriptor() { throw new Error("hostile descriptor trap"); }
+});
+assert.throws(() => buildLocalTaskExport([hostileTask]), /invalid task/);
