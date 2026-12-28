@@ -45,7 +45,10 @@ def _freeze_json(value: object, depth: int = 0) -> object:
                 raise ValueError("payload keys must be bounded non-empty strings")
             if any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in key):
                 raise ValueError("payload keys must not contain control or formatting characters")
-            copied[key] = _freeze_json(item, depth + 1)
+            normalized_key = unicodedata.normalize("NFC", key)
+            if normalized_key in copied:
+                raise ValueError("payload keys contain duplicate Unicode-normalized names")
+            copied[normalized_key] = _freeze_json(item, depth + 1)
         return MappingProxyType(copied)
     if isinstance(value, (list, tuple)):
         if len(value) > 100:
