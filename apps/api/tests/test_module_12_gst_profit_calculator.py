@@ -112,3 +112,17 @@ def test_gst_profit_calculator_rejects_boolean_decimal_inputs(field):
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_12/calculate", json=payload)
     assert response.status_code == 422
+
+
+def test_gst_profit_returns_exact_paise_strings_without_counting_gst_as_profit():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_12/calculate", json={
+            "purchase_cost": "0.10", "selling_price_before_tax": "0.15",
+            "additional_expenses": "0.02", "gst_rate_percent": "5.0000",
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["illustrative_gst_amount_exact_inr"] == "0.01"
+    assert result["customer_total_exact_inr"] == "0.16"
+    assert result["total_cost_exact_inr"] == "0.12"
+    assert result["profit_exact_inr"] == "0.03"
