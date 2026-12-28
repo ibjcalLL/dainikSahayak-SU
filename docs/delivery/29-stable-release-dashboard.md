@@ -1,28 +1,28 @@
-# Stable Release live dashboard — Batch 8 audit
+# Stable Release live dashboard — Batch 9 audit
 
-- Audit source: `main@a2a9cec86f00c882b8148e3c92435b3b12dccb3b`
+- Audit source: `main@0af4ebb4804c7ba147ea90e4926a75002c0553bd`
 - Audit date: 2026-12-28
 - Programme: 102 service modules, 38 shared capabilities, SR-01–SR-08
 - Overall release status: **NOT STABLE RELEASE READY**
 
 ## Current execution status
 
-- Audited main SHA: `a2a9cec86f00c882b8148e3c92435b3b12dccb3b`.
-- Main push workflows at audit time: **2/5 completed successfully; 3 in progress; 0 failed**. The remaining CodeQL, dependency audit and Android debug APK jobs must finish before post-merge CI is called green.
-- Batch 8 PRs #142–#146: all five merged. PR #146 (incremental pagination) was merged into the stacked filter branch and landed on main through PR #145.
+- Audited main SHA: `0af4ebb4804c7ba147ea90e4926a75002c0553bd`.
+- Main push workflows at audit time: **0/6 completed; 6 queued; 0 failed**. The remaining CodeQL, dependency audit and Android debug APK jobs must finish before post-merge CI is called green.
+- Batch 8 PRs #142–#146: all five merged; Batch 9 PRs #148, #149, #151 and #153 merged (PR #150 closed as superseded). PR #146 (incremental pagination) was merged into the stacked filter branch and landed on main through PR #145.
 - PR #142 added strict unified catalogue response/pagination validation and contract tests.
 - PR #143 replaced two legacy requests with one unified catalogue API request.
 - PR #144 added debounced, abortable, bounded prefix suggestions.
 - PR #145 added accessible kind/lifecycle filters and integrated PR #146 incremental paging.
-- Repository-wide PR inventory: **146 created / 139 merged / 7 closed unmerged / 0 open**.
+- Repository-wide PR inventory: **153 created / 145 merged / 8 closed unmerged / 0 open**.
 
 | Step | Deliverable | Status | Verified result |
 |---|---|---|---|
 | 1 | Refresh repository baseline, merged changes, CI and blockers | Complete; post-merge CI pending | main SHA verified; PR inventory 146 created / 139 merged / 7 closed unmerged / 0 open; latest main push workflows 2 success / 3 in progress / 0 failed. |
 | 2 | Audit all 102 modules | Inventory complete; structural CI gate pending | 102/102 specification files, tracker rows and catalogue rows; 31 API source/test pairs; 16 module UI components; 0/102 formally accepted. |
-| 3 | Audit all 38 shared capabilities | Evidence inventory refreshed | 14/38 source/test path pairs; 0 source-only; 24/38 without mapped paths; 0/38 formally accepted. Capability 13 now has API and web contract source/test evidence plus unified client wiring. |
+| 3 | Audit all 38 shared capabilities | Evidence inventory refreshed | 15/38 source/test path pairs; 0 source-only; 23/38 without mapped paths; 0/38 formally accepted. Capability 13 has API and web contract source/test evidence plus unified client wiring. Capability 05 now has bounded multilingual printable-document source and focused tests; browser PDF output and end-to-end acceptance remain unverified. |
 | 4 | Verify module dependency graph | Incomplete | 27 candidate cross-module references across 13 modules; 0 verified dependency edges; all 102 module dependency contracts still require owner/architecture validation. |
-| 5 | Refresh master acceptance matrix and dashboard | Snapshot refreshed against audited main | This matrix and dashboard identify `a2a9cec86f00c882b8148e3c92435b3b12dccb3b` as the source baseline. Capability 13 remains partial evidence only; no acceptance status was promoted. |
+| 5 | Refresh master acceptance matrix and dashboard | Snapshot refreshed against audited main | This matrix and dashboard identify `0af4ebb4804c7ba147ea90e4926a75002c0553bd` as the source baseline. Capability 13 remains partial evidence only; no acceptance status was promoted. |
 
 ## Verified implementation inventory
 
@@ -32,8 +32,8 @@
 | Module API source/test pairs | 31/102 (30.4%) | Partial artifact evidence only |
 | Module UI components | 16/102 (15.7%) | UI artifacts only |
 | Formally accepted modules | 0/102 | No module has passed the full acceptance gate |
-| Shared capabilities with source/test paths | 14/38 (36.8%) | Partial artifact evidence only |
-| Shared capabilities without mapped paths | 24/38 (63.2%) | No mapped feature-specific source/test paths |
+| Shared capabilities with source/test paths | 15/38 (39.5%) | Partial artifact evidence only |
+| Shared capabilities without mapped paths | 23/38 (60.5%) | No mapped feature-specific source/test paths |
 | Formally accepted capabilities | 0/38 | No capability has passed the full acceptance gate |
 | Android native configuration reconciliation | 9/9 (previously verified) | Configuration consistency only; physical-device acceptance remains unverified |
 
@@ -75,4 +75,4 @@ Do not mark a module or capability complete because a catalogue row, source file
 
 ## Verification gate
 
-The audited source SHA is `a2a9cec86f00c882b8148e3c92435b3b12dccb3b`. At snapshot time, repository integrity and web verification passed; CodeQL, dependency vulnerability audit and Android debug APK remained in progress. The following documentation-only refresh PR must also pass its own required workflows; it does not change application code or promote any release acceptance status.
+The audited source SHA is `0af4ebb4804c7ba147ea90e4926a75002c0553bd`. PR #153 passed repository integrity, web verification, dependency audit, CodeQL and Android debug APK. Post-merge main push workflows were queued at snapshot time; refresh their results before declaring main CI green. The following documentation-only refresh PR must also pass its own required workflows; it does not change application code or promote any release acceptance status.
