@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, field_validator, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_15", tags=["mod_15-mandi-harvest-profit-calculator"])
 _CENT = Decimal("0.01")
@@ -27,12 +27,12 @@ class MandiHarvestProfitRequest(BaseModel):
         return value
 
 
-def _rounded(value: Decimal) -> float:
-    return float(value.quantize(_CENT, rounding=ROUND_HALF_UP))
+def _rounded(value: Decimal) -> str:
+    return format(value.quantize(_CENT, rounding=ROUND_HALF_UP), ".2f")
 
 
 @router.post("/estimate")
-def estimate_mandi_harvest_profit(payload: MandiHarvestProfitRequest) -> dict[str, float | str]:
+def estimate_mandi_harvest_profit(payload: MandiHarvestProfitRequest) -> dict[str, str]:
     with localcontext() as context:
         context.prec = 40
         quantity = payload.land_area_acres * payload.yield_quintals_per_acre
