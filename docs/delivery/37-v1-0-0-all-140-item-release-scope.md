@@ -72,7 +72,20 @@ Passing CI, building a signed candidate, or receiving application-owner scope ap
 8. Complete full-app and physical-device release QA, then build and verify signed release candidates.
 9. Authorize public distribution only after every mandatory programme gate passes.
 
-## 6. Current baseline and honesty rule
+## 6. Speech and voice-command release allocation
+
+The application owner's approved release split is:
+
+- **v1.0.0 includes basic, working speech and safe voice commands** as part of the all-140-item target. Minimum scope: user-invoked microphone input; speech-to-text and spoken replies where supported; verified language/device capability with text fallback; visible listening state; transcript preview, correction and cancellation; safe read-only commands such as help, catalogue search and opening a named dashboard after intent resolution; and explicit permission/disclosure controls.
+- **v2.0.0 expands to advanced voice-command experiences**, including richer contextual conversation, broader cross-module voice-to-action orchestration, more robust code-switching and verified offline speech models. Advanced functionality must not be used to defer the basic v1.0.0 voice requirements.
+- Banglish and Hinglish are interaction/transliteration modes; do not claim independent speech-engine support without measured evidence.
+- Consequential actions (payments, submissions, signatures, sharing, purchases, cancellations and other external or irreversible operations) require readable review and explicit confirmation. Speech recognition alone is never authorization.
+- No always-on/background listening, covert recording or voice biometrics. Microphone permission is requested only when the user invokes voice input.
+- Basic speech/voice is not accepted merely because browser APIs or UI controls exist. Android/WebView compatibility, supported locales, permission grant/deny/revoke, text fallback, privacy, transcript handling, command authorization and physical-device evidence must pass before the relevant item is accepted.
+
+Trace this scope to the relevant SR-03 capabilities (including 01, 02, 03, 04, 07 and 29), AI-02 Voice-to-Action, and SR-04 mod_52 Voice Typing & Dictation. Maintain each item's own evidence and acceptance status; this allocation does not automatically accept any item.
+
+## 7. Current baseline and honesty rule
 
 At the time of this scope decision, the repository's existing acceptance registers report **0/38 SR-03 capabilities and 0/102 SR-04 modules formally accepted**. Their source/test evidence inventories show partial implementation only. These baseline values must be refreshed through evidence-based audits, not changed by this approval.
 
