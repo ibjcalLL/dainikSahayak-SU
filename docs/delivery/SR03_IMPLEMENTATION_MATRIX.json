@@ -1254,14 +1254,35 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No emergency alert engine, trigger evaluation, recipient consent workflow, dispatch, delivery receipt or escalation implementation found.",
+        "No reliable emergency response provider is approved; the specification explicitly disclaims guaranteed dispatch."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "docs/modules/specifications/mod_62-family-emergency-contact-manager.md",
+          "role": "related_domain_specification",
+          "limitation": "Draft specification describes user-controlled emergency contacts and alert states; no alert engine source or executable tests are present."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "role": "related_notification_provider_inventory",
+          "limitation": "INT-09 is unidentified and external calls are disabled; registry is not an emergency alert engine."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "role": "related_provider_gate_test",
+          "limitation": "Tests fail-closed provider inventory only; no emergency alert triggers, consent, delivery or escalation are exercised."
+        }
+      ]
     },
     {
       "capability_id": "29",
@@ -1271,14 +1292,45 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No voice intent classifier/router, typed action contract, permission re-check, preview/confirmation, cancellation or execution receipt found.",
+        "Speech transcript collection and local reminder proposals are adjacent primitives, not a command workflow engine."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "docs/ux/05-ai-mitra-conversational-and-voice-ux.md",
+          "role": "related_interaction_specification",
+          "limitation": "Proposes voice interaction, intent confirmation and guided workflows; it is a UX specification, not an executable workflow engine."
+        },
+        {
+          "path": "apps/web/src/speechTranscript.ts",
+          "role": "adjacent_speech_input",
+          "limitation": "Collects and bounds browser speech transcripts; it does not classify intents, resolve module actions or execute workflows."
+        },
+        {
+          "path": "apps/web/scripts/speech-transcript-test.mjs",
+          "role": "adjacent_speech_input_test",
+          "limitation": "Tests transcript accumulation and grapheme-safe truncation only; no command routing or workflow execution."
+        },
+        {
+          "path": "apps/web/src/taskAutomation.ts",
+          "role": "adjacent_local_task_rule_evaluator",
+          "limitation": "Evaluates bounded local task rules and emits reminder proposals only; no voice intent routing or multi-module execution."
+        },
+        {
+          "path": "apps/web/scripts/task-automation-test.mjs",
+          "role": "adjacent_rule_evaluator_test",
+          "limitation": "Tests deterministic reminder proposals and hostile inputs only; no voice command workflow."
+        }
+      ]
     },
     {
       "capability_id": "30",
@@ -1288,14 +1340,35 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No recommendation service, user preference/signal model, opt-out, explanation, fairness evaluation or recommendation-specific tests found.",
+        "Catalogue query ranking is search relevance only and must not be counted as recommendation implementation."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/catalogue_search.py",
+          "role": "adjacent_deterministic_catalogue_ranking",
+          "limitation": "Ranks catalogue name/code matches for a user-entered query; it does not personalise recommendations or use consented preference signals."
+        },
+        {
+          "path": "apps/api/tests/test_catalogue_search.py",
+          "role": "adjacent_search_ranking_test",
+          "limitation": "Tests Unicode search normalisation, token matching and deterministic ranking, not recommendation quality or personalisation."
+        },
+        {
+          "path": "apps/web/src/ServiceSearch.tsx",
+          "role": "adjacent_catalogue_search_ui",
+          "limitation": "Searches approved service and capability catalogue entries; it is not a recommendation feed or personalisation engine."
+        }
+      ]
     },
     {
       "capability_id": "31",
@@ -1305,14 +1378,19 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No in-product feedback/rating API, submission UI, consent model, moderation, abuse handling, retention policy or feedback-specific tests found.",
+        "No feedback ownership, response state or rating publication controls are implemented."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": []
     },
     {
       "capability_id": "32",
@@ -1322,14 +1400,25 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No in-product support intake, case ID/state model, staff access controls, consented diagnostic attachments, escalation or closure workflow found.",
+        "Repository-level issue guidance is not an operational helpdesk engine; no helpdesk-specific source or tests were found."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "SUPPORT.md",
+          "role": "repository_project_support_guidance",
+          "limitation": "Documents how repository users can file project issues and redact secrets; it is not an in-product user helpdesk, case-management or support workflow."
+        }
+      ]
     },
     {
       "capability_id": "33",
@@ -1472,11 +1561,11 @@
   ],
   "mapping_progress": {
     "total_capabilities": 38,
-    "previously_mapped": 24,
+    "previously_mapped": 29,
     "mapped_this_command": 5,
-    "mapped_total": 29,
-    "remaining_unmapped": 9,
-    "command_window": "3 of 5",
+    "mapped_total": 34,
+    "remaining_unmapped": 4,
+    "command_window": "4 of 5",
     "mapping_is_not_implementation_or_acceptance": true
   }
 }
