@@ -144,3 +144,18 @@ def test_gold_loan_estimator_rejects_boolean_tenure():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_13/estimate", json=payload)
     assert response.status_code == 422
+
+ 
+def test_gold_loan_uses_decimal_paise_arithmetic_for_fractional_assumptions():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_13/estimate", json={
+            "gold_weight_grams": "1.2345", "purity_karat": "22.00",
+            "market_price_per_gram": "6123.45", "loan_to_value_percent": "70.000",
+            "annual_interest_rate_percent": "10.000", "tenure_months": 12,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["purity_adjusted_gold_value_exact_inr"] == "6929.45"
+    assert result["estimated_loan_amount_exact_inr"] == "4850.61"
+    assert result["estimated_simple_interest_exact_inr"] == "485.06"
+    assert result["estimated_total_repayment_exact_inr"] == "5335.68"
