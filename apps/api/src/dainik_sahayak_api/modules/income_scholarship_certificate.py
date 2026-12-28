@@ -1,4 +1,5 @@
 from datetime import date
+import re
 import unicodedata
 from typing import Literal
 
@@ -49,6 +50,13 @@ class IncomeScholarshipPreparationRequest(BaseModel):
         ):
             raise ValueError("Control characters are not allowed.")
         return cleaned
+
+    @field_validator("academic_year")
+    @classmethod
+    def validate_academic_year(cls, value: str) -> str:
+        if not re.fullmatch(r"(?:19|20|21)\d{2}-(?:\d{2}|(?:19|20|21)\d{2})", value):
+            raise ValueError("Use an academic year such as 2026-27 or 2026-2027.")
+        return value
 
     @field_validator("income_sources", "document_categories")
     @classmethod
