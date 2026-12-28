@@ -66,3 +66,18 @@ Use secure, platform-appropriate storage, short-lived access tokens where applic
 ## 8. Required tests
 
 Test IDOR/BOLA, role escalation, expired and revoked grants, family membership removal, session fixation, refresh-token reuse, recovery abuse, brute force, rate limiting and step-up authentication.
+
+## 9. Administrator-controlled provider authorization
+
+The administrator may select provider candidates, initiate reviews, record provider-granted sandbox access, activate a provider after all gates pass, and suspend/revoke an integration. The administrator does not self-approve specialist gates.
+
+Provider production activation requires distinct, independently authenticated reviewers for:
+- Provider eligibility and official access terms.
+- Legal and regulatory review.
+- Privacy, consent, data handling and retention review.
+- Security, credentials, scopes, callbacks and threat review.
+- Operational readiness, monitoring, support and rollback.
+
+The selecting administrator cannot occupy any reviewer slot. One person cannot satisfy multiple independent reviewer roles. The server must derive roles from trusted identity/session and database assignments; client-supplied roles are never authoritative. All transitions require evidence references and tamper-evident audit events. Default deny applies: no provider calls until the exact integration is production-approved by the required reviewers and explicitly activated by the selecting administrator.
+
+This is a policy requirement and engineering foundation, not evidence that the inactive admin profile, authenticated admin API or provider connection is already active.
