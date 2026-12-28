@@ -6,6 +6,7 @@ Public authentication routes stay disabled until an approved identity/challenge
 from __future__ import annotations
 
 import hashlib
+import re
 import secrets
 import unicodedata
 
@@ -52,7 +53,7 @@ def issue_session_token() -> str:
 
 def hash_session_token(token: str) -> str:
     """Return the SHA-256 hex digest for constant-format database lookup."""
-    if not isinstance(token, str) or not token or len(token) > 512:
+    if not isinstance(token, str) or not re.fullmatch(r"[A-Za-z0-9_-]{16,512}", token, re.ASCII):
         raise ValueError("Invalid session token")
     try:
         encoded = token.encode("utf-8")

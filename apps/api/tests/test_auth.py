@@ -87,3 +87,9 @@ def test_password_verification_fails_closed_for_control_characters():
 def test_password_hash_rejects_invisible_formatting_characters(password):
     with pytest.raises(ValueError, match="invisible formatting characters"):
         hash_password(password)
+
+
+@pytest.mark.parametrize("token", ["short", "token with spaces 123", "token\nwith-control-123", "token/with+unsafe-123"])
+def test_session_token_hash_rejects_values_outside_issued_urlsafe_alphabet(token):
+    with pytest.raises(ValueError, match="Invalid session token"):
+        hash_session_token(token)
