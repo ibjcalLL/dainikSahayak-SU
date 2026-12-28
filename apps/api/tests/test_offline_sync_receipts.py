@@ -122,3 +122,8 @@ def test_receipt_rejects_non_string_outcome_without_type_error(receipt_engine, o
 def test_payload_digest_rejects_unsafe_unicode_object_keys(key):
     with pytest.raises(ValueError, match="object keys cannot contain"):
         canonical_sync_payload_sha256({key: "value"})
+
+
+def test_payload_digest_rejects_unpaired_surrogate_string_values():
+    with pytest.raises(ValueError):
+        canonical_sync_payload_sha256({"value": "bad" + chr(0xD800)})
