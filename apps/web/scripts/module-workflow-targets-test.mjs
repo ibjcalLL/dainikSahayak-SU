@@ -18,15 +18,20 @@ const expected = {
   mod_20: "#character-domicile-title",
   mod_21: "#name-spelling-title",
   mod_22: "#school-transfer-title",
+  mod_25: "#mod_25-title",
+  mod_26: "#mod_26-title",
+  mod_27: "#mod_27-title",
+  mod_28: "#mod_28-title",
+  mod_29: "#mod_29-title",
   mod_34: "#offer-title",
 };
 
-assert.equal(getMountedModuleWorkflowCount(), 17);
+assert.equal(getMountedModuleWorkflowCount(), 22);
 for (const [moduleCode, target] of Object.entries(expected)) {
   assert.equal(getModuleWorkflowTarget(moduleCode), target, `wrong target for ${moduleCode}`);
   assert.match(target, /^#[a-z][a-z0-9-]*$/);
 }
-for (const moduleCode of ["mod_05", "mod_23", "mod_33", "mod_35", "mod_102", "unknown"]) {
+for (const moduleCode of ["mod_05", "mod_23", "mod_24", "mod_33", "mod_35", "mod_102", "unknown"]) {
   assert.equal(getModuleWorkflowTarget(moduleCode), null, `unmounted workflow must not be exposed: ${moduleCode}`);
 }
-console.log("PASS: 17 mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
+console.log("PASS: 22 mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
