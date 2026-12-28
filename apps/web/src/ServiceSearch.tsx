@@ -4,6 +4,7 @@ import { readBoundedResponseText } from "./boundedResponse";
 import {
   normalizeCatalogueSearchTerm,
   parseUnifiedCataloguePayload,
+  parseCatalogueSuggestionsPayload,
   type UnifiedCatalogueResult,
 } from "./cataloguePayload";
 
@@ -29,6 +30,7 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [capabilities, setCapabilities] = useState<CapabilityResult[]>([]);
+  const [suggestions, setSuggestions] = useState<UnifiedCatalogueResult[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
@@ -39,6 +41,40 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
     requestSequence.current += 1;
     activeRequest.current?.abort();
   }, []);
+
+  useEffect(() => {
+    let term: string;
+    try {
+      term = normalizeCatalogueSearchTerm(query);
+    } catch {
+      setSuggestions([]);
+      return;
+    }
+    if (networkProfile.label === "offline") {
+      setSuggestions([]);
+      return;
+    }
+    const controller = new AbortController();
+    const timeout = window.setTimeout(async () => {
+      try {
+        const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/$/, "");
+        const response = await fetch(
+          `${baseUrl}/api/v1/catalog/suggestions?q=${encodeURIComponent(term)}&limit=8`,
+          { ...lowDataRequestInit(networkProfile), signal: controller.signal },
+        );
+        if (!response.ok) throw new Error("Suggestions unavailable.");
+        const responseText = await readBoundedResponseText(response, 16_384);
+        const payload: unknown = JSON.parse(responseText);
+        if (!controller.signal.aborted) setSuggestions(parseCatalogueSuggestionsPayload(payload));
+      } catch (caught) {
+        if (!controller.signal.aborted) setSuggestions([]);
+      }
+    }, 250);
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [query, networkProfile.label, networkProfile.constrained]);
 
   function updateQuery(value: string) {
     activeRequest.current?.abort();
@@ -121,7 +157,10 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
       {networkProfile.label === "offline" && <p className="demo-note" role="status">{copy.offline}</p>}
       <form className="task-form" onSubmit={search}>
         <label className="sr-only" htmlFor="service-search-query">Service name or module ID</label>
-        <input id="service-search-query" type="search" required minLength={2} autoComplete="off" aria-describedby="service-search-help" value={query} onChange={event => updateQuery(event.target.value)} placeholder={copy.placeholder} maxLength={100} />
+        <input id="service-search-query" type="search" list="service-search-suggestions" required minLength={2} autoComplete="off" aria-describedby="service-search-help" value={query} onChange={event => updateQuery(event.target.value)} placeholder={copy.placeholder} maxLength={100} />
+        <datalist id="service-search-suggestions">
+          {suggestions.map(item => <option key={item.kind + ":" + item.id} value={item.display_name} label={item.kind === "module" ? item.id : `Capability ${item.id}`} />)}
+        </datalist>
         <button type="submit" disabled={loading || query.trim().length < 2}>{loading ? copy.searching : copy.search}</button>
         <button type="button" className="copy-draft" disabled={!query && !results.length && !capabilities.length && !error} onClick={() => updateQuery("")} aria-label={copy.clear}>{copy.clear}</button>
       </form>
