@@ -5679,10 +5679,53 @@
         }
       ],
       "acceptance_commit_sha": null,
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "MOD-01-AC-001",
+          "given_when_then": "End date precedes start → validation blocks export",
+          "test_level": "Unit/E2E",
+          "test_data": "Boundary dates",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-01-AC-002",
+          "given_when_then": "User provides no medical detail → draft does not invent diagnosis",
+          "test_level": "AI eval",
+          "test_data": "Synthetic prompts",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-01-AC-003",
+          "given_when_then": "User edits generated draft → edit persists through save/reopen",
+          "test_level": "E2E",
+          "test_data": "Synthetic draft",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-01-AC-004",
+          "given_when_then": "Offline draft reconnects → no duplicate version",
+          "test_level": "Sync",
+          "test_data": "Synthetic queue",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-01-AC-005",
+          "given_when_then": "Export/share action → preview and user confirmation required",
+          "test_level": "E2E",
+          "test_data": "Test document",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-01-AC-006",
+          "given_when_then": "Five-language and accessibility review passes",
+          "test_level": "Manual/E2E",
+          "test_data": "Localised fixtures",
+          "evidence": "Pending"
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
       "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
-      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
+      "contract_review_note": "Criteria copied from the detailed module specification; specialist approval and execution evidence remain pending."
     },
     {
       "item_id": "SR04-mod_02",
@@ -6421,10 +6464,60 @@
       "acceptance_commit_sha": null,
       "approval_status": "pending",
       "contract_approval": "pending_independent_review",
-      "source_specification_acceptance_criteria": [],
-      "specification_acceptance_criteria_count": 0,
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "MOD-07-AC-001",
+          "given_when_then": "Golden input vectors → calculate → exact expected totals/rounding",
+          "test_level": "Unit/property",
+          "test_data": "Reviewed decimal vectors",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-07-AC-002",
+          "given_when_then": "Unregistered/unknown seller status → invoice preview → no GST registration claim",
+          "test_level": "E2E",
+          "test_data": "Synthetic profile",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-07-AC-003",
+          "given_when_then": "Issued bill edited → system requires linked correction; original unchanged",
+          "test_level": "Integration",
+          "test_data": "Synthetic bills",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-07-AC-004",
+          "given_when_then": "Offline multi-device issue → duplicate number prevented or issue blocked",
+          "test_level": "Sync",
+          "test_data": "Concurrent fixtures",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-07-AC-005",
+          "given_when_then": "Stale tax ruleset → user sees warning and cannot claim current validation",
+          "test_level": "E2E",
+          "test_data": "Versioned fixtures",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-07-AC-006",
+          "given_when_then": "Role without export permission → export denied and audited",
+          "test_level": "Security",
+          "test_data": "Test roles",
+          "evidence": "Pending"
+        },
+        {
+          "id": "MOD-07-AC-007",
+          "given_when_then": "Five-language/accessibility and print layout tests pass",
+          "test_level": "Manual/E2E",
+          "test_data": "Localised fixtures",
+          "evidence": "Pending"
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
       "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
-      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
+      "contract_review_note": "Criteria copied from the detailed module specification; specialist approval and execution evidence remain pending."
     },
     {
       "item_id": "SR04-mod_08",
