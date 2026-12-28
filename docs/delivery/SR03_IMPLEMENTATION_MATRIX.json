@@ -61,7 +61,84 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative shared-capability identity and governance; no separate approved capability-level specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/AiMitra.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        }
+      ],
+      "mapping_note": "Indic speech helpers and AI Mitra browser voice controls are present. This is not a full multilingual voice assistant or a verified speech-provider integration.",
+      "missing_requirements": [
+        "Browser/device-dependent speech recognition and synthesis; no supported-browser/device matrix or provider SLA evidence.",
+        "No provider authorisation, server-side speech adapter, durable voice-session lifecycle or runtime/device evidence.",
+        "Language coverage, voice quality, accessibility and error-recovery acceptance remain unverified."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform boundaries and special design requirements",
+          "approval_status": "register_only_detailed_capability_specification_and_formal_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/web/src/indicSpeech.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/speechTranscript.ts",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/web/scripts/indic-speech-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/speech-transcript-test.mjs",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/AiMitra.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/AiMitra.tsx"
+          ],
+          "api_or_provider_integration": "partial_or_not_verified",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "Browser/device-dependent speech recognition and synthesis; no supported-browser/device matrix or provider SLA evidence.",
+          "No provider authorisation, server-side speech adapter, durable voice-session lifecycle or runtime/device evidence.",
+          "Language coverage, voice quality, accessibility and error-recovery acceptance remain unverified."
+        ]
+      }
     },
     {
       "capability_id": "02",
@@ -97,7 +174,95 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative shared-capability identity and governance; no separate approved capability-level specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/AiMitra.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        },
+        {
+          "path": "apps/web/src/ServiceSearch.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        }
+      ],
+      "mapping_note": "Indic font fallbacks, script detection and five-language AI Mitra/search copy exist; this does not establish complete end-to-end localisation for every screen and workflow.",
+      "missing_requirements": [
+        "No complete locale resource/catalogue proving Bengali, Banglish, Hindi, Hinglish and English coverage across all services.",
+        "No full locale switching/persistence, translated validation/error/content coverage or specialist linguistic approval evidence.",
+        "Visual shaping, screen-reader pronunciation, date/number formats and device-level localisation remain unverified."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform boundaries and special design requirements",
+          "approval_status": "register_only_detailed_capability_specification_and_formal_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/web/src/indic-fonts.css",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/indicSpeech.ts",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/web/scripts/indic-text-smoke-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/indic-phonetics-test.mjs",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/AiMitra.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            },
+            {
+              "path": "apps/web/src/ServiceSearch.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/AiMitra.tsx",
+            "apps/web/src/ServiceSearch.tsx"
+          ],
+          "api_or_provider_integration": "partial_or_not_verified",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No complete locale resource/catalogue proving Bengali, Banglish, Hindi, Hinglish and English coverage across all services.",
+          "No full locale switching/persistence, translated validation/error/content coverage or specialist linguistic approval evidence.",
+          "Visual shaping, screen-reader pronunciation, date/number formats and device-level localisation remain unverified."
+        ]
+      }
     },
     {
       "capability_id": "03",
@@ -157,7 +322,119 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative shared-capability identity and governance; no separate approved capability-level specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        },
+        {
+          "path": "apps/web/src/AiMitra.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        }
+      ],
+      "mapping_note": "Network profiling, local task persistence/import/export and a deterministic offline assistant exist; this is not proof of a complete offline-first platform or reliable cross-device synchronisation.",
+      "missing_requirements": [
+        "No verified end-to-end durable sync service covering all modules, conflict resolution and recovery.",
+        "No demonstrated encrypted backup/restore, account/device isolation and retention lifecycle across all user data.",
+        "Offline/online capability declarations and runtime network-transition tests across Android/web remain incomplete."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform boundaries and special design requirements",
+          "approval_status": "register_only_detailed_capability_specification_and_formal_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/web/src/networkProfile.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/taskStore.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/localTaskImport.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/localTaskExport.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/offlineAssistant.ts",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/web/scripts/network-profile-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/task-store-validation-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/local-task-import-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/local-task-export-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/offline-assistant-test.mjs",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/App.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            },
+            {
+              "path": "apps/web/src/AiMitra.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/App.tsx",
+            "apps/web/src/AiMitra.tsx"
+          ],
+          "api_or_provider_integration": "partial_or_not_verified",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No verified end-to-end durable sync service covering all modules, conflict resolution and recovery.",
+          "No demonstrated encrypted backup/restore, account/device isolation and retention lifecycle across all user data.",
+          "Offline/online capability declarations and runtime network-transition tests across Android/web remain incomplete."
+        ]
+      }
     },
     {
       "capability_id": "04",
@@ -209,7 +486,100 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative shared-capability identity and governance; no separate approved capability-level specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/AiMitra.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        }
+      ],
+      "mapping_note": "AI Mitra provides bounded catalogue-oriented assistance, query validation, browser speech controls and deterministic offline responses; the component explicitly discloses that it does not call an external AI model.",
+      "missing_requirements": [
+        "No verified production AI model/provider integration, retrieval corpus, grounding/citation pipeline or model lifecycle.",
+        "No complete authenticated tool orchestration across module APIs with permission re-check, exact-payload confirmation and audit.",
+        "No capability-wide quality, hallucination, adversarial, multilingual and safety evaluation evidence."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform boundaries and special design requirements",
+          "approval_status": "register_only_detailed_capability_specification_and_formal_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/web/src/AiMitra.tsx",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/assistantQuery.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/boundedResponse.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/offlineAssistant.ts",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/web/scripts/assistant-query-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/bounded-response-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/assistant-privacy-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/offline-assistant-test.mjs",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/AiMitra.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/AiMitra.tsx"
+          ],
+          "api_or_provider_integration": "partial_or_not_verified",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No verified production AI model/provider integration, retrieval corpus, grounding/citation pipeline or model lifecycle.",
+          "No complete authenticated tool orchestration across module APIs with permission re-check, exact-payload confirmation and audit.",
+          "No capability-wide quality, hallucination, adversarial, multilingual and safety evaluation evidence."
+        ]
+      }
     },
     {
       "capability_id": "05",
@@ -353,7 +723,84 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative shared-capability identity and governance; no separate approved capability-level specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/AiMitra.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        }
+      ],
+      "mapping_note": "Speech transcript accumulation, grapheme-safe truncation and browser speech recognition/synthesis hooks exist within AI Mitra; this is a browser-mediated prototype, not a provider-backed STT/TTS service.",
+      "missing_requirements": [
+        "No provider abstraction, authorisation, availability/quality monitoring or offline speech model evidence.",
+        "No complete language/accent coverage and noisy-environment/device test evidence.",
+        "No privacy-reviewed audio retention, consent and deletion lifecycle for captured audio/transcripts."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform boundaries and special design requirements",
+          "approval_status": "register_only_detailed_capability_specification_and_formal_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/web/src/indicSpeech.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/speechTranscript.ts",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/web/scripts/indic-speech-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/speech-transcript-test.mjs",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/AiMitra.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/AiMitra.tsx"
+          ],
+          "api_or_provider_integration": "partial_or_not_verified",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No provider abstraction, authorisation, availability/quality monitoring or offline speech model evidence.",
+          "No complete language/accent coverage and noisy-environment/device test evidence.",
+          "No privacy-reviewed audio retention, consent and deletion lifecycle for captured audio/transcripts."
+        ]
+      }
     },
     {
       "capability_id": "08",
@@ -528,7 +975,92 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative shared-capability identity and governance; no separate approved capability-level specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        }
+      ],
+      "mapping_note": "IndexedDB-backed task storage and bounded local task import/export exist; repository evidence does not establish an encrypted general-purpose local database plus backup/restore capability.",
+      "missing_requirements": [
+        "No demonstrated encryption-at-rest/key management for all local user records.",
+        "No complete backup, restore, integrity verification, disaster recovery and backup-expiry workflow.",
+        "No verified cross-module data export/deletion propagation or device-loss recovery."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform boundaries and special design requirements",
+          "approval_status": "register_only_detailed_capability_specification_and_formal_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/web/src/taskStore.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/localTaskImport.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/localTaskExport.ts",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/web/scripts/task-store-validation-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/local-task-import-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/local-task-export-test.mjs",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/App.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/App.tsx"
+          ],
+          "api_or_provider_integration": "partial_or_not_verified",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No demonstrated encryption-at-rest/key management for all local user records.",
+          "No complete backup, restore, integrity verification, disaster recovery and backup-expiry workflow.",
+          "No verified cross-module data export/deletion propagation or device-loss recovery."
+        ]
+      }
     },
     {
       "capability_id": "11",
@@ -680,7 +1212,96 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative shared-capability identity and governance; no separate approved capability-level specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ServiceSearch.tsx",
+          "exists_on_baseline": true,
+          "scope": "UI/component evidence only; not proof of full capability completion"
+        }
+      ],
+      "mapping_note": "ServiceSearch and catalogue/directory payload parsers are integrated with the API catalogue; the evidence covers approved catalogue search, not arbitrary search across all service records or actions.",
+      "missing_requirements": [
+        "Search is limited to approved catalogue names/IDs; no cross-service personal-record or transactional search.",
+        "No complete indexing, ranking, freshness, pagination and access-filter integration across every module.",
+        "No runtime scale, privacy, multilingual relevance and end-to-end search acceptance evidence."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform boundaries and special design requirements",
+          "approval_status": "register_only_detailed_capability_specification_and_formal_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/web/src/ServiceSearch.tsx",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/directoryPayload.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/src/cataloguePayload.ts",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/api/src/dainik_sahayak_api/main.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/web/scripts/directory-payload-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/web/scripts/catalogue-payload-test.mjs",
+              "exists_on_baseline": true
+            },
+            {
+              "path": "apps/api/tests/test_catalog.py",
+              "exists_on_baseline": true
+            }
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ServiceSearch.tsx",
+              "exists_on_baseline": true,
+              "scope": "UI/component evidence only; not proof of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/ServiceSearch.tsx"
+          ],
+          "api_or_provider_integration": "partial_or_not_verified",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "Search is limited to approved catalogue names/IDs; no cross-service personal-record or transactional search.",
+          "No complete indexing, ranking, freshness, pagination and access-filter integration across every module.",
+          "No runtime scale, privacy, multilingual relevance and end-to-end search acceptance evidence."
+        ]
+      }
     },
     {
       "capability_id": "14",
@@ -1690,11 +2311,12 @@
   ],
   "mapping_progress": {
     "total_capabilities": 38,
-    "previously_mapped": 34,
-    "mapped_this_command": 4,
-    "mapped_total": 38,
-    "remaining_unmapped": 0,
-    "command_window": "5 of 5",
-    "mapping_is_not_implementation_or_acceptance": true
+    "evidence_complete_before_window": 24,
+    "evidence_completed_this_command": 7,
+    "evidence_complete_total": 31,
+    "remaining_evidence_gaps": 7,
+    "command_window": "1 of 2",
+    "mapping_is_not_implementation_or_acceptance": true,
+    "reconciliation_note": "Previous aggregate 38/38 mapping counter was inconsistent with 14 capability records lacking mapping_status. This window reconciles the evidence fields without changing implementation or formal acceptance."
   }
 }
