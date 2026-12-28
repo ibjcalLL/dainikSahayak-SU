@@ -80,6 +80,10 @@ def create_kcc_application_draft(payload: KccApplicationDraftRequest) -> dict[st
     return {
         "module_code": "mod_16",
         "module_name": "Kisan Credit Card (KCC) Application Draft",
+        "purpose": payload.purpose,
+        "landholding_acres_as_declared": format(payload.landholding_acres, 'f'),
+        "requested_credit_limit_inr_as_declared": format(payload.requested_credit_limit_inr, 'f'),
+        "crop_and_season_as_declared": payload.crop_and_season,
         "draft": draft,
         "persistence": "not_saved",
         "submission": "not_submitted",
