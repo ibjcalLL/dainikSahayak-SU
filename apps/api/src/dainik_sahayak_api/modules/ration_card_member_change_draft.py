@@ -91,7 +91,7 @@ def create_ration_card_member_change_draft(
         "representative_authority_status": (
             "self_reported_confirmed" if payload.representative_authority_confirmed else "not_confirmed"
         ),
-        "card_reference_provided": payload.card_reference_last_four is not None,
+        "card_reference_provided": 'true' if payload.card_reference_last_four is not None else 'false',
         "draft": draft,
         "persistence": "not_saved",
         "submission": "not_submitted",
