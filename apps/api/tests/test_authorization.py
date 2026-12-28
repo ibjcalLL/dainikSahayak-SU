@@ -103,3 +103,23 @@ def test_malformed_grant_action_collection_fails_closed_without_raising():
             DELEGATE, RESOURCE, "read", now=NOW, grant=candidate,
             purpose_code="family_assistance",
         )
+
+
+@pytest.mark.parametrize("principal", [
+    Principal(7, frozenset({"user"}), True, True),
+    Principal("member-2", {"user"}, True, True),
+    Principal("member-2", frozenset({1}), True, True),
+    Principal("member-2", frozenset({"user"}), 1, True),
+    Principal("member-2", frozenset({"user"}), True, "yes"),
+])
+def test_malformed_principal_types_fail_closed(principal):
+    assert not authorize_resource_action(principal, RESOURCE, "read", now=NOW, grant=grant(), purpose_code="family_assistance")
+
+
+@pytest.mark.parametrize("resource", [
+    ProtectedResource(7, "doc-17", "owner-1"),
+    ProtectedResource("document", None, "owner-1"),
+    ProtectedResource("document", "doc-17", 1),
+])
+def test_malformed_resource_identity_types_fail_closed(resource):
+    assert not authorize_resource_action(OWNER, resource, "read", now=NOW)
