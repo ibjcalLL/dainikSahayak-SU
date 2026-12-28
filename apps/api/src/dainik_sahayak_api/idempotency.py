@@ -23,7 +23,7 @@ def _validate_principal_id(principal_id: str) -> str:
 
 def idempotency_fingerprint(principal_id: str, operation: str, key: str) -> str:
     principal = _validate_principal_id(principal_id)
-    if not isinstance(operation, str) or not _OPERATION_PATTERN.fullmatch(operation):
+    if not isinstance(operation, str) or not _OPERATION_PATTERN.fullmatch(operation) or any(unicodedata.category(char) in {"Cc", "Cf", "Cs"} for char in operation):
         raise ValueError("operation must be a bounded lowercase operation code")
     validated_key = validate_idempotency_key(key)
     digest = hashlib.sha256()
