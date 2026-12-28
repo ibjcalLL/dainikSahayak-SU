@@ -17,7 +17,7 @@ from .config import settings
 from .database import check_database_connection, engine
 from .integration_registry import get_integration_readiness, list_integration_readiness
 from .pagination import paginate
-from .catalogue_search import rank_catalogue_items
+from .catalogue_search import rank_catalogue_items, suggest_catalogue_items
 from .request_context import RequestIdLogFilter, reset_current_request_id, resolve_request_id, set_current_request_id
 from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.crop_input_cost_calculator import router as crop_input_cost_calculator_router
@@ -416,6 +416,39 @@ def search_unified_catalogue(
         "limit": page.limit, "offset": page.offset, "total": page.total,
         "has_more": page.has_more, "next_offset": page.next_offset,
     }}
+
+
+
+
+@app.get("/api/v1/catalog/suggestions", tags=["platform"])
+def suggest_catalogue(
+    q: str = Query(min_length=2, max_length=100, pattern=r"^[^\\x00-\\x1f\\x7f]+$"),
+    limit: Annotated[int, Query(ge=1, le=20)] = 8,
+    kind: str | None = Query(default=None, pattern=r"^(module|capability)$"),
+) -> dict[str, list[dict[str, str]]]:
+    """Return a small prefix-only suggestion set for interactive catalogue search."""
+    reject_unicode_control_characters(q)
+    modules = list_service_modules()["modules"] if kind != "capability" else []
+    capabilities = list_shared_capabilities()["capabilities"] if kind != "module" else []
+    module_matches = suggest_catalogue_items(
+        modules, q, code_key="module_code", name_key="display_name"
+    )
+    capability_matches = suggest_catalogue_items(
+        capabilities, q, code_key="capability_id", name_key="display_name"
+    )
+    results = [
+        {"kind": "module", "id": str(item["module_code"]),
+         "display_name": str(item["display_name"] or ""),
+         "lifecycle_status": str(item["lifecycle_status"])}
+        for item in module_matches
+    ] + [
+        {"kind": "capability", "id": str(item["capability_id"]),
+         "display_name": str(item["display_name"]),
+         "lifecycle_status": str(item["lifecycle_status"])}
+        for item in capability_matches
+    ]
+    results.sort(key=lambda item: (0 if item["kind"] == "module" else 1, item["id"]))
+    return {"results": results[:limit]}
 
 
 @app.get("/api/v1/capabilities/summary", tags=["platform"], response_model=SharedCapabilitySummary)
