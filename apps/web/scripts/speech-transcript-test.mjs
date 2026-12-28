@@ -29,3 +29,9 @@ const emojiBounded = collectSpeechTranscript([{ 0: { transcript: longEmoji }, is
 assert.equal(emojiBounded.preview, "👨‍👩‍👧‍👦".repeat(9), "voice truncation never splits a multi-code-point emoji grapheme");
 
 console.log("PASS: AI Mitra speech transcript accumulation, finalization and bounded grapheme-safe input");
+
+assert.deepEqual(collectSpeechTranscript([
+  { 0: { transcript: 42 }, isFinal: true },
+  { 0: { transcript: null }, isFinal: "true" }, null,
+  { 0: { transcript: "safe phrase" }, isFinal: true }
+]), { preview: "safe phrase", final: "safe phrase" });
