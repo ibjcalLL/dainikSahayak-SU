@@ -36,12 +36,12 @@ export default function ElectricityComplaintDraft() {
           consumer_number_last_four: lastFour || null,
           bill_period_start: periodStart,
           bill_period_end: periodEnd,
-          billed_units_kwh: Number(units),
-          billed_amount_inr: Number(amount),
+          billed_units_kwh: units,
+          billed_amount_inr: amount,
           issue_type: issueType,
           issue_description: description,
-          meter_reading_previous: previousReading === "" ? null : Number(previousReading),
-          meter_reading_current: currentReading === "" ? null : Number(currentReading)
+          meter_reading_previous: previousReading === "" ? null : previousReading,
+          meter_reading_current: currentReading === "" ? null : currentReading
         })
       });
       const payload = await response.json();
