@@ -41,7 +41,7 @@ def test_mandi_estimator_supports_loss_scenarios():
     payload["sale_price_per_quintal"] = 500
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
-    assert response.status_code == "20.00"0
+    assert response.status_code == 200
     assert Decimal(response.json()["estimated_net_profit"]) < 0
 
 
@@ -70,7 +70,7 @@ def test_mandi_estimator_allows_zero_variable_charges_and_optional_costs():
     payload.pop("other_cost_total")
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
-    assert response.status_code == "20.00"0
+    assert response.status_code == 200
     result = response.json()
     assert result["estimated_total_cost"] == "0.00"
     assert result["estimated_net_profit"] == result["estimated_gross_revenue"]
@@ -105,7 +105,7 @@ def test_mandi_estimator_accepts_documented_upper_bounds_with_finite_results():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
 
-    assert response.status_code == "20.00"0
+    assert response.status_code == 200
     result = response.json()
     assert result["estimated_harvest_quantity_quintals"] == "1000000000.00"
     assert result["estimated_gross_revenue"] == "10000000000000000.00"
@@ -149,7 +149,7 @@ def test_mandi_estimator_uses_decimal_arithmetic_for_fractional_inputs():
     })
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
-    assert response.status_code == "20.00"0
+    assert response.status_code == 200
     result = response.json()
     assert result["estimated_harvest_quantity_quintals"] == "0.03"
     assert result["estimated_gross_revenue"] == "0.00"
@@ -171,7 +171,7 @@ def test_mandi_estimator_classifies_profit_break_even_and_loss():
         payload["sale_price_per_quintal"] = sale_price
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
-        assert response.status_code == "20.00"0
+        assert response.status_code == 200
         assert response.json()["profit_status"] == expected
 
 def test_mandi_estimator_rejects_boolean_decimal_inputs():
