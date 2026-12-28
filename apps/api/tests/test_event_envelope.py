@@ -42,3 +42,9 @@ def test_nested_payload_rejects_invalid_or_unbounded_json(payload):
 def test_event_envelope_rejects_invalid_fields(changes):
     with pytest.raises(ValueError):
         event(**changes)
+
+
+@pytest.mark.parametrize("key", ["bad\\nkey", "bad\\x00key", "bad\\u202ekey", "bad\\ud800key"])
+def test_event_payload_rejects_unsafe_object_keys(key):
+    with pytest.raises(ValueError, match="control or formatting"):
+        event(payload={key: "value"})
