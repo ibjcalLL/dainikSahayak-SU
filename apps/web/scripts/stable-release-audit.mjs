@@ -14,6 +14,7 @@ const acceptanceMatrix = JSON.parse(read("docs/delivery/stable-release-module-ac
 const gradle = read("apps/web/android/variables.gradle");
 const workflow = read(".github/workflows/android-debug-apk.yml");
 const appGradle = read("apps/web/android/app/build.gradle");
+const capacitor = read("apps/web/capacitor.config.ts");
 const ids = [...catalogue.matchAll(/^\|\s*(mod_\d{2,3})\s*\|/gm)].map((x) => x[1]);
 const catalogueRows = [...catalogue.matchAll(/^\|\s*(mod_\d{2,3})\s*\|\s*([^|]+)\|/gm)];
 const tracked = [...tracker.matchAll(/^\|\s*(mod_\d{2,3})\s*\|/gm)].map((x) => x[1]);
@@ -80,6 +81,8 @@ const checks = [
   ["Android compile SDK matches CI-installed SDK", sdk === ciSdk],
   ["AndroidX Core is pinned to SDK 36-compatible 1.17.0", gradle.includes("androidxCoreVersion") && gradle.includes("1.17.0")],
   ["Android target SDK is explicitly applied to app variant", appGradle.includes("targetSdkVersion rootProject.ext.targetSdkVersion")],
+  ["Android application ID and namespace use the approved stable identity", appGradle.includes('applicationId "in.dainiksahayak.supremeultra.stable"') && appGradle.includes('namespace = "in.dainiksahayak.supremeultra.stable"')],
+  ["Capacitor application ID matches the approved stable identity", capacitor.includes('appId: "in.dainiksahayak.supremeultra.stable"')],
   ["Android CI build-tools match audited toolchain", workflow.includes("build-tools;36.0.0")]
 ];
 for (const [label, ok] of checks) {
