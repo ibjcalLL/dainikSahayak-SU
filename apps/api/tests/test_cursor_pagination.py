@@ -40,3 +40,9 @@ def test_cursor_pagination_has_no_cursor_for_empty_or_final_pages():
     final = paginate_with_cursor([1], limit=10, scope="single", secret=SECRET)
     assert empty.items == () and empty.next_cursor is None and not empty.has_more
     assert final.items == (1,) and final.next_cursor is None and not final.has_more
+
+
+@pytest.mark.parametrize("max_limit", [0, -1, 101, True, 1.5])
+def test_cursor_pagination_rejects_invalid_or_unbounded_maximum_limits(max_limit):
+    with pytest.raises(ValueError, match="max_limit"):
+        paginate_with_cursor([1], limit=1, scope="modules", secret=SECRET, max_limit=max_limit)
