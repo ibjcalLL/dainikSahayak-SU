@@ -130,6 +130,6 @@ def test_payload_digest_rejects_unpaired_surrogate_string_values():
 
 
 def test_sync_payload_rejects_excessive_aggregate_json_items():
-    payload = {"items": [{"value": index} for index in range(10_001)]}
+    payload = {"items": [{"values": list(range(200))} for _ in range(100)]}
     with pytest.raises(ValueError, match="total item count"):
         canonical_sync_payload_sha256(payload)
