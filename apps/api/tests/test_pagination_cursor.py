@@ -33,3 +33,16 @@ def test_cursor_scope_is_unicode_normalized_for_stable_signatures():
     composed = encode_page_cursor(offset=3, scope="caf\u00e9", secret=SECRET)
     decomposed = encode_page_cursor(offset=3, scope="cafe\u0301", secret=SECRET)
     assert composed == decomposed
+
+
+def test_cursor_decoder_rejects_boolean_version_even_though_true_equals_one():
+    import base64
+    import hashlib
+    import hmac
+    import json
+
+    payload = json.dumps({"v": True, "o": 0, "s": "modules"}).encode()
+    signature = hmac.new(SECRET, payload, hashlib.sha256).digest()
+    token = base64.urlsafe_b64encode(payload + signature).rstrip(b"=").decode("ascii")
+    with pytest.raises(ValueError, match="version or offset"):
+        decode_page_cursor(token=token, scope="modules", secret=SECRET)
