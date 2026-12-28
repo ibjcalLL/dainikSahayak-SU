@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
   "generated_from_ref": "main",
-  "source_commit": "c14f7b9eeca319a0df68ac1a266c6289fb6b0259",
-  "generated_at_utc": "2026-12-28T02:38:00Z",
+  "source_commit": "a2a9cec86f00c882b8148e3c92435b3b12dccb3b",
+  "generated_at_utc": "2026-12-28T03:07:00Z",
   "scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38,
@@ -19,17 +19,17 @@
     ]
   },
   "baseline": {
-    "main_sha": "c14f7b9eeca319a0df68ac1a266c6289fb6b0259",
+    "main_sha": "a2a9cec86f00c882b8148e3c92435b3b12dccb3b",
     "pull_requests": {
-      "created": 140,
-      "merged": 133,
+      "created": 146,
+      "merged": 139,
       "closed_unmerged": 7,
       "open": 0
     },
     "latest_main_push_workflows": {
-      "completed_success": 0,
+      "completed_success": 2,
       "failed": 0,
-      "pending": 5
+      "pending": 3
     },
     "android_reconciliation": {
       "passed": 9,
@@ -3735,13 +3735,14 @@
         "apps/api/tests/test_catalogue_search.py",
         "apps/api/tests/test_unified_catalog_filters.py",
         "apps/api/tests/test_unified_catalog_kind_filter.py",
-        "apps/api/tests/test_catalogue_suggestions.py"
+        "apps/api/tests/test_catalogue_suggestions.py",
+        "apps/web/scripts/prototype-integrity-check.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "focused_API_tests_executed_in_PR_workflows_136_to_140",
+      "source_and_test_execution": "API search/ranking/filter/suggestion tests and web unified-contract/prototype-integrity checks plus production build executed in PR workflows #136–#146",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
+      "end_to_end_integration": "unified client-to-API contract wired in source; deployed runtime end-to-end and device verification not verified",
       "formal_acceptance": "not_accepted"
     },
     {
