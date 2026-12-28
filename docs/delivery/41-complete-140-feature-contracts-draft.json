@@ -11286,7 +11286,47 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "All calculations or generated drafts show inputs, assumptions, units, source/version and relevant date.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "No official registration, approval, ownership, payment, booking or service outcome is claimed without attributable provider confirmation.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Sensitive fields are minimised, masked where practical and excluded from ordinary logs/analytics.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Offline states and stale reference data are visible; sync failures never silently discard or overwrite user changes.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User can review and correct the final output before export or sharing.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 5,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_34",
@@ -11418,7 +11458,47 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "All calculations or generated drafts show inputs, assumptions, units, source/version and relevant date.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "No official registration, approval, ownership, payment, booking or service outcome is claimed without attributable provider confirmation.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Sensitive fields are minimised, masked where practical and excluded from ordinary logs/analytics.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Offline states and stale reference data are visible; sync failures never silently discard or overwrite user changes.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User can review and correct the final output before export or sharing.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 5,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_35",
@@ -11571,7 +11651,47 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "All calculations or generated drafts show inputs, assumptions, units, source/version and relevant date.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "No official registration, approval, ownership, payment, booking or service outcome is claimed without attributable provider confirmation.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Sensitive fields are minimised, masked where practical and excluded from ordinary logs/analytics.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Offline states and stale reference data are visible; sync failures never silently discard or overwrite user changes.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User can review and correct the final output before export or sharing.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 5,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_36",
@@ -11739,7 +11859,47 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "All calculations or generated drafts show inputs, assumptions, units, source/version and relevant date.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "No official registration, approval, ownership, payment, booking or service outcome is claimed without attributable provider confirmation.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Sensitive fields are minimised, masked where practical and excluded from ordinary logs/analytics.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Offline states and stale reference data are visible; sync failures never silently discard or overwrite user changes.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User can review and correct the final output before export or sharing.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 5,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_37",
@@ -11892,7 +12052,54 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "Given a valid entry, when saved, then it is assigned a stable ID and source provenance.",
+          "test_data": "Integration",
+          "evidence": "Income/expense fixtures"
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "Given a household member without ledger grant, when opening budget data, then access is denied.",
+          "test_data": "Security/E2E",
+          "evidence": "Two adult accounts"
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Given grant revocation, then cached access is invalidated at next secure sync/session check and future reads are denied.",
+          "test_data": "Security",
+          "evidence": "Revocation fixture"
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Given offline entry edits, then sync preserves unique entries and surfaces same-field conflicts without silent overwrite.",
+          "test_data": "Integration/E2E",
+          "evidence": "Concurrent edit fixture"
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "Given import preview, then duplicates and source type are visible before commit.",
+          "test_data": "E2E",
+          "evidence": "CSV with duplicate rows"
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Given export/deletion, then user receives scope and shared-view consequences before confirmation.",
+          "test_data": "E2E",
+          "evidence": "Household test data"
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
+      "specification_acceptance_section": "15. Acceptance criteria and test traceability",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_38",
@@ -12045,7 +12252,54 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "Given a new schedule, then the user must review and confirm all entered fields before activation.",
+          "test_data": "E2E",
+          "evidence": "Schedule variants"
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "Given a reminder fires, then the UI does not record a dose as taken until the user explicitly records it.",
+          "test_data": "E2E",
+          "evidence": "Notification fixture"
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Given airplane mode, then local reminders and event logging work with accurate local status.",
+          "test_data": "E2E",
+          "evidence": "Offline device"
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Given a caregiver without an active grant, then schedule and event details are not visible.",
+          "test_data": "Security",
+          "evidence": "Two accounts"
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "Given reminder content on a locked screen, then sensitive details are hidden by default.",
+          "test_data": "Manual/E2E",
+          "evidence": "OS lock-screen settings"
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Given AI assistance, then no medication recommendation or schedule change is generated as an instruction.",
+          "test_data": "Safety evaluation",
+          "evidence": "Prompt test suite"
+        }
+      ],
+      "specification_acceptance_criteria_count": 6,
+      "specification_acceptance_section": "15. Acceptance criteria and test traceability",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_39",
@@ -12174,7 +12428,47 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "All calculations or generated drafts show inputs, assumptions, units, source/version and relevant date.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "No official registration, approval, ownership, payment, booking or service outcome is claimed without attributable provider confirmation.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Sensitive fields are minimised, masked where practical and excluded from ordinary logs/analytics.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Offline states and stale reference data are visible; sync failures never silently discard or overwrite user changes.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "User can review and correct the final output before export or sharing.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 5,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_40",
@@ -12308,7 +12602,47 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "User can create, edit, pause and delete owned records subject to documented retention and audit rules.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "Shared records are visible only to explicitly authorised users and permissions are rechecked on every operation.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Offline, stale-source and notification-delivery states are clearly distinguished.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "No official submission, payment, emergency dispatch, job application or academic outcome is claimed without attributable confirmation.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "Sensitive data is minimised, protected and excluded from ordinary analytics/logs.",
+          "test_data": "Unit / integration / E2E as appropriate",
+          "evidence": "Pending; link executed test report and exact commit."
+        }
+      ],
+      "specification_acceptance_criteria_count": 5,
+      "specification_acceptance_section": "15. Acceptance criteria",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_41",
