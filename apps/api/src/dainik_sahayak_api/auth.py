@@ -16,7 +16,7 @@ _password_hasher = PasswordHash.recommended()
 
 
 def _password_has_unsafe_controls(password: str) -> bool:
-    return any(unicodedata.category(character) == "Cc" for character in password)
+    return any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in password)
 
 
 def hash_password(password: str) -> str:
@@ -26,7 +26,7 @@ def hash_password(password: str) -> str:
     if len(password) > 1024:
         raise ValueError("Password is too long")
     if _password_has_unsafe_controls(password):
-        raise ValueError("Password contains control characters")
+        raise ValueError("Password contains control characters or invisible formatting characters")
     try:
         return _password_hasher.hash(password)
     except UnicodeError as error:
