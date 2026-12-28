@@ -55,7 +55,7 @@ def test_session_token_with_invalid_unicode_fails_with_stable_value_error():
 
 
 def test_password_hash_rejects_invalid_unicode_with_stable_value_error():
-    with pytest.raises(ValueError, match="Password contains invalid Unicode"):
+    with pytest.raises(ValueError, match="control characters or invisible formatting characters"):
         hash_password("valid-length-\ud800-password")
 
 
@@ -85,5 +85,5 @@ def test_password_verification_fails_closed_for_control_characters():
 
 @pytest.mark.parametrize("password", ["valid-length-\u202e-password", "valid-length-\u200b-password"])
 def test_password_hash_rejects_invisible_formatting_characters(password):
-    with pytest.raises(ValueError, match="control or invisible formatting"):
+    with pytest.raises(ValueError, match="invisible formatting characters"):
         hash_password(password)
