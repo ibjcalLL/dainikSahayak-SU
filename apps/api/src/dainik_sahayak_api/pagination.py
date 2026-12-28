@@ -38,8 +38,9 @@ def paginate(
         raise ValueError("limit is outside the permitted range")
     if not 0 <= offset <= max_offset:
         raise ValueError("offset is outside the permitted range")
-    total = len(items)
-    selected = tuple(items[offset : offset + limit])
+    snapshot = tuple(items)
+    total = len(snapshot)
+    selected = snapshot[offset : offset + limit]
     has_more = offset + len(selected) < total
     return Page(
         items=selected,
