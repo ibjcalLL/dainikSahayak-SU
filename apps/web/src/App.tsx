@@ -243,8 +243,8 @@ export default function App() {
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="topbar">
         <a className="brand" href="/" aria-label={text.homeLabel}>
-          <img className="brand-mark" src="/brand/dainik-sahayak-global-mark.svg" alt="" aria-hidden="true" />
-          <span className="brand-copy"><strong>Dainik Sahayak <i>| Daily Helper</i></strong><small>দৈনিক সহায়ক · Your Life • Our Support • A Better Tomorrow</small></span>
+          <img className="brand-mark" src="/brand/dainik-sahayak-mark.svg" alt="" aria-hidden="true" />
+          <span className="brand-copy"><strong>Dainik Sahayak <i>| Daily Helper</i></strong><small>दैनिक सहायक · দৈনিক সহায়ক · Your Life • Our Support • A Better Tomorrow</small></span>
           <span className="brand-edition">SUPREME ULTRA</span>
         </a>
         <div className="accessibility-tools" role="group" aria-label="Text size controls">
