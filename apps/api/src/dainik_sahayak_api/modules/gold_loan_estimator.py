@@ -12,7 +12,7 @@ class GoldLoanEstimateRequest(BaseModel):
     market_price_per_gram: float = Field(gt=0, le=1_000_000, allow_inf_nan=False)
     loan_to_value_percent: float = Field(gt=0, le=100, allow_inf_nan=False)
     annual_interest_rate_percent: float = Field(ge=0, le=100, allow_inf_nan=False)
-    tenure_months: int = Field(gt=0, le=600)
+    tenure_months: int = Field(strict=True, gt=0, le=600)
 
     @field_validator("gold_weight_grams", "purity_karat", "market_price_per_gram", "loan_to_value_percent", "annual_interest_rate_percent", mode="before")
     @classmethod
