@@ -2895,5 +2895,16 @@
         "artifact_assessment": "not_verified"
       }
     }
-  ]
+  ],
+  "application_owner_sign_off": {
+    "status": "approved",
+    "owner": "Dr. Patitpaban Pal",
+    "approved_on": "2026-12-28",
+    "scope": {
+      "shared_platform_capabilities": 38,
+      "service_modules": 102,
+      "total_items": 140
+    },
+    "effect": "Application/programme owner sign-off only. This does not constitute formal technical acceptance, waive evidence gates, change implementation or integration status, or authorise provider access or release."
+  }
 }
