@@ -4,7 +4,7 @@ import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_33", tags=["mod_33-udyam-msme-helper"])
 
@@ -26,6 +26,8 @@ class BusinessActivity(str, Enum):
 
 
 class UdyamPreparationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, allow_inf_nan=False)
+
     enterprise_name: str = Field(min_length=2, max_length=120)
     enterprise_type: EnterpriseType
     activity: BusinessActivity
