@@ -1435,7 +1435,83 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative capability identity, shared-platform governance and special design requirements; no separate approved capability-level detailed specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        },
+        {
+          "path": "apps/web/src/styles.css",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        }
+      ],
+      "mapping_note": "The shared application shell includes a skip link, main/navigation landmarks, named text-size controls, live announcements and responsive CSS. The source-contract test checks selected accessibility hooks; this is not a complete senior-accessibility implementation or assistive-technology audit.",
+      "missing_requirements": [
+        "No full WCAG 2.2 AA audit, screen-reader/keyboard-only/device test evidence or senior-user usability research.",
+        "No complete per-module semantic labels, focus management, accessible error/recovery states, contrast/zoom validation or Android accessibility evidence.",
+        "The current text scale control is a bounded global preference; it does not prove all screens or embedded documents remain usable at enlarged settings."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform governance, special requirements and scope boundaries",
+          "approval_status": "register_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/web/src/App.tsx",
+            "apps/web/src/styles.css"
+          ],
+          "test_paths": [
+            "apps/web/scripts/accessibility-source-contract-test.mjs"
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/App.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            },
+            {
+              "path": "apps/web/src/styles.css",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/App.tsx",
+            "apps/web/src/styles.css"
+          ],
+          "app_shell_integration": "apps/web/src/App.tsx",
+          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No full WCAG 2.2 AA audit, screen-reader/keyboard-only/device test evidence or senior-user usability research.",
+          "No complete per-module semantic labels, focus management, accessible error/recovery states, contrast/zoom validation or Android accessibility evidence.",
+          "The current text scale control is a bounded global preference; it does not prove all screens or embedded documents remain usable at enlarged settings."
+        ]
+      }
     },
     {
       "capability_id": "17",
@@ -1479,7 +1555,86 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative capability identity, shared-platform governance and special design requirements; no separate approved capability-level detailed specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/PrivacyControls.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        },
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        }
+      ],
+      "mapping_note": "PrivacyControls offers export/import/delete for this browser's dashboard task list only, and assistant sensitive-disclosure detection. The UI explicitly states that account, server, uploaded-document and other module records are not covered.",
+      "missing_requirements": [
+        "No complete account-wide export of all personal data, module records, uploaded documents, audit data or connected-provider records.",
+        "No server-side deletion workflow, legal-retention exception handling, deletion receipts, downstream processor propagation or account closure.",
+        "No comprehensive consent ledger, data inventory/subject-access workflow or end-to-end privacy verification across modules and Android."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform governance, special requirements and scope boundaries",
+          "approval_status": "register_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/web/src/PrivacyControls.tsx",
+            "apps/web/src/localTaskExport.ts",
+            "apps/web/src/localTaskImport.ts"
+          ],
+          "test_paths": [
+            "apps/web/scripts/assistant-privacy-test.mjs",
+            "apps/web/scripts/local-task-export-test.mjs",
+            "apps/web/scripts/local-task-import-test.mjs"
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/PrivacyControls.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            },
+            {
+              "path": "apps/web/src/App.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/PrivacyControls.tsx",
+            "apps/web/src/App.tsx"
+          ],
+          "app_shell_integration": "apps/web/src/App.tsx",
+          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No complete account-wide export of all personal data, module records, uploaded documents, audit data or connected-provider records.",
+          "No server-side deletion workflow, legal-retention exception handling, deletion receipts, downstream processor propagation or account closure.",
+          "No comprehensive consent ledger, data inventory/subject-access workflow or end-to-end privacy verification across modules and Android."
+        ]
+      }
     },
     {
       "capability_id": "18",
@@ -1523,7 +1678,86 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative capability identity, shared-platform governance and special design requirements; no separate approved capability-level detailed specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        },
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        }
+      ],
+      "mapping_note": "ModuleDirectory and the API catalogue expose bounded lists of up to 102 modules and 38 capabilities with validation and lifecycle labels. This is a directory/catalogue contract, not proof of extensible modular runtime/plugin architecture.",
+      "missing_requirements": [
+        "No verified module manifest/registry, runtime discovery/activation, version compatibility or isolated extension lifecycle for 100+ services.",
+        "No complete module contract governance, dependency injection, migration/versioning and backward-compatibility evidence.",
+        "No plugin signing, sandboxing, permission model or integration/performance tests at 100+ module scale."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform governance, special requirements and scope boundaries",
+          "approval_status": "register_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/web/src/ModuleDirectory.tsx",
+            "apps/web/src/directoryPayload.ts",
+            "apps/api/src/dainik_sahayak_api/main.py"
+          ],
+          "test_paths": [
+            "apps/web/scripts/directory-payload-test.mjs",
+            "apps/api/tests/test_catalog.py",
+            "apps/api/tests/test_platform_contracts.py"
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            },
+            {
+              "path": "apps/web/src/App.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx",
+            "apps/web/src/App.tsx"
+          ],
+          "app_shell_integration": "apps/web/src/App.tsx",
+          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No verified module manifest/registry, runtime discovery/activation, version compatibility or isolated extension lifecycle for 100+ services.",
+          "No complete module contract governance, dependency injection, migration/versioning and backward-compatibility evidence.",
+          "No plugin signing, sandboxing, permission model or integration/performance tests at 100+ module scale."
+        ]
+      }
     },
     {
       "capability_id": "19",
@@ -1551,7 +1785,71 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative capability identity, shared-platform governance and special design requirements; no separate approved capability-level detailed specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        }
+      ],
+      "mapping_note": "dashboardPreferences validates and persists a language choice and bounded text scale; App.tsx applies these preferences. This is preference persistence, not a personalised smart dashboard.",
+      "missing_requirements": [
+        "No user-specific widget layout, reorder/hide/pin, role/context-aware dashboard or personalised ranking/recommendation engine.",
+        "No cross-device/account preference sync, profile lifecycle, explainability or user-controlled personalisation settings.",
+        "No dashboard usability, performance, accessibility and E2E evidence for personalised states."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform governance, special requirements and scope boundaries",
+          "approval_status": "register_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/web/src/dashboardPreferences.ts"
+          ],
+          "test_paths": [
+            "apps/web/scripts/dashboard-preferences-test.mjs"
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/App.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/App.tsx"
+          ],
+          "app_shell_integration": "apps/web/src/App.tsx",
+          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No user-specific widget layout, reorder/hide/pin, role/context-aware dashboard or personalised ranking/recommendation engine.",
+          "No cross-device/account preference sync, profile lifecycle, explainability or user-controlled personalisation settings.",
+          "No dashboard usability, performance, accessibility and E2E evidence for personalised states."
+        ]
+      }
     },
     {
       "capability_id": "20",
@@ -1579,7 +1877,57 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative capability identity, shared-platform governance and special design requirements; no separate approved capability-level detailed specification located"
+        }
+      ],
+      "ui_paths": [],
+      "mapping_note": "taskAutomation validates bounded tasks/rules and returns deterministic due-window reminder proposals. Its source explicitly does not schedule notifications, mutate tasks, access storage or make network calls.",
+      "missing_requirements": [
+        "No durable automation-rule management, background scheduler, notification delivery or delivery receipts/retries.",
+        "No multi-module authenticated action execution, permission re-check, preview/confirmation, idempotency, rollback or audit.",
+        "No automation lifecycle, Android/runtime tests, adversarial safety evaluation or E2E evidence."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform governance, special requirements and scope boundaries",
+          "approval_status": "register_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/web/src/taskAutomation.ts"
+          ],
+          "test_paths": [
+            "apps/web/scripts/task-automation-test.mjs"
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [],
+          "app_shell_integration": "apps/web/src/App.tsx",
+          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No durable automation-rule management, background scheduler, notification delivery or delivery receipts/retries.",
+          "No multi-module authenticated action execution, permission re-check, preview/confirmation, idempotency, rollback or audit.",
+          "No automation lifecycle, Android/runtime tests, adversarial safety evaluation or E2E evidence."
+        ]
+      }
     },
     {
       "capability_id": "21",
@@ -2107,7 +2455,84 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative capability identity, shared-platform governance and special design requirements; no separate approved capability-level detailed specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/PrivacyControls.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        },
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        }
+      ],
+      "mapping_note": "localTaskImport/localTaskExport and PrivacyControls implement a bounded, versioned import/export format for this browser's dashboard tasks. This is not a platform-wide data import/export engine.",
+      "missing_requirements": [
+        "No schema adapters and validation/migration for service-specific records, account data, documents or external providers.",
+        "No bulk export/import orchestration, integrity manifest, encryption, resumable processing or cross-module transactional rollback.",
+        "No full data portability/deletion propagation, Android parity, audit trail or end-to-end verification."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform governance, special requirements and scope boundaries",
+          "approval_status": "register_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/web/src/localTaskImport.ts",
+            "apps/web/src/localTaskExport.ts"
+          ],
+          "test_paths": [
+            "apps/web/scripts/local-task-import-test.mjs",
+            "apps/web/scripts/local-task-export-test.mjs"
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/PrivacyControls.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            },
+            {
+              "path": "apps/web/src/App.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/PrivacyControls.tsx",
+            "apps/web/src/App.tsx"
+          ],
+          "app_shell_integration": "apps/web/src/App.tsx",
+          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No schema adapters and validation/migration for service-specific records, account data, documents or external providers.",
+          "No bulk export/import orchestration, integrity manifest, encryption, resumable processing or cross-module transactional rollback.",
+          "No full data portability/deletion propagation, Android parity, audit trail or end-to-end verification."
+        ]
+      }
     },
     {
       "capability_id": "34",
@@ -2143,7 +2568,84 @@
       "formal_acceptance": "not_accepted",
       "blockers": [],
       "notes": "partial_evidence_only",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "related_specification_paths": [
+        {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "exists_on_baseline": true,
+          "scope": "authoritative capability identity, shared-platform governance and special design requirements; no separate approved capability-level detailed specification located"
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/App.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        },
+        {
+          "path": "apps/web/src/ServiceSearch.tsx",
+          "exists_on_baseline": true,
+          "scope": "bounded UI integration only; not evidence of full capability completion"
+        }
+      ],
+      "mapping_note": "networkProfile detects browser offline/data-saver/connection hints and boundedResponse enforces a response-body byte ceiling; App.tsx surfaces network status and uses low-data request policy in selected consumers.",
+      "missing_requirements": [
+        "No comprehensive low-bandwidth mode across all API calls, images, media, background sync and every module UI.",
+        "No verified offline cache/service-worker strategy, durable sync queue policy, conflict resolution or graceful degraded workflows across the platform.",
+        "No measured bandwidth/latency budgets, real-network field tests, data-cost comparison or Android/device performance acceptance."
+      ],
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/01-shared-platform-capability-register.md",
+          "reviewed": true,
+          "review_scope": "capability identity, shared-platform governance, special requirements and scope boundaries",
+          "approval_status": "register_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/web/src/networkProfile.ts",
+            "apps/web/src/boundedResponse.ts"
+          ],
+          "test_paths": [
+            "apps/web/scripts/network-profile-test.mjs",
+            "apps/web/scripts/bounded-response-test.mjs"
+          ],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/App.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            },
+            {
+              "path": "apps/web/src/ServiceSearch.tsx",
+              "exists_on_baseline": true,
+              "scope": "bounded UI integration only; not evidence of full capability completion"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "not_individually_verified_by_inventory"
+        },
+        "integration_evidence": {
+          "ui_components": [
+            "apps/web/src/App.tsx",
+            "apps/web/src/ServiceSearch.tsx"
+          ],
+          "app_shell_integration": "apps/web/src/App.tsx",
+          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "runtime_and_device_validation": "not_verified"
+        },
+        "dependency_evidence": {
+          "status": "candidate_shared-platform_dependencies_require_owner_validation",
+          "verified_cross_module_edges": 0
+        },
+        "explicit_gaps": [
+          "No comprehensive low-bandwidth mode across all API calls, images, media, background sync and every module UI.",
+          "No verified offline cache/service-worker strategy, durable sync queue policy, conflict resolution or graceful degraded workflows across the platform.",
+          "No measured bandwidth/latency budgets, real-network field tests, data-cost comparison or Android/device performance acceptance."
+        ]
+      }
     },
     {
       "capability_id": "35",
@@ -2311,12 +2813,12 @@
   ],
   "mapping_progress": {
     "total_capabilities": 38,
-    "evidence_complete_before_window": 24,
+    "evidence_complete_before_window": 31,
     "evidence_completed_this_command": 7,
-    "evidence_complete_total": 31,
-    "remaining_evidence_gaps": 7,
-    "command_window": "1 of 2",
+    "evidence_complete_total": 38,
+    "remaining_evidence_gaps": 0,
+    "command_window": "2 of 2",
     "mapping_is_not_implementation_or_acceptance": true,
-    "reconciliation_note": "Previous aggregate 38/38 mapping counter was inconsistent with 14 capability records lacking mapping_status. This window reconciles the evidence fields without changing implementation or formal acceptance."
+    "reconciliation_note": "All 38 capability records now have mapping status and evidence fields. Evidence maps repository artefacts and explicit gaps; it does not change implementation, integration, test-execution or formal-acceptance status."
   }
 }
