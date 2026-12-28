@@ -2420,9 +2420,7 @@
         "source_paths": [],
         "test_paths": [],
         "ui_paths": [],
-        "integration_paths": [
-          "apps/api/src/dainik_sahayak_api/modules/crop_input_cost_calculator.py"
-        ],
+        "integration_paths": [],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -2432,7 +2430,7 @@
         "evidence_gaps": [
           "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
           "No dedicated module-specific web UI component is recorded or found in the repository tree.",
-          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "No module-specific API router/integration registration was found; the similarly named crop-input calculator is a separate module.",
           "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
           "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
         ],
