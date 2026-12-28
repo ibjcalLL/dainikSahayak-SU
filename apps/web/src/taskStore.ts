@@ -53,7 +53,10 @@ export function getNextSyncRetryAt(operations: unknown, now = Date.now()): numbe
 export function selectDueSyncOperations(operations: unknown, now = Date.now(), limit = 100): SyncOperation[] {
   if (!isValidSyncQueue(operations) || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
     || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) throw new Error("Invalid offline sync selection request.");
+  const activeTasks = new Set(operations.filter(operation => operation.leaseId != null
+    && operation.leaseExpiresAt != null && operation.leaseExpiresAt > now).map(operation => operation.taskId));
   return operations.filter(operation => operation.deadLetteredAt == null && operation.nextAttemptAt <= now
+    && !activeTasks.has(operation.taskId)
     && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
     .slice().sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey))
     .slice(0, limit).map(operation => ({
@@ -79,10 +82,10 @@ export function isValidSyncQueue(value: unknown): value is SyncOperation[] {
       operations.push(descriptor.value);
     }
     const keys = new Set(operations.map(item => item.idempotencyKey));
-    const taskIds = new Set(operations.map(item => item.taskId));
     const leaseIds = operations.flatMap(item => typeof item.leaseId === "string" ? [item.leaseId] : []);
-    return keys.size === operations.length && taskIds.size === operations.length
-      && leaseIds.length === new Set(leaseIds).size;
+    // Multiple generations may coexist while an older request is in flight.
+    // Idempotency keys and active lease tokens remain globally unique.
+    return keys.size === operations.length && leaseIds.length === new Set(leaseIds).size;
   
   } catch {
     // Persisted state must fail closed even when an unexpected Proxy trap throws.
@@ -150,18 +153,19 @@ export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: numbe
           reject(new Error("Offline sync queue is damaged or exceeds its safety limit."));
           return;
         }
-        const replacesTask = existing.some(item => item.taskId === taskId);
-        if (existing.length >= MAX_OUTBOX_ITEMS && !replacesTask) {
+        const now = Date.now();
+        const retained = existing.filter(item => item.taskId !== taskId
+          || (item.leaseId != null && item.leaseExpiresAt != null && item.leaseExpiresAt > now));
+        if (retained.length >= MAX_OUTBOX_ITEMS) {
           transaction.abort();
           reject(new Error("Offline sync queue is full. Reconnect before adding more pending changes."));
           return;
         }
         const safePayload = payload === null ? null : { ...payload, title: payload.title.trim() };
         operation = { idempotencyKey: globalThis.crypto.randomUUID(), kind, taskId, payload: safePayload, createdAt: Date.now(), attempts: 0, nextAttemptAt: 0, lastError: null };
-        // Keep only the newest desired state per task. A delete supersedes an older
-        // upsert, and a later upsert supersedes an older delete.
-        const compacted = existing.filter(item => item.taskId !== taskId);
-        store.put([...compacted, operation], OUTBOX_KEY);
+        // Preserve an in-flight generation until its worker acknowledges/fails.
+        // Replace only unleased or expired generations; the new desired state waits.
+        store.put([...retained, operation], OUTBOX_KEY);
       };
       request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue."));
       transaction.oncomplete = () => resolve(operation);
@@ -261,13 +265,19 @@ export function mergeTaskSyncOperations(
     throw new Error("Invalid offline task sync batch.");
   }
   const normalizedChanges = normalizeTaskSyncChanges(changes);
-  const byTask = new Map<number, SyncOperation>(existing.map(operation => [operation.taskId, operation] as const));
+  const merged = existing.slice();
   for (const change of normalizedChanges) {
     const idempotencyKey = createKey();
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)) {
       throw new Error("Secure idempotency key generation is invalid.");
     }
-    byTask.set(change.taskId, {
+    const active = merged.filter(operation => operation.taskId === change.taskId
+      && operation.leaseId != null && operation.leaseExpiresAt != null && operation.leaseExpiresAt > now);
+    for (let index = merged.length - 1; index >= 0; index -= 1) {
+      const operation = merged[index];
+      if (operation.taskId === change.taskId && !active.includes(operation)) merged.splice(index, 1);
+    }
+    merged.push({
       idempotencyKey,
       kind: change.kind,
       taskId: change.taskId,
@@ -278,7 +288,6 @@ export function mergeTaskSyncOperations(
       lastError: null,
     });
   }
-  const merged = [...byTask.values()];
   if (merged.length > MAX_OUTBOX_ITEMS) {
     throw new Error("Offline sync queue is full. Reconnect before adding more pending changes.");
   }
@@ -362,7 +371,10 @@ export function leaseDueSyncOperations(
     || !Number.isSafeInteger(leaseMs) || leaseMs < 1000 || leaseMs > 300000
     || now + leaseMs > 8640000000000000
     || typeof createKey !== "function") throw new Error("Invalid offline sync lease request.");
+  const activeTasks = new Set(operations.filter(operation => operation.leaseId != null
+    && operation.leaseExpiresAt != null && operation.leaseExpiresAt > now).map(operation => operation.taskId));
   const claimable = operations.filter(operation => operation.deadLetteredAt == null && operation.nextAttemptAt <= now
+    && !activeTasks.has(operation.taskId)
     && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
     .sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey))
     .slice(0, limit);
@@ -722,6 +734,11 @@ export function applySyncOperationFailure(
     || (leaseId !== undefined && matching.leaseId !== leaseId)
     || (matching.leaseId != null && (matching.leaseExpiresAt == null || matching.leaseExpiresAt <= now))) {
     throw new Error("Sync operation lease is missing, expired or no longer owned.");
+  }
+  // A failed older generation is obsolete when a newer desired state is queued.
+  // Drop it instead of retrying stale data ahead of the replacement.
+  if (operations.some(item => item.taskId === matching.taskId && item.idempotencyKey !== idempotencyKey)) {
+    return operations.filter(item => item.idempotencyKey !== idempotencyKey);
   }
   const safeMessage = sanitizeSyncError(message);
   const updated = operations.map(item => {
