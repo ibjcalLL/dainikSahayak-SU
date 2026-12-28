@@ -56,3 +56,8 @@ def test_duplicate_normalized_allowlisted_keys_are_rejected(metadata):
 def test_allowlisted_audit_metadata_rejects_blank_values(value):
     with pytest.raises(ValueError, match="must not be blank"):
         sanitize_audit_metadata({"reason_code": value})
+
+
+def test_audit_metadata_rejects_unpaired_surrogate_values():
+    with pytest.raises(ValueError):
+        sanitize_audit_metadata({"reason_code": "bad" + chr(0xD800)})
