@@ -2,7 +2,7 @@ import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_18", tags=["mod_18-ration-card-member-change"])
 
@@ -17,13 +17,14 @@ class RationCardMemberChangeRequest(BaseModel):
     state: str = Field(min_length=2, max_length=100)
     district: str = Field(min_length=2, max_length=120)
     household_member_name: str = Field(min_length=2, max_length=120)
+    corrected_member_name: str | None = Field(default=None, min_length=2, max_length=120)
     relationship_as_declared: str = Field(min_length=2, max_length=80)
     reason_or_context: str = Field(min_length=10, max_length=1000)
     card_reference_last_four: str | None = Field(default=None, pattern=r"^[0-9]{4}$")
     representative_authority_confirmed: bool = False
 
     @field_validator(
-        "applicant_name", "state", "district", "household_member_name",
+        "applicant_name", "state", "district", "household_member_name", "corrected_member_name",
         "relationship_as_declared", "reason_or_context",
     )
     @classmethod
@@ -41,6 +42,16 @@ class RationCardMemberChangeRequest(BaseModel):
         ):
             raise ValueError("Control and directional formatting characters are not allowed.")
         return cleaned
+
+    @model_validator(mode="after")
+    def validate_name_correction_pair(self):
+        if self.change_type == "name_correction" and not self.corrected_member_name:
+            raise ValueError("Provide the corrected member name for a name-correction request.")
+        if self.change_type == "add_member" and self.corrected_member_name is not None:
+            raise ValueError("A corrected member name is only valid for a name-correction request.")
+        if self.corrected_member_name == self.household_member_name:
+            raise ValueError("The current and corrected member names must differ.")
+        return self
 
 
 @router.post("/draft")
@@ -75,6 +86,7 @@ def create_ration_card_member_change_draft(
         f"I, {payload.applicant_name}, request that you guide me and {action}.\n"
         f"{reference_line}"
         f"Household member name (as provided): {payload.household_member_name}\n"
+        + (f"Requested corrected name (as provided): {payload.corrected_member_name}\n" if payload.change_type == "name_correction" else "")
         f"Relationship (as declared by applicant): {payload.relationship_as_declared}\n"
         f"{context_label}: {payload.reason_or_context}\n\n"
         f"{authority_line}"
