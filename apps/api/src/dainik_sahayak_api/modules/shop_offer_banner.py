@@ -3,12 +3,14 @@ import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_34", tags=["mod_34-shop-offer-banner"])
 
 
 class OfferDraftRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
     shop_name: str = Field(min_length=1, max_length=120)
     offer_title: str = Field(min_length=3, max_length=120)
     offer_description: str = Field(min_length=3, max_length=500)
