@@ -50,3 +50,9 @@ def test_invisible_unicode_formatting_and_line_controls_are_rejected(value):
 def test_duplicate_normalized_allowlisted_keys_are_rejected(metadata):
     with pytest.raises(ValueError, match="duplicate normalized"):
         sanitize_audit_metadata(metadata)
+
+
+@pytest.mark.parametrize("value", ["", "   ", "\t\n"])
+def test_allowlisted_audit_metadata_rejects_blank_values(value):
+    with pytest.raises(ValueError, match="must not be blank"):
+        sanitize_audit_metadata({"reason_code": value})
