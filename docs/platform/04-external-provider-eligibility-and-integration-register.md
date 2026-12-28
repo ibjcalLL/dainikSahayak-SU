@@ -104,7 +104,37 @@ All 14 integration families are **Unidentified** at provider level. This is inte
 
 **No external provider has been selected, authorised, connected or tested by this document.**
 
-## 9. Admin-controlled provider authorization workflow
+## 9. Eligible provider-authorization heads and reviewer qualifications
+
+Only named, individually authenticated humans may hold provider-authorization roles. Provider sales representatives, vendors, contractors reviewing their own implementation, support agents and automated services are not eligible to approve this project's gates.
+
+### Authorization leadership
+- **Provider control head / selecting administrator:** active project administrator appointed through a recorded owner-governance decision; verified identity and authority; phishing-resistant MFA (passkey or hardware key preferred); security/privacy training; conflict disclosure; recent step-up authentication for production activation and revocation. May select, request reviews, record provider-granted sandbox access, activate only after all gates, suspend and revoke. Cannot approve any specialist gate.
+- **App Owner / programme owner:** Dr. Patitpaban Pal remains accountable for scope and governance. Owner status alone does not create a runtime account, grant provider credentials, bypass independent review or replace specialist acceptance. Appointment/revocation of the control head must be separately recorded.
+- **Deputy / emergency operator:** separately named and appointed with identical eligibility; time-limited break-glass access, reason capture, immediate alerting and post-incident independent review. Shared accounts are prohibited.
+
+### Five independent specialist heads
+
+| Head / role | Minimum eligibility | Required evidence |
+|---|---|---|
+| Provider eligibility — provider_eligibility_reviewer | Independent of selecting admin and provider; competent in provider onboarding, official API terms and organisation/use-case eligibility. | Official provider identity, current API terms/version, written eligibility/access confirmation, permitted scopes. |
+| Legal/regulatory — provider_legal_reviewer | Qualified counsel or formally appointed competent legal/compliance reviewer for relevant Indian and cross-border jurisdictions; conflict screened. | Written jurisdictional assessment, contract/terms, regulatory role, liability and permitted-use determination. |
+| Privacy/data protection — provider_privacy_reviewer | Demonstrated competence in purpose, consent, minimisation, retention, deletion, residency, processors and breach obligations. | Data-flow and proportionate privacy assessment, lawful-purpose/consent basis, processor/subprocessor and deletion evidence. |
+| Security — provider_security_reviewer | Independent application/API/cloud security professional competent in threat modelling, identity, secrets, callbacks and incident response; not the implementer. | Threat model, scope review, security test results, callback signature/replay controls, secrets/rotation and vulnerability disposition. |
+| Operations/reliability — provider_operations_reviewer | Independent SRE/operations owner competent in monitoring, SLOs, support, incident escalation, recovery, rollback and vendor exit. | Bounded pilot report, alerts/runbooks, support SLA, recovery/reconciliation, rollback and fallback evidence. |
+
+### Appointment, independence and disqualification
+1. Five different human identities are required for every integration. A person cannot occupy multiple seats even if assigned multiple reviewer roles.
+2. Selecting administrator and anyone holding an administrator role are ineligible for all specialist seats on that integration.
+3. Reviewers disclose financial, employment, family, vendor, implementation and other material conflicts; conflicted reviewers recuse and are replaced.
+4. Role grants require verified identity, explicit least-privilege database assignment, integration scope, start/end dates, competence/training record and periodic recertification. No role is inferred from title, ownership, vendor status or email domain.
+5. No reviewer approves their own code, configuration, provider relationship or evidence. Prefer separate people/reporting lines for legal, privacy and security.
+6. Authorization is scoped to one integration, provider, environment, purpose, data category and API scopes. It does not transfer to another family or environment.
+7. Revoke role eligibility when employment/authority ends, conflict emerges, account is suspended, training lapses or evidence is invalidated. Material provider/API/terms/data-flow/subprocessor/security/jurisdiction/scope changes require fresh review.
+8. Evidence references point to access-controlled records only; never store credentials, tokens, personal records or secret payloads in evidence fields or Git.
+9. No provider may proceed when identity, eligibility, lawful purpose, privacy, security, operational support or written sandbox grant is unproven.
+
+## 10. Admin-controlled provider authorization workflow
 
 The administrator is the accountable control-plane operator for provider selection and activation. This does not grant the administrator authority to self-approve eligibility, legal/privacy, security or operational reviews.
 
