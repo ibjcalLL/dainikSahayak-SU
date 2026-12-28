@@ -141,8 +141,8 @@ def apply_provider_action(
             record.privacy_reviewer_id, record.security_reviewer_id,
             record.operations_reviewer_id,
         }
-        if None in reviewer_ids or record.selected_by_admin_id in reviewer_ids:
-            raise ValueError("All independent specialist approvals are required")
+        if (None in reviewer_ids or record.selected_by_admin_id in reviewer_ids or len(reviewer_ids) != 5):
+            raise ValueError("Five distinct independent specialist approvals are required")
         if actor.user_id != record.selected_by_admin_id:
             raise ValueError("Only the selecting administrator may activate this provider")
         return replace(record, status="production_approved",
