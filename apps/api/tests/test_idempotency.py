@@ -84,3 +84,9 @@ def test_request_fingerprint_rejects_unicode_equivalent_object_keys():
 def test_request_fingerprint_rejects_oversized_or_surrogate_nested_strings(value):
     with pytest.raises(ValueError):
         idempotency_request_fingerprint("user-1", "leave.create", "request-key-12345", {"nested": {"value": value}})
+
+
+def test_request_fingerprint_rejects_excessive_aggregate_json_items():
+    payload = {"items": [{"values": list(range(200))} for _ in range(100)]}
+    with pytest.raises(ValueError, match="total item count"):
+        idempotency_request_fingerprint("user-1", "leave.create", "request-key-12345", payload)
