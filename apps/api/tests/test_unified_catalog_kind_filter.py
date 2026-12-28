@@ -23,7 +23,7 @@ class Engine:
 def test_unified_search_can_limit_results_to_one_catalogue_kind(monkeypatch):
     monkeypatch.setattr(main, "engine", Engine(
         [{"module_code":"mod_10","display_name":"Loan EMI","lifecycle_status":"planned"}],
-        [SimpleNamespace(capability_id=11,display_name="Loan payments","lifecycle_status":"planned")]))
+        [SimpleNamespace(capability_id=11,display_name="Loan payments",lifecycle_status="planned")]))
     with TestClient(main.app) as client:
         modules = client.get("/api/v1/catalog/search", params={"q":"loan","kind":"module"})
         capabilities = client.get("/api/v1/catalog/search", params={"q":"loan","kind":"capability"})
