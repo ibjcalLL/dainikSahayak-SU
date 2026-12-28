@@ -154,3 +154,13 @@ def test_offer_draft_rejects_boolean_date_values():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_34/draft", json=_valid_offer(valid_from=True))
     assert response.status_code == 422
+
+
+
+def test_offer_draft_rejects_undeclared_sensitive_fields():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_34/draft", json={
+            **_valid_offer(), "bank_account_number": "1234567890",
+        })
+    assert response.status_code == 422
+    assert "1234567890" not in response.text
