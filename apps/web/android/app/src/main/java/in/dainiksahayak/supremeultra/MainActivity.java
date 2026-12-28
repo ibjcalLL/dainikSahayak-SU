@@ -1,4 +1,4 @@
-package in.dainiksahayak.supremeultra.prototype;
+package in.dainiksahayak.supremeultra;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

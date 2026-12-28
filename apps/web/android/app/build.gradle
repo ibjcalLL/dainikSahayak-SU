@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "in.dainiksahayak.supremeultra.prototype"
+    namespace = "in.dainiksahayak.supremeultra"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "in.dainiksahayak.supremeultra.prototype"
+        applicationId "in.dainiksahayak.supremeultra"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

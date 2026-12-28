@@ -9,7 +9,7 @@ on:
         type: boolean
         default: false
       production_application_id_approved:
-        description: "Confirm the production application ID has been selected and approved"
+        description: "Confirm production application ID in Gradle and Capacitor is in.dainiksahayak.supremeultra"
         required: true
         type: boolean
         default: false
@@ -80,11 +80,11 @@ jobs:
         run: |
           set -euo pipefail
           GRADLE_FILE="apps/web/android/app/build.gradle"
+          CAPACITOR_FILE="apps/web/capacitor.config.ts"
           grep -q 'versionName "1.0.0"' "$GRADLE_FILE" || { echo "::error::Android versionName must be 1.0.0 for this pipeline."; exit 1; }
-          if grep -q 'applicationId "in.dainiksahayak.supremeultra.prototype"' "$GRADLE_FILE"; then
-            echo "::error::Prototype application ID is not approved for public stable distribution. Select and review the permanent production ID first."
-            exit 1
-          fi
+          grep -q 'namespace = "in.dainiksahayak.supremeultra"' "$GRADLE_FILE" || { echo "::error::Android namespace does not match approved permanent identity."; exit 1; }
+          grep -q 'applicationId "in.dainiksahayak.supremeultra"' "$GRADLE_FILE" || { echo "::error::Android applicationId does not match approved permanent identity."; exit 1; }
+          grep -q 'appId: "in.dainiksahayak.supremeultra"' "$CAPACITOR_FILE" || { echo "::error::Capacitor appId does not match approved permanent identity."; exit 1; }
           grep -q 'signingConfig signingConfigs.release' "$GRADLE_FILE" || { echo "::error::Release signing config is not wired."; exit 1; }
 
       - name: Install JavaScript dependencies
