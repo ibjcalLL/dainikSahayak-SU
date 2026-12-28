@@ -1,4 +1,4 @@
-from fastapi.testclient import TestClient
+import pytest\nfrom fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
 
@@ -66,4 +66,14 @@ def test_medicine_reminder_rejects_extra_sensitive_fields_and_control_text():
 def test_medicine_reminder_rejects_weekdays_for_non_weekly_rule():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_38/prepare", json={**BASE, "weekdays": [0]})
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("weekdays", [[True], [False], [1.5], ["2"]])
+def test_medicine_reminder_rejects_coerced_non_integer_weekday_values(weekdays):
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_38/prepare",
+            json={**BASE, "repeat_rule": "weekly", "weekdays": weekdays},
+        )
     assert response.status_code == 422
