@@ -12788,8 +12788,9 @@
     "new_contract_drafts": 130,
     "formal_contract_approvals": 0,
     "status": "draft_pending_independent_specialist_review",
-    "module_specs_with_structured_acceptance_rows": 81,
-    "module_specs_requiring_manual_criteria_completion": 21
+    "module_specs_with_structured_acceptance_rows": 92,
+    "module_specs_requiring_manual_criteria_completion": 0,
+    "module_specs_with_narrative_acceptance_criteria": 10
   },
   "continuous_acceptance_reconciliation": {
     "audited_source_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
@@ -12807,11 +12808,16 @@
     "named_independent_reviewers_appointed": 0,
     "reviewer_role_slots": 1018,
     "contract_criteria_coverage": {
-      "sr04_with_structured_spec_criteria": 81,
+      "sr04_with_source_acceptance_criteria": 102,
       "sr04_total": 102,
-      "sr04_without_parseable_structured_criteria": 21,
+      "table_based_specifications": 92,
+      "narrative_specifications": 10,
+      "total_source_acceptance_criteria": 552,
+      "sr03_contract_records": 38,
       "sr03_detailed_specs_approved": 0,
-      "sr03_total": 38
+      "sr03_total": 38,
+      "overall_contract_criteria_records": 140,
+      "formal_contract_approvals": 0
     },
     "next_gates": [
       "Complete and approve all 38 detailed SR-03 contracts",
