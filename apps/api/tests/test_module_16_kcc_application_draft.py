@@ -181,3 +181,21 @@ def test_kcc_draft_rejects_boolean_landholding_and_credit_limit():
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_16/draft", json=payload)
         assert response.status_code == 422, field
+
+
+def test_kcc_draft_omits_mobile_number_unless_user_explicitly_opts_in():
+    payload = _payload()
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 200
+    result = response.json()
+    assert "9876543210" not in result["draft"]
+    assert result["mobile_number_included"] is False
+
+    payload["include_mobile_in_draft"] = True
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+    assert response.status_code == 200
+    result = response.json()
+    assert "Mobile: 9876543210" in result["draft"]
+    assert result["mobile_number_included"] is True
