@@ -4,7 +4,7 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "30adbb6d833607dd654cf03a033d25adc6983d3b",
+    "commit": "60d65e2fb0974ab61609697f593d503293289ec3",
     "audit_date": "2026-12-28",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md"
