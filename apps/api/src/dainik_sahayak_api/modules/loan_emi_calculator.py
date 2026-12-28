@@ -43,6 +43,8 @@ def calculate_loan_emi(payload: LoanEmiRequest) -> dict[str, float | int | str]:
         "total_interest": float(rounded_interest),
         "principal_amount": float(rounded_principal),
         "tenure_months": payload.tenure_months,
+        "annual_interest_rate_percent": float(payload.annual_interest_rate_percent),
+        "repayment_frequency": "monthly",
         "persistence": "not_saved",
         "notice": "Illustrative calculation only. Actual lender charges, taxes, fees and rounding may differ.",
     }
