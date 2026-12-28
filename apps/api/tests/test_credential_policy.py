@@ -56,3 +56,9 @@ def test_policy_rejects_unbounded_values():
 
 def test_naive_time_fails_closed_for_login_check():
     assert not is_login_allowed(CredentialState(), now=datetime(2026, 12, 28, 12))
+
+
+@pytest.mark.parametrize("attempts", [-1, True, False, 1.5, "2"])
+def test_credential_state_rejects_non_integer_or_negative_failure_counters(attempts):
+    with pytest.raises(ValueError, match="non-negative integer"):
+        CredentialState(failed_attempts=attempts)
