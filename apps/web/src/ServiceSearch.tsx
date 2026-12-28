@@ -59,7 +59,8 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
     const controller = new AbortController();
     const timeout = window.setTimeout(async () => {
       try {
-        const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/$/, "");
+        const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "";
+      const baseUrl = configuredBaseUrl.endsWith("/") ? configuredBaseUrl.slice(0, -1) : configuredBaseUrl;
         const response = await fetch(
           `${baseUrl}/api/v1/catalog/suggestions?${new URLSearchParams({
             q: term, limit: "8", ...(kindFilter ? { kind: kindFilter } : {}),
