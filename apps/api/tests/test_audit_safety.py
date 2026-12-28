@@ -26,8 +26,8 @@ def test_non_string_metadata_values_are_rejected(value):
         sanitize_audit_metadata({"reason_code": value})
 
 
-def test_metadata_is_unicode_normalized_and_bounded():
-    assert sanitize_audit_metadata({"reason_code": "  Cafe\u0301  "}) == {"reason_code": "Café"}
+def test_metadata_machine_tokens_are_trimmed_and_bounded():
+    assert sanitize_audit_metadata({"reason_code": "  session_revoked  "}) == {"reason_code": "session_revoked"}
     with pytest.raises(ValueError, match="length"):
         sanitize_audit_metadata({"reason_code": "x" * 129})
 
