@@ -65,3 +65,11 @@ def test_biodata_requires_an_actual_boolean_adult_confirmation():
             for value in ("true", "false", 1, 0)
         ]
     assert all(response.status_code == 422 for response in responses)
+
+
+def test_module_exposes_reviewable_assumption_metadata():
+    with TestClient(app) as client:
+        result = client.post("/api/v1/modules/mod_27/draft", json=BASE).json()
+    assert result["module_code"] == "mod_27"
+    assert result["included_sections"] == ["education", "interests"]
+    assert result["optional_section_count"] == "2"
