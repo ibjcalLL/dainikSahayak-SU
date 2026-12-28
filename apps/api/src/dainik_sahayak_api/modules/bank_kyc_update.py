@@ -12,11 +12,6 @@ router = APIRouter(prefix="/api/v1/modules/mod_02", tags=["mod_02-bank-kyc-prepa
 
 RequestKind = Literal["kyc_update", "registered_mobile_change"]
 _MASKED_REFERENCE = re.compile(r"^(?:[*Xx•]{3,12})[0-9]{0,4}$", re.ASCII)
-_FORBIDDEN_SECRET_PATTERNS = (
-    re.compile(r"(?i)\b(?:otp|one[ -]?time password|pin|cvv|password)\b"),
-    re.compile(r"(?<![0-9])[0-9]{12,19}(?![0-9])"),
-)
-
 
 def _clean_text(value: str) -> str:
     cleaned = unicodedata.normalize("NFC", value.strip())
@@ -33,7 +28,9 @@ class BankPreparationRequest(BaseModel):
     request_kind: RequestKind
     bank_name: str | None = Field(default=None, min_length=2, max_length=120)
     masked_customer_reference: str | None = Field(default=None, max_length=16)
-    contact_preference: Literal["branch", "official_app", "official_website", "phone"] | None = None
+    contact_preference: Literal[
+        "branch", "official_app", "official_website", "phone"
+    ] | None = None
 
     @field_validator("bank_name")
     @classmethod
