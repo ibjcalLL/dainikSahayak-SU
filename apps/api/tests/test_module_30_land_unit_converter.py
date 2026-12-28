@@ -120,4 +120,4 @@ def test_land_conversion_exposes_factor_for_reproducible_review():
             json={"area": "1", "source_unit": "acre", "target_unit": "hectare"},
         )
     assert response.status_code == 200
-    assert response.json()["conversion_factor"] == "0.404686422400"
+    assert response.json()["conversion_factor"] == "0.404685642240"
