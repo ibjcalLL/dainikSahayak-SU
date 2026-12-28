@@ -139,3 +139,14 @@ def test_civil_registration_draft_normalises_decomposed_unicode_names():
     assert response.status_code == 200
     assert "Café Das" in response.json()["draft"]
     assert "Cafe\u0301 Das" not in response.json()["draft"]
+
+
+def test_civil_registration_response_exposes_structured_request_context():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_19/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["event_type"] == "birth"
+    assert result["event_date"] == "2020-04-12"
+    assert result["registration_search_status"] == "not_checked"
+    assert result["supporting_document_category_count"] == "2"
