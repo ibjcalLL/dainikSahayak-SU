@@ -1,4 +1,5 @@
 import hashlib
+from dataclasses import replace
 from datetime import datetime, timezone
 import uuid
 
@@ -41,9 +42,9 @@ def test_incremental_backup_requires_distinct_parent_id():
     assert validate_backup_manifest(manifest(scope="incremental", parent_backup_id=parent))
     with pytest.raises(ValueError, match="require a parent"):
         validate_backup_manifest(manifest(scope="incremental"))
+    candidate = manifest()
     with pytest.raises(ValueError, match="own parent"):
-        candidate = manifest()
-        validate_backup_manifest(BackupManifest(**{**candidate.__dict__, "scope": "incremental", "parent_backup_id": candidate.backup_id}))
+        validate_backup_manifest(replace(candidate, scope="incremental", parent_backup_id=candidate.backup_id))
 
 
 @pytest.mark.parametrize("changes, message", [
