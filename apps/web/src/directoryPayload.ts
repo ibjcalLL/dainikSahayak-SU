@@ -26,6 +26,7 @@ export function parseModuleDirectoryPayload(payload: unknown): DirectoryModule[]
   if (!isRecord(payload) || !Array.isArray(payload.modules) || payload.modules.length > 102) {
     throw new Error("The module directory returned an invalid response.");
   }
+  const seen = new Set<string>();
   return payload.modules.map((entry): DirectoryModule => {
     if (!isRecord(entry)
       || !safeText(entry.module_code, 32)
@@ -34,6 +35,8 @@ export function parseModuleDirectoryPayload(payload: unknown): DirectoryModule[]
       || !(entry.lifecycle_status === null || safeText(entry.lifecycle_status, 64))) {
       throw new Error("The module directory returned an invalid record.");
     }
+    if (seen.has(entry.module_code)) throw new Error("The module directory returned a duplicate identifier.");
+    seen.add(entry.module_code);
     return {
       module_code: entry.module_code,
       display_name: entry.display_name,
@@ -47,6 +50,7 @@ export function parseCapabilityDirectoryPayload(payload: unknown): DirectoryCapa
   if (!isRecord(payload) || !Array.isArray(payload.capabilities) || payload.capabilities.length > 38) {
     throw new Error("The capability directory returned an invalid response.");
   }
+  const seen = new Set<string>();
   return payload.capabilities.map((entry): DirectoryCapability => {
     if (!isRecord(entry)
       || !safeText(entry.capability_id, 8)
@@ -55,6 +59,8 @@ export function parseCapabilityDirectoryPayload(payload: unknown): DirectoryCapa
       || !safeText(entry.lifecycle_status, 64)) {
       throw new Error("The capability directory returned an invalid record.");
     }
+    if (seen.has(entry.capability_id)) throw new Error("The capability directory returned a duplicate identifier.");
+    seen.add(entry.capability_id);
     return {
       capability_id: entry.capability_id,
       display_name: entry.display_name,

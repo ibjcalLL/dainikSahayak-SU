@@ -14,3 +14,7 @@ assert.throws(() => parseCapabilityDirectoryPayload({ capabilities: [{ ...capabi
 assert.throws(() => parseCapabilityDirectoryPayload({ capabilities: Array.from({ length: 39 }, () => capabilities[0]) }), /invalid response/);
 
 console.log("PASS: 8 module and capability directory payload validation checks");
+
+assert.throws(() => parseModuleDirectoryPayload({ modules: [modules[0], modules[0]] }), /duplicate identifier/);
+assert.throws(() => parseCapabilityDirectoryPayload({ capabilities: [capabilities[0], capabilities[0]] }), /duplicate identifier/);
+console.log("PASS: duplicate directory identifiers are rejected");
