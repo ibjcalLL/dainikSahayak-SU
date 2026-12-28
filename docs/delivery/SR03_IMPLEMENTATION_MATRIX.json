@@ -60,7 +60,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "02",
@@ -95,7 +96,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "03",
@@ -154,7 +156,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "04",
@@ -205,7 +208,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "05",
@@ -264,7 +268,8 @@
         "Document template/library workflows beyond leave-draft example",
         "Broader application integration and independent runtime/device evidence"
       ],
-      "mapping_note": "Direct implementation is limited to a bounded, localized, script-free HTML printable text document used by the leave-application workflow. This is not a general document editor or a server-side PDF engine."
+      "mapping_note": "Direct implementation is limited to a bounded, localized, script-free HTML printable text document used by the leave-application workflow. This is not a general document editor or a server-side PDF engine.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "06",
@@ -311,7 +316,8 @@
         "OCR-specific unit, integration and end-to-end tests",
         "Processing-mode disclosure, retention and deletion integration"
       ],
-      "mapping_note": "Repository search found no direct OCR source or OCR-specific tests. mod_51 specification exists but is Draft; printable HTML rendering is not OCR."
+      "mapping_note": "Repository search found no direct OCR source or OCR-specific tests. mod_51 specification exists but is Draft; printable HTML rendering is not OCR.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "07",
@@ -346,7 +352,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "08",
@@ -408,7 +415,8 @@
         "Persistent grant CRUD/revocation integration with runtime authorization",
         "Family profile web/Android screens and end-to-end tests"
       ],
-      "mapping_note": "Generic resource-grant authorization and migration primitives exist. They do not constitute complete family profiles, invitations, consent or family sharing product workflows."
+      "mapping_note": "Generic resource-grant authorization and migration primitives exist. They do not constitute complete family profiles, invitations, consent or family sharing product workflows.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "09",
@@ -475,7 +483,8 @@
         "Reminder persistence and integration with calendar/bill/expiry modules",
         "End-to-end tests proving scheduled and delivered states without false success claims"
       ],
-      "mapping_note": "Existing medicine reminder API only produces a review-required preview and explicitly reports notification_scheduled=false. Payment reminder code creates a draft; neither is an intelligent reminder scheduler or delivery service."
+      "mapping_note": "Existing medicine reminder API only produces a review-required preview and explicitly reports notification_scheduled=false. Payment reminder code creates a draft; neither is an intelligent reminder scheduler or delivery service.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "10",
@@ -518,7 +527,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "11",
@@ -565,7 +575,8 @@
         "Explicit consent/confirmation and transaction audit",
         "UPI-specific security and integration tests"
       ],
-      "mapping_note": "UPI integration family INT-01 remains Unidentified, provider=null and external_calls_enabled=false. The integration registry is governance/readiness plumbing, not a UPI payment implementation. No payment adapter source or payment adapter tests were found."
+      "mapping_note": "UPI integration family INT-01 remains Unidentified, provider=null and external_calls_enabled=false. The integration registry is governance/readiness plumbing, not a UPI payment implementation. No payment adapter source or payment adapter tests were found.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "12",
@@ -620,7 +631,8 @@
         "Location precision minimisation, retention and cache freshness",
         "Location-specific unit, integration and device tests"
       ],
-      "mapping_note": "The existing ServiceSearch and catalogue search are text-only. They are not evidence of geospatial discovery. INT-08 provider remains unidentified."
+      "mapping_note": "The existing ServiceSearch and catalogue search are text-only. They are not evidence of geospatial discovery. INT-08 provider remains unidentified.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "13",
@@ -667,7 +679,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "14",
@@ -717,7 +730,8 @@
         "Compensation/rollback and partial-failure handling",
         "Cross-module audit trail and end-to-end tests"
       ],
-      "mapping_note": "A bounded client-side task reminder proposal exists, but it does not call multiple service modules or execute multi-step workflows. No orchestration engine or cross-module workflow tests found."
+      "mapping_note": "A bounded client-side task reminder proposal exists, but it does not call multiple service modules or execute multi-step workflows. No orchestration engine or cross-module workflow tests found.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "15",
@@ -767,7 +781,8 @@
         "Install, enable, disable, revoke and update lifecycle",
         "Resource limits, audit and plugin security test suite"
       ],
-      "mapping_note": "Existing integration registry is a static provider eligibility inventory and explicitly disables external calls. It is not a plugin architecture; no plugin loader, manifest, sandbox or plugin-specific tests found."
+      "mapping_note": "Existing integration registry is a static provider eligibility inventory and explicitly disables external calls. It is not a plugin architecture; no plugin loader, manifest, sandbox or plugin-specific tests found.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "16",
@@ -798,7 +813,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "17",
@@ -841,7 +857,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "18",
@@ -884,7 +901,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "19",
@@ -911,7 +929,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "20",
@@ -938,7 +957,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "21",
@@ -984,7 +1004,8 @@
         "No silent submission; sensitive-field safeguards and audit",
         "Web/Android integration and cross-form tests"
       ],
-      "mapping_note": "The leave-application component is a conventional module-specific form. It does not populate arbitrary forms from a reusable profile or implement a universal autofill engine."
+      "mapping_note": "The leave-application component is a conventional module-specific form. It does not populate arbitrary forms from a reusable profile or implement a universal autofill engine.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "22",
@@ -1039,7 +1060,8 @@
         "False-positive/negative and unavailable-provider handling",
         "Security/privacy review, audit and issuer-specific integration tests"
       ],
-      "mapping_note": "The identity document helper is intentionally guidance-only and explicitly says it does not verify documents. INT-05 remains Unidentified; no issuer verification adapter or authenticity test suite found."
+      "mapping_note": "The identity document helper is intentionally guidance-only and explicitly says it does not verify documents. INT-05 remains Unidentified; no issuer verification adapter or authenticity test suite found.",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "23",
@@ -1072,7 +1094,8 @@
           "role": "related_safety_test",
           "limitation": "Tests prove provider absence and fail-closed behaviour only; no signing, signature validation, receipt, revocation or provider sandbox is tested."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "24",
@@ -1115,7 +1138,8 @@
           "role": "adjacent_guidance_test",
           "limitation": "Tests guidance-only behaviour, not authorised government API routing."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "25",
@@ -1158,7 +1182,8 @@
           "role": "adjacent_guidance_test",
           "limitation": "Tests safe guidance boundaries, not DigiLocker connectivity."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "26",
@@ -1201,7 +1226,8 @@
           "role": "adjacent_draft_test",
           "limitation": "Tests reminder drafting and explicit non-payment/non-verification disclosures only."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "27",
@@ -1244,7 +1270,8 @@
           "role": "adjacent_content_test",
           "limitation": "Tests draft generation only; no delivery behaviour."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "28",
@@ -1282,7 +1309,8 @@
           "role": "related_provider_gate_test",
           "limitation": "Tests fail-closed provider inventory only; no emergency alert triggers, consent, delivery or escalation are exercised."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "29",
@@ -1330,7 +1358,8 @@
           "role": "adjacent_rule_evaluator_test",
           "limitation": "Tests deterministic reminder proposals and hostile inputs only; no voice command workflow."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "30",
@@ -1368,7 +1397,8 @@
           "role": "adjacent_catalogue_search_ui",
           "limitation": "Searches approved service and capability catalogue entries; it is not a recommendation feed or personalisation engine."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "31",
@@ -1390,7 +1420,8 @@
       ],
       "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
       "mapping_status": "mapped_with_gaps",
-      "related_artifacts": []
+      "related_artifacts": [],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "32",
@@ -1418,7 +1449,8 @@
           "role": "repository_project_support_guidance",
           "limitation": "Documents how repository users can file project issues and redact secrets; it is not an in-product user helpdesk, case-management or support workflow."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "33",
@@ -1453,7 +1485,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "34",
@@ -1488,7 +1521,8 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only"
+      "notes": "partial_evidence_only",
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "35",
@@ -1531,7 +1565,8 @@
           "role": "adjacent_authorization_test",
           "limitation": "Tests access-control decisions and malformed grants; not fraud detection."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "36",
@@ -1564,7 +1599,8 @@
           "role": "planned_security_verification_catalog",
           "limitation": "Defines future evidence discipline and planned security tests; does not evidence backup execution or a restore drill."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "37",
@@ -1599,7 +1635,8 @@
           "role": "related_release_verification_plan",
           "limitation": "Describes future security/release evidence requirements, not monitoring/availability acceptance or executed monitoring tests."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     },
     {
       "capability_id": "38",
@@ -1647,7 +1684,8 @@
           "role": "adjacent_resource_authorization_tests",
           "limitation": "Tests resource grants and denial boundaries; no admin control-plane tests."
         }
-      ]
+      ],
+      "owner": "Dr. Patitpaban Pal"
     }
   ],
   "mapping_progress": {
