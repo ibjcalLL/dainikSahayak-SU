@@ -8,7 +8,10 @@
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "baseline_policy": "The exact audited main commit is recorded; subsequent ledger commits do not retroactively change the evidence baseline."
+    "baseline_policy": "The exact audited main commit is recorded; subsequent ledger commits do not retroactively change the evidence baseline.",
+    "current_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
+    "baseline_refreshed_at_utc": "2026-12-29",
+    "baseline_note": "Current main pointer refreshed to bcaeaba92c801ea464ee2e4a0c5144460b3fdffd. The last complete mapped-artifact tree audit remains 351792d72f2e9e29d5458bc07e69f07de359bae3; revalidation against current main is outstanding. This refresh does not approve any contract or accept any item."
   },
   "scope": {
     "sr03": 38,
@@ -19,9 +22,10 @@
     "application_programme_owner": "Dr. Patitpaban Pal",
     "scope_and_governance_approval": "approved",
     "specialist_contract_approval": "pending_independent_review",
-    "named_reviewers": "not appointed; reviewer roles allocated by risk in the master acceptance matrix",
+    "named_reviewers": "0 appointed; 1,018 risk-assigned reviewer role slots remain unassigned pending authorized, conflict-screened human appointments.",
     "formal_acceptance_count": 0,
-    "rule": "Owner approval is not specialist approval or technical acceptance."
+    "rule": "Owner approval is not specialist approval or technical acceptance.",
+    "current_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd"
   },
   "acceptance_model": {
     "statuses": [
