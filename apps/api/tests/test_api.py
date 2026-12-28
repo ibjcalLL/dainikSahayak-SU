@@ -373,3 +373,40 @@ def test_invalid_request_id_is_generated_and_attached_to_log_context(monkeypatch
     record = next(item for item in caplog.records if item.name == "dainik_sahayak.api")
     assert record.request_id == generated
     assert get_current_request_id() is None
+
+
+def test_module_catalogue_page_endpoint_returns_bounded_continuation_metadata(monkeypatch):
+    monkeypatch.setattr(api_main, "list_service_modules", lambda: {
+        "modules": [
+            {"module_code": "mod_01", "display_name": "Leave", "lifecycle_status": "in_development"},
+            {"module_code": "mod_02", "display_name": "Resume", "lifecycle_status": "planned"},
+            {"module_code": "mod_03", "display_name": "Budget", "lifecycle_status": "planned"},
+        ]
+    })
+    with TestClient(app) as client:
+        response = client.get("/api/v1/modules/page", params={"limit": 2, "offset": 1})
+    assert response.status_code == 200
+    payload = response.json()
+    assert [item["module_code"] for item in payload["items"]] == ["mod_02", "mod_03"]
+    assert payload["pagination"] == {
+        "limit": 2, "offset": 1, "total": 3, "has_more": False, "next_offset": None,
+    }
+
+
+@pytest.mark.parametrize("params", [{"limit": 0}, {"limit": 101}, {"offset": -1}, {"offset": 100001}])
+def test_module_catalogue_page_endpoint_rejects_out_of_bounds_parameters(params):
+    with TestClient(app) as client:
+        response = client.get("/api/v1/modules/page", params=params)
+    assert response.status_code == 422
+
+
+def test_module_catalogue_page_endpoint_marks_next_page_when_more_results_exist(monkeypatch):
+    monkeypatch.setattr(api_main, "list_service_modules", lambda: {
+        "modules": [{"module_code": f"mod_{index:02}", "display_name": f"Module {index}", "lifecycle_status": "planned"}
+                    for index in range(1, 5)]
+    })
+    with TestClient(app) as client:
+        response = client.get("/api/v1/modules/page", params={"limit": 2})
+    assert response.status_code == 200
+    assert response.json()["pagination"]["has_more"] is True
+    assert response.json()["pagination"]["next_offset"] == 2

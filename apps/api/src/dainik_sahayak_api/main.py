@@ -16,6 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .config import settings
 from .database import check_database_connection, engine
 from .integration_registry import get_integration_readiness, list_integration_readiness
+from .pagination import paginate
 from .request_context import RequestIdLogFilter, reset_current_request_id, resolve_request_id, set_current_request_id
 from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.crop_input_cost_calculator import router as crop_input_cost_calculator_router
@@ -270,6 +271,26 @@ def list_service_modules() -> dict[str, list[dict[str, str | None]]]:
         )
         modules = [dict(row._mapping) for row in rows]
     return {"modules": modules}
+@app.get("/api/v1/modules/page", tags=["modules"])
+def page_service_modules(
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0, le=100000)] = 0,
+) -> dict[str, object]:
+    """Return a stable, bounded page of the approved module catalogue with continuation metadata."""
+    modules = list_service_modules()["modules"]
+    page = paginate(modules, limit=limit, offset=offset, max_limit=100, max_offset=100000)
+    return {
+        "items": list(page.items),
+        "pagination": {
+            "limit": page.limit,
+            "offset": page.offset,
+            "total": page.total,
+            "has_more": page.has_more,
+            "next_offset": page.next_offset,
+        },
+    }
+
+
 @app.get("/api/v1/search", tags=["platform"])
 def search_service_catalog(
     q: str = Query(min_length=2, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$"),
