@@ -26,12 +26,14 @@ _INTEGRATIONS: tuple[dict[str, object], ...] = (
 def list_integration_readiness() -> dict[str, object]:
     """Return a defensive copy so callers cannot mutate the process registry."""
     integrations = deepcopy(_INTEGRATIONS)
+    provider_selected_count = sum(bool(item.get("provider")) for item in integrations)
+    externally_enabled_count = sum(item.get("external_calls_enabled") is True for item in integrations)
     return {
         "integration_count": len(integrations),
-        "provider_selected_count": 0,
-        "externally_enabled_count": 0,
-        "overall_status": "not_ready",
-        "external_calls_enabled": False,
+        "provider_selected_count": provider_selected_count,
+        "externally_enabled_count": externally_enabled_count,
+        "overall_status": "ready" if integrations and externally_enabled_count == len(integrations) else "not_ready",
+        "external_calls_enabled": externally_enabled_count == len(integrations) and bool(integrations),
         "integrations": integrations,
         "notice": (
             "Provider identities, eligibility and authorisations have not been verified. "
