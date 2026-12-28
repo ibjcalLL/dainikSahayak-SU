@@ -81,6 +81,8 @@ def create_resignation_letter_draft(payload: ResignationLetterRequest) -> dict[s
         "module_name": "Job Resignation Letter",
         "generated_on": date.today().isoformat(),
         "notice_period_days_user_reported": payload.notice_period_days,
+        "notice_date_user_reported": payload.notice_date.isoformat(),
+        "handover_notes_provided": "true" if payload.handover_notes else "false",
         "proposed_last_working_day": payload.proposed_last_working_day.isoformat(),
         "draft": "\n".join(paragraphs),
         "persistence": "not_saved",
