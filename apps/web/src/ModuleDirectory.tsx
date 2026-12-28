@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { parseCapabilityDirectoryPayload, parseModuleDirectoryPayload, type DirectoryCapability, type DirectoryModule } from "./directoryPayload";
 import { readDirectoryCache, writeDirectoryCache } from "./directoryCache";
+import { getModuleWorkflowTarget } from "./moduleWorkflowTargets";
 
 type ModuleItem = DirectoryModule;
 type CapabilityItem = DirectoryCapability;
@@ -85,12 +86,35 @@ export default function ModuleDirectory() {
     {error && <p className="leave-error" role="alert">{error}</p>}
     {!loading && !error && tab === "modules" && <>
       <p className="demo-note">Approved catalogue entries are not necessarily implemented or available yet. Only services with a working workflow should be treated as operational.</p>
-      <ul className="directory-list">{filteredModules.map(item => <li key={item.module_code}><div><strong>{item.display_name}</strong><small>{item.module_code}</small></div><span className="directory-status">{item.lifecycle_status ?? "Planned"}</span></li>)}</ul>
+      <ul className="directory-list">{filteredModules.map(item => {
+        const workflowTarget = getModuleWorkflowTarget(item.module_code);
+        return <li key={item.module_code}>
+          <div><strong>{item.display_name}</strong><small>{item.module_code}</small></div>
+          <div className="directory-entry-actions">
+            <span className="directory-status">{item.lifecycle_status ?? "Planned"}</span>
+            {workflowTarget
+              ? <a className="directory-open-link" href={workflowTarget} aria-label={`Open ${item.display_name} workflow`}>Open workflow</a>
+              : <details className="directory-details">
+                <summary>Availability</summary>
+                <p>This catalogue entry does not yet have a connected, user-facing workflow in this build. No submission or external action is available from this entry.</p>
+              </details>}
+          </div>
+        </li>;
+      })}</ul>
       {filteredModules.length === 0 && <p className="demo-note">No matching service modules.</p>}
     </>}
     {!loading && !error && tab === "capabilities" && <>
       <p className="demo-note">Shared platform capabilities support multiple service modules; catalogue inclusion is not implementation evidence.</p>
-      <ul className="directory-list">{filteredCapabilities.map(item => <li key={item.capability_id}><div><strong>{item.display_name}</strong><small>Capability {item.capability_id}</small></div><span className="directory-status">{item.lifecycle_status}</span></li>)}</ul>
+      <ul className="directory-list">{filteredCapabilities.map(item => <li key={item.capability_id}>
+        <div><strong>{item.display_name}</strong><small>Capability {item.capability_id}</small></div>
+        <div className="directory-entry-actions">
+          <span className="directory-status">{item.lifecycle_status}</span>
+          <details className="directory-details">
+            <summary>Integration notes</summary>
+            <p>Shared platform capability. This directory confirms catalogue registration only; runtime integration, provider authorisation and formal acceptance are tracked separately.</p>
+          </details>
+        </div>
+      </li>)}</ul>
       {filteredCapabilities.length === 0 && <p className="demo-note">No matching capabilities.</p>}
     </>}
   </section>;
