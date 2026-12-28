@@ -88,6 +88,7 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
     activeRequest.current = null;
     requestSequence.current += 1;
     setLoading(false);
+    setPageLoading(false);
     setQuery(value);
     setError("");
     setResults([]);
@@ -229,11 +230,17 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
         <label className="sr-only" htmlFor="service-search-query">Service name or module ID</label>
         <input id="service-search-query" type="search" list="service-search-suggestions" required minLength={2} autoComplete="off" aria-describedby="service-search-help" value={query} onChange={event => updateQuery(event.target.value)} placeholder={copy.placeholder} maxLength={100} />
         <label className="sr-only" htmlFor="service-search-kind">Catalogue item type</label>
-        <select id="service-search-kind" value={kindFilter} onChange={event => setKindFilter(event.target.value)} aria-label="Filter by catalogue item type">
+        <select id="service-search-kind" value={kindFilter} onChange={event => {
+          setKindFilter(event.target.value);
+          setResults([]); setCapabilities([]); setSearched(false); setPagination(null);
+        }} aria-label="Filter by catalogue item type">
           <option value="">All types</option><option value="module">Services</option><option value="capability">Capabilities</option>
         </select>
         <label className="sr-only" htmlFor="service-search-lifecycle">Lifecycle status</label>
-        <select id="service-search-lifecycle" value={lifecycleFilter} onChange={event => setLifecycleFilter(event.target.value)} aria-label="Filter by lifecycle status">
+        <select id="service-search-lifecycle" value={lifecycleFilter} onChange={event => {
+          setLifecycleFilter(event.target.value);
+          setResults([]); setCapabilities([]); setSearched(false); setPagination(null);
+        }} aria-label="Filter by lifecycle status">
           <option value="">All lifecycle statuses</option>
           <option value="planned">Planned</option><option value="in_development">In development</option>
           <option value="implemented">Implemented</option><option value="deprecated">Deprecated</option>
