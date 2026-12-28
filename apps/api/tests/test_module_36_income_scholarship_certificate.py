@@ -1,3 +1,4 @@
+import pytest
 from datetime import date
 from fastapi.testclient import TestClient
 
@@ -99,3 +100,17 @@ def test_income_scholarship_allows_document_checklist_to_be_omitted():
         )
     assert response.status_code == 200
     assert response.json()["supporting_document_checklist"] == []
+
+
+@pytest.mark.parametrize("academic_year", ["2026", "26-27", "2026/27", "2026-2028-extra", "year-2027"])
+def test_income_scholarship_rejects_malformed_academic_year(academic_year):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_36/prepare", json={**BASE, "academic_year": academic_year})
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("academic_year", ["2026-27", "2026-2027"])
+def test_income_scholarship_accepts_supported_academic_year_formats(academic_year):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_36/prepare", json={**BASE, "academic_year": academic_year})
+    assert response.status_code == 200
