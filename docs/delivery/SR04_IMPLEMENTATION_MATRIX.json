@@ -4530,7 +4530,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_92-government-application-status-tracker.md",
+        "specification_review": "Reviewed the complete detailed specification (8a16d52fd1b3e5b04b1ae93183e7c312f8620058) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Government application status tracking, public-agency provenance and consent-gated status lookup. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "8a16d52fd1b3e5b04b1ae93183e7c312f8620058",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "Government status lookup is conditional on written agency/provider authorisation and explicit per-application consent; portal scraping, credential/OTP capture and submission are out of scope."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_93",
@@ -4555,7 +4585,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_93-rti-application-drafting-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification (dac7f7db25e1631781349602624e9872a307e3d0) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: RTI request preparation, jurisdiction-labelled procedural guidance and applicant-reviewed export/submission boundaries. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "dac7f7db25e1631781349602624e9872a307e3d0",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "Legal/procedural outputs remain editable preparation only; source freshness, jurisdiction, applicant review and qualified legal/domain escalation are required; no unsupported submission or outcome claim."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_94",
@@ -4580,7 +4640,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_94-consumer-rights-complaint-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification (2eca3edd5b0af957a54246095d8b7f744e75aa17) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Consumer transaction evidence, neutral complaint drafting, payment-data minimisation and grievance-channel provenance. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "2eca3edd5b0af957a54246095d8b7f744e75aa17",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "Legal/procedural outputs remain editable preparation only; source freshness, jurisdiction, applicant review and qualified legal/domain escalation are required; no unsupported submission or outcome claim."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_95",
@@ -4605,7 +4695,41 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification (652db22d2a85078e83f95847e648aa2b10f0943b) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Legal notice/reply preparation, non-advisory boundaries, factual evidence integrity and qualified legal review. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "652db22d2a85078e83f95847e648aa2b10f0943b",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_04",
+            "mod_28",
+            "mod_94"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit identified candidate cross-module references mod_04, mod_28, mod_94 in the designated sections; these are unverified references, not dependency edges, and require source-location, product-owner and architecture validation.",
+          "Legal/procedural outputs remain editable preparation only; source freshness, jurisdiction, applicant review and qualified legal/domain escalation are required; no unsupported submission or outcome claim."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_96",
@@ -4630,7 +4754,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_96-public-service-directory.md",
+        "specification_review": "Reviewed the complete detailed specification (599325bc7ee61b8e90fc25f57be47c9595d47eb5) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Public-service directory accuracy, jurisdiction/geolocation consent, source freshness and safe official-channel handoff. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "599325bc7ee61b8e90fc25f57be47c9595d47eb5",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "Directory records require authoritative source, jurisdiction, checked date and stale/unavailable handling; location use must be purpose-limited and consent-aware."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_97",
@@ -4655,7 +4809,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_97-email-message-drafting-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification (8f06b6151fc3bad5037880cd5ed1883ff9af329f) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Email/message composition, account-connector least privilege, draft-versus-send separation and explicit send confirmation. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "8f06b6151fc3bad5037880cd5ed1883ff9af329f",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "No connected email provider is approved; copyable drafts remain the fallback and sending requires an authorised least-privilege connector plus explicit per-message confirmation."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_98",
@@ -4680,7 +4864,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_98-image-document-editing-studio.md",
+        "specification_review": "Reviewed the complete detailed specification (475b6d770ad148c805c216c3f3de30f60bedc735) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Image/document editing, user-selected file scope, original preservation, content rights, local-first processing and remote-edit consent. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "475b6d770ad148c805c216c3f3de30f60bedc735",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "File access must remain user-selected and scoped; preserve originals, sandbox parsers/editors, validate outputs and avoid content/path logging; remote processing remains separately consent-gated."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_99",
@@ -4705,7 +4919,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_99-qr-code-barcode-utility.md",
+        "specification_review": "Reviewed the complete detailed specification (4df3ae1f2f8655bbd10e7924211b465a00785063) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: QR/barcode generation or reading, payload validation, malicious-link caution, privacy and output correctness. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "4df3ae1f2f8655bbd10e7924211b465a00785063",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "QR/barcode content is untrusted input; validate encoded payloads and clearly distinguish generated codes from scanned destinations; no verified dedicated QR/barcode workflow was located."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_100",
@@ -4730,7 +4974,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_100-password-digital-account-safety-manager.md",
+        "specification_review": "Reviewed the complete detailed specification (d203a2158f9d72d3b98f16ef512cfb19e783bf55) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Account-safety education and non-secret checklists; explicitly prohibit password/passkey/recovery-code/OTP/private-key storage or handling. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "d203a2158f9d72d3b98f16ef512cfb19e783bf55",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "Critical safety boundary: no secrets are stored, generated, autofilled, synced or shared; only non-secret checklist metadata is permitted."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_101",
@@ -4755,7 +5029,37 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_101-digital-file-converter-compressor.md",
+        "specification_review": "Reviewed the complete detailed specification (0fa778b7a15a83c3bccd5202a74974fd66343916) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Allowlisted file conversion/compression, parser isolation, decompression/resource limits, immutable originals, output validation and library licensing. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "0fa778b7a15a83c3bccd5202a74974fd66343916",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
+          "File access must remain user-selected and scoped; preserve originals, sandbox parsers/editors, validate outputs and avoid content/path logging; remote processing remains separately consent-gated."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     },
     {
       "module_id": "mod_102",
@@ -4780,16 +5084,49 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "1ad6771f1d6941d1d4613a3368f3f4eaa23ff0cf",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+        "specification_review": "Reviewed the complete detailed specification (b264d0c21b4c4f3b0ca338cb93bf74e4b4d4eb05) and all numbered sections: purpose/outcomes, scope/exclusions and adjacent-module boundaries, functional requirements, user journeys/state machine, inputs/validation/outputs, data classification/ownership/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform capability dependencies, AI Mitra/tool boundaries where specified, UX/accessibility/localisation, safety/threat controls, observability/operations, acceptance criteria/test traceability, dependencies/open decisions and release readiness. Domain-specific review focus: Domestic artisan marketplace, seller verification, consent/provenance claims, moderation, consumer disputes, payments/shipping gates and staged international rollout. The specification remains Drafting; proposed acceptance criteria and semantic review do not establish executed tests, implementation or approval.",
+        "specification_commit_blob": "b264d0c21b4c4f3b0ca338cb93bf74e4b4d4eb05",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_60",
+            "mod_74"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "The detailed specification remains Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
+          "No dedicated module-specific API implementation, router registration or module-specific test file is recorded in the matrix or present in the audited repository module/test inventories.",
+          "No dedicated module-specific web workflow component or module UI registration was found; generic catalogue/navigation and shared assistant/UI primitives are not module implementation evidence.",
+          "No module-specific authorised provider registration was found. The shared integration registry is generic/fail-closed; provider identities remain unidentified and external calls are disabled.",
+          "Draft acceptance criteria have no linked dedicated module test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, domain approvals and formal acceptance remain unverified.",
+          "The bounded dependency audit identified candidate cross-module references mod_60, mod_74 in the designated sections; these are unverified references, not dependency edges, and require source-location, product-owner and architecture validation.",
+          "Candidate references to mod_60 and mod_74 are optional/adjacent marketplace relationships until owner/architecture validation; cross-module identity/data access is not implied. Payments, shipping and later international phases remain gated."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
+      }
     }
   ],
   "mapping_progress": {
     "total": 102,
     "mapped_before_window": 31,
-    "mapped_this_command": 15,
-    "mapped_total": 91,
-    "remaining": 11,
-    "command_window": "4/5",
+    "mapped_this_command": 11,
+    "mapped_total": 102,
+    "remaining": 0,
+    "command_window": "5/5",
     "mapping_is_not_implementation_or_acceptance": true,
     "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance."
   }
