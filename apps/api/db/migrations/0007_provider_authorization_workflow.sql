@@ -15,9 +15,15 @@ CREATE TABLE IF NOT EXISTS provider_authorization_workflows (
  CHECK (workflow_status IN ('candidate_identified','eligibility_approved','sandbox_authorised','security_approved','pilot_approved','production_approved','suspended','rejected')),
  external_calls_enabled boolean NOT NULL DEFAULT false,
  selected_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
+ sandbox_authorised_by_admin_id uuid REFERENCES user_accounts(id),
+ sandbox_evidence_reference text,
  production_enabled_at timestamptz,
  production_enabled_by_admin_id uuid REFERENCES user_accounts(id),
  suspended_reason text,
+ CHECK (workflow_status <> 'sandbox_authorised' OR
+   (sandbox_authorised_by_admin_id = selected_by_admin_id
+    AND sandbox_evidence_reference IS NOT NULL
+    AND length(sandbox_evidence_reference) BETWEEN 1 AND 512)),
  CHECK (NOT external_calls_enabled OR (workflow_status='production_approved' AND production_enabled_at IS NOT NULL AND production_enabled_by_admin_id=selected_by_admin_id)));
 
 CREATE TABLE IF NOT EXISTS provider_authorization_reviews (
@@ -94,6 +100,21 @@ BEGIN
     OR NOT EXISTS (SELECT 1 FROM role_assignments
       WHERE user_id = NEW.selected_by_admin_id AND role_code = 'administrator') THEN
     RAISE EXCEPTION 'provider control head must be an active assigned administrator';
+  END IF;
+  IF NEW.workflow_status = 'sandbox_authorised' THEN
+    IF NEW.sandbox_authorised_by_admin_id <> NEW.selected_by_admin_id
+      OR NEW.sandbox_evidence_reference IS NULL
+      OR NOT EXISTS (SELECT 1 FROM provider_authorization_reviews
+        WHERE integration_id=NEW.integration_id AND review_cycle=NEW.review_cycle
+          AND review_type='eligibility' AND decision='approved')
+      OR NOT EXISTS (SELECT 1 FROM provider_authorization_reviews
+        WHERE integration_id=NEW.integration_id AND review_cycle=NEW.review_cycle
+          AND review_type='legal' AND decision='approved')
+      OR NOT EXISTS (SELECT 1 FROM provider_authorization_reviews
+        WHERE integration_id=NEW.integration_id AND review_cycle=NEW.review_cycle
+          AND review_type='privacy' AND decision='approved') THEN
+      RAISE EXCEPTION 'sandbox requires selecting admin, provider grant evidence and eligibility/legal/privacy approvals';
+    END IF;
   END IF;
   IF NEW.external_calls_enabled THEN
     SELECT count(DISTINCT review_type), count(DISTINCT reviewer_user_id)
