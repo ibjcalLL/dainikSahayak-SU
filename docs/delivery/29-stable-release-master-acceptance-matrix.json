@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
   "generated_from_ref": "main",
-  "source_commit": "0af4ebb4804c7ba147ea90e4926a75002c0553bd",
-  "generated_at_utc": "2026-12-28T05:32:01Z",
+  "source_commit": "a3d0f2dae56f12da4f4c7b13849b46b10fd18e35",
+  "generated_at_utc": "2026-12-28T05:43:51Z",
   "scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38,
@@ -19,17 +19,17 @@
     ]
   },
   "baseline": {
-    "main_sha": "0af4ebb4804c7ba147ea90e4926a75002c0553bd",
+    "main_sha": "a3d0f2dae56f12da4f4c7b13849b46b10fd18e35",
     "pull_requests": {
-      "created": 153,
-      "merged": 145,
+      "created": 160,
+      "merged": 151,
       "closed_unmerged": 8,
-      "open": 0
+      "open": 1
     },
     "latest_main_push_workflows": {
-      "completed_success": 0,
+      "completed_success": 5,
       "failed": 0,
-      "pending": 6
+      "pending": 0
     },
     "android_reconciliation": {
       "passed": 9,
@@ -3579,7 +3579,7 @@
         "apps/web/scripts/offline-assistant-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "Offline sync queue lease release, explicit dead-letter recovery and discard, retry-now and payload-free diagnostics assertions executed in PR workflows #156–#160; full server sync protocol and device/runtime acceptance not verified.",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
@@ -4111,7 +4111,7 @@
     {
       "track": "SR-03",
       "status": "incomplete",
-      "acceptance": "15/38 capabilities have mapped source/test path pairs; capabilities 05 and 13 have partial source/test evidence; 0/38 accepted; broader integration and runtime/device verification pending."
+      "acceptance": "15/38 capabilities have mapped source/test path pairs; capabilities 05 and 13 have partial source/test and web/API integration evidence; capability 03 now includes offline queue lease recovery, manual dead-letter recovery/discard, retry-now and payload-free diagnostics; 0/38 accepted; full sync protocol, broader integration and runtime/device verification remain pending."
     },
     {
       "track": "SR-04",
