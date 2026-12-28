@@ -1,9 +1,9 @@
-# Dainik Sahayak Supreme Ultra
+# Dainik Sahayak Supreme Ultra — Daily Helper
 
-**Dainik Sahayak | Daily Helper** is a planned, multilingual, Android-first digital assistance platform with a web-compatible architecture.
+**Dainik Sahayak Supreme Ultra — Daily Helper** is a planned, multilingual, Android-first digital assistance platform with a web-compatible architecture.
 
-- **App Owner:** Dr. Patitpaban Pal
-- **Developed by:** Owner
+- **Owner and Developer:** Dr. Patitpaban Pal
+- **English app name:** Daily Helper
 
 Its product direction is: **one app, one account, one intelligent assistant, many independent services.**
 

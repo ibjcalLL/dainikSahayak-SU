@@ -1,4 +1,8 @@
-# Dainik Sahayak — Prototype Web Client
+# Dainik Sahayak Supreme Ultra — Daily Helper (Prototype Web Client)
+
+**Owner and Developer:** Dr. Patitpaban Pal.
+
+**English app name:** Daily Helper.
 
 This directory contains the first lightweight, synthetic-data-only prototype shell for the Stable Version direction.
 

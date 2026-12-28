@@ -6,6 +6,10 @@
 - Status: Draft / provisional; review pending
 - Important: Dr. Patitpaban Pal is the named application/programme owner across all platform domains. Specialist platform role-holders, independent reviewers and operational deputies are not thereby appointed. This document does not authorise implementation, provider access or release.
 
+## Application-wide accountable ownership
+
+Dr. Patitpaban Pal is the named application owner and accountable owner for all 38 shared capabilities and all 102 service modules (140 total). This includes overall product/design direction, design authority, editorial/content ownership, approval of ordinary product-content changes and permission-governance ownership. Module and capability-specific engineering delivery, privileged operational access, specialist security/privacy/legal reviews and independent acceptance remain governed by least privilege and their separate review requirements. This ownership assignment does not grant automatic access to user data, provider credentials or production secrets and does not waive independent controls.
+
 ## 1. Ownership principles
 
 1. Each shared capability has one accountable platform-domain role.
