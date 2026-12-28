@@ -25,6 +25,8 @@ def paginate_with_cursor(items: Sequence[T], *, limit: int, scope: str, secret: 
     if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= max_limit:
         raise ValueError("limit is outside the permitted range")
     offset = 0 if cursor is None else decode_page_cursor(token=cursor, scope=scope, secret=secret)
+    if offset > len(items):
+        raise ValueError("cursor offset is beyond the supplied snapshot")
     page = paginate(items, limit=limit, offset=offset, max_limit=max_limit)
     next_cursor = encode_page_cursor(offset=page.next_offset, scope=scope, secret=secret) if page.has_more and page.next_offset is not None else None
     return CursorPage(items=page.items, limit=page.limit, total=page.total, has_more=page.has_more, next_cursor=next_cursor)
