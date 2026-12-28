@@ -42,8 +42,10 @@ export function readDashboardPreferences(): DashboardPreferences {
 }
 export function writeDashboardPreferences(value: DashboardPreferences): boolean {
   try {
+    const storage = globalThis.localStorage;
+    if (!storage || typeof storage.setItem !== "function") return false;
     const safe = validateDashboardPreferences(value);
-    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(safe));
+    storage.setItem(STORAGE_KEY, JSON.stringify(safe));
     return true;
   } catch { return false; }
 }
