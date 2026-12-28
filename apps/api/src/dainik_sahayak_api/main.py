@@ -56,6 +56,11 @@ from .modules.rent_agreement_draft import router as rent_agreement_draft_router
 from .modules.lost_property_complaint_draft import router as lost_property_complaint_draft_router
 from .modules.cash_memo_draft import router as cash_memo_draft_router
 from .modules.customer_credit_ledger_preview import router as customer_credit_ledger_preview_router
+from .modules.salary_slip_preview import router as salary_slip_preview_router
+from .modules.grocery_shopping_manager import router as grocery_shopping_manager_router
+from .modules.family_calendar import router as family_calendar_router
+from .modules.bill_reminder import router as bill_reminder_router
+from .modules.scheme_discovery import router as scheme_discovery_router
 
 def normalize_catalogue_term(value: str) -> str:
     """Normalise Unicode canonically and collapse whitespace for multilingual catalogue search."""
@@ -542,3 +547,8 @@ app.include_router(rent_agreement_draft_router)
 app.include_router(lost_property_complaint_draft_router)
 app.include_router(cash_memo_draft_router)
 app.include_router(customer_credit_ledger_preview_router)
+app.include_router(salary_slip_preview_router)
+app.include_router(grocery_shopping_manager_router)
+app.include_router(family_calendar_router)
+app.include_router(bill_reminder_router)
+app.include_router(scheme_discovery_router)
