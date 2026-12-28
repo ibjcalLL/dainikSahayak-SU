@@ -41,6 +41,7 @@ from .modules.pension_application_preparation import router as pension_applicati
 from .modules.school_transfer_request import router as school_transfer_request_router
 from .modules.gst_profit_calculator import router as gst_profit_calculator_router
 from .modules.leave_application import router as leave_application_router
+from .modules.bank_kyc_update import router as bank_kyc_update_router
 from .modules.loan_emi_calculator import router as loan_emi_calculator_router
 from .modules.resume_builder import router as resume_builder_router
 from .modules.savings_estimator import router as savings_estimator_router
@@ -521,6 +522,7 @@ app.include_router(vehicle_sale_noc_helper_router)
 app.include_router(pension_application_preparation_router)
 app.include_router(gst_profit_calculator_router)
 app.include_router(leave_application_router)
+app.include_router(bank_kyc_update_router)
 app.include_router(loan_emi_calculator_router)
 app.include_router(resume_builder_router)
 app.include_router(savings_estimator_router)
