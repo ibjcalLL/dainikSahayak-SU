@@ -101,3 +101,19 @@ def test_family_budget_preview_rejects_duplicate_extra_sensitive_fields():
         response = client.post("/api/v1/modules/mod_37/preview", json={**BASE, "aadhaar_number": secret})
     assert response.status_code == 422
     assert secret not in response.text
+
+
+def test_family_budget_preview_handles_empty_period_without_inventing_activity():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_37/preview",
+            json={**BASE, "entries": []},
+        )
+    assert response.status_code == 200
+    result = response.json()
+    assert result["summary"]["income_total"] == "0.00"
+    assert result["summary"]["expense_total"] == "0.00"
+    assert result["summary"]["net_total"] == "0.00"
+    assert result["summary"]["entry_count"] == 0
+    assert result["summary"]["imported_entry_count"] == 0
+    assert result["persistence"] == "not_saved"
