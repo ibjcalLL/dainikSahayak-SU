@@ -32,6 +32,13 @@ class LandAreaConversionRequest(BaseModel):
     source_unit: AreaUnit
     target_unit: AreaUnit
 
+    @field_validator("area", mode="before")
+    @classmethod
+    def require_decimal_string(cls, value):
+        if not isinstance(value, str):
+            raise ValueError("Enter area as a decimal string.")
+        return value
+
     @field_validator("area")
     @classmethod
     def require_finite_area(cls, value: Decimal) -> Decimal:
