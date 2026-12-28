@@ -1,3 +1,5 @@
+import pytest
+
 from datetime import date, timedelta
 
 from fastapi.testclient import TestClient
@@ -126,3 +128,11 @@ def test_udyam_prepare_rejects_coerced_employee_count_types():
                 json=_payload(employee_count=invalid_count),
             )
         assert response.status_code == 422
+
+
+@pytest.mark.parametrize("field", ["proprietor_or_authorised_person_has_pan", "gst_registration_applicable_or_obtained"])
+@pytest.mark.parametrize("value", ["true", "false", 1, 0])
+def test_udyam_prepare_rejects_coerced_boolean_declarations(field, value):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_33/prepare", json=_payload(**{field: value}))
+    assert response.status_code == 422
