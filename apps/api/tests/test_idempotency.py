@@ -52,3 +52,9 @@ def test_principal_scope_normalizes_unicode_before_fingerprinting():
     composed = idempotency_fingerprint("caf\u00e9-user", "leave.create", "request-key-12345")
     decomposed = idempotency_fingerprint("cafe\u0301-user", "leave.create", "request-key-12345")
     assert composed == decomposed
+
+
+@pytest.mark.parametrize("operation", ["leave.create\u200b", "leave.\u202ecreate", "leave.create\n"])
+def test_operation_scope_rejects_invisible_or_control_characters(operation):
+    with pytest.raises(ValueError, match="operation"):
+        idempotency_fingerprint("user-1", operation, "request-key-12345")
