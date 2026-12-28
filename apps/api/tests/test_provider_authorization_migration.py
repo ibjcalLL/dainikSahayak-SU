@@ -15,6 +15,9 @@ def test_provider_workflow_is_fail_closed_and_auditable():
     assert "external_calls_enabled boolean NOT NULL DEFAULT false" in sql
     assert "production_enabled_by_admin_id=selected_by_admin_id" in sql
     assert "provider_authorization_one_role_per_reviewer_idx" in sql
+    assert "review_cycle integer NOT NULL DEFAULT 1" in sql
+    assert "UNIQUE (integration_id,review_cycle,review_type,reviewer_user_id)" in sql
+    assert "provider_authorization_reviews_no_mutation" in sql
     assert "CREATE TABLE IF NOT EXISTS provider_authorization_events" in sql
     assert "provider_authorization_events_no_mutation" in sql
     assert "BEFORE UPDATE OR DELETE" in sql
