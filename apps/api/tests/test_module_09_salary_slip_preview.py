@@ -1,6 +1,10 @@
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from dainik_sahayak_api.main import app
+from dainik_sahayak_api.modules.salary_slip_preview import router
+
+app = FastAPI()
+app.include_router(router)
 
 
 def test_salary_slip_preview_calculates_itemised_gross_deductions_and_net():
