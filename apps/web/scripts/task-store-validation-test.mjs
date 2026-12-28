@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, calculateSyncRetryAt, applySyncOperationFailure, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease, releaseSyncOperationLease, retryDeadLetteredSyncOperation } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, calculateSyncRetryAt, applySyncOperationFailure, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease, releaseSyncOperationLease, retryDeadLetteredSyncOperation, discardDeadLetteredSyncOperation, retrySyncOperationNow, getSyncQueueOperationStatuses } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -302,3 +302,85 @@ assert.throws(() => releaseSyncOperationLease(
   [validOperation], validOperation.idempotencyKey, "123e4567-e89b-42d3-a456-426614174052"
 ), /no longer owned/, "an unleased operation cannot be released");
 console.log("Sync lease release: ownership and retry-state assertions passed.");
+
+const deadLetter = {
+  ...validOperation,
+  attempts: 30,
+  nextAttemptAt: 900,
+  lastError: "Permanent provider failure",
+  leaseId: null,
+  leaseExpiresAt: null,
+  deadLetteredAt: 800,
+};
+const recoveredDeadLetter = retryDeadLetteredSyncOperation(
+  [deadLetter], deadLetter.idempotencyKey, 1000,
+)[0];
+assert.equal(recoveredDeadLetter.attempts, 0, "manual recovery resets the retry budget");
+assert.equal(recoveredDeadLetter.nextAttemptAt, 1000, "manual recovery makes the operation immediately eligible");
+assert.equal(recoveredDeadLetter.lastError, null, "manual recovery clears the prior terminal error");
+assert.equal(recoveredDeadLetter.deadLetteredAt, undefined, "manual recovery removes quarantine state");
+assert.equal(recoveredDeadLetter.idempotencyKey, deadLetter.idempotencyKey, "manual recovery preserves idempotency identity");
+assert.equal(recoveredDeadLetter.payload, deadLetter.payload, "manual recovery preserves the operation payload");
+assert.throws(() => retryDeadLetteredSyncOperation(
+  [validOperation], validOperation.idempotencyKey, 1000
+), /not found/, "ordinary pending operations cannot use dead-letter recovery");
+assert.throws(() => retryDeadLetteredSyncOperation(
+  [deadLetter], "not-a-uuid", 1000
+), /Invalid dead-letter recovery request/, "dead-letter recovery requires a valid operation identity");
+console.log("Dead-letter recovery: explicit requeue and idempotency assertions passed.");
+
+const retainedLiveOperation = {
+  ...validOperation,
+  idempotencyKey: "123e4567-e89b-42d3-a456-426614174060",
+  taskId: 60,
+  payload: { ...validTask, id: 60 },
+};
+const discardedQueue = discardDeadLetteredSyncOperation(
+  [retainedLiveOperation, deadLetter], deadLetter.idempotencyKey
+);
+assert.deepEqual(discardedQueue, [retainedLiveOperation], "discard removes only the selected quarantined operation");
+assert.throws(() => discardDeadLetteredSyncOperation(
+  [retainedLiveOperation], retainedLiveOperation.idempotencyKey
+), /not found/, "live pending work cannot be discarded through the dead-letter path");
+assert.throws(() => discardDeadLetteredSyncOperation(
+  [deadLetter], "not-a-uuid"
+), /Invalid dead-letter discard request/, "discard requires a valid operation identity");
+console.log("Dead-letter discard: quarantine-only deletion assertions passed.");
+
+const retryableFailure = {
+  ...validOperation,
+  attempts: 4,
+  nextAttemptAt: 9000,
+  lastError: "Temporary connection failure",
+};
+const manuallyRetried = retrySyncOperationNow(
+  [retryableFailure], retryableFailure.idempotencyKey, 2000
+)[0];
+assert.equal(manuallyRetried.nextAttemptAt, 2000, "manual retry makes an unleased operation immediately due");
+assert.equal(manuallyRetried.attempts, 4, "manual retry preserves the consumed retry budget");
+assert.equal(manuallyRetried.lastError, null, "manual retry clears the stale error message");
+assert.throws(() => retrySyncOperationNow(
+  [{ ...retryableFailure, leaseId: "123e4567-e89b-42d3-a456-426614174061", leaseExpiresAt: 3000 }],
+  retryableFailure.idempotencyKey, 2000
+), /cannot be manually rescheduled/, "active worker leases cannot be bypassed by manual retry");
+assert.throws(() => retrySyncOperationNow(
+  [deadLetter], deadLetter.idempotencyKey, 2000
+), /not found/, "dead-letter operations must use the separate recovery flow");
+console.log("Manual sync retry: lease and retry-budget assertions passed.");
+
+const diagnostics = getSyncQueueOperationStatuses([
+  { ...validOperation, createdAt: 300, nextAttemptAt: 0 },
+  { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174070", taskId: 70,
+    payload: { ...validTask, id: 70 }, createdAt: 100, nextAttemptAt: 5000 },
+  { ...validOperation, idempotencyKey: "123e4567-e89b-42d3-a456-426614174071", taskId: 71,
+    payload: { ...validTask, id: 71 }, createdAt: 200, leaseId: "123e4567-e89b-42d3-a456-426614174072", leaseExpiresAt: 9000 },
+  { ...deadLetter, idempotencyKey: "123e4567-e89b-42d3-a456-426614174073", taskId: 73,
+    payload: { ...validTask, id: 73 }, createdAt: 400 },
+], 1000);
+assert.deepEqual(diagnostics.map(item => item.status), ["retry-scheduled", "leased", "ready", "dead-letter"],
+  "queue diagnostics distinguish scheduled, leased, ready and quarantined operations");
+assert.equal(Object.hasOwn(diagnostics[0], "payload"), false, "queue diagnostics never expose task payloads");
+assert.equal(diagnostics[0].lastError, null, "queue diagnostics expose only validated bounded error metadata");
+assert.throws(() => getSyncQueueOperationStatuses([], -1), /Invalid offline sync queue diagnostics input/,
+  "queue diagnostics reject invalid clocks");
+console.log("Sync queue diagnostics: state classification and payload privacy assertions passed.");

@@ -509,6 +509,101 @@ export async function retryQuarantinedSyncOperation(idempotencyKey: string, now 
   }
 }
 
+/** Remove only a quarantined operation after an explicit discard decision. */
+export function discardDeadLetteredSyncOperation(
+  operations: unknown,
+  idempotencyKey: string,
+): SyncOperation[] {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!isValidSyncQueue(operations) || !uuid.test(idempotencyKey)) {
+    throw new Error("Invalid dead-letter discard request.");
+  }
+  const matching = operations.find(item => item.idempotencyKey === idempotencyKey);
+  if (!matching || matching.deadLetteredAt == null) {
+    throw new Error("Quarantined sync operation was not found.");
+  }
+  const discarded = operations.filter(item => item.idempotencyKey !== idempotencyKey);
+  if (!isValidSyncQueue(discarded)) throw new Error("Dead-letter discard produced invalid queue state.");
+  return discarded;
+}
+
+/** Persist an explicit dead-letter discard atomically; live work cannot be discarded here. */
+export async function discardQuarantinedSyncOperation(idempotencyKey: string): Promise<void> {
+  const database = await openTaskDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(OUTBOX_KEY);
+      request.onsuccess = () => {
+        try {
+          store.put(discardDeadLetteredSyncOperation(request.result ?? [], idempotencyKey), OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to discard quarantined sync operation."));
+        }
+      };
+      request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue for discard."));
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error ?? new Error("Unable to discard quarantined sync operation."));
+      transaction.onabort = () => reject(transaction.error ?? new Error("Dead-letter discard was aborted."));
+    });
+  } finally {
+    database.close();
+  }
+}
+
+/** Make one retryable, unleased operation immediately eligible without resetting its retry budget. */
+export function retrySyncOperationNow(
+  operations: unknown,
+  idempotencyKey: string,
+  now = Date.now(),
+): SyncOperation[] {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!isValidSyncQueue(operations) || !uuid.test(idempotencyKey)
+    || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000) {
+    throw new Error("Invalid manual sync retry request.");
+  }
+  const matching = operations.find(item => item.idempotencyKey === idempotencyKey);
+  if (!matching || matching.deadLetteredAt != null) {
+    throw new Error("Retryable sync operation was not found.");
+  }
+  if (matching.leaseId != null && matching.leaseExpiresAt != null && matching.leaseExpiresAt > now) {
+    throw new Error("A leased sync operation cannot be manually rescheduled.");
+  }
+  const updated = operations.map(item => item.idempotencyKey === idempotencyKey
+    ? { ...item, nextAttemptAt: now, lastError: null, leaseId: null, leaseExpiresAt: null }
+    : item);
+  if (!isValidSyncQueue(updated)) throw new Error("Manual sync retry produced invalid queue state.");
+  return updated;
+}
+
+/** Persist a manual retry request atomically for one retryable queue entry. */
+export async function rescheduleSyncOperationNow(idempotencyKey: string, now = Date.now()): Promise<void> {
+  const database = await openTaskDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(OUTBOX_KEY);
+      request.onsuccess = () => {
+        try {
+          store.put(retrySyncOperationNow(request.result ?? [], idempotencyKey, now), OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to reschedule offline sync operation."));
+        }
+      };
+      request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue for manual retry."));
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error ?? new Error("Unable to reschedule offline sync operation."));
+      transaction.onabort = () => reject(transaction.error ?? new Error("Manual sync retry was aborted."));
+    });
+  } finally {
+    database.close();
+  }
+}
+
 /** Renew an owned sync lease without changing retry state or its idempotency key. */
 export function renewSyncOperationLease(
   operations: unknown,
@@ -819,6 +914,48 @@ export type SyncQueueSummary = {
 };
 
 /** Return privacy-safe outbox metadata without exposing task text or idempotency keys. */
+export type SyncQueueOperationStatus = {
+  idempotencyKey: string;
+  kind: SyncOperation["kind"];
+  taskId: number;
+  createdAt: number;
+  attempts: number;
+  nextAttemptAt: number;
+  lastError: string | null;
+  status: "ready" | "retry-scheduled" | "leased" | "dead-letter";
+  leaseExpiresAt: number | null;
+  deadLetteredAt: number | null;
+};
+
+/** Return bounded, payload-free queue diagnostics suitable for a recovery UI. */
+export function getSyncQueueOperationStatuses(
+  operations: unknown,
+  now = Date.now(),
+): SyncQueueOperationStatus[] {
+  if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
+    || !isValidSyncQueue(operations)) {
+    throw new Error("Invalid offline sync queue diagnostics input.");
+  }
+  return operations
+    .slice()
+    .sort((left, right) => left.createdAt - right.createdAt
+      || left.idempotencyKey.localeCompare(right.idempotencyKey))
+    .map(operation => ({
+      idempotencyKey: operation.idempotencyKey,
+      kind: operation.kind,
+      taskId: operation.taskId,
+      createdAt: operation.createdAt,
+      attempts: operation.attempts,
+      nextAttemptAt: operation.nextAttemptAt,
+      lastError: operation.lastError,
+      status: operation.deadLetteredAt != null ? "dead-letter"
+        : operation.leaseId != null && operation.leaseExpiresAt != null && operation.leaseExpiresAt > now ? "leased"
+        : operation.nextAttemptAt > now ? "retry-scheduled" : "ready",
+      leaseExpiresAt: operation.leaseExpiresAt ?? null,
+      deadLetteredAt: operation.deadLetteredAt ?? null,
+    }));
+}
+
 export function summarizeSyncQueue(operations: unknown, now = Date.now()): SyncQueueSummary {
   if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000 || !isValidSyncQueue(operations)) {
     throw new Error("Invalid offline sync queue summary input.");
