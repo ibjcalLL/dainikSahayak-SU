@@ -50,3 +50,12 @@ def test_pagination_does_not_mutate_source():
 def test_pagination_rejects_resource_bounds_above_hard_ceilings(kwargs):
     with pytest.raises(ValueError, match="resource ceilings"):
         paginate([1, 2], limit=1, **kwargs)
+
+
+def test_pagination_page_uses_an_immutable_snapshot_of_sequence_contents():
+    source = [1, 2, 3]
+    page = paginate(source, limit=2)
+    source[:] = [9]
+    assert page.items == (1, 2)
+    assert page.total == 3
+    assert page.next_offset == 2
