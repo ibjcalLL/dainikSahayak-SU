@@ -4,7 +4,7 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "60d65e2fb0974ab61609697f593d503293289ec3",
+    "commit": "70570c8624d60e746fcdff719de6451d65c7e68f",
     "audit_date": "2026-12-28",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md"
@@ -1150,7 +1150,35 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_32-old-age-widow-pension-application.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/pension_application_preparation.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_32_pension_application_preparation.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific web UI component found in repository tree.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_33",
@@ -1185,7 +1213,35 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_33-small-shop-udyam-msme-helper.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/udyam_msme_helper.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_33_udyam_msme_helper.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific web UI component found in repository tree.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_34",
@@ -1225,7 +1281,36 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_34-shop-offer-festival-whatsapp-banner.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/shop_offer_banner.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_34_shop_offer_banner.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/ShopOfferBanner.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_35",
@@ -1260,7 +1345,35 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_35-lpg-gas-water-connection-helper.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/utility_connection_helper.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_35_utility_connection_helper.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific web UI component found in repository tree.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_36",
@@ -1295,7 +1408,35 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_36-income-scholarship-certificate-draft.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/income_scholarship_certificate.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_36_income_scholarship_certificate.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific web UI component found in repository tree.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_37",
@@ -1330,7 +1471,35 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/family_budget_expense_manager.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_37_family_budget_expense_manager.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific web UI component found in repository tree.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_38",
@@ -1365,7 +1534,35 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_38_medicine_health_reminder.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific web UI component found in repository tree.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_39",
@@ -1390,7 +1587,32 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_39-grocery-household-shopping-manager.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific API source artifact found in repository tree.",
+          "No dedicated module-specific API test artifact found in repository tree.",
+          "No dedicated module-specific web UI component found in repository tree.",
+          "No module-specific API router registration found in main.py.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_40",
@@ -1415,7 +1637,32 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_40-family-calendar-reminder-centre.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific API source artifact found in repository tree.",
+          "No dedicated module-specific API test artifact found in repository tree.",
+          "No dedicated module-specific web UI component found in repository tree.",
+          "No module-specific API router registration found in main.py.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_41",
@@ -1440,7 +1687,32 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_41-all-in-one-bill-reminder.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific API source artifact found in repository tree.",
+          "No dedicated module-specific API test artifact found in repository tree.",
+          "No dedicated module-specific web UI component found in repository tree.",
+          "No module-specific API router registration found in main.py.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_42",
@@ -1465,7 +1737,32 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_42-government-scheme-discovery-assistant.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific API source artifact found in repository tree.",
+          "No dedicated module-specific API test artifact found in repository tree.",
+          "No dedicated module-specific web UI component found in repository tree.",
+          "No module-specific API router registration found in main.py.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_43",
@@ -1490,7 +1787,32 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_43-document-expiry-renewal-reminder.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific API source artifact found in repository tree.",
+          "No dedicated module-specific API test artifact found in repository tree.",
+          "No dedicated module-specific web UI component found in repository tree.",
+          "No module-specific API router registration found in main.py.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_44",
@@ -1515,7 +1837,32 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_44-public-grievance-complaint-assistant.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific API source artifact found in repository tree.",
+          "No dedicated module-specific API test artifact found in repository tree.",
+          "No dedicated module-specific web UI component found in repository tree.",
+          "No module-specific API router registration found in main.py.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_45",
@@ -1540,7 +1887,32 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_45-senior-citizen-assistance.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific API source artifact found in repository tree.",
+          "No dedicated module-specific API test artifact found in repository tree.",
+          "No dedicated module-specific web UI component found in repository tree.",
+          "No module-specific API router registration found in main.py.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_46",
@@ -1565,7 +1937,32 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_46-job-vacancy-finder.md",
+        "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_evidence_paths": [
+          "docs/architecture/03-module-dependency-and-integration-matrix.md",
+          "docs/delivery/30-module-dependency-evidence-audit.json"
+        ],
+        "evidence_gaps": [
+          "No dedicated module-specific API source artifact found in repository tree.",
+          "No dedicated module-specific API test artifact found in repository tree.",
+          "No dedicated module-specific web UI component found in repository tree.",
+          "No module-specific API router registration found in main.py.",
+          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
+          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+      }
     },
     {
       "module_id": "mod_47",
@@ -2967,5 +3364,15 @@
       "blockers": [],
       "evidence_assessment": "not_verified"
     }
-  ]
+  ],
+  "mapping_progress": {
+    "total": 102,
+    "mapped_before_window": 31,
+    "mapped_this_command": 15,
+    "mapped_total": 46,
+    "remaining": 56,
+    "command_window": "1/5",
+    "mapping_is_not_implementation_or_acceptance": true,
+    "mapping_rule": "A module is mapped when its catalogue/specification identity, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance."
+  }
 }
