@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { downloadBlob, type BlobDownloadEnvironment, type DownloadAnchor } from "../src/downloadBlob.ts";
+import { downloadBlob } from "../src/downloadBlob.ts";
+import type { BlobDownloadEnvironment, DownloadAnchor } from "../src/downloadBlob.ts";
 
 function harness(options: { failClick?: boolean; failSchedule?: boolean } = {}) {
   const events: string[] = [];
