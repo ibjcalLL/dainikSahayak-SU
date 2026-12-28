@@ -87,3 +87,27 @@ def test_utility_helper_rejects_emergency_as_a_request_category():
         )
 
     assert response.status_code == 422
+
+
+def test_utility_helper_normalizes_unicode_and_preserves_indic_joiners():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_35/prepare",
+            json=_payload(locality="Cafe\u0301, Kolkata", issue_summary="Need family water connection guidance"),
+        )
+    assert response.status_code == 200
+    assert "Café, Kolkata" in response.json()["draft"]
+
+
+def test_utility_helper_rejects_blank_optional_provider_and_overlong_issue_text():
+    with TestClient(app) as client:
+        blank_provider = client.post(
+            "/api/v1/modules/mod_35/prepare",
+            json=_payload(provider_name_user_selected="   "),
+        )
+        oversized = client.post(
+            "/api/v1/modules/mod_35/prepare",
+            json=_payload(issue_summary="x" * 501),
+        )
+    assert blank_provider.status_code == 422
+    assert oversized.status_code == 422
