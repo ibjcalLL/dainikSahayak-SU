@@ -12,7 +12,7 @@ class LoanEmiRequest(BaseModel):
 
     principal_amount: Decimal = Field(ge=Decimal("0.01"), le=Decimal("1000000000"), allow_inf_nan=False, max_digits=15, decimal_places=2)
     annual_interest_rate_percent: Decimal = Field(ge=Decimal("0"), le=Decimal("100"), allow_inf_nan=False, max_digits=7, decimal_places=4)
-    tenure_months: int = Field(gt=0, le=600)
+    tenure_months: int = Field(gt=0, le=600, strict=True)
 
     @field_validator("principal_amount", "annual_interest_rate_percent", mode="before")
     @classmethod
