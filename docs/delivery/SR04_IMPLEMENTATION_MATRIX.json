@@ -1,0 +1,2971 @@
+{
+  "schema_version": 1,
+  "programme": "Dainik Sahayak Supreme Ultra",
+  "matrix": "SR04_IMPLEMENTATION_MATRIX",
+  "baseline": {
+    "branch": "main",
+    "commit": "30adbb6d833607dd654cf03a033d25adc6983d3b",
+    "audit_date": "2026-12-28",
+    "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
+    "source_tracker": "docs/modules/module-specification-tracker.md"
+  },
+  "scope": {
+    "target": 102,
+    "formally_accepted": 0
+  },
+  "status_legend": {
+    "not_verified": "No mapped implementation artifact or complete verification",
+    "partial_evidence_only": "One or more mapped artifacts exist; full module workflow is unproven",
+    "implemented": "All specified requirements coded",
+    "integrated": "All required module interfaces and dependencies connected",
+    "verified": "Required tests and checks passed",
+    "accepted": "Formal acceptance approved"
+  },
+  "rules": [
+    "A catalogue entry, specification, source file, test file or UI component alone does not establish a completed module.",
+    "All specification files currently exist, but tracker status is Drafting for all modules.",
+    "Test execution and end-to-end integration are not inferred from file presence."
+  ],
+  "modules": [
+    {
+      "module_id": "mod_01",
+      "name": "Leave Application (School / Office)",
+      "specification": {
+        "path": "docs/modules/specifications/mod_01-leave-application-school-office.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R1 — Standard (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/leave_application.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_01_leave_application.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/LeaveApplication.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_02",
+      "name": "Bank KYC Update / Mobile Number Change",
+      "specification": {
+        "path": "docs/modules/specifications/mod_02-bank-kyc-update-mobile-number-change.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_03",
+      "name": "Lost Cheque / ATM Card Block Request",
+      "specification": {
+        "path": "docs/modules/specifications/mod_03-lost-cheque-atm-card-block-request.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_04",
+      "name": "House / Shop Rent Agreement Draft",
+      "specification": {
+        "path": "docs/modules/specifications/mod_04-house-shop-rent-agreement-draft.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_05",
+      "name": "Lost Mobile / Document Police Complaint Draft",
+      "specification": {
+        "path": "docs/modules/specifications/mod_05-lost-mobile-document-police-complaint-draft.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_06",
+      "name": "Job Biodata / Resume Builder",
+      "specification": {
+        "path": "docs/modules/specifications/mod_06-job-biodata-resume-builder.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/resume_builder.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_06_resume_builder.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ResumeBuilder.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_07",
+      "name": "Cash Memo / GST-Ready Retail Bill",
+      "specification": {
+        "path": "docs/modules/specifications/mod_07-cash-memo-gst-ready-retail-bill.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_08",
+      "name": "Customer Udhaar (Credit) Ledger & Reminder",
+      "specification": {
+        "path": "docs/modules/specifications/mod_08-customer-udhaar-credit-ledger-reminder.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_09",
+      "name": "Staff / Worker Monthly Salary Slip",
+      "specification": {
+        "path": "docs/modules/specifications/mod_09-staff-worker-monthly-salary-slip.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_10",
+      "name": "Loan EMI & Total Interest Calculator",
+      "specification": {
+        "path": "docs/modules/specifications/mod_10-loan-emi-total-interest-calculator.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/loan_emi_calculator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_10_loan_emi_calculator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/LoanEmiCalculator.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_11",
+      "name": "Post Office RD / SIP Savings Estimator",
+      "specification": {
+        "path": "docs/modules/specifications/mod_11-post-office-rd-sip-savings-estimator.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/savings_estimator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_11_savings_estimator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/SavingsEstimator.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_12",
+      "name": "GST Tax & Shop Profit Margin Calculator",
+      "specification": {
+        "path": "docs/modules/specifications/mod_12-gst-tax-shop-profit-margin-calculator.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/gst_profit_calculator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_12_gst_profit_calculator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/GstProfitCalculator.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_13",
+      "name": "Gold Loan Value & Interest Estimator",
+      "specification": {
+        "path": "docs/modules/specifications/mod_13-gold-loan-value-interest-estimator.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/gold_loan_estimator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_13_gold_loan_estimator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/GoldLoanEstimator.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_14",
+      "name": "Crop Fertilizer & Seed Cost Calculator",
+      "specification": {
+        "path": "docs/modules/specifications/mod_14-crop-fertilizer-seed-cost-calculator.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/crop_input_cost_calculator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_14_crop_input_cost_calculator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/CropInputCostCalculator.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_15",
+      "name": "Mandi Harvest Profit & Transport Calculator",
+      "specification": {
+        "path": "docs/modules/specifications/mod_15-mandi-harvest-profit-transport-calculator.md",
+        "exists_on_baseline": true,
+        "status": "Functional prototype slice"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/mandi_harvest_profit_calculator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_15_mandi_harvest_profit_calculator.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/MandiHarvestProfitCalculator.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_16",
+      "name": "Kisan Credit Card (KCC) Application Draft",
+      "specification": {
+        "path": "docs/modules/specifications/mod_16-kisan-credit-card-application-draft.md",
+        "exists_on_baseline": true,
+        "status": "Functional prototype slice"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/kcc_application_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_16_kcc_application_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/KccApplicationDraft.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_17",
+      "name": "Electricity Bill / Meter Complaint Draft",
+      "specification": {
+        "path": "docs/modules/specifications/mod_17-electricity-bill-meter-complaint-draft.md",
+        "exists_on_baseline": true,
+        "status": "Functional prototype slice"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/electricity_bill_complaint_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_17_electricity_bill_complaint_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ElectricityComplaintDraft.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_18",
+      "name": "Ration Card Member Add / Name Correction",
+      "specification": {
+        "path": "docs/modules/specifications/mod_18-ration-card-member-add-name-correction.md",
+        "exists_on_baseline": true,
+        "status": "Functional prototype slice"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/ration_card_member_change_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_18_ration_card_member_change_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/RationCardMemberChangeDraft.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_19",
+      "name": "Birth / Death Certificate Late Registration Request",
+      "specification": {
+        "path": "docs/modules/specifications/mod_19-birth-death-certificate-late-registration-request.md",
+        "exists_on_baseline": true,
+        "status": "Functional prototype slice"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/civil_registration_late_request.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_19_civil_registration_late_request.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/CivilRegistrationLateRequest.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_20",
+      "name": "Character / Domicile Certificate Application",
+      "specification": {
+        "path": "docs/modules/specifications/mod_20-character-domicile-certificate-application.md",
+        "exists_on_baseline": true,
+        "status": "Functional prototype slice"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/character_domicile_application_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_20_character_domicile_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/CharacterDomicileDraft.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_21",
+      "name": "Name / Spelling Correction Affidavit Draft",
+      "specification": {
+        "path": "docs/modules/specifications/mod_21-name-spelling-correction-affidavit-draft.md",
+        "exists_on_baseline": true,
+        "status": "Functional prototype slice"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/name_spelling_correction_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_21_name_spelling_correction_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/NameSpellingCorrectionDraft.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_22",
+      "name": "School Transfer Certificate (TC) Request",
+      "specification": {
+        "path": "docs/modules/specifications/mod_22-school-transfer-certificate-tc-request.md",
+        "exists_on_baseline": true,
+        "status": "Functional prototype slice"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/school_transfer_request.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_22_school_transfer_request.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/SchoolTransferRequest.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_23",
+      "name": "School / College Fee Concession Application",
+      "specification": {
+        "path": "docs/modules/specifications/mod_23-school-college-fee-concession-application.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/fee_concession_application.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_23_fee_concession_application.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_24",
+      "name": "Medical Leave Application",
+      "specification": {
+        "path": "docs/modules/specifications/mod_24-medical-leave-application.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/medical_leave_application.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_24_medical_leave_application.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_25",
+      "name": "Employer No Objection Certificate (NOC)",
+      "specification": {
+        "path": "docs/modules/specifications/mod_25-employer-no-objection-certificate-noc.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/employer_noc_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_25_employer_noc_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_26",
+      "name": "Job Resignation Letter",
+      "specification": {
+        "path": "docs/modules/specifications/mod_26-job-resignation-letter.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/resignation_letter.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_26_resignation_letter.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_27",
+      "name": "Traditional Marriage Biodata Formatter",
+      "specification": {
+        "path": "docs/modules/specifications/mod_27-traditional-marriage-biodata-formatter.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/marriage_biodata_formatter.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_27_marriage_biodata_formatter.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_28",
+      "name": "Money Recovery / Cheque Bounce Reminder",
+      "specification": {
+        "path": "docs/modules/specifications/mod_28-money-recovery-cheque-bounce-reminder.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_28_payment_reminder.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_29",
+      "name": "Aadhaar / PAN / Voter ID Helper",
+      "specification": {
+        "path": "docs/modules/specifications/mod_29-aadhaar-pan-voter-id-helper.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_29_identity_document_helper.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_30",
+      "name": "Land Unit Converter & Mutation Draft",
+      "specification": {
+        "path": "docs/modules/specifications/mod_30-land-unit-converter-mutation-draft.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/land_unit_converter.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_30_land_unit_converter.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_31",
+      "name": "Vehicle Sale NOC & RC Helper",
+      "specification": {
+        "path": "docs/modules/specifications/mod_31-vehicle-sale-noc-rc-helper.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/vehicle_sale_noc_helper.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_32",
+      "name": "Old Age / Widow Pension Application",
+      "specification": {
+        "path": "docs/modules/specifications/mod_32-old-age-widow-pension-application.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/pension_application_preparation.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_32_pension_application_preparation.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_33",
+      "name": "Small Shop / Udyam MSME Helper",
+      "specification": {
+        "path": "docs/modules/specifications/mod_33-small-shop-udyam-msme-helper.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/udyam_msme_helper.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_33_udyam_msme_helper.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_34",
+      "name": "Shop Offer & Festival WhatsApp Banner",
+      "specification": {
+        "path": "docs/modules/specifications/mod_34-shop-offer-festival-whatsapp-banner.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R1 — Standard (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/shop_offer_banner.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_34_shop_offer_banner.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ShopOfferBanner.tsx",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_35",
+      "name": "LPG Gas & Water Connection Helper",
+      "specification": {
+        "path": "docs/modules/specifications/mod_35-lpg-gas-water-connection-helper.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/utility_connection_helper.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_35_utility_connection_helper.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_36",
+      "name": "Income & Scholarship Certificate Draft",
+      "specification": {
+        "path": "docs/modules/specifications/mod_36-income-scholarship-certificate-draft.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/income_scholarship_certificate.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_36_income_scholarship_certificate.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_37",
+      "name": "Family Budget & Expense Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_37-family-budget-expense-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/family_budget_expense_manager.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_37_family_budget_expense_manager.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_38",
+      "name": "Medicine & Health Reminder",
+      "specification": {
+        "path": "docs/modules/specifications/mod_38-medicine-health-reminder.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "partial_evidence_only",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_38_medicine_health_reminder.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "ui_paths": [],
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "partial_evidence_only"
+    },
+    {
+      "module_id": "mod_39",
+      "name": "Grocery & Household Shopping Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_39-grocery-household-shopping-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_40",
+      "name": "Family Calendar & Reminder Centre",
+      "specification": {
+        "path": "docs/modules/specifications/mod_40-family-calendar-reminder-centre.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_41",
+      "name": "All-in-One Bill Reminder",
+      "specification": {
+        "path": "docs/modules/specifications/mod_41-all-in-one-bill-reminder.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_42",
+      "name": "Government Scheme Discovery Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_42-government-scheme-discovery-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_43",
+      "name": "Document Expiry & Renewal Reminder",
+      "specification": {
+        "path": "docs/modules/specifications/mod_43-document-expiry-renewal-reminder.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_44",
+      "name": "Public Grievance & Complaint Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_44-public-grievance-complaint-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_45",
+      "name": "Senior Citizen Assistance",
+      "specification": {
+        "path": "docs/modules/specifications/mod_45-senior-citizen-assistance.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_46",
+      "name": "Job Vacancy Finder",
+      "specification": {
+        "path": "docs/modules/specifications/mod_46-job-vacancy-finder.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_47",
+      "name": "Exam & Admit Card Reminder",
+      "specification": {
+        "path": "docs/modules/specifications/mod_47-exam-admit-card-reminder.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_48",
+      "name": "Student Study Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_48-student-study-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_49",
+      "name": "Online Application Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_49-online-application-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_50",
+      "name": "Translation & Letter Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_50-translation-letter-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_51",
+      "name": "OCR Document Reader",
+      "specification": {
+        "path": "docs/modules/specifications/mod_51-ocr-document-reader.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_52",
+      "name": "Voice Typing & Dictation",
+      "specification": {
+        "path": "docs/modules/specifications/mod_52-voice-typing-dictation.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_53",
+      "name": "Digital Safety Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_53-digital-safety-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_54",
+      "name": "Phone & Internet Troubleshooter",
+      "specification": {
+        "path": "docs/modules/specifications/mod_54-phone-internet-troubleshooter.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_55",
+      "name": "Crop Disease Identification Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_55-crop-disease-identification-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_56",
+      "name": "Weather & Rainfall Alert",
+      "specification": {
+        "path": "docs/modules/specifications/mod_56-weather-rainfall-alert.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_57",
+      "name": "Seed & Fertilizer Market Comparison",
+      "specification": {
+        "path": "docs/modules/specifications/mod_57-seed-fertilizer-market-comparison.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_58",
+      "name": "Farm Equipment Rental Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_58-farm-equipment-rental-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_59",
+      "name": "Dairy & Livestock Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_59-dairy-livestock-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_60",
+      "name": "Farmer Marketplace",
+      "specification": {
+        "path": "docs/modules/specifications/mod_60-farmer-marketplace.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_61",
+      "name": "Fisheries & Poultry Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_61-fisheries-poultry-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_62",
+      "name": "Family Emergency Contact Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_62-family-emergency-contact-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_63",
+      "name": "Family Document Vault",
+      "specification": {
+        "path": "docs/modules/specifications/mod_63-family-document-vault.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_64",
+      "name": "Household Maintenance Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_64-household-maintenance-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_65",
+      "name": "Home Inventory Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_65-home-inventory-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_66",
+      "name": "Family Task & Responsibility Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_66-family-task-responsibility-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_67",
+      "name": "Travel & Journey Planner",
+      "specification": {
+        "path": "docs/modules/specifications/mod_67-travel-journey-planner.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_68",
+      "name": "Personal Goal & Habit Tracker",
+      "specification": {
+        "path": "docs/modules/specifications/mod_68-personal-goal-habit-tracker.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_69",
+      "name": "Birthday, Anniversary & Occasion Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_69-birthday-anniversary-occasion-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_70",
+      "name": "Personal Loan & Debt Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_70-personal-loan-debt-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_71",
+      "name": "Bank Transaction & Account Book",
+      "specification": {
+        "path": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_72",
+      "name": "Personal Income & Tax Record Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_72-personal-income-tax-record-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_73",
+      "name": "Small Business Stock & Inventory Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_73-small-business-stock-inventory-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_74",
+      "name": "Supplier & Vendor Management",
+      "specification": {
+        "path": "docs/modules/specifications/mod_74-supplier-vendor-management.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_75",
+      "name": "Business Customer CRM",
+      "specification": {
+        "path": "docs/modules/specifications/mod_75-business-customer-crm.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_76",
+      "name": "Business Sales & Performance Dashboard",
+      "specification": {
+        "path": "docs/modules/specifications/mod_76-business-sales-performance-dashboard.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_77",
+      "name": "Online Learning & Course Tracker",
+      "specification": {
+        "path": "docs/modules/specifications/mod_77-online-learning-course-tracker.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_78",
+      "name": "Competitive Exam Preparation Centre",
+      "specification": {
+        "path": "docs/modules/specifications/mod_78-competitive-exam-preparation-centre.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_79",
+      "name": "Interview Preparation Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_79-interview-preparation-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_80",
+      "name": "Skill Development & Career Planner",
+      "specification": {
+        "path": "docs/modules/specifications/mod_80-skill-development-career-planner.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_81",
+      "name": "Student Attendance & Academic Record Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_81-student-attendance-academic-record-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_82",
+      "name": "Doctor Appointment & Visit Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_82-doctor-appointment-visit-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_83",
+      "name": "Health Record & Medical Report Vault",
+      "specification": {
+        "path": "docs/modules/specifications/mod_83-health-record-medical-report-vault.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_84",
+      "name": "Family Health & Vaccination Tracker",
+      "specification": {
+        "path": "docs/modules/specifications/mod_84-family-health-vaccination-tracker.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_85",
+      "name": "Health Insurance & Claim Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_85-health-insurance-claim-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_86",
+      "name": "Fitness, Water & Wellness Tracker",
+      "specification": {
+        "path": "docs/modules/specifications/mod_86-fitness-water-wellness-tracker.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_87",
+      "name": "Farm Land & Crop Planning Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_87-farm-land-crop-planning-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_88",
+      "name": "Irrigation & Water Management Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_88-irrigation-water-management-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_89",
+      "name": "Farm Labour & Work Management",
+      "specification": {
+        "path": "docs/modules/specifications/mod_89-farm-labour-work-management.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_90",
+      "name": "Agricultural Insurance & Claim Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_90-agricultural-insurance-claim-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_91",
+      "name": "Farmer Cooperative & Group Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_91-farmer-cooperative-group-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_92",
+      "name": "Government Application Status Tracker",
+      "specification": {
+        "path": "docs/modules/specifications/mod_92-government-application-status-tracker.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_93",
+      "name": "RTI Application Drafting Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_93-rti-application-drafting-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_94",
+      "name": "Consumer Rights & Complaint Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_94-consumer-rights-complaint-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_95",
+      "name": "Legal Notice & Reply Draft Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_95-legal-notice-reply-draft-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_96",
+      "name": "Public Service Directory",
+      "specification": {
+        "path": "docs/modules/specifications/mod_96-public-service-directory.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_97",
+      "name": "Email & Message Drafting Assistant",
+      "specification": {
+        "path": "docs/modules/specifications/mod_97-email-message-drafting-assistant.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_98",
+      "name": "Image & Document Editing Studio",
+      "specification": {
+        "path": "docs/modules/specifications/mod_98-image-document-editing-studio.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_99",
+      "name": "QR Code & Barcode Utility",
+      "specification": {
+        "path": "docs/modules/specifications/mod_99-qr-code-barcode-utility.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R2 — Elevated (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_100",
+      "name": "Password & Digital Account Safety Manager",
+      "specification": {
+        "path": "docs/modules/specifications/mod_100-password-digital-account-safety-manager.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_101",
+      "name": "Digital File Converter & Compressor",
+      "specification": {
+        "path": "docs/modules/specifications/mod_101-digital-file-converter-compressor.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R3 — High (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    },
+    {
+      "module_id": "mod_102",
+      "name": "Village-Specific Products & Artisan Marketplace",
+      "specification": {
+        "path": "docs/modules/specifications/mod_102-village-specific-products-artisan-marketplace.md",
+        "exists_on_baseline": true,
+        "status": "Drafting"
+      },
+      "owner": "Unassigned",
+      "risk_tier": "R4 — Critical (provisional)",
+      "implementation_status": "not_verified",
+      "acceptance_criteria_status": "pending_specification_review",
+      "technical_design_status": "pending",
+      "source_paths": [],
+      "test_paths": [],
+      "ui_paths": [],
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "not_verified",
+      "security_privacy_status": "not_verified",
+      "domain_review_status": "pending",
+      "provider_authorisation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "blockers": [],
+      "evidence_assessment": "not_verified"
+    }
+  ]
+}
