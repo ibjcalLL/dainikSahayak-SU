@@ -4,10 +4,10 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab",
+    "commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
     "audit_date": "2026-12-29",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab"
+    "main_commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0"
   },
   "scope": {
     "target": 38,
@@ -1769,16 +1769,24 @@
         {
           "path": "apps/web/src/dashboardPreferences.ts",
           "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/dashboard_personalization.py",
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/web/scripts/dashboard-preferences-test.mjs",
           "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/tests/test_sr03_19_dashboard_personalization.py",
+          "exists_on_baseline": true
         }
       ],
-      "tests_execution_status": "not_individually_verified_by_inventory",
-      "integration_status": "not_verified",
+      "tests_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "partial_api_route_mounted_full_capability_workflow_not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -1802,11 +1810,9 @@
           "scope": "bounded UI integration only; not evidence of full capability completion"
         }
       ],
-      "mapping_note": "dashboardPreferences validates and persists a language choice and bounded text scale; App.tsx applies these preferences. This is preference persistence, not a personalised smart dashboard.",
+      "mapping_note": "Added a bounded FastAPI route that validates allowlisted, user-selected widget layouts. This remains a preview validator; there is no personalized recommendation/ranking, persistence, cross-device sync or dashboard widget UI.",
       "missing_requirements": [
-        "No user-specific widget layout, reorder/hide/pin, role/context-aware dashboard or personalised ranking/recommendation engine.",
-        "No cross-device/account preference sync, profile lifecycle, explainability or user-controlled personalisation settings.",
-        "No dashboard usability, performance, accessibility and E2E evidence for personalised states."
+        "No personalised dashboard UI, persistence, cross-device sync, ranking/recommendations or E2E."
       ],
       "mapping_evidence": {
         "specification_review": {
@@ -1817,10 +1823,12 @@
         },
         "source_and_test_inventory": {
           "source_paths": [
-            "apps/web/src/dashboardPreferences.ts"
+            "apps/web/src/dashboardPreferences.ts",
+            "apps/api/src/dainik_sahayak_api/dashboard_personalization.py"
           ],
           "test_paths": [
-            "apps/web/scripts/dashboard-preferences-test.mjs"
+            "apps/web/scripts/dashboard-preferences-test.mjs",
+            "apps/api/tests/test_sr03_19_dashboard_personalization.py"
           ],
           "ui_paths": [
             {
@@ -1830,14 +1838,14 @@
             }
           ],
           "paths_verified_against_repository_tree": true,
-          "test_execution_status": "not_individually_verified_by_inventory"
+          "test_execution_status": "passed_in_pull_request_ci_on_exact_head"
         },
         "integration_evidence": {
           "ui_components": [
             "apps/web/src/App.tsx"
           ],
           "app_shell_integration": "apps/web/src/App.tsx",
-          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "api_or_platform_integration": "/api/v1/platform/dashboard/layout/validate mounted in FastAPI; bounded preview only",
           "runtime_and_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -1849,6 +1857,19 @@
           "No cross-device/account preference sync, profile lifecycle, explainability or user-controlled personalisation settings.",
           "No dashboard usability, performance, accessibility and E2E evidence for personalised states."
         ]
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 342,
+        "head_sha": "de42a68bed9e2905eb3e6c9339a8f6d781dbdcbc",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "ci_result": "all_listed_checks_passed",
+        "scope": "Allowlisted user-selected dashboard layout validation preview; no persistence, sync, inferred ranking or personalized recommendations.",
+        "acceptance": "not_accepted"
       }
     },
     {
@@ -1861,16 +1882,24 @@
         {
           "path": "apps/web/src/taskAutomation.ts",
           "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/task_automation.py",
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/web/scripts/task-automation-test.mjs",
           "exists_on_baseline": true
+        },
+        {
+          "path": "apps/api/tests/test_sr03_20_task_automation.py",
+          "exists_on_baseline": true
         }
       ],
-      "tests_execution_status": "not_individually_verified_by_inventory",
-      "integration_status": "not_verified",
+      "tests_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "partial_api_route_mounted_full_capability_workflow_not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -1888,11 +1917,9 @@
         }
       ],
       "ui_paths": [],
-      "mapping_note": "taskAutomation validates bounded tasks/rules and returns deterministic due-window reminder proposals. Its source explicitly does not schedule notifications, mutate tasks, access storage or make network calls.",
+      "mapping_note": "Added a deterministic FastAPI preview endpoint for due-window reminder proposals. It does not schedule or deliver notifications, persist rules, mutate tasks or execute cross-module actions.",
       "missing_requirements": [
-        "No durable automation-rule management, background scheduler, notification delivery or delivery receipts/retries.",
-        "No multi-module authenticated action execution, permission re-check, preview/confirmation, idempotency, rollback or audit.",
-        "No automation lifecycle, Android/runtime tests, adversarial safety evaluation or E2E evidence."
+        "No durable rules, scheduler, notification delivery, persistence, task mutation or cross-module execution."
       ],
       "mapping_evidence": {
         "specification_review": {
@@ -1903,19 +1930,21 @@
         },
         "source_and_test_inventory": {
           "source_paths": [
-            "apps/web/src/taskAutomation.ts"
+            "apps/web/src/taskAutomation.ts",
+            "apps/api/src/dainik_sahayak_api/task_automation.py"
           ],
           "test_paths": [
-            "apps/web/scripts/task-automation-test.mjs"
+            "apps/web/scripts/task-automation-test.mjs",
+            "apps/api/tests/test_sr03_20_task_automation.py"
           ],
           "ui_paths": [],
           "paths_verified_against_repository_tree": true,
-          "test_execution_status": "not_individually_verified_by_inventory"
+          "test_execution_status": "passed_in_pull_request_ci_on_exact_head"
         },
         "integration_evidence": {
           "ui_components": [],
           "app_shell_integration": "apps/web/src/App.tsx",
-          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "api_or_platform_integration": "/api/v1/platform/task-automation/preview mounted in FastAPI; bounded preview only",
           "runtime_and_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -1927,24 +1956,47 @@
           "No multi-module authenticated action execution, permission re-check, preview/confirmation, idempotency, rollback or audit.",
           "No automation lifecycle, Android/runtime tests, adversarial safety evaluation or E2E evidence."
         ]
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 353,
+        "head_sha": "595e86bab4c416657ba6ea205ff62a69512bfe71",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "ci_result": "all_listed_checks_passed",
+        "scope": "Timezone-aware due-window reminder proposals only; no scheduler, notification delivery, persistence or task mutation.",
+        "acceptance": "not_accepted"
       }
     },
     {
       "capability_id": "21",
       "name": "Universal Form Autofill Engine",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
-      "integration_status": "not_verified",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/form_autofill_preview.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr03_21_form_autofill_preview.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "bounded_api_route_mounted; full_form_workflow_not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified",
+      "notes": "partial_evidence_only",
       "related_artifacts": [
         {
           "path": "apps/web/src/LeaveApplication.tsx",
@@ -1962,36 +2014,83 @@
           "scope": "Proposed API contract rules; no autofill service implementation."
         }
       ],
-      "mapping_status": "mapped_no_universal_autofill_engine_found",
+      "mapping_status": "mapped_partial_implementation",
       "mapping_confidence": "high",
       "missing_requirements": [
-        "Reusable form schema/field identifier registry",
-        "User-controlled profile field store with classification and consent",
-        "Schema-to-profile mapping and compatibility/versioning",
-        "Field provenance, confidence and conflict handling",
-        "Per-form preview, edit and explicit confirmation",
-        "No silent submission; sensitive-field safeguards and audit",
-        "Web/Android integration and cross-form tests"
+        "No user profile storage, classification, retention or account/device synchronization.",
+        "No general form-schema registry, field compatibility/versioning, automatic browser/Android injection or conflict-resolution UX.",
+        "Sensitive identity, financial, authentication and health fields remain excluded; broader per-form domain/security review and E2E evidence are pending."
       ],
-      "mapping_note": "The leave-application component is a conventional module-specific form. It does not populate arbitrary forms from a reusable profile or implement a universal autofill engine.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Added a consent-gated, allowlisted preview endpoint for non-sensitive profile-to-form mappings and mounted it in FastAPI. It requires per-field user confirmation and never submits or stores data; no browser-wide form injection is implemented.",
+      "owner": "Dr. Patitpaban Pal",
+      "recent_engineering_evidence": {
+        "pull_request": 354,
+        "head_sha": "4a67cc761f7b1cc4e17be2deb16c312910ac8843",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "ci_result": "all_listed_checks_passed",
+        "scope": "Consent-gated non-sensitive form mapping preview; no profile storage, automatic injection or submission.",
+        "acceptance": "not_accepted"
+      },
+      "ui_paths": [],
+      "mapping_evidence": {
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/api/src/dainik_sahayak_api/form_autofill_preview.py"
+          ],
+          "test_paths": [
+            "apps/api/tests/test_sr03_21_form_autofill_preview.py"
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "passed_in_pull_request_ci"
+        },
+        "integration_evidence": {
+          "api_route": "/api/v1/platform/form-autofill/preview",
+          "application_mount": "apps/api/src/dainik_sahayak_api/main.py",
+          "application_route_integration_pr": 358,
+          "application_route_integration_head_sha": "9622ec6679ded45b358ca01ed88618d12af0aaa4",
+          "provider_or_browser_injection": "not_implemented"
+        },
+        "explicit_gaps": [
+          "No profile storage or automatic form injection.",
+          "Sensitive fields excluded; no submit/persistence.",
+          "Full cross-form, Android and E2E verification pending."
+        ]
+      }
     },
     {
       "capability_id": "22",
       "name": "Document Authenticity & Verification Adapter",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
-      "integration_status": "not_verified",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/document_verification_readiness.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr03_22_document_verification_readiness.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "fail_closed_readiness_route_mounted; provider_unavailable",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified",
+      "blockers": [
+        "No issuer-authorised verification provider selected or authorised; external calls remain disabled."
+      ],
+      "notes": "partial_evidence_only",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
@@ -2019,38 +2118,83 @@
           "scope": "Defines issuer-authorised verification evidence, response signature, source and timestamp gates."
         }
       ],
-      "mapping_status": "mapped_no_authenticity_adapter_found",
+      "mapping_status": "mapped_with_gaps",
       "mapping_confidence": "high",
       "missing_requirements": [
-        "Issuer-authorised verification provider/API and eligibility evidence",
-        "Document/issuer reference submission with explicit consent and data minimisation",
-        "Cryptographic/provider response authenticity validation",
-        "Evidence provenance, timestamp and verification status semantics",
-        "False-positive/negative and unavailable-provider handling",
-        "Security/privacy review, audit and issuer-specific integration tests"
+        "Issuer-authorised verification provider/API and eligibility evidence remain absent (INT-05 unidentified).",
+        "No document upload/reference submission, consented issuer lookup, cryptographic response validation or authenticity result.",
+        "No provider sandbox, false-positive/negative evaluation, provenance lifecycle or issuer-specific security/privacy tests."
       ],
-      "mapping_note": "The identity document helper is intentionally guidance-only and explicitly says it does not verify documents. INT-05 remains Unidentified; no issuer verification adapter or authenticity test suite found.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Added and mounted a fail-closed INT-05 readiness endpoint. The registry still identifies no issuer provider and disables external calls; this endpoint does not verify a document or its authenticity.",
+      "owner": "Dr. Patitpaban Pal",
+      "recent_engineering_evidence": {
+        "pull_request": 355,
+        "head_sha": "5f89876ed6e5f0cd5bd36049166e56f9aafb26ce",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "ci_result": "all_listed_checks_passed",
+        "scope": "Fail-closed INT-05 readiness only; provider unidentified, external calls disabled, no document authenticity verification.",
+        "acceptance": "not_accepted"
+      },
+      "ui_paths": [],
+      "mapping_evidence": {
+        "source_and_test_inventory": {
+          "source_paths": [
+            "apps/api/src/dainik_sahayak_api/document_verification_readiness.py"
+          ],
+          "test_paths": [
+            "apps/api/tests/test_sr03_22_document_verification_readiness.py"
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "passed_in_pull_request_ci"
+        },
+        "integration_evidence": {
+          "api_route": "/api/v1/platform/document-verification/readiness",
+          "application_mount": "apps/api/src/dainik_sahayak_api/main.py",
+          "application_route_integration_pr": 358,
+          "provider_status": "unidentified",
+          "external_calls_enabled": false,
+          "verification_available": false
+        },
+        "explicit_gaps": [
+          "No issuer API or document verification performed.",
+          "No provider authorisation, cryptographic validation or end-to-end issuer evidence."
+        ]
+      }
     },
     {
       "capability_id": "23",
       "name": "Digital Signature & eSign Integration",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
-      "integration_status": "not_verified",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/esign_readiness.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr03_23_esign_readiness.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "tests_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "fail_closed_readiness_route_mounted; provider_unavailable",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [
-        "No eSign provider selected or authorised.",
-        "No signing API, signer identity flow, document-hash signing, receipt validation or revocation integration found."
+        "No authorised eSign provider selected; no signing or signature verification API."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "notes": "partial_evidence_only",
       "mapping_status": "mapped_with_gaps",
       "related_artifacts": [
         {
@@ -2073,67 +2217,51 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 23 (Digital Signature & eSign Integration). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Added and mounted a fail-closed INT-04 eSign readiness endpoint. The provider remains unidentified and disabled; the route does not sign, stamp, certify or submit documents.",
       "missing_requirements": [
-        "No eSign provider selected or authorised.",
-        "No signing API, signer identity flow, document-hash signing, receipt validation or revocation integration found.",
-        "No selected and authorised eSign provider, signer identity/consent flow, document-hash signing, signature verification, receipt/revocation lifecycle or sandbox evidence.",
-        "No dedicated capability source, test suite, user interface or module integration; integration registry is read-only and fail-closed."
+        "No eSign provider selected or authorised (INT-04 unidentified); external calls remain disabled.",
+        "No signer identity/consent ceremony, document-hash signing, signature validation, timestamp, receipt or revocation lifecycle.",
+        "No provider sandbox, legal review, security/privacy assessment or end-to-end signature evidence."
       ],
       "mapping_evidence": {
-        "specification_review": {
-          "path": "docs/platform/01-shared-platform-capability-register.md",
-          "reviewed": true,
-          "review_scope": "capability identity, shared-platform governance and special design requirements; related specification/design artifacts reviewed where listed",
-          "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
-        },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
-            {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "limitation": "INT-04 eSign provider is unidentified; external calls are disabled. This is a fail-closed inventory, not a signature adapter."
-            }
+          "source_paths": [
+            "apps/api/src/dainik_sahayak_api/esign_readiness.py"
           ],
-          "related_test_artifacts": [
-            {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "limitation": "Tests prove provider absence and fail-closed behaviour only; no signing, signature validation, receipt, revocation or provider sandbox is tested."
-            }
+          "test_paths": [
+            "apps/api/tests/test_sr03_23_esign_readiness.py"
           ],
-          "related_artifacts": [
-            {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "role": "related_provider_readiness_inventory",
-              "limitation": "INT-04 eSign provider is unidentified; external calls are disabled. This is a fail-closed inventory, not a signature adapter."
-            },
-            {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "role": "related_safety_test",
-              "limitation": "Tests prove provider absence and fail-closed behaviour only; no signing, signature validation, receipt, revocation or provider sandbox is tested."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "passed_in_pull_request_ci"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
-          "runtime_device_validation": "not_verified"
-        },
-        "dependency_evidence": {
-          "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
-          "verified_cross_module_edges": 0
+          "api_route": "/api/v1/platform/esign/readiness",
+          "application_mount": "apps/api/src/dainik_sahayak_api/main.py",
+          "application_route_integration_pr": 358,
+          "provider_status": "unidentified",
+          "external_calls_enabled": false,
+          "signing_available": false
         },
         "explicit_gaps": [
-          "No eSign provider selected or authorised.",
-          "No signing API, signer identity flow, document-hash signing, receipt validation or revocation integration found.",
-          "No selected and authorised eSign provider, signer identity/consent flow, document-hash signing, signature verification, receipt/revocation lifecycle or sandbox evidence.",
-          "No dedicated capability source, test suite, user interface or module integration; integration registry is read-only and fail-closed."
+          "No eSign provider or signing operation.",
+          "No signer identity, consent, signature, receipt, timestamp or revocation lifecycle."
         ]
-      }
+      },
+      "recent_engineering_evidence": {
+        "pull_request": 356,
+        "head_sha": "3f4064c80b8d8066ef29d405ec05e88441c222ad",
+        "required_ci_checks": [
+          "Repository integrity",
+          "Dependency vulnerability audit",
+          "CodeQL security analysis",
+          "FastAPI and PostgreSQL verification"
+        ],
+        "ci_result": "all_listed_checks_passed",
+        "scope": "Fail-closed INT-04 readiness only; provider unidentified, external calls disabled, no signing or signature verification.",
+        "acceptance": "not_accepted"
+      },
+      "ui_paths": []
     },
     {
       "capability_id": "24",
@@ -3911,13 +4039,36 @@
     "reconciliation_note": "All 38 capability records now have mapping status, mapping note and explicit requirements/gaps. The 14 mapped_with_gaps records (23–32, 35–38) have now been enriched with related-artifact inventory, negative implementation evidence, integration/provider boundaries and explicit missing requirements. The other 24 records retain their earlier mapping details; the 14 originally unmapped capabilities were mapped across the two commands."
   },
   "reconciliation": {
-    "audited_against_main_sha": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab",
-    "audited_at_utc": "2026-12-29T02:56:00Z",
+    "audited_against_main_sha": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
+    "audited_at_utc": "2026-12-29",
     "inventory_items": 38,
     "formal_acceptance_count": 0,
-    "mapped_artifact_path_entries": 233,
-    "mapped_artifact_paths_present_on_main": 233,
+    "mapped_artifact_path_entries": 243,
+    "mapped_artifact_paths_present_on_main": 243,
     "missing_mapped_paths": [],
-    "status_policy": "No implementation, verification, or acceptance status is promoted by path reconciliation; mapped artifacts are not proof of working behaviour."
+    "engineering_batch": {
+      "items": [
+        "SR03-19",
+        "SR03-20",
+        "SR03-21",
+        "SR03-22",
+        "SR03-23"
+      ],
+      "pull_requests": [
+        342,
+        353,
+        354,
+        355,
+        356
+      ],
+      "application_integration_pr": 358,
+      "ci_policy": "All required PR-head checks passed for each listed implementation and integration PR.",
+      "formal_acceptance": "none; each item remains not_accepted"
+    },
+    "status_policy": "Implementation status records bounded evidence only. CI success and route mounting do not prove full capability behaviour, domain approval, independent review or formal acceptance.",
+    "implementation_status_counts": {
+      "partial_evidence_only": 20,
+      "not_verified": 18
+    }
   }
 }

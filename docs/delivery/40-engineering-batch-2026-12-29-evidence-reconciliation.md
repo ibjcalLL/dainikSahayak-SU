@@ -12,13 +12,13 @@
 
 | Track | Items | Mapped artifact path entries | Present on audited main | Partial evidence only | Not verified | Formally accepted |
 |---|---:|---:|---:|---:|---:|---:|
-| SR-03 | 38 | 243 | 243 | 17 | 21 | 0 |
+| SR-03 | 38 | 243 | 243 | 20 | 18 | 0 |
 | SR-04 | 102 | 180 | 180 | 31 | 71 | 0 |
 
 - Path presence is not proof that a workflow is complete, integrated, secure, accessible, operational or accepted.
 - The SR-03 matrix now maps bounded API source/test artefacts for capabilities 19–23.
 - The SR-04 matrix records new exact-commit engineering evidence for modules 15–19 without changing their `partial_evidence_only` status.
-- The master acceptance matrix was refreshed to the audited main SHA, corrected to the approved Android application ID `in.dainiksahayak.supremeultra`, and updated to 17/38 capability and 36/102 module source/test path pairs. The accepted count remains zero.
+- The master acceptance matrix was refreshed to the audited main SHA, corrected to the approved Android application ID `in.dainiksahayak.supremeultra`, and updated to 20/38 capability and 36/102 module source/test path pairs. The accepted count remains zero.
 
 ## Engineering batch — five SR-03 and five SR-04 items
 
