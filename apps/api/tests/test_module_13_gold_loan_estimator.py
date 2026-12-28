@@ -134,3 +134,13 @@ def test_gold_loan_estimator_rejects_boolean_numeric_inputs():
         for field in ("gold_weight_grams", "purity_karat", "market_price_per_gram", "loan_to_value_percent", "annual_interest_rate_percent"):
             payload = {**base, field: True}
             assert client.post("/api/v1/modules/mod_13/estimate", json=payload).status_code == 422, field
+
+
+def test_gold_loan_estimator_rejects_boolean_tenure():
+    payload = {
+        "gold_weight_grams": 10, "purity_karat": 22, "market_price_per_gram": 5000,
+        "loan_to_value_percent": 60, "annual_interest_rate_percent": 12, "tenure_months": True,
+    }
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_13/estimate", json=payload)
+    assert response.status_code == 422
