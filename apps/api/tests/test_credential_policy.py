@@ -62,3 +62,12 @@ def test_naive_time_fails_closed_for_login_check():
 def test_credential_state_rejects_non_integer_or_negative_failure_counters(attempts):
     with pytest.raises(ValueError, match="non-negative integer"):
         CredentialState(failed_attempts=attempts)
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"max_failed_attempts": True}, {"max_failed_attempts": 2.5},
+    {"max_failed_attempts": "5"}, {"lock_duration": 900},
+])
+def test_lockout_policy_rejects_wrong_configuration_types(kwargs):
+    with pytest.raises(ValueError):
+        LockoutPolicy(**kwargs)
