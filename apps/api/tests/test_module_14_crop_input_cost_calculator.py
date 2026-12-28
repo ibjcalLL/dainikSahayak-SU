@@ -186,3 +186,16 @@ def test_crop_input_estimator_rejects_boolean_decimal_assumptions():
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_14/estimate", json=payload)
         assert response.status_code == 422, field
+
+
+def test_crop_input_estimator_rejects_boolean_decimal_assumptions():
+    base = {
+        "land_area_acres": 1, "seed_rate_kg_per_acre": 5, "seed_price_per_kg": 100,
+        "fertilizer_rate_kg_per_acre": 10, "fertilizer_price_per_kg": 20,
+        "other_cost_per_acre": 0,
+    }
+    for field in base:
+        payload = {**base, field: True}
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_14/estimate", json=payload)
+        assert response.status_code == 422, field
