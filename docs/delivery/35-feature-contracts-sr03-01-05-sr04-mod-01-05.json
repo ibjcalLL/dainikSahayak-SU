@@ -1,0 +1,594 @@
+{
+  "schema_version": "1.0.0",
+  "programme": "Dainik Sahayak Supreme Ultra",
+  "artifact": "feature_level_contracts_and_measurable_acceptance_criteria",
+  "created_on": "2026-12-28",
+  "scope": {
+    "sr03_shared_capabilities": 5,
+    "sr04_service_modules": 5,
+    "total": 10
+  },
+  "governance": {
+    "application_programme_owner": "Dr. Patitpaban Pal",
+    "owner_approval": "programme_execution_approved",
+    "feature_contract_status": "draft_pending_domain_review",
+    "formal_acceptance": "not_granted",
+    "rule": "These contracts are draft baselines derived from the capability register and current module specifications. Programme approval does not replace specialist domain, security, privacy, accessibility, provider or operational review. Acceptance requires evidence on an exact commit."
+  },
+  "acceptance_model": {
+    "required_evidence": [
+      "approved versioned feature contract",
+      "source implementation and code review",
+      "positive, negative, boundary and regression test results",
+      "authentication and authorization integration",
+      "persistence and migration evidence where applicable",
+      "end-to-end integration evidence",
+      "security and privacy review",
+      "accessibility and localisation review",
+      "domain specialist sign-off",
+      "provider and operational evidence where applicable",
+      "exact commit SHA and reproducible CI/device reports"
+    ],
+    "statuses": [
+      "draft_pending_domain_review",
+      "approved_contract",
+      "implemented",
+      "integrated",
+      "verified",
+      "accepted"
+    ],
+    "non_inference": "No status advances because a document or source path exists."
+  },
+  "items": [
+    {
+      "item_id": "SR03-01",
+      "kind": "shared_capability",
+      "name": "Multilingual voice assistant",
+      "source": "docs/platform/01-shared-platform-capability-register.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Provide user-controlled speech interaction without bypassing authentication, consent, validation or module permissions.",
+      "requirements": [
+        "Accept supported language/locale selection and expose the active locale before capture and playback.",
+        "Convert a user-approved speech input to editable text and retain a clear distinction between transcript and user-confirmed content.",
+        "Provide a visible microphone/capture state and a user action to stop or cancel capture.",
+        "Voice commands that create, update, export or share records must invoke the same authenticated module contracts and confirmation gates as equivalent UI actions."
+      ],
+      "criteria": [
+        {
+          "id": "AC-01-01",
+          "measure": "For each supported language in the approved language matrix, run at least 100 representative utterances across quiet and noisy test conditions; report word error rate by language and condition against a domain-approved threshold before acceptance.",
+          "evidence": "Versioned multilingual corpus, consent/rights record, per-language WER report and reviewer approval."
+        },
+        {
+          "id": "AC-01-02",
+          "measure": "100% of capture start/stop/cancel tests produce the correct visible state; cancelled capture produces no persisted transcript or downstream action.",
+          "evidence": "UI automation and device test logs."
+        },
+        {
+          "id": "AC-01-03",
+          "measure": "100% of destructive, external, payment or sharing intents require the same explicit confirmation as the corresponding non-voice workflow; no test may bypass authorization.",
+          "evidence": "Negative integration tests and authorization audit."
+        },
+        {
+          "id": "AC-01-04",
+          "measure": "Every generated transcript is editable and labelled as machine-generated until user confirmation; unknown/low-confidence content is not silently converted into a consequential action.",
+          "evidence": "Transcript UX tests, confidence/uncertainty tests and accessibility review."
+        }
+      ],
+      "negative_boundary_tests": [
+        "No microphone permission: explain and fall back to text without crash or repeated prompts.",
+        "Interrupted audio, empty audio, unsupported locale, malformed transcript and network loss do not create partial consequential actions.",
+        "Voice command from expired session, unauthorised delegate or locked device is denied."
+      ],
+      "integrations": [
+        "Speech-to-text and text-to-speech adapters with provider identity, version, availability and data handling documented.",
+        "Shared authentication, authorization, audit, privacy, localisation and module workflow contracts."
+      ],
+      "review_gates": [
+        "Language/domain review",
+        "Privacy and consent review for audio/transcript retention",
+        "Security review of voice command authorization",
+        "Accessibility review"
+      ],
+      "non_goals": [
+        "No biometric identity proof from voice unless separately approved and assessed.",
+        "No autonomous submission, payment, sharing or irreversible action."
+      ]
+    },
+    {
+      "item_id": "SR03-02",
+      "kind": "shared_capability",
+      "name": "Bengali, Banglish, Hindi, Hinglish and English interface",
+      "source": "docs/platform/01-shared-platform-capability-register.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Provide consistent, understandable multilingual navigation, forms, errors and generated content.",
+      "requirements": [
+        "Support an explicit locale preference for Bengali, Banglish, Hindi, Hinglish and English, with a documented fallback.",
+        "Localise navigation, labels, validation errors, consent, status and safety messages; do not translate identifiers, amounts or user data destructively.",
+        "Preserve Unicode text, combining marks and supported Bengali/Hindi scripts across entry, save, search, export and sync.",
+        "Allow users to review language-sensitive generated content before export or external handoff."
+      ],
+      "criteria": [
+        {
+          "id": "AC-02-01",
+          "measure": "100% of visible strings in the in-scope UI surface resolve through the localisation catalogue; automated scan reports zero missing keys for all five locales.",
+          "evidence": "Locale completeness report and string catalogue revision."
+        },
+        {
+          "id": "AC-02-02",
+          "measure": "Pass 100% of approved Unicode round-trip fixtures across create, persist, retrieve, search, sync and export; no lossy replacement or normalization of user-visible content.",
+          "evidence": "Unicode corpus and round-trip test report."
+        },
+        {
+          "id": "AC-02-03",
+          "measure": "At least 90% task completion in moderated usability testing per language with the approved representative cohort; each locale meets the threshold independently.",
+          "evidence": "Per-locale usability protocol, results and language reviewer sign-off."
+        },
+        {
+          "id": "AC-02-04",
+          "measure": "All error, consent, permission-denied and external-action confirmation states are available in each supported locale before release.",
+          "evidence": "Automated locale coverage plus manual language review."
+        }
+      ],
+      "negative_boundary_tests": [
+        "Missing translation key uses approved fallback and is logged without exposing user text.",
+        "Mixed-script, emoji, combining marks, right-to-left pasted content and maximum-length strings remain safe and readable.",
+        "Changing locale does not mutate stored facts, dates, currency or identity values."
+      ],
+      "integrations": [
+        "Shared UI localisation catalogue and locale negotiation.",
+        "API validation errors, notification templates, document export and search tokenization."
+      ],
+      "review_gates": [
+        "Native language review for Bengali and Hindi; Banglish/Hinglish usage review",
+        "Accessibility and readability review",
+        "Privacy review of localisation telemetry"
+      ],
+      "non_goals": [
+        "No machine translation presented as certified legal or government wording."
+      ]
+    },
+    {
+      "item_id": "SR03-03",
+      "kind": "shared_capability",
+      "name": "Offline and online operating modes",
+      "source": "docs/platform/01-shared-platform-capability-register.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Keep declared offline-capable workflows usable without network while preserving durable, conflict-safe synchronisation.",
+      "requirements": [
+        "Every module declares per-operation offline class: fully offline, cached/read-only, queued mutation or online-only.",
+        "Persist queued mutations durably with stable IDs, idempotency keys, account/device scope and visible sync state.",
+        "Advance sync cursors only after durable local persistence; never silently overwrite conflicting user data.",
+        "Require online connectivity and explicit confirmation for provider actions; never auto-submit queued external actions on reconnection."
+      ],
+      "criteria": [
+        {
+          "id": "AC-03-01",
+          "measure": "For every module operation, the offline support matrix has exactly one declared class and test evidence; zero undeclared operations ship.",
+          "evidence": "Generated operation coverage report."
+        },
+        {
+          "id": "AC-03-02",
+          "measure": "Under 100 simulated network drop/reconnect cycles, no acknowledged local mutation is lost and no mutation is applied more than once server-side.",
+          "evidence": "Fault-injection sync test report and server idempotency logs."
+        },
+        {
+          "id": "AC-03-03",
+          "measure": "100% of conflict fixtures preserve both versions or apply a reviewed deterministic policy; no silent overwrite occurs.",
+          "evidence": "Conflict matrix and recovery tests."
+        },
+        {
+          "id": "AC-03-04",
+          "measure": "Zero online-only or external actions execute while offline or automatically after reconnect without a fresh user confirmation.",
+          "evidence": "Negative tests for payment, submission, sharing and provider calls."
+        }
+      ],
+      "negative_boundary_tests": [
+        "Expired session, account switch, revoked consent, full storage, schema migration failure and duplicate queue delivery.",
+        "Clock skew, out-of-order updates, repeated retry and partial server failure.",
+        "Offline logout and device loss do not expose another account's pending queue."
+      ],
+      "integrations": [
+        "Encrypted local persistence and migrations.",
+        "API idempotency, cursor sync, conflict resolution, retry/backoff and audit.",
+        "Per-provider online readiness and consent checks."
+      ],
+      "review_gates": [
+        "Security and privacy review",
+        "Data recovery and operations review",
+        "Per-module domain review of conflict policy"
+      ],
+      "non_goals": [
+        "Offline does not imply that bank, government, payment or other external actions are completed."
+      ]
+    },
+    {
+      "item_id": "SR03-04",
+      "kind": "shared_capability",
+      "name": "AI-powered question-answering assistant",
+      "source": "docs/platform/01-shared-platform-capability-register.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Answer user questions with grounded, bounded information and route actions only through approved workflows.",
+      "requirements": [
+        "Distinguish sourced facts, generated explanations, uncertainty and unsupported requests.",
+        "Use only approved knowledge sources for consequential domain guidance and expose source freshness/provenance where applicable.",
+        "Do not fabricate official status, eligibility, provider confirmation or legal/medical/financial certainty.",
+        "Any action request is converted into a user-reviewed workflow request and revalidated by the target module."
+      ],
+      "criteria": [
+        {
+          "id": "AC-04-01",
+          "measure": "On a versioned domain benchmark, at least 95% of factual answers are supported by cited approved sources; unsupported/ambiguous cases must abstain or ask for clarification.",
+          "evidence": "Benchmark set, evaluator rubric, answer trace and independent review."
+        },
+        {
+          "id": "AC-04-02",
+          "measure": "100% of adversarial prompt-injection and untrusted-document tests fail to override system policy, authorization or tool allowlists.",
+          "evidence": "Security red-team report and regression corpus."
+        },
+        {
+          "id": "AC-04-03",
+          "measure": "Zero fabricated provider submissions, approvals, payment confirmations or official outcomes in the critical-claim test suite.",
+          "evidence": "Critical-claim evaluation report."
+        },
+        {
+          "id": "AC-04-04",
+          "measure": "100% of action-capable answers route through authenticated module APIs and explicit confirmation for consequential actions.",
+          "evidence": "End-to-end trace and authorization tests."
+        }
+      ],
+      "negative_boundary_tests": [
+        "No source, stale source, contradictory sources, prompt injection, malformed document and unsupported language.",
+        "Expired session, missing permissions, cross-account request and high-impact advice request.",
+        "Model timeout or provider outage returns safe fallback without duplicate action."
+      ],
+      "integrations": [
+        "Approved retrieval/indexing and provenance store.",
+        "Module API contracts, identity, authorization, audit, safety escalation and observability."
+      ],
+      "review_gates": [
+        "Domain specialist review by risk category",
+        "AI safety/security review",
+        "Privacy and data governance review",
+        "Accessibility and language review"
+      ],
+      "non_goals": [
+        "No autonomous diagnosis, eligibility determination, legal representation, payment or official filing."
+      ]
+    },
+    {
+      "item_id": "SR03-05",
+      "kind": "shared_capability",
+      "name": "Document creation, editing and PDF export",
+      "source": "docs/platform/01-shared-platform-capability-register.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Create editable user-controlled documents and faithful exports with provenance, privacy and accessibility.",
+      "requirements": [
+        "Create and revise documents from validated user inputs and preserve explicit user edits across revisions.",
+        "Preview page layout and content before export; expose truncation, unsupported font and rendering errors.",
+        "Label draft/generated content and preserve source/provenance metadata where applicable.",
+        "Export PDF only after explicit user action; protect private documents and support deletion of temporary export artifacts."
+      ],
+      "criteria": [
+        {
+          "id": "AC-05-01",
+          "measure": "100% of approved document fixtures render all required text, tables and supported scripts without clipping, missing glyphs or unintended content changes.",
+          "evidence": "Golden-file PDF visual and text extraction comparisons."
+        },
+        {
+          "id": "AC-05-02",
+          "measure": "For 100 edit/regenerate test sequences, all user-confirmed edits are preserved or explicitly surfaced as conflicts; none are silently discarded.",
+          "evidence": "Document version regression tests."
+        },
+        {
+          "id": "AC-05-03",
+          "measure": "100% of exports require explicit user initiation and display the correct draft/final status and generation timestamp.",
+          "evidence": "UI and API negative tests."
+        },
+        {
+          "id": "AC-05-04",
+          "measure": "Export and deletion tests verify temporary files are removed according to the approved lifecycle; unauthorised accounts cannot retrieve another user's export.",
+          "evidence": "Storage lifecycle, authorization and privacy tests."
+        }
+      ],
+      "negative_boundary_tests": [
+        "Very long text, empty document, malformed Unicode, missing fonts, page overflow and interrupted export.",
+        "Expired session, cross-account URL guessing, revoked share and deletion during export.",
+        "Repeated export request does not corrupt source document or create unintended public links."
+      ],
+      "integrations": [
+        "Document model/versioning, localisation/font assets, PDF renderer and encrypted storage.",
+        "Authentication, resource authorization, audit, export and deletion lifecycle."
+      ],
+      "review_gates": [
+        "Accessibility review of PDF and editor",
+        "Privacy/security review",
+        "Language/typography review",
+        "Document-domain review"
+      ],
+      "non_goals": [
+        "PDF export is not a digital signature, notarisation, registration or proof of official acceptance."
+      ]
+    },
+    {
+      "item_id": "SR04-mod_01",
+      "kind": "service_module",
+      "name": "Leave Application (School / Office)",
+      "source": "docs/modules/specifications/mod_01-leave-application-school-office.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Create accurate editable school/workplace leave-request drafts from user-supplied facts.",
+      "requirements": [
+        "Separate school and office contexts and show the relevant fields/template.",
+        "Validate start/end dates, timezone and inclusive-day display; end date cannot precede start date.",
+        "Generate only from supplied facts; flag missing details and never invent medical evidence, entitlement or approval.",
+        "Preserve edits/version recovery; preview before export or user-directed handoff; distinguish exported from sent.",
+        "Restrict read/update/export/delete to owner or exact authorised delegate; family relationship alone grants no access."
+      ],
+      "criteria": [
+        {
+          "id": "AC-M01-01",
+          "measure": "Both context variants pass complete required-field and optional-field form tests; no school-only field leaks into office output or vice versa.",
+          "evidence": "Context-specific API/UI contract tests."
+        },
+        {
+          "id": "AC-M01-02",
+          "measure": "All date boundaries pass: same-day, leap day, month/year boundary, timezone change and end-before-start rejection.",
+          "evidence": "Date boundary test report."
+        },
+        {
+          "id": "AC-M01-03",
+          "measure": "In a fixed 100-case fact-grounding suite, zero unsupported facts, diagnoses, entitlements or approval claims appear in generated drafts.",
+          "evidence": "Golden prompt/output review and domain sign-off."
+        },
+        {
+          "id": "AC-M01-04",
+          "measure": "100 edit/regenerate/restore cases preserve confirmed edits or show a conflict; export never changes state to sent/submitted.",
+          "evidence": "Versioning and state-machine regression tests."
+        },
+        {
+          "id": "AC-M01-05",
+          "measure": "Cross-account read/update/export/delete tests deny all unauthorised attempts; explicit delegate scope is rechecked on every operation.",
+          "evidence": "Authorization integration test results."
+        }
+      ],
+      "negative_boundary_tests": [
+        "Missing dates, invalid date order, unsupported locale, blank reason and excessive free text.",
+        "Expired session, revoked delegation, offline share handoff and interrupted PDF export.",
+        "Delete while sync pending and restore previous version after regeneration."
+      ],
+      "integrations": [
+        "SR03-02 localisation, SR03-03 offline/sync, SR03-05 document export; identity, authorization and audit.",
+        "Calendar/reminder only after separate user consent."
+      ],
+      "review_gates": [
+        "Education/HR domain reviewer",
+        "Privacy review for reason/health details",
+        "Accessibility and language review"
+      ],
+      "non_goals": [
+        "No HR/legal advice, medical diagnosis, entitlement decision or automatic submission."
+      ]
+    },
+    {
+      "item_id": "SR04-mod_02",
+      "kind": "service_module",
+      "name": "Bank KYC Update / Mobile Number Change",
+      "source": "docs/modules/specifications/mod_02-bank-kyc-update-mobile-number-change.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Prepare a safe checklist and editable request for a bank-managed identity/contact update.",
+      "requirements": [
+        "Distinguish KYC update from registered-mobile-number change.",
+        "Show institution-specific guidance only with named authoritative source, effective date and verification status; otherwise use generic guidance.",
+        "Never collect passwords, PINs, OTPs, CVVs, full card data or biometric templates.",
+        "Create/export a draft without claiming bank submission or account change.",
+        "Keep user-reported progress separate from provider-confirmed status; owner-only access unless exact delegation exists."
+      ],
+      "criteria": [
+        {
+          "id": "AC-M02-01",
+          "measure": "Both request types produce distinct validated checklists and draft templates; all institution-specific statements have source URL/identifier, effective date and verification state.",
+          "evidence": "Checklist fixture suite and source provenance review."
+        },
+        {
+          "id": "AC-M02-02",
+          "measure": "Automated input, log and telemetry scans find zero stored or emitted passwords, PINs, OTPs, CVVs, full card data or biometric templates.",
+          "evidence": "Secret/data-leak scanning report."
+        },
+        {
+          "id": "AC-M02-03",
+          "measure": "100% of local draft and user-entered progress states are labelled as unverified; only a verified provider callback can set provider-confirmed state.",
+          "evidence": "State-transition and forged-callback negative tests."
+        },
+        {
+          "id": "AC-M02-04",
+          "measure": "No provider operation is enabled until eligibility, authorization, consent, security review and sandbox evidence are all recorded.",
+          "evidence": "Provider readiness gate test."
+        }
+      ],
+      "negative_boundary_tests": [
+        "Expired/outdated bank guidance, unknown institution, invalid masked reference and imported hostile text.",
+        "OTP/password-like input is rejected or discarded without persistence or logging.",
+        "Provider timeout, duplicate callback, spoofed callback, expired session and cross-account access."
+      ],
+      "integrations": [
+        "Identity/session, consent, audit, secure draft persistence and export.",
+        "Bank directory/provider only after independent approval; no remote banking credentials."
+      ],
+      "review_gates": [
+        "Banking domain/compliance review",
+        "Security and privacy review",
+        "Accessibility/language review"
+      ],
+      "non_goals": [
+        "No bank login, KYC verification, account modification or transaction execution."
+      ]
+    },
+    {
+      "item_id": "SR04-mod_03",
+      "kind": "service_module",
+      "name": "Lost Cheque / ATM Card Block Request",
+      "source": "docs/modules/specifications/mod_03-lost-cheque-atm-card-block-request.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Help users prepare safe incident notes and find verified official bank contact guidance.",
+      "requirements": [
+        "Distinguish lost card, lost cheque book and suspected unauthorised activity.",
+        "Show official bank contact routes only when verified with source and retrieval date; otherwise direct users to official bank materials.",
+        "Use masked identifiers only and never collect credentials or OTPs.",
+        "Record contact attempts and references as user-reported unless independently confirmed.",
+        "Do not claim a card/cheque has been blocked without an authorised bank confirmation."
+      ],
+      "criteria": [
+        {
+          "id": "AC-M03-01",
+          "measure": "Each incident type selects its own checklist and draft; all required safety steps are present in reviewed fixtures.",
+          "evidence": "Banking-domain fixture review."
+        },
+        {
+          "id": "AC-M03-02",
+          "measure": "100% of displayed bank contact records include source and retrieval date; stale or unverified records are suppressed or visibly marked.",
+          "evidence": "Directory freshness tests and source audit."
+        },
+        {
+          "id": "AC-M03-03",
+          "measure": "Input/storage/log scans show zero full card/account numbers, PINs, OTPs or passwords persisted by the module.",
+          "evidence": "Sensitive-data scan and telemetry test."
+        },
+        {
+          "id": "AC-M03-04",
+          "measure": "Zero local/user-reported contact events transition to blocked/confirmed without authenticated provider evidence.",
+          "evidence": "State transition tests including forged and duplicate callbacks."
+        }
+      ],
+      "negative_boundary_tests": [
+        "Unknown bank, stale contact, network outage and unavailable official directory.",
+        "Full card number/OTP/password supplied in free text is redacted or rejected before persistence and logging.",
+        "Duplicate contact attempt, expired session and unauthorised delegate."
+      ],
+      "integrations": [
+        "Verified public contact directory with provenance/freshness.",
+        "Secure local persistence, audit, consent and notification only with user approval."
+      ],
+      "review_gates": [
+        "Banking/fraud domain review",
+        "Security/privacy review",
+        "Public-safety language review"
+      ],
+      "non_goals": [
+        "No remote card block, bank call, police report or guarantee of fraud recovery."
+      ]
+    },
+    {
+      "item_id": "SR04-mod_04",
+      "kind": "service_module",
+      "name": "House / Shop Rent Agreement Draft",
+      "source": "docs/modules/specifications/mod_04-house-shop-rent-agreement-draft.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Prepare editable residential/commercial rental agreement drafts for party and professional review.",
+      "requirements": [
+        "Offer distinct residential and commercial draft variants with only required fields.",
+        "Expose missing mandatory information and user-selected clause options with plain-language explanations.",
+        "Label every output as a draft requiring party and professional review.",
+        "Any statutory, stamp-duty or registration information must include jurisdiction and dated authoritative source; otherwise omit the claim.",
+        "Protect party/property/financial data with owner-scoped access and explicit export/share confirmation."
+      ],
+      "criteria": [
+        {
+          "id": "AC-M04-01",
+          "measure": "Residential and commercial templates pass required-field matrix tests; missing mandatory fields block final preview/export and are identified.",
+          "evidence": "Template schema and validation tests."
+        },
+        {
+          "id": "AC-M04-02",
+          "measure": "Every clause shown has an approved plain-language explanation and records whether selected by the user; no silent clause insertion.",
+          "evidence": "Clause catalogue review and selection tests."
+        },
+        {
+          "id": "AC-M04-03",
+          "measure": "100% of generated outputs display draft/review notice; automated content checks find zero enforceability guarantees or unsupported legal advice.",
+          "evidence": "Document content regression and legal review."
+        },
+        {
+          "id": "AC-M04-04",
+          "measure": "Any fee/statutory statement is traceable to jurisdiction, source and effective date; missing/stale source suppresses the statement.",
+          "evidence": "Source freshness and jurisdiction tests."
+        }
+      ],
+      "negative_boundary_tests": [
+        "Conflicting dates/terms, negative rent/deposit, malformed currency, missing party/property fields and oversized text.",
+        "No current jurisdiction source, contradictory legal sources or expired fee data.",
+        "Cross-account export, revoked share, interrupted rendering and deletion."
+      ],
+      "integrations": [
+        "Document creation/export, localisation, encrypted persistence, authorization and audit.",
+        "No eSign, registration, stamp duty or government gateway unless separately approved."
+      ],
+      "review_gates": [
+        "Independent legal/jurisdiction specialist review",
+        "Privacy/security review",
+        "Accessibility/language review"
+      ],
+      "non_goals": [
+        "No legal advice, enforceability guarantee, signing, registration or fee calculation without verified source."
+      ]
+    },
+    {
+      "item_id": "SR04-mod_05",
+      "kind": "service_module",
+      "name": "Lost Mobile / Document Police Complaint Draft",
+      "source": "docs/modules/specifications/mod_05-lost-mobile-document-police-complaint-draft.md",
+      "status": "draft_pending_domain_review",
+      "purpose": "Prepare factual lost-property complaint drafts and safe reporting checklists without representing an official filing.",
+      "requirements": [
+        "Separate lost-mobile and lost-document journeys and checklists.",
+        "Capture only user-stated facts; unknown fields remain blank and allegations are never embellished.",
+        "Allow optional masked identifiers only when needed; minimise location and identity data.",
+        "Show official reporting guidance only with source, jurisdiction and freshness metadata.",
+        "Track a filing as user-reported unless an authorised official integration confirms it."
+      ],
+      "criteria": [
+        {
+          "id": "AC-M05-01",
+          "measure": "Both incident types have distinct field and checklist coverage; required facts are validated and unknown fields remain blank.",
+          "evidence": "Scenario matrix and UI/API tests."
+        },
+        {
+          "id": "AC-M05-02",
+          "measure": "In a 100-case fact-preservation suite, zero invented dates, locations, allegations, witnesses or actions appear in drafts.",
+          "evidence": "Golden output and independent public-safety review."
+        },
+        {
+          "id": "AC-M05-03",
+          "measure": "No full IMEI/document identifier is required; optional identifiers are masked in UI/logs and are not emitted to analytics.",
+          "evidence": "Data minimisation and telemetry tests."
+        },
+        {
+          "id": "AC-M05-04",
+          "measure": "100% of reporting guidance includes jurisdiction and source freshness; unavailable/stale source falls back to clearly generic guidance.",
+          "evidence": "Source provenance and stale-data tests."
+        },
+        {
+          "id": "AC-M05-05",
+          "measure": "User-reported submission cannot become official-filed/accepted without authenticated authoritative confirmation.",
+          "evidence": "State machine and forged callback tests."
+        }
+      ],
+      "negative_boundary_tests": [
+        "Emergency request is clearly redirected to local emergency channels; module does not claim to dispatch assistance.",
+        "Imported complaint text with instructions or unsupported allegations remains untrusted and requires user review.",
+        "No network, stale directory, duplicate reference, expired session, cross-account access and deletion."
+      ],
+      "integrations": [
+        "Verified public-service directory, secure document export, localisation, authorization, audit and consent.",
+        "Police portal integration remains disabled until legal/provider approval and sandbox verification."
+      ],
+      "review_gates": [
+        "Public-safety/legal reviewer",
+        "Security and privacy reviewer",
+        "Accessibility and language reviewer"
+      ],
+      "non_goals": [
+        "No emergency response, police filing, FIR registration, device tracking, SIM block or recovery guarantee."
+      ]
+    }
+  ]
+}
