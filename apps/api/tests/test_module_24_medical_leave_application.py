@@ -73,3 +73,14 @@ def test_medical_leave_preserves_indic_joiners_and_rejects_surrogates():
         valid = client.post("/api/v1/modules/mod_24/draft", json=payload)
     assert valid.status_code == 200
     assert "অঞ্জনা\u200d দাস" in valid.json()["draft"]
+
+
+def test_medical_leave_response_exposes_dates_and_reason_presence_only():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_24/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["leave_start"] == BASE["leave_start"]
+    assert result["leave_end"] == BASE["leave_end"]
+    assert result["reason_provided"] == "false"
+    assert "reason" not in result
