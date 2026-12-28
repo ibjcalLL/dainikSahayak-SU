@@ -133,10 +133,13 @@ export function parseUnifiedCataloguePayload(payload: unknown): UnifiedCatalogue
       || !boundedString(item.lifecycle_status, 64)) {
       throw new Error("The unified catalogue returned an invalid result.");
     }
-    if (item.kind === "module" && /^mod_\\d{2,3}$/i.test(item.id)) {
+    if (item.kind === "module" && item.id.toLowerCase().startsWith("mod_")
+      && item.id.slice(4).length >= 2 && item.id.slice(4).length <= 3
+      && [...item.id.slice(4)].every(character => character >= "0" && character <= "9")) {
       return { kind: "module", id: item.id, display_name: item.display_name, lifecycle_status: item.lifecycle_status };
     }
-    if (item.kind === "capability" && /^\\d{1,2}$/.test(item.id)) {
+    if (item.kind === "capability" && item.id.length >= 1 && item.id.length <= 2
+      && [...item.id].every(character => character >= "0" && character <= "9")) {
       return { kind: "capability", id: item.id, display_name: item.display_name, lifecycle_status: item.lifecycle_status };
     }
     throw new Error("The unified catalogue returned an unsupported result kind or identifier.");
