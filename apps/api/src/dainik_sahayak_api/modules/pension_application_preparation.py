@@ -2,7 +2,7 @@ import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 
 router = APIRouter(
     prefix="/api/v1/modules/mod_32",
@@ -30,7 +30,7 @@ class PensionPreparationRequest(BaseModel):
     jurisdiction: str = Field(min_length=2, max_length=120)
     scheme_label: str = Field(min_length=2, max_length=120)
     applicant_display_name: str | None = Field(default=None, min_length=2, max_length=100)
-    document_labels: list[str] = Field(default_factory=list, max_length=20)
+    document_labels: list[StrictStr] = Field(default_factory=list, max_length=20)
     user_notes: str | None = Field(default=None, max_length=500)
     workflow_stage: Literal["planning", "documents_gathered", "ready_for_official_review"] = "planning"
 
