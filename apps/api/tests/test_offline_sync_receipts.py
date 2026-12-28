@@ -127,3 +127,9 @@ def test_payload_digest_rejects_unsafe_unicode_object_keys(key):
 def test_payload_digest_rejects_unpaired_surrogate_string_values():
     with pytest.raises(ValueError):
         canonical_sync_payload_sha256({"value": "bad" + chr(0xD800)})
+
+
+def test_sync_payload_rejects_excessive_aggregate_json_items():
+    payload = {"items": [{"values": list(range(200))} for _ in range(100)]}
+    with pytest.raises(ValueError, match="total item count"):
+        canonical_sync_payload_sha256(payload)
