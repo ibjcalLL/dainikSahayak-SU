@@ -260,7 +260,7 @@ export default function App() {
 
       <nav className="dashboard-nav" aria-label="Main navigation">
         <a href="#home" className="nav-active">⌂ <span>Home</span></a>
-        <a href="#services">▦ <span>All services</span></a>
+        <a href="#module-directory-title">▦ <span>All dashboards</span></a>
         <a href="#my-tasks">✓ <span>My tasks</span></a>
         <a href="#ai-mitra">✦ <span>AI Mitra</span></a>
         <a href="#privacy-controls">♙ <span>Data &amp; privacy</span></a>

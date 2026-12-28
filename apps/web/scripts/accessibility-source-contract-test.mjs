@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const app = readFileSync("src/App.tsx", "utf8");
+const directory = readFileSync("src/ModuleDirectory.tsx", "utf8");
 const html = readFileSync("index.html", "utf8");
 const css = readFileSync("src/styles.css", "utf8");
 
@@ -10,7 +11,7 @@ const checks = [
   ["application has a main landmark with a stable skip-link target", /<main id="main-content"/.test(app) && /href="#main-content"/.test(app)],
   ["skip link is keyboard-revealed", /\.skip-link:focus\s*\{[^}]*transform:\s*translateY\(0\)/s.test(css)],
   ["primary navigation has an accessible landmark label", /<nav className="dashboard-nav" aria-label="Main navigation">/.test(app)],
-  ["navigation links target named page sections", /href="#home"/.test(app) && /href="#services"/.test(app) && /href="#my-tasks"/.test(app) && /href="#ai-mitra"/.test(app) && /href="#privacy-controls"/.test(app)],
+  ["navigation links target named page sections", /href="#home"/.test(app) && /href="#module-directory-title"/.test(app) && /id="module-directory-title"/.test(directory) && /href="#my-tasks"/.test(app) && /href="#ai-mitra"/.test(app) && /href="#privacy-controls"/.test(app)],
   ["text scaling controls have distinct accessible names", /aria-label="Decrease text size"/.test(app) && /aria-label="Increase text size"/.test(app)],
   ["text scaling feedback is announced politely", /aria-live="polite"[^>]*aria-label=/.test(app)],
   ["connection status uses a polite live region", /role="status" aria-live="polite" aria-atomic="true"/.test(app)],

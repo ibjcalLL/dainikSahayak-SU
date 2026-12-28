@@ -18,3 +18,23 @@ console.log("PASS: 8 module and capability directory payload validation checks")
 assert.throws(() => parseModuleDirectoryPayload({ modules: [modules[0], modules[0]] }), /duplicate identifier/);
 assert.throws(() => parseCapabilityDirectoryPayload({ capabilities: [capabilities[0], capabilities[0]] }), /duplicate identifier/);
 console.log("PASS: duplicate directory identifiers are rejected");
+
+
+const fullModuleCatalogue = Array.from({ length: 102 }, (_, index) => ({
+  module_code: `mod_${String(index + 1).padStart(2, "0")}`,
+  display_name: `Service module ${index + 1}`,
+  lifecycle_status: index % 2 ? "in_development" : "planned",
+}));
+const fullCapabilityCatalogue = Array.from({ length: 38 }, (_, index) => ({
+  capability_id: String(index + 1).padStart(2, "0"),
+  display_name: `Shared capability ${index + 1}`,
+  lifecycle_status: index % 2 ? "in_development" : "planned",
+}));
+assert.equal(parseModuleDirectoryPayload({ modules: fullModuleCatalogue }).length, 102);
+assert.equal(parseCapabilityDirectoryPayload({ capabilities: fullCapabilityCatalogue }).length, 38);
+assert.equal(
+  parseModuleDirectoryPayload({ modules: fullModuleCatalogue }).length
+    + parseCapabilityDirectoryPayload({ capabilities: fullCapabilityCatalogue }).length,
+  140,
+);
+console.log("PASS: complete 102-module + 38-capability catalogue payload (140 items) is accepted");
