@@ -24752,5 +24752,26 @@
       "specification_acceptance_section": "15. Acceptance criteria and test traceability",
       "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     }
-  ]
+  ],
+  "criteria_coverage": {
+    "sr03": {
+      "items": 38,
+      "records_with_contract_criteria": 38,
+      "detailed_capability_specifications_approved": 0,
+      "contract_approval": "pending_independent_review"
+    },
+    "sr04": {
+      "items": 102,
+      "records_with_source_acceptance_criteria": 102,
+      "table_based_specifications": 92,
+      "narrative_specifications": 10,
+      "source_criteria_total": 552,
+      "contract_approval": "pending_independent_review"
+    },
+    "overall": {
+      "items": 140,
+      "records_with_contract_criteria": 140,
+      "formally_approved": 0
+    }
+  }
 }
