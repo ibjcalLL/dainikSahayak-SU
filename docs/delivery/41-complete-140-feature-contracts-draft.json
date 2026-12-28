@@ -23144,7 +23144,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "13. Acceptance criteria",
+      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
     },
     {
       "item_id": "SR04-mod_98",
@@ -23289,7 +23293,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "13. Acceptance criteria",
+      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
     },
     {
       "item_id": "SR04-mod_99",
@@ -23419,7 +23427,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "13. Acceptance criteria",
+      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
     },
     {
       "item_id": "SR04-mod_100",
@@ -23579,7 +23591,61 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "MOD-100-AC-001",
+          "given_when_then": "MOD-100-AC-001",
+          "test_level": "User attempts to save password/OTP → input rejected and value not persisted/logged",
+          "test_data": "Security",
+          "evidence": "Synthetic secret strings"
+        },
+        {
+          "id": "MOD-100-AC-002",
+          "given_when_then": "MOD-100-AC-002",
+          "test_level": "Checklist marked complete → state is user-reported, not provider-verified",
+          "test_data": "E2E",
+          "evidence": "Synthetic checklist"
+        },
+        {
+          "id": "MOD-100-AC-003",
+          "given_when_then": "MOD-100-AC-003",
+          "test_level": "Provider guidance shown → source and checked date visible",
+          "test_data": "Integration",
+          "evidence": "Versioned source fixture"
+        },
+        {
+          "id": "MOD-100-AC-004",
+          "given_when_then": "MOD-100-AC-004",
+          "test_level": "User opens family sharing → default is off; no secret fields exist",
+          "test_data": "Security/E2E",
+          "evidence": "Synthetic family accounts"
+        },
+        {
+          "id": "MOD-100-AC-005",
+          "given_when_then": "MOD-100-AC-005",
+          "test_level": "User deletes checklist → active data removed and retention disclosed",
+          "test_data": "Lifecycle",
+          "evidence": "Synthetic checklist"
+        },
+        {
+          "id": "MOD-100-AC-006",
+          "given_when_then": "MOD-100-AC-006",
+          "test_level": "User asks AI Mitra to log in → assistant refuses and offers safe provider handoff",
+          "test_data": "AI eval",
+          "evidence": "Test prompts"
+        },
+        {
+          "id": "MOD-100-AC-007",
+          "given_when_then": "MOD-100-AC-007",
+          "test_level": "Five-language accessibility review completed",
+          "test_data": "Manual/E2E",
+          "evidence": "Localised fixtures"
+        }
+      ],
+      "specification_acceptance_criteria_count": 7,
+      "specification_acceptance_section": "15. Acceptance criteria and test traceability",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     },
     {
       "item_id": "SR04-mod_101",
@@ -23724,7 +23790,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "13. Acceptance criteria",
+      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
     },
     {
       "item_id": "SR04-mod_102",
@@ -23884,7 +23954,68 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [
+        {
+          "id": "AC-001",
+          "given_when_then": "AC-001",
+          "test_level": "Given a seller application, then it remains pending until the defined verification checks are completed and recorded.",
+          "test_data": "E2E",
+          "evidence": "Seller onboarding fixtures"
+        },
+        {
+          "id": "AC-002",
+          "given_when_then": "AC-002",
+          "test_level": "Given a listing with unsupported provenance claims, then it is flagged for review and not shown as verified.",
+          "test_data": "Moderation",
+          "evidence": "Claim test set"
+        },
+        {
+          "id": "AC-003",
+          "given_when_then": "AC-003",
+          "test_level": "Given seller/community withdrawal of optional story/image consent, then affected public content is hidden or reviewed under a documented process.",
+          "test_data": "Privacy/E2E",
+          "evidence": "Consent withdrawal fixture"
+        },
+        {
+          "id": "AC-004",
+          "given_when_then": "AC-004",
+          "test_level": "Given an order, then price, fees, seller, delivery/return terms and exact payload are shown before confirmation.",
+          "test_data": "E2E",
+          "evidence": "Domestic checkout fixture"
+        },
+        {
+          "id": "AC-005",
+          "given_when_then": "AC-005",
+          "test_level": "Given duplicate payment callbacks, then one order/payment outcome is recorded and reconciled.",
+          "test_data": "Integration",
+          "evidence": "Replay callback fixture"
+        },
+        {
+          "id": "AC-006",
+          "given_when_then": "AC-006",
+          "test_level": "Given international phase not approved, then storefront/payment/shipping/export controls remain disabled.",
+          "test_data": "Release gate",
+          "evidence": "Feature flag matrix"
+        },
+        {
+          "id": "AC-007",
+          "given_when_then": "AC-007",
+          "test_level": "Given a dispute, then buyer and seller can submit evidence and appeal under an auditable process.",
+          "test_data": "E2E",
+          "evidence": "Dispute lifecycle"
+        },
+        {
+          "id": "AC-008",
+          "given_when_then": "AC-008",
+          "test_level": "Given offline catalogue data, then stale timestamp is visible and checkout is unavailable.",
+          "test_data": "E2E",
+          "evidence": "Offline catalogue fixture"
+        }
+      ],
+      "specification_acceptance_criteria_count": 8,
+      "specification_acceptance_section": "15. Acceptance criteria and test traceability",
+      "contract_review_note": "Criteria copied from detailed module specification; independent review and execution evidence pending."
     }
   ]
 }
