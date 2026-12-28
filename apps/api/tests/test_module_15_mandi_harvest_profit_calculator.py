@@ -22,13 +22,13 @@ def test_mandi_estimator_calculates_revenue_costs_and_profit():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_15/estimate", json=_payload())
 
-    assert response.status_code == "20.00"0
+    assert response.status_code == 200
     result = response.json()
     assert result["module_code"] == "mod_15"
     assert result["estimated_harvest_quantity_quintals"] == "20.00"
     assert result["estimated_gross_revenue"] == "50000.00"
     assert result["estimated_cultivation_cost"] == "10000.00"
-    assert result["estimated_harvesting_cost"] == "20.00"00
+    assert result["estimated_harvesting_cost"] == "2000.00"
     assert result["estimated_transport_cost"] == "1000.00"
     assert result["estimated_total_cost"] == "13800.00"
     assert result["estimated_net_profit"] == "36200.00"
@@ -109,7 +109,7 @@ def test_mandi_estimator_accepts_documented_upper_bounds_with_finite_results():
     result = response.json()
     assert result["estimated_harvest_quantity_quintals"] == "1000000000.00"
     assert result["estimated_gross_revenue"] == "10000000000000000.00"
-    assert result["estimated_net_profit"] > 0
+    assert Decimal(result["estimated_net_profit"]) > 0
     for key, value in result.items():
         if key.startswith("estimated_"):
             assert isinstance(value, str)
@@ -153,7 +153,7 @@ def test_mandi_estimator_uses_decimal_arithmetic_for_fractional_inputs():
     result = response.json()
     assert result["estimated_harvest_quantity_quintals"] == "0.03"
     assert result["estimated_gross_revenue"] == "0.00"
-    assert result["estimated_total_cost"] == "0.00"2
+    assert result["estimated_total_cost"] == "0.02"
     assert result["estimated_net_profit"] == "-0.02"
 
 
