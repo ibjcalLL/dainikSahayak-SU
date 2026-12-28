@@ -106,3 +106,13 @@ def test_udyam_prepare_rejects_unapproved_language():
         )
 
     assert response.status_code == 422
+
+
+def test_udyam_prepare_rejects_undeclared_sensitive_fields():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_33/prepare",
+            json=_payload(pan_number="0000000000"),
+        )
+    assert response.status_code == 422
+    assert "0000000000" not in response.text
