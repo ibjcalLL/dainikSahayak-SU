@@ -81,3 +81,9 @@ def test_password_hash_rejects_control_characters(password):
 def test_password_verification_fails_closed_for_control_characters():
     password_hash = hash_password("Correct-Horse-Battery-42!")
     assert not verify_password("Correct-Horse-\nBattery-42!", password_hash)
+
+
+@pytest.mark.parametrize("password", ["valid-length-\u202e-password", "valid-length-\u200b-password"])
+def test_password_hash_rejects_invisible_formatting_characters(password):
+    with pytest.raises(ValueError, match="control or invisible formatting"):
+        hash_password(password)
