@@ -26,7 +26,7 @@ def hash_password(password: str) -> str:
     if len(password) > 1024:
         raise ValueError("Password is too long")
     if _password_has_unsafe_controls(password):
-        raise ValueError("Password contains control or invisible formatting characters")
+        raise ValueError("Password contains control characters or invisible formatting characters")
     try:
         return _password_hasher.hash(password)
     except UnicodeError as error:
