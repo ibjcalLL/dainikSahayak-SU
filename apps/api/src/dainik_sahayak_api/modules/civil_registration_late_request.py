@@ -1,11 +1,17 @@
 import unicodedata
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_19", tags=["mod_19-civil-registration-late-request"])
+_INDIA_TIMEZONE = ZoneInfo("Asia/Kolkata")
+
+
+def india_today() -> date:
+    return datetime.now(_INDIA_TIMEZONE).date()
 
 EventType = Literal["birth", "death"]
 RegistrationSearch = Literal["not_checked", "no_record_found_user_reported", "record_found_user_reported", "unsure"]
@@ -61,7 +67,7 @@ class CivilRegistrationLateRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_event_date(self):
-        if self.event_date > date.today():
+        if self.event_date > india_today():
             raise ValueError("Event date cannot be in the future.")
         return self
 
@@ -110,7 +116,7 @@ def create_civil_registration_late_request(payload: CivilRegistrationLateRequest
     )
     return {
         "module_code": "mod_19",
-        "generated_on": date.today().isoformat(),
+        "generated_on": india_today().isoformat(),
         "module_name": "Birth / Death Certificate Late Registration Request",
         "event_type": payload.event_type,
         "event_date": payload.event_date.isoformat(),
