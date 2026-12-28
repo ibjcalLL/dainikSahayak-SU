@@ -44,6 +44,7 @@ def calculate_gst_and_profit(payload: GstProfitRequest) -> dict[str, float | str
         "additional_expenses": _rounded(payload.additional_expenses),
         "total_cost": _rounded(total_cost),
         "profit_before_tax_adjustments": _rounded(gross_profit),
+        "profit_status": "profit" if gross_profit > 0 else "break_even" if gross_profit == 0 else "loss",
         "sales_margin_percent": _rounded(margin_percent),
         "cost_markup_percent": _rounded(markup_percent),
         "persistence": "not_saved",
