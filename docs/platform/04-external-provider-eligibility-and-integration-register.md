@@ -103,3 +103,29 @@ No later phase is implied to be approved by approval of an earlier phase.
 All 14 integration families are **Unidentified** at provider level. This is intentional: the project must not assume access to UPI, DigiLocker, eSign, government APIs, bank data, healthcare systems or other services before formal eligibility and approval.
 
 **No external provider has been selected, authorised, connected or tested by this document.**
+
+## 9. Admin-controlled provider authorization workflow
+
+The administrator is the accountable control-plane operator for provider selection and activation. This does not grant the administrator authority to self-approve eligibility, legal/privacy, security or operational reviews.
+
+### Workflow and decision rights
+
+1. Select candidate — administrator only. Select a provider for one integration family and record official identity, purpose, proposed scopes and evidence references. Selection does not connect it.
+2. Eligibility review — independent eligibility reviewer. Confirm official provider identity, organisational/use-case eligibility, current API access route and written terms.
+3. Legal review — independent legal reviewer. Review jurisdiction, contractual terms, regulatory obligations, liability and permitted use.
+4. Privacy review — independent privacy reviewer. Review data minimisation, consent, lawful purpose, retention/deletion, residency and subprocessors.
+5. Sandbox authorization — administrator records provider-granted access. Require written evidence of the provider's sandbox grant and completed eligibility, legal and privacy reviews. This records sandbox access; it does not enable production calls.
+6. Security review — independent security reviewer. Verify threat model, scopes, secret storage, callback authentication, replay protection, logging, incident response and test results.
+7. Pilot/operations review — independent operations reviewer. Verify support, monitoring, rollback, quotas, failure handling and bounded pilot evidence.
+8. Production activation — selecting administrator only. Enable only after five distinct specialist reviewers have approved with evidence: eligibility, legal, privacy, security and operations. The administrator cannot occupy any of those reviewer slots.
+9. Suspend/revoke — administrator or security reviewer may suspend immediately; administrator may revoke. Suspension disables external calls. Re-enablement requires a fresh review/approval cycle, not a client-side toggle.
+
+### Enforcement and audit requirements
+
+- Derive administrator and reviewer roles only from a verified server-side identity/session and database role assignments. Never accept role, actor ID, provider status or external_calls_enabled from the browser/mobile client as trusted input.
+- Every state transition must be server-side, transactional, version-checked and recorded in the append-only audit trail with actor, action, integration ID, timestamp, outcome, evidence reference and correlation ID. Never log credentials, access tokens or customer payloads.
+- Use separate reviewer identities for all five specialist approvals. The selecting administrator cannot approve their own review gates; one person cannot fill multiple independent reviewer roles.
+- Provider credentials are stored only in a managed secret store, scoped to one integration/environment, and never in Git, mobile bundles, database review evidence or logs.
+- Default state is unidentified; external calls remain disabled in every state except explicitly activated production_approved.
+- A provider's own authorization, sandbox invitation or API key is not our internal approval. Both sides' authorization must be evidenced.
+- This workflow is not yet exposed as an active admin API: the admin profile remains inactive until authentication, server-side RBAC, session lifecycle, audit persistence and independent security acceptance are complete.
