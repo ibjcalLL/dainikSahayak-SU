@@ -70,3 +70,16 @@ const standardRequest = lowDataRequestInit(getNetworkProfile({ onLine: true }));
 assert.equal(standardRequest.priority, "auto", "normal requests retain automatic fetch priority");
 
 console.log(`PASS: ${cases.length + 2} network profile and request-policy checks`);
+
+const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+try {
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: undefined });
+  assert.deepEqual(getNetworkProfile(), {
+    effectiveType: "unknown", saveData: false, downlinkMbps: null, rttMs: null,
+    constrained: false, label: "standard", reason: "normal"
+  }, "server-side callers without navigator receive a conservative unknown profile");
+} finally {
+  if (originalNavigator) Object.defineProperty(globalThis, "navigator", originalNavigator);
+  else delete globalThis.navigator;
+}
+console.log("PASS: network profile can be evaluated in a server-side runtime");
