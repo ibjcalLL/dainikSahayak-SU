@@ -145,3 +145,13 @@ def test_certificate_draft_normalises_decomposed_unicode_names():
     assert response.status_code == 200
     assert "Café Das" in response.json()["draft"]
     assert "Cafe\u0301 Das" not in response.json()["draft"]
+
+
+def test_character_domicile_response_exposes_declared_request_context():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_20/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["certificate_type"] == BASE["certificate_type"]
+    assert result["purpose"] == BASE["purpose"]
+    assert result["supporting_document_category_count"] == str(len(BASE["supporting_document_categories"]))
