@@ -52,3 +52,9 @@ def test_cursor_pagination_rejects_invalid_or_unbounded_maximum_limits(max_limit
 def test_cursor_pagination_rejects_non_snapshot_or_text_sequences(items):
     with pytest.raises(ValueError, match="non-text sequence"):
         paginate_with_cursor(items, limit=2, scope="modules", secret=SECRET)
+
+
+@pytest.mark.parametrize("scope,secret", [("bad" + chr(10) + "scope", SECRET), ("modules", b"short")])
+def test_cursor_pagination_validates_configuration_on_terminal_empty_page(scope, secret):
+    with pytest.raises(ValueError):
+        paginate_with_cursor([], limit=10, scope=scope, secret=secret)
