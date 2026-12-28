@@ -6,51 +6,53 @@
 
 ## Original shared capabilities: 01–18
 
-| No. | Capability |
+| No. | Capability | Accountable owner |
 |---:|---|
-| 01 | Multilingual voice assistant |
-| 02 | Bengali, Banglish, Hindi, Hinglish and English interface |
-| 03 | Offline and online operating modes |
-| 04 | AI-powered question-answering assistant |
-| 05 | Document creation, editing and PDF export |
-| 06 | OCR and document scanning |
-| 07 | Speech-to-text and text-to-speech |
-| 08 | Family profiles and controlled sharing |
-| 09 | Daily reminders and intelligent notifications |
-| 10 | Secure local database and backup |
-| 11 | Verified UPI payment integration |
-| 12 | Location-aware service discovery |
-| 13 | Search across all services |
-| 14 | One-command workflows across multiple services |
-| 15 | Plugin architecture for future expansion |
-| 16 | Accessibility support for senior citizens |
-| 17 | Data export, deletion and privacy controls |
-| 18 | Modular architecture for future expansion to 100+ services |
-
+| 01 | Multilingual voice assistant | Dr. Patitpaban Pal |
+| 02 | Bengali, Banglish, Hindi, Hinglish and English interface | Dr. Patitpaban Pal |
+| 03 | Offline and online operating modes | Dr. Patitpaban Pal |
+| 04 | AI-powered question-answering assistant | Dr. Patitpaban Pal |
+| 05 | Document creation, editing and PDF export | Dr. Patitpaban Pal |
+| 06 | OCR and document scanning | Dr. Patitpaban Pal |
+| 07 | Speech-to-text and text-to-speech | Dr. Patitpaban Pal |
+| 08 | Family profiles and controlled sharing | Dr. Patitpaban Pal |
+| 09 | Daily reminders and intelligent notifications | Dr. Patitpaban Pal |
+| 10 | Secure local database and backup | Dr. Patitpaban Pal |
+| 11 | Verified UPI payment integration | Dr. Patitpaban Pal |
+| 12 | Location-aware service discovery | Dr. Patitpaban Pal |
+| 13 | Search across all services | Dr. Patitpaban Pal |
+| 14 | One-command workflows across multiple services | Dr. Patitpaban Pal |
+| 15 | Plugin architecture for future expansion | Dr. Patitpaban Pal |
+| 16 | Accessibility support for senior citizens | Dr. Patitpaban Pal |
+| 17 | Data export, deletion and privacy controls | Dr. Patitpaban Pal |
+| 18 | Modular architecture for future expansion to 100+ services | Dr. Patitpaban Pal |
 ## Additional shared capabilities: 19–38
 
 | No. | Capability |
 |---:|---|
-| 19 | Personalised Smart Dashboard |
-| 20 | Intelligent Task Automation |
-| 21 | Universal Form Autofill Engine |
-| 22 | Document Authenticity & Verification Adapter |
-| 23 | Digital Signature & eSign Integration |
-| 24 | Government Integration Gateway |
-| 25 | DigiLocker Integration Adapter |
-| 26 | UPI Payment Gateway Adapter |
-| 27 | Smart Notification Delivery (push, SMS, email) |
-| 28 | Family Emergency Alert Engine |
-| 29 | Voice Command Workflow Engine |
-| 30 | Intelligent Recommendation Engine |
-| 31 | User Feedback & Rating Engine |
-| 32 | Helpdesk & Support Engine |
-| 33 | Data Import & Export Engine |
-| 34 | Low-Bandwidth Optimisation Engine |
-| 35 | Advanced Fraud & Risk Detection |
-| 36 | Automated Backup & Disaster Recovery |
-| 37 | Service Quality & Availability Monitoring |
-| 38 | Admin & Platform Management Console |
+| 19 | Personalised Smart Dashboard | Dr. Patitpaban Pal |
+| 20 | Intelligent Task Automation | Dr. Patitpaban Pal |
+| 21 | Universal Form Autofill Engine | Dr. Patitpaban Pal |
+| 22 | Document Authenticity & Verification Adapter | Dr. Patitpaban Pal |
+| 23 | Digital Signature & eSign Integration | Dr. Patitpaban Pal |
+| 24 | Government Integration Gateway | Dr. Patitpaban Pal |
+| 25 | DigiLocker Integration Adapter | Dr. Patitpaban Pal |
+| 26 | UPI Payment Gateway Adapter | Dr. Patitpaban Pal |
+| 27 | Smart Notification Delivery (push, SMS, email) | Dr. Patitpaban Pal |
+| 28 | Family Emergency Alert Engine | Dr. Patitpaban Pal |
+| 29 | Voice Command Workflow Engine | Dr. Patitpaban Pal |
+| 30 | Intelligent Recommendation Engine | Dr. Patitpaban Pal |
+| 31 | User Feedback & Rating Engine | Dr. Patitpaban Pal |
+| 32 | Helpdesk & Support Engine | Dr. Patitpaban Pal |
+| 33 | Data Import & Export Engine | Dr. Patitpaban Pal |
+| 34 | Low-Bandwidth Optimisation Engine | Dr. Patitpaban Pal |
+| 35 | Advanced Fraud & Risk Detection | Dr. Patitpaban Pal |
+| 36 | Automated Backup & Disaster Recovery | Dr. Patitpaban Pal |
+| 37 | Service Quality & Availability Monitoring | Dr. Patitpaban Pal |
+| 38 | Admin & Platform Management Console | Dr. Patitpaban Pal |
+## Capability accountability
+
+Dr. Patitpaban Pal is the accountable owner for all 38 shared capabilities (01–38), including product direction, design authority, content/editorial ownership, change/edit authority and permission-governance ownership. Specialist engineering, security, privacy, legal, financial, accessibility, language and independent review roles remain separate and must be fulfilled as required.
 
 ## Capability governance
 
