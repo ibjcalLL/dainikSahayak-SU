@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
   "generated_from_ref": "main",
-  "source_commit": "a80c4d6121cf933fe7b8c12f66bf26a9f92e4967",
+  "source_commit": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
   "generated_at_utc": "2026-12-29",
   "scope": {
     "service_modules": 102,
@@ -19,7 +19,7 @@
     ]
   },
   "baseline": {
-    "main_sha": "a80c4d6121cf933fe7b8c12f66bf26a9f92e4967",
+    "main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
     "pull_requests": {
       "created": 358,
       "merged": 343,
@@ -100,8 +100,10 @@
     "refreshed_at_utc": "2026-12-29",
     "reconciliation_note": "Refreshed against current main; item statuses synchronized from authoritative SR-03/SR-04 matrices. No item promoted to accepted.",
     "audited_main_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
-    "latest_main_sha_at_reconciliation": "d55771fbd5882af8c2b14f9bdada13e1575986f6",
-    "reconciliation_date": "2026-12-29"
+    "latest_main_sha_at_reconciliation": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
+    "reconciliation_date": "2026-12-29",
+    "full_tree_audit_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
+    "full_tree_audit_note": "Mapped-path presence was fully audited at full_tree_audit_sha. Current main baseline is refreshed to latest_main_sha_at_reconciliation; a new full-tree path revalidation is still required before treating every mapped path as current-main verified."
   },
   "dependency_mapping": {
     "group_level_mapping": "present",
@@ -12794,7 +12796,7 @@
   },
   "continuous_acceptance_reconciliation": {
     "audited_source_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
-    "latest_main_sha_at_reconciliation": "d55771fbd5882af8c2b14f9bdada13e1575986f6",
+    "latest_main_sha_at_reconciliation": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
     "sr03_status_counts": {
       "partial_evidence_only": 20,
       "not_verified": 18
@@ -12820,12 +12822,13 @@
       "formal_contract_approvals": 0
     },
     "next_gates": [
-      "Complete and approve all 38 detailed SR-03 contracts",
-      "Manually complete/validate 21 SR-04 criteria records not parsed from structured tables",
-      "Independently review and approve all 140 contracts",
-      "Appoint named independent reviewers for each risk-assigned role slot",
-      "Run item-specific acceptance evidence against exact commits",
-      "Record acceptance individually only after every applicable gate passes"
-    ]
+      "Revalidate all mapped artifacts and integration paths against current main SHA bcaeaba92c801ea464ee2e4a0c5144460b3fdffd.",
+      "Independently review and approve all 140 versioned feature contracts; owner scope/governance approval is not specialist approval.",
+      "Appoint named, conflict-screened independent reviewers to all risk-required role slots; do not invent identities.",
+      "Execute per-item positive, negative, boundary, regression, integration and E2E tests on exact candidate commits.",
+      "Record security, privacy, accessibility/localisation, domain, provider and operations evidence as applicable.",
+      "Accept items individually only after every applicable gate passes; preserve 0/140 until then."
+    ],
+    "current_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd"
   }
 }

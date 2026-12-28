@@ -6511,6 +6511,10 @@
       "formal_acceptance": "none; each module remains not_accepted"
     },
     "status_policy": "Recent engineering evidence is not full module completion. Provider integrations, persistence, end-to-end workflows, domain/security/privacy/accessibility reviews and formal acceptance remain separate gates.",
-    "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted."
-  }
+    "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted.",
+    "latest_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
+    "full_tree_audit_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
+    "full_tree_revalidation": "pending"
+  },
+  "current_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd"
 }
