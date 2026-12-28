@@ -39,6 +39,13 @@ class VehicleSaleDraftRequest(BaseModel):
     )
     finance_status: Literal["unknown", "financed", "no_known_finance"] = "unknown"
 
+    @field_validator("sale_date", mode="before")
+    @classmethod
+    def require_iso_sale_date(cls, value):
+        if not isinstance(value, str):
+            raise ValueError("Enter sale_date as an ISO date string.")
+        return value
+
     @field_validator("consideration_amount", mode="before")
     @classmethod
     def require_decimal_string(cls, value):
