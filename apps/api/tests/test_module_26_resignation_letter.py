@@ -79,3 +79,11 @@ def test_resignation_preserves_indic_joiners_and_rejects_bidi_controls():
     assert valid.status_code == 200
     assert "কর্মী\u200dপরীক্ষা" in valid.json()["draft"]
     assert invalid.status_code == 422
+
+
+def test_module_exposes_reviewable_assumption_metadata():
+    with TestClient(app) as client:
+        result = client.post("/api/v1/modules/mod_26/draft", json=BASE).json()
+    assert result["module_code"] == "mod_26"
+    assert result["notice_date_user_reported"] == BASE["notice_date"]
+    assert result["handover_notes_provided"] == "true"
