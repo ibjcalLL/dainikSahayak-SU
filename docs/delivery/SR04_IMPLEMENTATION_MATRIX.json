@@ -4,10 +4,11 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "30b7372a026b19d1e49a8aafb45747ecef05f9e9",
-    "audit_date": "2026-12-28",
+    "commit": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab",
+    "audit_date": "2026-12-29",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
-    "source_tracker": "docs/modules/module-specification-tracker.md"
+    "source_tracker": "docs/modules/module-specification-tracker.md",
+    "main_commit": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab"
   },
   "scope": {
     "target": 102,
@@ -174,8 +175,18 @@
       "implementation_status": "not_verified",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/lost_cheque_atm_incident.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_03_service_slice.py",
+          "exists_on_baseline": true
+        }
+      ],
       "ui_paths": [],
       "test_execution_status": "no_dedicated_module_test_artifact_mapped",
       "integration_status": "not_verified",
@@ -229,8 +240,18 @@
       "implementation_status": "not_verified",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/rent_agreement_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_04_service_slice.py",
+          "exists_on_baseline": true
+        }
+      ],
       "ui_paths": [],
       "test_execution_status": "no_dedicated_module_test_artifact_mapped",
       "integration_status": "not_verified",
@@ -284,8 +305,18 @@
       "implementation_status": "not_verified",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/lost_property_complaint_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_05_service_slice.py",
+          "exists_on_baseline": true
+        }
+      ],
       "ui_paths": [],
       "test_execution_status": "no_dedicated_module_test_artifact_mapped",
       "integration_status": "not_verified",
@@ -418,8 +449,18 @@
       "implementation_status": "not_verified",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/cash_memo_draft.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_07_service_slice.py",
+          "exists_on_baseline": true
+        }
+      ],
       "ui_paths": [],
       "test_execution_status": "no_dedicated_module_test_artifact_mapped",
       "integration_status": "not_verified",
@@ -473,8 +514,18 @@
       "implementation_status": "not_verified",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/customer_credit_ledger_preview.py",
+          "exists_on_baseline": true
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_08_service_slice.py",
+          "exists_on_baseline": true
+        }
+      ],
       "ui_paths": [],
       "test_execution_status": "no_dedicated_module_test_artifact_mapped",
       "integration_status": "not_verified",
@@ -6354,5 +6405,15 @@
     "mapping_is_not_implementation_or_acceptance": true,
     "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance.",
     "reconciliation_note": "The live main matrix contained 71/102 mapping_evidence records and 31 missing records before command 1, not 42. Command 1 mapped mod_01–mod_21; command 2 maps mod_22–mod_31. The final matrix now has evidence records for all 102 modules."
+  },
+  "reconciliation": {
+    "audited_against_main_sha": "0b92f7bebf7c5581b0f9917bee467bca9fe26cab",
+    "audited_at_utc": "2026-12-29T02:56:00Z",
+    "inventory_items": 102,
+    "formal_acceptance_count": 0,
+    "mapped_artifact_path_entries": 180,
+    "mapped_artifact_paths_present_on_main": 180,
+    "missing_mapped_paths": [],
+    "status_policy": "No implementation, verification, or acceptance status is promoted by path reconciliation; mapped artifacts are not proof of working behaviour."
   }
 }
