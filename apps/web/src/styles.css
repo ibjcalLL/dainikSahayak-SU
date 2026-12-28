@@ -335,3 +335,23 @@ body { color:var(--ink); background:radial-gradient(ellipse at 12% 0%,#e7f5ff 0,
   .directory-launch-button { width:100%; }
 }
 @media (prefers-reduced-motion:reduce) { .directory-dashboard-card { transition:none; } }
+
+
+/* Dedicated module workflow foundation: responsive, labelled and keyboard-operable. */
+.module-workflow { margin: 24px 0; scroll-margin-top: 20px; }
+.module-workflow > .panel-heading > div { min-width: 0; }
+.module-workflow > .panel-heading p:not(.eyebrow) { max-width: 760px; color: #64748b; line-height: 1.6; }
+.module-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.module-form label { display: grid; gap: 7px; color: #334155; font-size: 13px; font-weight: 700; }
+.module-form input, .module-workflow textarea { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 12px; background: #fff; color: #172554; font: inherit; }
+.module-form button { grid-column: 1 / -1; justify-self: start; min-height: 42px; border: 0; border-radius: 10px; padding: 0 16px; background: #1559b8; color: #fff; font-weight: 750; cursor: pointer; }
+.module-checklist { display: grid; gap: 12px; margin: 20px 0; }
+.module-checklist h3 { margin: 0; color: #142f5b; }
+.module-checklist label, .module-workflow .item-dashboard > label { display: flex; align-items: flex-start; gap: 10px; color: #334155; line-height: 1.5; }
+.module-checklist input, .module-workflow .item-dashboard > label input { margin-top: 4px; accent-color: #1559b8; }
+.module-workflow textarea { resize: vertical; margin: 12px 0; line-height: 1.55; }
+@media (max-width: 640px) {
+  .module-form { grid-template-columns: 1fr; }
+  .module-form button { grid-column: 1; width: 100%; }
+  .module-workflow .panel-heading { align-items: flex-start; }
+}
