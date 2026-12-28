@@ -51,6 +51,8 @@ def _freeze_json(value: object, depth: int = 0) -> object:
                 raise ValueError("payload keys must be bounded non-empty strings")
             if any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in key):
                 raise ValueError("payload keys must not contain control or formatting characters")
+            if len(key.encode("utf-8")) > 256:
+                raise ValueError("payload keys must be bounded non-empty strings")
             normalized_key = unicodedata.normalize("NFC", key)
             if normalized_key in copied:
                 raise ValueError("payload keys contain duplicate Unicode-normalized names")
