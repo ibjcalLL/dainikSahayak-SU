@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, calculateSyncRetryAt, applySyncOperationFailure, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease, releaseSyncOperationLease } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, calculateSyncRetryAt, applySyncOperationFailure, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease, releaseSyncOperationLease, retryDeadLetteredSyncOperation } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
