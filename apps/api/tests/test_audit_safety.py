@@ -41,3 +41,12 @@ def test_control_characters_are_rejected():
 def test_invisible_unicode_formatting_and_line_controls_are_rejected(value):
     with pytest.raises(ValueError, match="invisible formatting"):
         sanitize_audit_metadata({"reason_code": value})
+
+
+@pytest.mark.parametrize("metadata", [
+    {"reason_code": "first", "REASON_CODE": "second"},
+    {" action_code ": "create", "ACTION_CODE": "delete"},
+])
+def test_duplicate_normalized_allowlisted_keys_are_rejected(metadata):
+    with pytest.raises(ValueError, match="duplicate normalized"):
+        sanitize_audit_metadata(metadata)
