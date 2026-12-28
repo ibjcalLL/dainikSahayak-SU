@@ -59,3 +59,15 @@ def test_cursor_rejects_noncanonical_base64url_pad_bits():
     alias = token[:-1] + alphabet[(last & ~padding_mask) | ((last + 1) & padding_mask)]
     with pytest.raises(ValueError, match="cursor token is invalid"):
         decode_page_cursor(token=alias, scope="modules", secret=SECRET)
+
+
+def test_cursor_rejects_signed_noncanonical_json_with_duplicate_keys():
+    import base64
+    import hashlib
+    import hmac
+
+    payload = b'{"v":1,"o":0,"s":"modules","s":"modules"}'
+    signature = hmac.new(SECRET, payload, hashlib.sha256).digest()
+    token = base64.urlsafe_b64encode(payload + signature).rstrip(b"=").decode("ascii")
+    with pytest.raises(ValueError, match="cursor token is invalid"):
+        decode_page_cursor(token=token, scope="modules", secret=SECRET)
