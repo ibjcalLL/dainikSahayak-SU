@@ -929,7 +929,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-07-SPEC-AC-1",
+          "measure": "Supported speech locales and device/browser combinations are explicitly enumerated; unsupported combinations fall back to editable text without crash.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-07-SPEC-AC-2",
+          "measure": "Capture, pause, stop and cancel states are visible; cancellation creates no retained transcript or downstream action.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-07-SPEC-AC-3",
+          "measure": "Transcript confidence/uncertainty is visible and consequential actions require user review and the same authorization/confirmation as typed input.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-08",
@@ -3692,7 +3709,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-23-SPEC-AC-1",
+          "measure": "Signature requests are bound to an exact document hash, signer identity, consent and approved provider transaction reference.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-23-SPEC-AC-2",
+          "measure": "Tampered documents, expired/replayed callbacks and mismatched signer/provider responses are rejected.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-23-SPEC-AC-3",
+          "measure": "No document is labelled signed or legally valid without authoritative provider confirmation and jurisdiction-specific review.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-24",
@@ -4368,7 +4402,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-27-SPEC-AC-1",
+          "measure": "Push, SMS and email channels require separate visible consent, scope and revocation; opted-out channels receive zero new sends.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-27-SPEC-AC-2",
+          "measure": "Queued, sent, delivered, failed and bounced states are distinct and provider callbacks are idempotent.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-27-SPEC-AC-3",
+          "measure": "Notification payloads and logs contain no unnecessary sensitive data; secrets and full personal records are never emitted.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-28",
@@ -4705,7 +4756,24 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "capability_specific_acceptance_criteria": [
+        {
+          "id": "SR03-29-SPEC-AC-1",
+          "measure": "Voice intent resolution is tested against the approved intent set; unknown/ambiguous intents ask for clarification and do not execute.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-29-SPEC-AC-2",
+          "measure": "Read-only intents require active authenticated session and module permission; consequential actions always require exact-payload review and explicit confirmation.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        },
+        {
+          "id": "SR03-29-SPEC-AC-3",
+          "measure": "Microphone capture is user-invoked only, visibly indicated and cancellable; no always-on/background listening is permitted.",
+          "evidence": "Pending feature-specific tests, specialist approval and exact-commit evidence."
+        }
+      ]
     },
     {
       "item_id": "SR03-30",
