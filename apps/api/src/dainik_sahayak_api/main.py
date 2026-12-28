@@ -379,6 +379,7 @@ def search_unified_catalogue(
     lifecycle_status: str | None = Query(
         default=None, pattern=r"^(planned|in_development|implemented|deprecated)$"
     ),
+    kind: str | None = Query(default=None, pattern=r"^(module|capability)$"),
 ) -> dict[str, object]:
     """Search service modules and shared capabilities in one bounded result set."""
     reject_unicode_control_characters(q)
@@ -388,6 +389,10 @@ def search_unified_catalogue(
     if lifecycle_status is not None:
         modules = [item for item in modules if item["lifecycle_status"] == lifecycle_status]
         capabilities = [item for item in capabilities if item["lifecycle_status"] == lifecycle_status]
+    if kind == "module":
+        capabilities = []
+    elif kind == "capability":
+        modules = []
     module_matches = rank_catalogue_items(
         modules, needle, code_key="module_code", name_key="display_name"
     ) if len(needle) >= 2 else []
