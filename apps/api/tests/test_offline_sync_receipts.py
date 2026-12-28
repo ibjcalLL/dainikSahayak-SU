@@ -109,3 +109,10 @@ def test_operation_id_cannot_be_reused_for_a_different_module(receipt_engine):
             receipt_engine, user_id=user_id, operation_id=operation_id,
             module_code="mod_02", payload={"same": True}, outcome="accepted",
         )
+
+
+@pytest.mark.parametrize("outcome", [None, 1, [], {}, True])
+def test_receipt_rejects_non_string_outcome_without_type_error(receipt_engine, outcome):
+    with pytest.raises(ValueError, match="outcome"):
+        record_offline_sync_receipt(receipt_engine, user_id=uuid.uuid4(), operation_id=uuid.uuid4(),
+            module_code="mod_01", payload={"ok": True}, outcome=outcome)
