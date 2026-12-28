@@ -509,6 +509,50 @@ export async function retryQuarantinedSyncOperation(idempotencyKey: string, now 
   }
 }
 
+/** Remove only a quarantined operation after an explicit discard decision. */
+export function discardDeadLetteredSyncOperation(
+  operations: unknown,
+  idempotencyKey: string,
+): SyncOperation[] {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!isValidSyncQueue(operations) || !uuid.test(idempotencyKey)) {
+    throw new Error("Invalid dead-letter discard request.");
+  }
+  const matching = operations.find(item => item.idempotencyKey === idempotencyKey);
+  if (!matching || matching.deadLetteredAt == null) {
+    throw new Error("Quarantined sync operation was not found.");
+  }
+  const discarded = operations.filter(item => item.idempotencyKey !== idempotencyKey);
+  if (!isValidSyncQueue(discarded)) throw new Error("Dead-letter discard produced invalid queue state.");
+  return discarded;
+}
+
+/** Persist an explicit dead-letter discard atomically; live work cannot be discarded here. */
+export async function discardQuarantinedSyncOperation(idempotencyKey: string): Promise<void> {
+  const database = await openTaskDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(OUTBOX_KEY);
+      request.onsuccess = () => {
+        try {
+          store.put(discardDeadLetteredSyncOperation(request.result ?? [], idempotencyKey), OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to discard quarantined sync operation."));
+        }
+      };
+      request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue for discard."));
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error ?? new Error("Unable to discard quarantined sync operation."));
+      transaction.onabort = () => reject(transaction.error ?? new Error("Dead-letter discard was aborted."));
+    });
+  } finally {
+    database.close();
+  }
+}
+
 /** Renew an owned sync lease without changing retry state or its idempotency key. */
 export function renewSyncOperationLease(
   operations: unknown,
