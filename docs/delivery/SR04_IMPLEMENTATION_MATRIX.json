@@ -4,7 +4,7 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "70570c8624d60e746fcdff719de6451d65c7e68f",
+    "commit": "30b7372a026b19d1e49a8aafb45747ecef05f9e9",
     "audit_date": "2026-12-28",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md"
@@ -1987,7 +1987,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_47-exam-admit-card-reminder.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "3cde05fb7b1081e4e606d3b0bd104b859e3c54b9",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_48",
@@ -2012,7 +2039,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_48-student-study-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "c9179b125668f2dc3ea9e8ebd38afc75c150ba45",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_49",
@@ -2037,7 +2091,39 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_49-online-application-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "126fe6a3f492a38a62f77fb7877d9ddf4742fb50",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_29",
+            "mod_18",
+            "mod_20",
+            "mod_92"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Candidate cross-module references require owner review; none are verified dependency edges.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_50",
@@ -2062,7 +2148,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_50-translation-letter-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "33c3b253b2f1b95d00803abaa20051af9f527cbb",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_51",
@@ -2087,7 +2200,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_51-ocr-document-reader.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "83d90058e59ccc08cd13bfe4d71947b8fb7ee27f",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_52",
@@ -2112,7 +2252,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_52-voice-typing-dictation.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "48c3c5747c9f4557f9d0d6cd94dfbb25e1486b28",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_53",
@@ -2137,7 +2304,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_53-digital-safety-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "cbf8cb0728ca4904ca494290639d817274d9b4ed",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_54",
@@ -2162,7 +2356,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_54-phone-internet-troubleshooter.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "736ab6369cf598526e5f211dbab66063f3d3f52a",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_55",
@@ -2187,7 +2408,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_55-crop-disease-identification-assistant.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "88888414dd565e5b473e78e80fab713c29072ce6",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found; the similarly named crop-input calculator is a separate module.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_56",
@@ -2212,7 +2460,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_56-weather-rainfall-alert.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "1ffea68073896d9e9e7a1c9ddab46f17fb878f4c",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_57",
@@ -2237,7 +2512,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_57-seed-fertilizer-market-comparison.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "2412f3d51645c748aa4e3bc2ad467268d52c89f1",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_58",
@@ -2262,7 +2564,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_58-farm-equipment-rental-manager.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "089c6b9e3187e9475efdf0b552b04f77a1f69ab3",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_59",
@@ -2287,7 +2616,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_59-dairy-livestock-manager.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "ba947cba79560d0db0721a3d305c4c0afb3a3068",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_60",
@@ -2312,7 +2668,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_60-farmer-marketplace.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "dac87d5f13f233c2b992bd92f06776315b2d705b",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_61",
@@ -2337,7 +2720,34 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_61-fisheries-poultry-manager.md",
+        "specification_review": "Reviewed the complete detailed specification structure and content: purpose/outcomes, scope/exclusions, functional requirements, user journey/state model, inputs/validation/outputs, data classification/lifecycle, roles/consent, offline/sync/recovery, external integrations, shared platform/AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness.",
+        "specification_commit_blob": "648f87c65b6c2f13db93133dba3415d8d016992b",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifacts are recorded in the authoritative matrix or found in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or found in the repository tree.",
+          "No module-specific API router/integration registration was found by the module-specific path audit.",
+          "Dependency audit found no explicit cross-module references in its audited specification sections; no dependency edge is verified.",
+          "Implementation behavior, execution of acceptance tests, end-to-end workflows, external provider authorisation, security/privacy review and formal acceptance remain unverified."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status and formal_acceptance fields are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_62",
@@ -3369,10 +3779,10 @@
     "total": 102,
     "mapped_before_window": 31,
     "mapped_this_command": 15,
-    "mapped_total": 46,
-    "remaining": 56,
-    "command_window": "1/5",
+    "mapped_total": 61,
+    "remaining": 41,
+    "command_window": "2/5",
     "mapping_is_not_implementation_or_acceptance": true,
-    "mapping_rule": "A module is mapped when its catalogue/specification identity, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance."
+    "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance."
   }
 }
