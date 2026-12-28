@@ -2772,7 +2772,44 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_62-family-emergency-contact-manager.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (13139 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "11b1338d74311d8c1fd2fc767cc56d25cd5a3ff0",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_63",
@@ -2797,7 +2834,48 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_63-family-document-vault.md",
+        "specification_review": "Reviewed the complete 23-heading detailed specification (19862 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (6 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "5a6dee16af105f376a33d9266825d21fcde251b9",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_83",
+            "mod_43",
+            "mod_98"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Candidate cross-module references mod_83, mod_43, mod_98 require owner/contract review; none is a verified dependency edge.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_64",
@@ -2822,7 +2900,44 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_64-household-maintenance-manager.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (12684 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "7e8259731ed364e823fd4e321bab39a29e1623af",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_65",
@@ -2847,7 +2962,44 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_65-home-inventory-manager.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (12597 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "7e525c0123ca2a7da301b90b38c2bf4e13017e18",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_66",
@@ -2872,7 +3024,44 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_66-family-task-responsibility-manager.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (12611 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "167e53406afc2565a72b763bd1eda2c2b48645c2",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_67",
@@ -2897,7 +3086,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_67-travel-journey-planner.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (13133 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "630f21d64d4f0abc6f68e6293e6154f134151f9b",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_71"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Candidate cross-module references mod_71 require owner/contract review; none is a verified dependency edge.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_68",
@@ -2922,7 +3150,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_68-personal-goal-habit-tracker.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (12660 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "bfee030272ca3e126d84fd82e69d349d0aceba13",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_71"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Candidate cross-module references mod_71 require owner/contract review; none is a verified dependency edge.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_69",
@@ -2947,7 +3214,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_69-birthday-anniversary-occasion-manager.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (12736 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "fce8594b3c6f4652ff51e86fd9b9b947b047444e",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_71"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Candidate cross-module references mod_71 require owner/contract review; none is a verified dependency edge.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_70",
@@ -2972,7 +3278,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_70-personal-loan-debt-manager.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (13516 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "1d440c74ecbdb19d025f97128e4adddd14c22ccd",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_71"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Candidate cross-module references mod_71 require owner/contract review; none is a verified dependency edge.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_71",
@@ -2997,7 +3342,48 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_71-bank-transaction-account-book.md",
+        "specification_review": "Reviewed the complete 24-heading detailed specification (18731 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (6 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "40638c1e2964fca361f5ff43c6fac49c1a9efabd",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_37",
+            "mod_72",
+            "mod_76"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Candidate cross-module references mod_37, mod_72, mod_76 require owner/contract review; none is a verified dependency edge.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_72",
@@ -3022,7 +3408,46 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_72-personal-income-tax-record-manager.md",
+        "specification_review": "Reviewed the complete 22-heading detailed specification (13176 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "21aa6710d5360b4939090a9bbe88e8d67d13d18f",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "candidate_references_require_owner_review",
+          "candidate_module_references": [
+            "mod_71"
+          ],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Candidate cross-module references mod_71 require owner/contract review; none is a verified dependency edge.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_73",
@@ -3047,7 +3472,44 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_73-small-business-stock-inventory-manager.md",
+        "specification_review": "Reviewed the complete 23-heading detailed specification (13400 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "2144767345bf3fbb6f953d68408cab7359772814",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_74",
@@ -3072,7 +3534,44 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_74-supplier-vendor-management.md",
+        "specification_review": "Reviewed the complete 23-heading detailed specification (13491 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "2d5d824132584c462c98b04ac16b8401a84f0eaf",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_75",
@@ -3097,7 +3596,44 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_75-business-customer-crm.md",
+        "specification_review": "Reviewed the complete 21-heading detailed specification (13191 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (7 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "2b5904100ddbb062d863bbf9107c23c8e0db72f5",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_76",
@@ -3122,7 +3658,44 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified"
+      "evidence_assessment": "not_verified",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_76-business-sales-performance-dashboard.md",
+        "specification_review": "Reviewed the complete 21-heading detailed specification (13335 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (7 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
+        "specification_commit_blob": "d7f8a23df496d6c1ce25058c53ffdfed1a677f48",
+        "source_paths": [],
+        "test_paths": [],
+        "ui_paths": [],
+        "integration_paths": [],
+        "repository_inventory": {
+          "module_api_source_files_present": 31,
+          "dedicated_module_test_files_present": 31,
+          "module_specific_ui_components_present": 18,
+          "checked_module_specific_api_source_inventory": true,
+          "checked_dedicated_api_test_inventory": true,
+          "checked_web_tsx_component_inventory": true,
+          "shared_catalogue_or_platform_files_are_not_counted_as_module_implementation": true
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0
+        },
+        "evidence_gaps": [
+          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
+          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
+          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
+          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
+          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
+      }
     },
     {
       "module_id": "mod_77",
@@ -3779,9 +4352,9 @@
     "total": 102,
     "mapped_before_window": 31,
     "mapped_this_command": 15,
-    "mapped_total": 61,
-    "remaining": 41,
-    "command_window": "2/5",
+    "mapped_total": 76,
+    "remaining": 26,
+    "command_window": "3/5",
     "mapping_is_not_implementation_or_acceptance": true,
     "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance."
   }
