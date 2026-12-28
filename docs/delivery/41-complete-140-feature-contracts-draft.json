@@ -22553,7 +22553,7 @@
       "source_specification_acceptance_criteria": [],
       "specification_acceptance_criteria_count": 0,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Manual criteria authoring required."
+      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
     },
     {
       "item_id": "SR04-mod_92",
@@ -22901,7 +22901,7 @@
       "source_specification_acceptance_criteria": [],
       "specification_acceptance_criteria_count": 0,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Manual criteria authoring required."
+      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
     },
     {
       "item_id": "SR04-mod_94",
@@ -23050,7 +23050,7 @@
       "source_specification_acceptance_criteria": [],
       "specification_acceptance_criteria_count": 0,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "Manual criteria authoring required."
+      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
     },
     {
       "item_id": "SR04-mod_95",
@@ -23391,7 +23391,7 @@
       "source_specification_acceptance_criteria": [],
       "specification_acceptance_criteria_count": 0,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
+      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
     },
     {
       "item_id": "SR04-mod_97",
@@ -23525,7 +23525,7 @@
       "source_specification_acceptance_criteria": [],
       "specification_acceptance_criteria_count": 0,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
+      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
     },
     {
       "item_id": "SR04-mod_98",
@@ -23674,7 +23674,7 @@
       "source_specification_acceptance_criteria": [],
       "specification_acceptance_criteria_count": 0,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
+      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
     },
     {
       "item_id": "SR04-mod_99",
@@ -23808,7 +23808,7 @@
       "source_specification_acceptance_criteria": [],
       "specification_acceptance_criteria_count": 0,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
+      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
     },
     {
       "item_id": "SR04-mod_100",
@@ -24171,7 +24171,7 @@
       "source_specification_acceptance_criteria": [],
       "specification_acceptance_criteria_count": 0,
       "specification_acceptance_section": "13. Acceptance criteria",
-      "contract_review_note": "No parseable acceptance rows; manual feature-specific criteria completion required."
+      "contract_review_note": "Specification section has no machine-readable acceptance rows; draft criteria require manual domain authoring and approval."
     },
     {
       "item_id": "SR04-mod_102",
