@@ -3,7 +3,7 @@ import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_35", tags=["mod_35-utility-connection-helper"])
 
@@ -25,14 +25,14 @@ class UtilityRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     utility_type: UtilityType
-    locality: str = Field(min_length=2, max_length=120)
-    provider_name_user_selected: str | None = Field(default=None, max_length=120)
-    consumer_reference_masked: str | None = Field(
+    locality: StrictStr = Field(min_length=2, max_length=120)
+    provider_name_user_selected: StrictStr | None = Field(default=None, max_length=120)
+    consumer_reference_masked: StrictStr | None = Field(
         default=None, pattern=r"^\*{2,}[0-9]{4}$", min_length=6, max_length=20
     )
     request_category: UtilityRequestCategory
     contact_preference: Literal["user_will_contact_provider", "needs_official_channel_guidance"]
-    issue_summary: str = Field(min_length=5, max_length=500)
+    issue_summary: StrictStr = Field(min_length=5, max_length=500)
     language: Literal["en"] = "en"
 
     @field_validator("locality", "provider_name_user_selected", "issue_summary")
