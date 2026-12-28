@@ -77,13 +77,18 @@ def test_event_payload_preserves_indic_joiners_in_string_values():
     assert result.payload["description"] == "কর্মী\u200dপরীক্ষা"
 
 
-
 def test_event_payload_keys_are_bounded_by_utf8_bytes():
-    # 80 code points are permitted only when their encoded representation
-    # also fits the independent UTF-8 byte ceiling.
-    payload = {"é" * 80: "value"}
+    # 65 emoji are 65 code points but 260 UTF-8 bytes, exceeding the 256-byte ceiling.
+    payload = {"😀" * 65: "value"}
     with pytest.raises(ValueError, match="bounded non-empty strings"):
         create_platform_event(
             event_id=uuid4(), event_type="record.created", schema_version=1,
             producer="test", occurred_at=datetime(2026, 12, 28, tzinfo=timezone.utc), payload=payload,
         )
+
+
+def test_event_payload_keys_at_utf8_byte_ceiling_are_accepted():
+    # 64 emoji encode to exactly 256 UTF-8 bytes and remain within the character limit.
+    payload = {"😀" * 64: "value"}
+    result = event(payload=payload)
+    assert result.payload["😀" * 64] == "value"
