@@ -24,7 +24,11 @@ class PlatformEvent:
 def _freeze_json(value: object, depth: int = 0) -> object:
     if depth > 8:
         raise ValueError("payload nesting exceeds the permitted depth")
-    if value is None or isinstance(value, (bool, int)):
+    if value is None or isinstance(value, bool):
+        return value
+    if isinstance(value, int):
+        if not -(2**63) <= value <= 2**63 - 1:
+            raise ValueError("payload integers must fit the signed 64-bit range")
         return value
     if isinstance(value, float):
         if not math.isfinite(value):

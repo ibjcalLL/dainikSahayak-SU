@@ -58,3 +58,9 @@ def test_event_payload_rejects_unpaired_unicode_surrogate_values():
 def test_event_payload_rejects_canonically_equivalent_object_keys():
     with pytest.raises(ValueError, match="duplicate Unicode-normalized"):
         event(payload={"Café": "first", "Cafe\u0301": "second"})
+
+
+@pytest.mark.parametrize("value", [2**63, -(2**63)-1])
+def test_event_payload_rejects_unbounded_integer_values(value):
+    with pytest.raises(ValueError, match="signed 64-bit"):
+        event(payload={"count": value})
