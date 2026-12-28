@@ -1786,7 +1786,7 @@
         }
       ],
       "tests_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
-      "integration_status": "not_verified",
+      "integration_status": "partial_api_route_mounted_full_capability_workflow_not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -1812,9 +1812,7 @@
       ],
       "mapping_note": "Added a bounded FastAPI route that validates allowlisted, user-selected widget layouts. This remains a preview validator; there is no personalized recommendation/ranking, persistence, cross-device sync or dashboard widget UI.",
       "missing_requirements": [
-        "No user-specific widget layout persistence, reorder/hide/pin UI or account/device synchronization.",
-        "No role/context-aware dashboard, explainable ranking or recommendation engine.",
-        "No dashboard usability, performance, accessibility and full E2E evidence."
+        "No personalised dashboard UI, persistence, cross-device sync, ranking/recommendations or E2E."
       ],
       "mapping_evidence": {
         "specification_review": {
@@ -1825,10 +1823,12 @@
         },
         "source_and_test_inventory": {
           "source_paths": [
-            "apps/web/src/dashboardPreferences.ts"
+            "apps/web/src/dashboardPreferences.ts",
+            "apps/api/src/dainik_sahayak_api/dashboard_personalization.py"
           ],
           "test_paths": [
-            "apps/web/scripts/dashboard-preferences-test.mjs"
+            "apps/web/scripts/dashboard-preferences-test.mjs",
+            "apps/api/tests/test_sr03_19_dashboard_personalization.py"
           ],
           "ui_paths": [
             {
@@ -1838,14 +1838,14 @@
             }
           ],
           "paths_verified_against_repository_tree": true,
-          "test_execution_status": "not_individually_verified_by_inventory"
+          "test_execution_status": "passed_in_pull_request_ci_on_exact_head"
         },
         "integration_evidence": {
           "ui_components": [
             "apps/web/src/App.tsx"
           ],
           "app_shell_integration": "apps/web/src/App.tsx",
-          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "api_or_platform_integration": "/api/v1/platform/dashboard/layout/validate mounted in FastAPI; bounded preview only",
           "runtime_and_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -1899,7 +1899,7 @@
         }
       ],
       "tests_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
-      "integration_status": "not_verified",
+      "integration_status": "partial_api_route_mounted_full_capability_workflow_not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -1919,9 +1919,7 @@
       "ui_paths": [],
       "mapping_note": "Added a deterministic FastAPI preview endpoint for due-window reminder proposals. It does not schedule or deliver notifications, persist rules, mutate tasks or execute cross-module actions.",
       "missing_requirements": [
-        "No durable automation-rule management, background scheduler, notification delivery or delivery receipts/retries.",
-        "No authenticated cross-module action execution, permission re-check, idempotency, rollback or audit lifecycle.",
-        "No Android/runtime, adversarial safety, delivery or full E2E evidence."
+        "No durable rules, scheduler, notification delivery, persistence, task mutation or cross-module execution."
       ],
       "mapping_evidence": {
         "specification_review": {
@@ -1932,19 +1930,21 @@
         },
         "source_and_test_inventory": {
           "source_paths": [
-            "apps/web/src/taskAutomation.ts"
+            "apps/web/src/taskAutomation.ts",
+            "apps/api/src/dainik_sahayak_api/task_automation.py"
           ],
           "test_paths": [
-            "apps/web/scripts/task-automation-test.mjs"
+            "apps/web/scripts/task-automation-test.mjs",
+            "apps/api/tests/test_sr03_20_task_automation.py"
           ],
           "ui_paths": [],
           "paths_verified_against_repository_tree": true,
-          "test_execution_status": "not_individually_verified_by_inventory"
+          "test_execution_status": "passed_in_pull_request_ci_on_exact_head"
         },
         "integration_evidence": {
           "ui_components": [],
           "app_shell_integration": "apps/web/src/App.tsx",
-          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
+          "api_or_platform_integration": "/api/v1/platform/task-automation/preview mounted in FastAPI; bounded preview only",
           "runtime_and_device_validation": "not_verified"
         },
         "dependency_evidence": {
