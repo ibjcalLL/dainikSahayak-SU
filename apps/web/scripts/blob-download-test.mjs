@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { downloadBlob } from "../src/downloadBlob.ts";
-import type { BlobDownloadEnvironment, DownloadAnchor } from "../src/downloadBlob.ts";
 
-function harness(options: { failClick?: boolean; failSchedule?: boolean } = {}) {
+function harness(options = {}) {
   const events: string[] = [];
-  let anchor: DownloadAnchor | undefined;
-  const environment: BlobDownloadEnvironment = {
+  let anchor;
+  const environment = {
     createObjectURL(blob) { assert.equal(blob.type, "text/plain"); events.push("create-url"); return "blob:test"; },
     revokeObjectURL(url) { assert.equal(url, "blob:test"); events.push("revoke-url"); },
     createAnchor() { events.push("create-anchor"); anchor = { href: "", download: "", hidden: false, click() { events.push("click"); if (options.failClick) throw new Error("click failed"); }, remove() { events.push("remove"); } }; return anchor; },
@@ -33,5 +32,5 @@ assert.deepEqual(failedSchedule.events, ["create-url", "create-anchor", "append"
 
 assert.throws(() => downloadBlob(blob, "../unsafe.txt", success.environment), /safe download filename/);
 assert.throws(() => downloadBlob(blob, "   ", success.environment), /safe download filename/);
-assert.throws(() => downloadBlob({} as Blob, "draft.txt", success.environment), /generated document/);
+assert.throws(() => downloadBlob({}, "draft.txt", success.environment), /generated document/);
 console.log("Blob download lifecycle tests passed.");
