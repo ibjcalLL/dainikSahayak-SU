@@ -1,7 +1,7 @@
 from math import isfinite
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_13", tags=["mod_13-gold-loan-estimator"])
 
@@ -13,6 +13,13 @@ class GoldLoanEstimateRequest(BaseModel):
     loan_to_value_percent: float = Field(gt=0, le=100, allow_inf_nan=False)
     annual_interest_rate_percent: float = Field(ge=0, le=100, allow_inf_nan=False)
     tenure_months: int = Field(gt=0, le=600)
+
+    @field_validator("gold_weight_grams", "purity_karat", "market_price_per_gram", "loan_to_value_percent", "annual_interest_rate_percent", mode="before")
+    @classmethod
+    def reject_boolean_numeric_inputs(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not valid numeric inputs.")
+        return value
 
 
 @router.post("/estimate")
