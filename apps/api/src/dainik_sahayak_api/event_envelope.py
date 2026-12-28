@@ -33,6 +33,8 @@ def _freeze_json(value: object, depth: int = 0) -> object:
     if isinstance(value, str):
         if len(value) > 4096:
             raise ValueError("payload strings exceed the permitted length")
+        if any(unicodedata.category(character) == "Cs" for character in value):
+            raise ValueError("payload strings cannot contain invalid Unicode surrogates")
         return value
     if isinstance(value, Mapping):
         if len(value) > 100:
