@@ -4,7 +4,7 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "30adbb6d833607dd654cf03a033d25adc6983d3b",
+    "commit": "60d65e2fb0974ab61609697f593d503293289ec3",
     "audit_date": "2026-12-28",
     "source_register": "docs/platform/01-shared-platform-capability-register.md"
   },
