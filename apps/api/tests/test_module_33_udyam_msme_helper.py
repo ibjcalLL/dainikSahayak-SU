@@ -116,3 +116,9 @@ def test_udyam_prepare_rejects_undeclared_sensitive_fields():
         )
     assert response.status_code == 422
     assert "0000000000" not in response.text
+
+
+def test_udyam_prepare_rejects_boolean_employee_count():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_33/prepare", json=_payload(employee_count=True))
+    assert response.status_code == 422
