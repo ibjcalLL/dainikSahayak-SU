@@ -16,7 +16,7 @@ _password_hasher = PasswordHash.recommended()
 
 
 def _password_has_unsafe_controls(password: str) -> bool:
-    return any(unicodedata.category(character) in {"Cc", "Cs"} for character in password)
+    return any(unicodedata.category(character) == "Cc" for character in password)
 
 
 def hash_password(password: str) -> str:
