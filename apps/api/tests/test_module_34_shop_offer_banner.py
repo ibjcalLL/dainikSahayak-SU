@@ -127,3 +127,13 @@ def test_offer_draft_rejects_c1_unicode_controls_in_optional_terms():
         )
     assert response.status_code == 422
     assert "Keep receipt" not in response.text
+
+
+def test_offer_draft_rejects_invisible_unicode_formatting_in_copy_fields():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_34/draft",
+            json=_valid_offer(offer_title="Winter" + chr(0x202E) + " sale"),
+        )
+    assert response.status_code == 422
+    assert "Winter" not in response.text
