@@ -105,6 +105,8 @@ def create_vehicle_sale_draft(payload: VehicleSaleDraftRequest) -> dict[str, obj
         "sale_date_user_entered": payload.sale_date.isoformat(),
         "consideration_amount_user_entered": amount,
         "finance_status_user_reported": payload.finance_status,
+        "finance_status_verified": False,
+        "finance_status_confirmation_required": payload.finance_status != "no_known_finance",
         "draft": (
             f"PRIVATE VEHICLE SALE NOTE — DRAFT ONLY\n"
             f"Seller: {payload.seller_name}\nBuyer: {payload.buyer_name}\n"
@@ -140,6 +142,8 @@ def create_vehicle_transfer_checklist(
         "task": "vehicle_ownership_transfer_preparation",
         "jurisdiction_user_entered": payload.jurisdiction,
         "finance_status_user_reported": payload.finance_status,
+        "finance_status_verified": False,
+        "finance_status_confirmation_required": payload.finance_status != "no_known_finance",
         "checklist": _transfer_checklist(payload.finance_status),
         "rto_noc_issued": False,
         "ownership_verified": False,
