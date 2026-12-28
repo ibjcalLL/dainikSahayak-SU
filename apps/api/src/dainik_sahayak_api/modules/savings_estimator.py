@@ -12,7 +12,14 @@ class SipScenarioRequest(BaseModel):
 
     monthly_contribution: Decimal = Field(gt=Decimal("0"), le=Decimal("10000000"), allow_inf_nan=False, max_digits=12, decimal_places=2)
     annual_assumed_return_percent: Decimal = Field(ge=Decimal("-100"), le=Decimal("100"), allow_inf_nan=False, max_digits=7, decimal_places=4)
-    tenure_months: int = Field(gt=0, le=600)\n\n    @field_validator("monthly_contribution", "annual_assumed_return_percent", mode="before")\n    @classmethod\n    def require_decimal_strings(cls, value):\n        if isinstance(value, bool):\n            raise ValueError("Boolean values are not valid numeric inputs.")\n        return value
+    tenure_months: int = Field(gt=0, le=600)
+
+    @field_validator("monthly_contribution", "annual_assumed_return_percent", mode="before")
+    @classmethod
+    def require_decimal_strings(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not valid numeric inputs.")
+        return value
 
 
 def _future_value(monthly_contribution: Decimal, annual_return_percent: Decimal, months: int) -> Decimal:
