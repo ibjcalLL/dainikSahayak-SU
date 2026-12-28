@@ -1,3 +1,5 @@
+import pytest
+
 from fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
@@ -126,4 +128,11 @@ def test_land_conversion_exposes_factor_for_reproducible_review():
 def test_land_area_conversion_rejects_boolean_numeric_input():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_30/convert", json={"area": True, "source_unit": "acre", "target_unit": "hectare"})
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("value", [1, 1.25, True])
+def test_land_area_conversion_requires_decimal_string_input(value):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_30/convert", json={"area": value, "source_unit": "acre", "target_unit": "hectare"})
     assert response.status_code == 422
