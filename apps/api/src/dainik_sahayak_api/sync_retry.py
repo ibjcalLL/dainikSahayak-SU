@@ -16,6 +16,7 @@ class RetryPolicy:
         if not self.base_delay_seconds<=self.max_delay_seconds<=86400: raise ValueError("max delay must be between base delay and 86400")
 
 def retry_delay_seconds(attempt_number:int,policy:RetryPolicy=RetryPolicy())->int|None:
+    if not isinstance(policy, RetryPolicy): raise TypeError("policy must be a RetryPolicy")
     if isinstance(attempt_number,bool) or not isinstance(attempt_number,int): raise TypeError("attempt_number must be an integer")
     if attempt_number<1: raise ValueError("attempt_number must be positive")
     if attempt_number>=policy.max_attempts: return None
