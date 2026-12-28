@@ -17,6 +17,7 @@ from .config import settings
 from .database import check_database_connection, engine
 from .integration_registry import get_integration_readiness, list_integration_readiness
 from .pagination import paginate
+from .catalogue_search import rank_catalogue_items
 from .request_context import RequestIdLogFilter, reset_current_request_id, resolve_request_id, set_current_request_id
 from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.crop_input_cost_calculator import router as crop_input_cost_calculator_router
@@ -303,17 +304,14 @@ def search_service_catalog(
     if len(needle) < 2:
         return {"results": []}
     modules = list_service_modules()["modules"]
-    matches = [
-        {
-            "module_code": module["module_code"],
-            "display_name": module["display_name"],
-            "lifecycle_status": module["lifecycle_status"],
-        }
-        for module in modules
-        if needle in normalize_catalogue_term(module["module_code"])
-        or needle in normalize_catalogue_term(module["display_name"] or "")
-    ][:102]
-    return {"results": matches[offset:offset + limit]}
+    matches = rank_catalogue_items(
+        modules, needle, code_key="module_code", name_key="display_name"
+    )[:102]
+    return {"results": [
+        {"module_code": item["module_code"], "display_name": item["display_name"],
+         "lifecycle_status": item["lifecycle_status"]}
+        for item in matches[offset:offset + limit]
+    ]}
 
 
 @app.get("/api/v1/search/capabilities", tags=["platform"], response_model=SharedCapabilitySearchResults)
@@ -328,12 +326,10 @@ def search_shared_capabilities(
     if len(needle) < 2:
         return {"results": []}
     capabilities = list_shared_capabilities()["capabilities"]
-    matches = [
-        item for item in capabilities
-        if needle in normalize_catalogue_term(item["capability_id"])
-        or needle in normalize_catalogue_term(item["display_name"])
-    ][:38]
-    return {"results": matches[offset:offset + limit]}
+    matches = rank_catalogue_items(
+        capabilities, needle, code_key="capability_id", name_key="display_name"
+    )[:38]
+    return {"results": list(matches[offset:offset + limit])}
 
 
 @app.get("/api/v1/capabilities", tags=["platform"], response_model=SharedCapabilityList)
@@ -386,18 +382,23 @@ def search_unified_catalogue(
     needle = normalize_catalogue_term(q)
     modules = list_service_modules()["modules"]
     capabilities = list_shared_capabilities()["capabilities"]
-    matches: list[dict[str, str]] = []
-    if len(needle) >= 2:
-        for module in modules:
-            code, name = str(module["module_code"]), str(module["display_name"] or "")
-            if needle in normalize_catalogue_term(code) or needle in normalize_catalogue_term(name):
-                matches.append({"kind": "module", "id": code, "display_name": name,
-                                "lifecycle_status": str(module["lifecycle_status"])})
-        for capability in capabilities:
-            code, name = str(capability["capability_id"]), str(capability["display_name"])
-            if needle in normalize_catalogue_term(code) or needle in normalize_catalogue_term(name):
-                matches.append({"kind": "capability", "id": code, "display_name": name,
-                                "lifecycle_status": str(capability["lifecycle_status"])})
+    module_matches = rank_catalogue_items(
+        modules, needle, code_key="module_code", name_key="display_name"
+    ) if len(needle) >= 2 else []
+    capability_matches = rank_catalogue_items(
+        capabilities, needle, code_key="capability_id", name_key="display_name"
+    ) if len(needle) >= 2 else []
+    matches: list[dict[str, str]] = [
+        {"kind": "module", "id": str(item["module_code"]),
+         "display_name": str(item["display_name"] or ""),
+         "lifecycle_status": str(item["lifecycle_status"])}
+        for item in module_matches
+    ] + [
+        {"kind": "capability", "id": str(item["capability_id"]),
+         "display_name": str(item["display_name"]),
+         "lifecycle_status": str(item["lifecycle_status"])}
+        for item in capability_matches
+    ]
     matches.sort(key=lambda item: (0 if item["kind"] == "module" else 1, item["id"]))
     page = paginate(matches, limit=limit, offset=offset, max_limit=100, max_offset=1000)
     return {"results": list(page.items), "pagination": {
