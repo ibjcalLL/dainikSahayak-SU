@@ -24,6 +24,7 @@ class KccApplicationDraftRequest(BaseModel):
     requested_credit_limit_inr: Decimal = Field(gt=Decimal("0"), le=Decimal("100000000"), max_digits=11, decimal_places=2)
     purpose: KccPurpose
     bank_branch: str | None = Field(default=None, max_length=180)
+    include_mobile_in_draft: bool = False
 
     @field_validator("landholding_acres", "requested_credit_limit_inr", mode="before")
     @classmethod
@@ -82,7 +83,7 @@ def create_kcc_application_draft(payload: KccApplicationDraftRequest) -> dict[st
         "rules, verification and assessment. I will provide supporting records as required.\n\n"
         "Yours faithfully,\n"
         f"{payload.applicant_name}\n"
-        f"Mobile: {payload.mobile_number}"
+        f"{mobile_line}"
     )
     return {
         "module_code": "mod_16",
@@ -92,6 +93,7 @@ def create_kcc_application_draft(payload: KccApplicationDraftRequest) -> dict[st
         "requested_credit_limit_inr_as_declared": format(payload.requested_credit_limit_inr, 'f'),
         "crop_and_season_as_declared": payload.crop_and_season,
         "draft": draft,
+        "mobile_number_included": payload.include_mobile_in_draft,
         "persistence": "not_saved",
         "submission": "not_submitted",
         "notice": (
