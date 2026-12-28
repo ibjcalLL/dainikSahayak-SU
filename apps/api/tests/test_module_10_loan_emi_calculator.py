@@ -159,3 +159,13 @@ def test_loan_emi_rejects_boolean_decimal_inputs():
             payload = {"principal_amount": "100000", "annual_interest_rate_percent": "12", "tenure_months": 12}
             payload[field] = True
             assert client.post("/api/v1/modules/mod_10/calculate", json=payload).status_code == 422
+
+
+def test_loan_emi_calculator_rejects_boolean_tenure():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_10/calculate", json={
+            "principal_amount": 100000,
+            "annual_interest_rate_percent": 12,
+            "tenure_months": True,
+        })
+    assert response.status_code == 422
