@@ -1559,7 +1559,58 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_22-school-transfer-certificate-tc-request.md",
+        "specification_review": "Reviewed the complete detailed specification blob 639ad72c002c07c9a7487324898222355d54b1d5 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Functional prototype slice; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "639ad72c002c07c9a7487324898222355d54b1d5",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/school_transfer_request.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_22_school_transfer_request.py"
+        ],
+        "ui_paths": [
+          "apps/web/src/SchoolTransferRequest.tsx"
+        ],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py",
+          "apps/web/src/App.tsx",
+          "apps/web/src/SchoolTransferRequest.tsx"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 511,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "import_line": 15,
+          "render_line": 401,
+          "component": "SchoolTransferRequest"
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API generates a bounded user-controlled transfer-request draft and checklist; it does not issue a transfer certificate, contact a school or submit an application.",
+          "The only module-specific web UI found is SchoolTransferRequest; no persisted draft lifecycle, document library or verified school handoff/receipt.",
+          "Specification remains a functional prototype slice with formal education-domain, child-safety, privacy and security review pending; test execution and device/E2E evidence unverified.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_23",
@@ -1594,7 +1645,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_23-school-college-fee-concession-application.md",
+        "specification_review": "Reviewed the complete detailed specification blob 37f97e93b2a98db624167d594f2dec19d15b4385 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "37f97e93b2a98db624167d594f2dec19d15b4385",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/fee_concession_application.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_23_fee_concession_application.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 512,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API prepares a user-attributed fee-concession draft only; it does not determine eligibility, approve a concession or submit to an institution.",
+          "No module-specific web UI/import/render path found in App.tsx; API route is registered but a user-facing workflow is absent.",
+          "Specification remains Drafting; no independent education-domain/child-safety/privacy/security approval, institution integration or E2E evidence.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_24",
@@ -1629,7 +1726,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_24-medical-leave-application.md",
+        "specification_review": "Reviewed the complete detailed specification blob 2feb96615973f31602f80ffcab7ab14e27a48500 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "2feb96615973f31602f80ffcab7ab14e27a48500",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/medical_leave_application.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_24_medical_leave_application.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 513,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API prepares a medical-leave request using user-provided facts and generic reason; no diagnosis, medical assessment or submission is performed.",
+          "No module-specific web UI/import/render path found in App.tsx; API route is registered but user-facing workflow is absent.",
+          "No employer workflow/status integration; medical-data minimisation, retention, privacy review, test execution and E2E evidence remain unverified.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_25",
@@ -1664,7 +1807,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_25-employer-no-objection-certificate-noc.md",
+        "specification_review": "Reviewed the complete detailed specification blob 8d09cc1c30cfef617ecd08f5506f21aacb9ca347 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "8d09cc1c30cfef617ecd08f5506f21aacb9ca347",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/employer_noc_draft.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_25_employer_noc_draft.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 514,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API creates employee-request or employer-template NOC text; it does not verify employer authority, issue/sign an NOC or submit it.",
+          "No module-specific web UI/import/render path found in App.tsx; API route is registered but user-facing workflow is absent.",
+          "No employer identity/signature workflow, durable draft lifecycle or employment/legal review; test execution and E2E evidence remain unverified.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_26",
@@ -1699,7 +1888,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_26-job-resignation-letter.md",
+        "specification_review": "Reviewed the complete detailed specification blob 6ba6268b0c634ec242c538936b798121ee050117 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "6ba6268b0c634ec242c538936b798121ee050117",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/resignation_letter.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_26_resignation_letter.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 515,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API generates a resignation letter draft from user-reported notice dates; it does not validate contract law, deliver notice or confirm employer acceptance.",
+          "No module-specific web UI/import/render path found in App.tsx; API route is registered but user-facing workflow is absent.",
+          "No employment-law/HR review, delivery/receipt proof, versioned draft lifecycle or E2E evidence; test execution remains unverified.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_27",
@@ -1734,7 +1969,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_27-traditional-marriage-biodata-formatter.md",
+        "specification_review": "Reviewed the complete detailed specification blob faea70b9f5ad9f28e2104fbd7877740444ccd001 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "faea70b9f5ad9f28e2104fbd7877740444ccd001",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/marriage_biodata_formatter.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_27_marriage_biodata_formatter.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 516,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API formats adult-confirmed user-supplied biodata with minimal optional fields; it does not provide a full visual editor or document export workflow.",
+          "No module-specific web UI/import/render path found in App.tsx; API route is registered but user-facing workflow is absent.",
+          "Anti-discrimination, sensitive-data minimisation, privacy, adult consent, accessibility and specialist reviews remain pending; no misuse/red-team or E2E evidence.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_28",
@@ -1769,7 +2050,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_28-money-recovery-cheque-bounce-reminder.md",
+        "specification_review": "Reviewed the complete detailed specification blob 426dc11ea8808aebaa83477307f2de08d6d79bc8 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "426dc11ea8808aebaa83477307f2de08d6d79bc8",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_28_payment_reminder.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 517,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API creates neutral payment-reminder correspondence only; it does not recover funds, initiate legal action, establish cheque dishonour or schedule/send reminders.",
+          "No module-specific web UI/import/render path found in App.tsx; API route is registered but user-facing workflow is absent.",
+          "No legal source/limitation-date validation, evidence store, delivery receipts, dispute workflow or specialist approval; R4 critical risk review and E2E evidence pending.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_29",
@@ -1804,7 +2131,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_29-aadhaar-pan-voter-id-helper.md",
+        "specification_review": "Reviewed the complete detailed specification blob 42241d0f1e94c2aea286c0cad68e6b78d8eec503 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "42241d0f1e94c2aea286c0cad68e6b78d8eec503",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_29_identity_document_helper.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 518,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API returns a general checklist for Aadhaar/PAN/voter-ID tasks; tests assert no personal identity data collection, submission or document verification.",
+          "No module-specific web UI/import/render path found in App.tsx; API route is registered but user-facing workflow is absent.",
+          "No live official-source freshness/availability monitor or authorised government integration; identity/legal/privacy/cryptography review, source validation and E2E evidence pending.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_30",
@@ -1839,7 +2212,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_30-land-unit-converter-mutation-draft.md",
+        "specification_review": "Reviewed the complete detailed specification blob beff0ce73dfc8b39949987793d28b224ed3ff9d0 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "beff0ce73dfc8b39949987793d28b224ed3ff9d0",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/land_unit_converter.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_30_land_unit_converter.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 519,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API converts only explicitly listed standard area units with defined factors; region-dependent bigha/katha/kanal units are intentionally excluded.",
+          "Mutation request draft, official land-record lookup/update and persistence are not implemented; no module-specific web UI/import/render path found in App.tsx.",
+          "No authoritative region-specific conversion catalogue, land/revenue/legal review, official registry integration or E2E/device evidence; tests are present but execution unverified.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_31",
@@ -1874,7 +2293,53 @@
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "partial_evidence_only"
+      "evidence_assessment": "partial_evidence_only",
+      "mapping_evidence": {
+        "reviewed_at": "2026-12-28",
+        "mapping_status": "mapped_with_gaps",
+        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
+        "tracker_path": "docs/modules/module-specification-tracker.md",
+        "specification_path": "docs/modules/specifications/mod_31-vehicle-sale-noc-rc-helper.md",
+        "specification_review": "Reviewed the complete detailed specification blob 2a431ad401438fd0d351092bff562ef77a2502f3 and numbered sections 1–17 covering purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification status: Drafting; required independent domain/security/privacy review remains pending.",
+        "specification_commit_blob": "2a431ad401438fd0d351092bff562ef77a2502f3",
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/vehicle_sale_noc_helper.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py"
+        ],
+        "ui_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
+        "api_router_registration": {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "line": 520,
+          "registered": true
+        },
+        "web_component_registration": {
+          "path": "apps/web/src/App.tsx",
+          "component_imported": false,
+          "component_rendered": false
+        },
+        "dependency_audit": {
+          "path": "docs/delivery/30-module-dependency-evidence-audit.json",
+          "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
+          "candidate_module_references": [],
+          "verified_dependency_edges": 0,
+          "owner_validated": false
+        },
+        "evidence_gaps": [
+          "API prepares a private vehicle-sale NOC/RC checklist/draft; it does not establish statutory NOC status, transfer ownership or update an RTO record.",
+          "No module-specific web UI/import/render path found in App.tsx; API route is registered but user-facing workflow is absent.",
+          "No verified Parivahan/RTO/provider integration, jurisdiction-specific legal review, secure document lifecycle or E2E/device evidence; test execution unverified.",
+          "API router registration and (for mod_22) web component import/render are static wiring evidence only; no end-to-end runtime, supported-device or provider-authorisation evidence was verified.",
+          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
+          "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
+        ],
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+      }
     },
     {
       "module_id": "mod_32",
@@ -5880,14 +6345,14 @@
     }
   ],
   "mapping_progress": {
-    "total": 102,
-    "evidence_complete_before_window": 71,
-    "evidence_completed_this_command": 21,
-    "evidence_complete_total": 92,
-    "remaining_evidence_gaps": 10,
-    "command_window": "1/2",
+    "total_modules": 102,
+    "evidence_complete_before_window": 92,
+    "evidence_completed_this_command": 10,
+    "evidence_complete_total": 102,
+    "remaining_evidence_gaps": 0,
+    "command_window": "2/2",
     "mapping_is_not_implementation_or_acceptance": true,
     "mapping_rule": "A module is mapped when its catalogue/specification identity, complete detailed specification review, repository source/test/UI presence or absence, integration evidence, dependency evidence and explicit gaps are recorded. Mapping does not change implementation or formal acceptance.",
-    "reconciliation_note": "The live main matrix contained 71/102 mapping_evidence records and 31 missing records (mod_01–mod_31), not 42. This command maps mod_01–mod_21; command 2 must map the remaining mod_22–mod_31. Older 42-gap count was stale."
+    "reconciliation_note": "The live main matrix contained 71/102 mapping_evidence records and 31 missing records before command 1, not 42. Command 1 mapped mod_01–mod_21; command 2 maps mod_22–mod_31. The final matrix now has evidence records for all 102 modules."
   }
 }
