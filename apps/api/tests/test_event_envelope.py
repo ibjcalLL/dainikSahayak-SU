@@ -48,3 +48,8 @@ def test_event_envelope_rejects_invalid_fields(changes):
 def test_event_payload_rejects_unsafe_object_keys(key):
     with pytest.raises(ValueError, match="control or formatting"):
         event(payload={key: "value"})
+
+
+def test_event_payload_rejects_unpaired_unicode_surrogate_values():
+    with pytest.raises(ValueError, match="invalid Unicode surrogates"):
+        event(payload={"description": "invalid" + chr(0xD800)})
