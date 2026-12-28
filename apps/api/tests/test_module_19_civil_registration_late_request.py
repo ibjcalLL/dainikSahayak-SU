@@ -45,7 +45,7 @@ def test_death_late_request_has_distinct_subject():
 
 
 def test_future_event_date_is_rejected():
-    payload = {**BASE, "event_date": (date.today() + timedelta(days=1)).isoformat()}
+    payload = {**BASE, "event_date": (civil_registration_module.india_today() + timedelta(days=1)).isoformat()}
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_19/draft", json=payload)
     assert response.status_code == 422
