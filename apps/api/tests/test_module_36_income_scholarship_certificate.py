@@ -80,3 +80,22 @@ def test_income_scholarship_rejects_unsupported_language_and_extra_fields():
         extra = client.post("/api/v1/modules/mod_36/prepare", json={**BASE, "bank_account_number": "123"})
     assert language.status_code == 422
     assert extra.status_code == 422
+
+
+def test_income_scholarship_rejects_duplicate_document_categories():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_36/prepare",
+            json={**BASE, "document_categories": ["academic_record", "academic_record"]},
+        )
+    assert response.status_code == 422
+
+
+def test_income_scholarship_allows_document_checklist_to_be_omitted():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_36/prepare",
+            json={**BASE, "document_categories": []},
+        )
+    assert response.status_code == 200
+    assert response.json()["supporting_document_checklist"] == []
