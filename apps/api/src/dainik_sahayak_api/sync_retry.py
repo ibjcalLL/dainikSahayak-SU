@@ -24,6 +24,7 @@ def retry_delay_seconds(attempt_number:int,policy:RetryPolicy=RetryPolicy())->in
 
 def retry_delay_with_jitter(attempt_number:int,*,random_value:float,jitter_fraction:float=0.2,policy:RetryPolicy=RetryPolicy())->int|None:
     """Apply reproducible symmetric jitter; caller supplies the random sample."""
+    if not isinstance(policy, RetryPolicy): raise TypeError("policy must be a RetryPolicy")
     if isinstance(random_value,bool) or not isinstance(random_value,(int,float)): raise TypeError("random_value must be a number")
     if not isfinite(random_value) or not 0<=random_value<=1: raise ValueError("random_value must be finite and between zero and one")
     if isinstance(jitter_fraction,bool) or not isinstance(jitter_fraction,(int,float)): raise TypeError("jitter_fraction must be a number")
