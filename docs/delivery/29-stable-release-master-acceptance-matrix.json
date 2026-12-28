@@ -98,7 +98,10 @@
       }
     },
     "refreshed_at_utc": "2026-12-29",
-    "reconciliation_note": "Refreshed against current main; item statuses synchronized from authoritative SR-03/SR-04 matrices. No item promoted to accepted."
+    "reconciliation_note": "Refreshed against current main; item statuses synchronized from authoritative SR-03/SR-04 matrices. No item promoted to accepted.",
+    "audited_main_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
+    "latest_main_sha_at_reconciliation": "d55771fbd5882af8c2b14f9bdada13e1575986f6",
+    "reconciliation_date": "2026-12-29"
   },
   "dependency_mapping": {
     "group_level_mapping": "present",
@@ -12775,5 +12778,48 @@
     "named_independent_reviewers_appointed": 0,
     "rule": "No item is accepted until all applicable evidence gates pass on one exact commit and an independent authorized reviewer records the decision.",
     "continuous_acceptance": true
+  },
+  "contract_artifact": {
+    "path": "docs/delivery/41-complete-140-feature-contracts-draft.json",
+    "total": 140,
+    "sr03": 38,
+    "sr04": 102,
+    "existing_detailed_contracts": 10,
+    "new_contract_drafts": 130,
+    "formal_contract_approvals": 0,
+    "status": "draft_pending_independent_specialist_review",
+    "module_specs_with_structured_acceptance_rows": 81,
+    "module_specs_requiring_manual_criteria_completion": 21
+  },
+  "continuous_acceptance_reconciliation": {
+    "audited_source_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
+    "latest_main_sha_at_reconciliation": "d55771fbd5882af8c2b14f9bdada13e1575986f6",
+    "sr03_status_counts": {
+      "partial_evidence_only": 20,
+      "not_verified": 18
+    },
+    "sr04_status_counts": {
+      "partial_evidence_only": 31,
+      "not_verified": 71
+    },
+    "total_items": 140,
+    "formal_acceptance_count": 0,
+    "named_independent_reviewers_appointed": 0,
+    "reviewer_role_slots": 1018,
+    "contract_criteria_coverage": {
+      "sr04_with_structured_spec_criteria": 102,
+      "sr04_total": 102,
+      "sr04_without_parseable_structured_criteria": 0,
+      "sr03_detailed_specs_approved": 0,
+      "sr03_total": 38
+    },
+    "next_gates": [
+      "Complete and approve all 38 detailed SR-03 contracts",
+      "Manually complete/validate 21 SR-04 criteria records not parsed from structured tables",
+      "Independently review and approve all 140 contracts",
+      "Appoint named independent reviewers for each risk-assigned role slot",
+      "Run item-specific acceptance evidence against exact commits",
+      "Record acceptance individually only after every applicable gate passes"
+    ]
   }
 }
