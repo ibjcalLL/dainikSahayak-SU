@@ -3,6 +3,8 @@ import {
   normalizeCatalogueSearchTerm,
   parseCapabilitySearchPayload,
   parseServiceSearchPayload,
+  parseCatalogueSuggestionsPayload,
+  parseUnifiedCataloguePayload,
 } from "../src/cataloguePayload.ts";
 
 const service = {
@@ -46,10 +48,6 @@ assert.throws(() => parseCapabilitySearchPayload({ results: [{ ...capability, di
 console.log("PASS: 23 catalogue payload and search normalization checks");
 
 
-import {
-  parseCatalogueSuggestionsPayload,
-  parseUnifiedCataloguePayload,
-} from "../src/cataloguePayload.ts";
 
 const unifiedPage = {
   results: [
