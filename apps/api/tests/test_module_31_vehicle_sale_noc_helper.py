@@ -137,3 +137,9 @@ def test_vehicle_finance_status_is_never_presented_as_verified():
     assert response.status_code == 200
     assert response.json()["finance_status_verified"] is False
     assert response.json()["finance_status_confirmation_required"] is False
+
+
+def test_vehicle_sale_rejects_boolean_consideration_amount():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_31/draft", json={"seller_name": "A Seller", "buyer_name": "B Buyer", "vehicle_description": "Car", "sale_date": "2026-12-27", "consideration_amount": True})
+    assert response.status_code == 422
