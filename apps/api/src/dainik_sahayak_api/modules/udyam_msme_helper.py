@@ -4,7 +4,7 @@ import unicodedata
 from typing import Literal
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_33", tags=["mod_33-udyam-msme-helper"])
 
@@ -34,7 +34,7 @@ class UdyamPreparationRequest(BaseModel):
     state: str = Field(min_length=2, max_length=80)
     district: str = Field(min_length=2, max_length=80)
     commencement_date: date | None = None
-    employee_count: int | None = Field(default=None, ge=0, le=1000000)
+    employee_count: StrictInt | None = Field(default=None, ge=0, le=1000000)
     proprietor_or_authorised_person_has_pan: bool | None = None
     gst_registration_applicable_or_obtained: bool | None = None
     language: Literal["en"] = "en"
