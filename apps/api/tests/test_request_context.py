@@ -24,3 +24,32 @@ def test_missing_or_invalid_ids_get_distinct_random_values():
     first, _ = resolve_request_id(None)
     second, _ = resolve_request_id(None)
     assert first != second
+
+
+def test_request_id_context_restores_previous_value_after_nested_binding():
+    from dainik_sahayak_api.request_context import (
+        get_current_request_id, reset_current_request_id, set_current_request_id,
+    )
+
+    assert get_current_request_id() is None
+    outer = set_current_request_id("req-outer")
+    try:
+        assert get_current_request_id() == "req-outer"
+        inner = set_current_request_id("req-inner")
+        try:
+            assert get_current_request_id() == "req-inner"
+        finally:
+            reset_current_request_id(inner)
+        assert get_current_request_id() == "req-outer"
+    finally:
+        reset_current_request_id(outer)
+    assert get_current_request_id() is None
+
+
+def test_request_id_log_filter_never_exposes_unbound_request_data():
+    import logging
+    from dainik_sahayak_api.request_context import RequestIdLogFilter
+
+    record = logging.LogRecord("test", logging.INFO, __file__, 1, "safe event", (), None)
+    assert RequestIdLogFilter().filter(record)
+    assert record.request_id == "-"
