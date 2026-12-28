@@ -30,6 +30,8 @@ def decode_page_cursor(*, token: str, scope: str, secret: bytes) -> int:
     if not isinstance(token,str) or not _TOKEN.fullmatch(token): raise ValueError("cursor token is malformed")
     try:
         raw=base64.urlsafe_b64decode(token+"="*(-len(token)%4))
+        canonical=base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+        if not hmac.compare_digest(canonical, token): raise ValueError("non-canonical encoding")
         if len(raw)<=32: raise ValueError("truncated cursor")
         payload,signature=raw[:-32],raw[-32:]
         if not hmac.compare_digest(signature,hmac.new(secret,payload,hashlib.sha256).digest()): raise ValueError("invalid signature")
