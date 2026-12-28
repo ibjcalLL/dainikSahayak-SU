@@ -95,6 +95,7 @@ def test_only_selecting_admin_can_reopen_or_revoke():
         apply_provider_action(paused,other,"reopen_review")
     reopened=apply_provider_action(paused,ADMIN,"reopen_review")
     assert reopened.status=="candidate_identified" and reopened.eligibility_reviewer_id is None
+    assert reopened.review_cycle == paused.review_cycle + 1
 
 def test_revoke_is_terminal_and_fail_closed():
     revoked=apply_provider_action(candidate(),ADMIN,"revoke")
