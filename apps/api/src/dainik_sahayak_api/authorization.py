@@ -24,6 +24,7 @@ class ProtectedResource:
 
 @dataclass(frozen=True)
 class ResourceGrant:
+    grantor_id: str
     subject_id: str
     resource_type: str
     resource_id: str
@@ -64,7 +65,10 @@ def authorize_resource_action(principal: Principal, resource: ProtectedResource,
         return False
     if grant.revoked_at is not None and not isinstance(grant.revoked_at, datetime):
         return False
-    if grant.subject_id != principal.user_id:
+    # A grant is valid only when the resource owner issued it.
+    if not isinstance(grant.grantor_id, str) or grant.grantor_id != resource.owner_id:
+        return False
+    if not isinstance(grant.subject_id, str) or grant.subject_id != principal.user_id:
         return False
     if grant.resource_type != resource.resource_type or grant.resource_id != resource.resource_id:
         return False
