@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
@@ -117,3 +118,19 @@ def test_family_budget_preview_handles_empty_period_without_inventing_activity()
     assert result["summary"]["entry_count"] == 0
     assert result["summary"]["imported_entry_count"] == 0
     assert result["persistence"] == "not_saved"
+
+
+@pytest.mark.parametrize("value", [100.0, True])
+def test_family_budget_rejects_non_string_category_limits(value):
+    budgets = [{**BASE["category_budgets"][0], "limit": value}, BASE["category_budgets"][1]]
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_37/preview", json={**BASE, "category_budgets": budgets})
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize("value", [12000, 12000.5, True])
+def test_family_budget_rejects_non_string_entry_amounts(value):
+    entries = [{**BASE["entries"][0]}, {**BASE["entries"][1], "amount": value}]
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_37/preview", json={**BASE, "entries": entries})
+    assert response.status_code == 422

@@ -36,6 +36,13 @@ class CategoryBudget(BaseModel):
     category: str = Field(min_length=1, max_length=60)
     limit: Money = Field(gt=0, max_digits=12, decimal_places=2)
 
+    @field_validator("limit", mode="before")
+    @classmethod
+    def require_decimal_string(cls, value):
+        if not isinstance(value, str):
+            raise ValueError("Budget limits must be supplied as decimal strings.")
+        return value
+
     @field_validator("category")
     @classmethod
     def clean_category(cls, value: str) -> str:
@@ -52,6 +59,13 @@ class BudgetEntry(BaseModel):
     category: str = Field(min_length=1, max_length=60)
     source_type: Literal["user_entered", "imported"]
     description: str | None = Field(default=None, max_length=160)
+
+    @field_validator("amount", mode="before")
+    @classmethod
+    def require_decimal_string(cls, value):
+        if not isinstance(value, str):
+            raise ValueError("Entry amounts must be supplied as decimal strings.")
+        return value
 
     @field_validator("category")
     @classmethod
