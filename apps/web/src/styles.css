@@ -257,3 +257,15 @@ body { color:var(--ink); background:radial-gradient(ellipse at 12% 0%,#e7f5ff 0,
 .privacy-import input { width: min(220px, 42vw); color: #fff; font-size: 11px; }
 .privacy-import input::file-selector-button { min-height: 30px; margin-right: 6px; border: 0; border-radius: 7px; padding: 0 8px; background: #fff; color: #176b55; font: inherit; cursor: pointer; }
 @media (max-width: 520px) { .privacy-actions { align-items: stretch; flex-direction: column; } .privacy-actions > * { width: 100%; } .privacy-import input { width: auto; max-width: 60%; } }
+
+
+.directory-entry-actions { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex-wrap: wrap; }
+.directory-open-link { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; border: 1px solid #b8d2f4; border-radius: 8px; padding: 6px 10px; color: #164d91; background: #f2f7ff; font-size: 11px; font-weight: 750; text-decoration: none; white-space: nowrap; }
+.directory-open-link:hover, .directory-open-link:focus-visible { background: #e2efff; outline: 2px solid #1769d2; outline-offset: 2px; }
+.directory-details { max-width: 210px; color: #53685d; font-size: 11px; }
+.directory-details summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.directory-details p { margin: 5px 0 0; max-width: 240px; line-height: 1.45; white-space: normal; }
+@media (max-width: 560px) {
+  .directory-list li { align-items: flex-start; flex-direction: column; }
+  .directory-entry-actions { width: 100%; justify-content: space-between; }
+}

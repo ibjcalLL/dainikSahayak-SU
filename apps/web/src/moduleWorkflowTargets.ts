@@ -1,0 +1,30 @@
+/**
+ * Explicit navigation targets for module workflows actually mounted in App.tsx.
+ * Unknown modules intentionally return null: catalogue presence is not a workflow.
+ */
+const MODULE_WORKFLOW_TARGETS: Readonly<Record<string, string>> = Object.freeze({
+  mod_01: "#leave-title",
+  mod_06: "#resume-title",
+  mod_10: "#loan-title",
+  mod_11: "#savings-title",
+  mod_12: "#gst-profit-title",
+  mod_13: "#gold-loan-title",
+  mod_14: "#crop-input-title",
+  mod_15: "#mandi-profit-title",
+  mod_16: "#kcc-title",
+  mod_17: "#electricity-title",
+  mod_18: "#ration-change-title",
+  mod_19: "#civil-registration-title",
+  mod_20: "#character-domicile-title",
+  mod_21: "#name-spelling-title",
+  mod_22: "#school-transfer-title",
+  mod_34: "#offer-title",
+});
+
+export function getModuleWorkflowTarget(moduleCode: string): string | null {
+  return MODULE_WORKFLOW_TARGETS[moduleCode] ?? null;
+}
+
+export function getMountedModuleWorkflowCount(): number {
+  return Object.keys(MODULE_WORKFLOW_TARGETS).length;
+}

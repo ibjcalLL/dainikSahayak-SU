@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { getModuleWorkflowTarget, getMountedModuleWorkflowCount } from "../src/moduleWorkflowTargets.ts";
+
+const expected = {
+  mod_01: "#leave-title",
+  mod_06: "#resume-title",
+  mod_10: "#loan-title",
+  mod_11: "#savings-title",
+  mod_12: "#gst-profit-title",
+  mod_13: "#gold-loan-title",
+  mod_14: "#crop-input-title",
+  mod_15: "#mandi-profit-title",
+  mod_16: "#kcc-title",
+  mod_17: "#electricity-title",
+  mod_18: "#ration-change-title",
+  mod_19: "#civil-registration-title",
+  mod_20: "#character-domicile-title",
+  mod_21: "#name-spelling-title",
+  mod_22: "#school-transfer-title",
+  mod_34: "#offer-title",
+};
+
+assert.equal(getMountedModuleWorkflowCount(), 16);
+for (const [moduleCode, target] of Object.entries(expected)) {
+  assert.equal(getModuleWorkflowTarget(moduleCode), target, `wrong target for ${moduleCode}`);
+  assert.match(target, /^#[a-z][a-z0-9-]*$/);
+}
+for (const moduleCode of ["mod_02", "mod_05", "mod_23", "mod_33", "mod_35", "mod_102", "unknown"]) {
+  assert.equal(getModuleWorkflowTarget(moduleCode), null, `unmounted workflow must not be exposed: ${moduleCode}`);
+}
+console.log("PASS: 16 mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
