@@ -103,11 +103,13 @@ DECLARE
  review_type_count integer;
  reviewer_count integer;
 BEGIN
- SELECT account_status INTO admin_status FROM user_accounts WHERE id=NEW.selected_by_admin_id;
- IF admin_status IS DISTINCT FROM 'active'
-  OR NOT EXISTS (SELECT 1 FROM role_assignments
-   WHERE user_id=NEW.selected_by_admin_id AND role_code='administrator') THEN
-  RAISE EXCEPTION 'provider control head must be active assigned administrator';
+ IF TG_OP='INSERT' OR NEW.selected_by_admin_id IS DISTINCT FROM OLD.selected_by_admin_id THEN
+  SELECT account_status INTO admin_status FROM user_accounts WHERE id=NEW.selected_by_admin_id;
+  IF admin_status IS DISTINCT FROM 'active'
+   OR NOT EXISTS (SELECT 1 FROM role_assignments
+    WHERE user_id=NEW.selected_by_admin_id AND role_code='administrator') THEN
+   RAISE EXCEPTION 'provider control head must be active assigned administrator';
+  END IF;
  END IF;
  IF NEW.workflow_status='sandbox_authorised' THEN
   IF NEW.sandbox_authorised_by_admin_id<>NEW.selected_by_admin_id
