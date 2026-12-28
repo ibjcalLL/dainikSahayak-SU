@@ -25,6 +25,13 @@ class KccApplicationDraftRequest(BaseModel):
     purpose: KccPurpose
     bank_branch: str | None = Field(default=None, max_length=180)
 
+    @field_validator("landholding_acres", "requested_credit_limit_inr", mode="before")
+    @classmethod
+    def reject_boolean_financial_inputs(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Boolean values are not valid KCC financial inputs.")
+        return value
+
     @field_validator(
         "applicant_name", "parent_or_spouse_name", "village", "district",
         "state", "crop_and_season", "bank_branch",

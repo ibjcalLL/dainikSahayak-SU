@@ -173,3 +173,11 @@ def test_kcc_response_exposes_structured_declared_assumptions():
     assert result["landholding_acres_as_declared"] == "1.5"
     assert result["requested_credit_limit_inr_as_declared"] == "75000"
     assert result["crop_and_season_as_declared"] == "Paddy, Kharif"
+
+
+def test_kcc_draft_rejects_boolean_landholding_and_credit_limit():
+    for field in ("landholding_acres", "requested_credit_limit_inr"):
+        payload = {**_payload(), field: True}
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_16/draft", json=payload)
+        assert response.status_code == 422, field
