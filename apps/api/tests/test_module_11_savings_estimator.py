@@ -119,4 +119,4 @@ def test_sip_scenario_exposes_exact_paise_strings_and_disclaims_guarantee():
     assert result["total_contributions_exact_inr"] == "12001.20"
     assert result["illustrative_scenarios"]["assumed_return_exact_inr"] == f'{result["illustrative_scenarios"]["assumed_return"]:.2f}'
     assert result["illustrative_scenarios"]["zero_return_exact_inr"] == "12001.20"
-    assert "not a guaranteed return" in result["notice"]
+    assert "not investment advice" in result["notice"] and "guaranteed return" in result["notice"]
