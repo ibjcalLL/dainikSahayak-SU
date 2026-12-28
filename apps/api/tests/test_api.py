@@ -1,3 +1,5 @@
+import logging
+
 from fastapi.testclient import TestClient
 import pytest
 from pydantic import ValidationError
@@ -335,3 +337,45 @@ def test_cors_exposes_request_id_on_actual_response():
         response = client.get("/health/live", headers={"Origin": "http://localhost:5173"})
     assert response.status_code == 200
     assert "x-request-id" in response.headers["access-control-expose-headers"].lower()
+
+
+def test_request_id_is_attached_to_logs_and_context_is_reset(monkeypatch, caplog):
+    from sqlalchemy.exc import SQLAlchemyError
+    import dainik_sahayak_api.main as api_main
+    from dainik_sahayak_api.request_context import get_current_request_id
+
+    def fail_readiness():
+        assert get_current_request_id() == "request-correlation-123"
+        raise SQLAlchemyError("database details must not be logged")
+
+    monkeypatch.setattr(api_main, "check_database_connection", fail_readiness)
+    with caplog.at_level(logging.WARNING, logger="dainik_sahayak.api"):
+        with TestClient(app) as client:
+            response = client.get("/health/ready", headers={"X-Request-ID": "request-correlation-123"})
+    assert response.status_code == 503
+    assert response.headers["X-Request-ID"] == "request-correlation-123"
+    record = next(item for item in caplog.records if item.name == "dainik_sahayak.api")
+    assert record.request_id == "request-correlation-123"
+    assert "database details" not in record.getMessage()
+    assert get_current_request_id() is None
+
+
+def test_invalid_request_id_is_generated_and_attached_to_log_context(monkeypatch, caplog):
+    import logging
+    import dainik_sahayak_api.main as api_main
+    from dainik_sahayak_api.request_context import get_current_request_id
+
+    def fail_readiness():
+        assert get_current_request_id() is not None
+        raise api_main.SQLAlchemyError("safe failure")
+
+    monkeypatch.setattr(api_main, "check_database_connection", fail_readiness)
+    with caplog.at_level(logging.WARNING, logger="dainik_sahayak.api"):
+        with TestClient(app) as client:
+            response = client.get("/health/ready", headers={"X-Request-ID": "bad id"})
+    assert response.status_code == 503
+    generated = response.headers["X-Request-ID"]
+    assert len(generated) == 32
+    record = next(item for item in caplog.records if item.name == "dainik_sahayak.api")
+    assert record.request_id == generated
+    assert get_current_request_id() is None
