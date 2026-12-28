@@ -135,3 +135,21 @@ def test_one_person_cannot_fill_all_independent_review_roles():
     item = apply_provider_action(item, reviewer, "approve_operations", evidence_reference="operations:1")
     with pytest.raises(ValueError, match="Five distinct independent specialist approvals"):
         apply_provider_action(item, ADMIN, "enable_production")
+
+def test_reopening_suspended_provider_requires_fresh_review_cycle():
+    active = apply_provider_action(fully_reviewed_candidate(), ADMIN, "enable_production")
+    suspended = apply_provider_action(active, SECURITY, "suspend", reason="Provider incident")
+    reopened = apply_provider_action(suspended, ADMIN, "reopen_review")
+    assert reopened.status == "candidate_identified"
+    assert reopened.external_calls_enabled is False
+    assert reopened.eligibility_reviewer_id is None
+    assert reopened.legal_reviewer_id is None
+    assert reopened.privacy_reviewer_id is None
+    assert reopened.security_reviewer_id is None
+    assert reopened.operations_reviewer_id is None
+
+def test_only_selecting_admin_can_reopen_suspended_provider():
+    suspended = apply_provider_action(candidate(), SECURITY, "suspend", reason="Provider incident")
+    other_admin = ProviderActor("admin-2", frozenset({"administrator"}), True, True)
+    with pytest.raises(ValueError):
+        apply_provider_action(suspended, other_admin, "reopen_review")
