@@ -96,3 +96,17 @@ def test_gst_profit_response_classifies_profit_break_even_and_loss():
             })
             assert response.status_code == 200
             assert response.json()["profit_status"] == expected
+
+
+@pytest.mark.parametrize("field", [
+    "purchase_cost", "selling_price_before_tax", "additional_expenses", "gst_rate_percent",
+])
+def test_gst_profit_calculator_rejects_boolean_decimal_inputs(field):
+    payload = {
+        "purchase_cost": 100, "selling_price_before_tax": 150,
+        "additional_expenses": 10, "gst_rate_percent": 18,
+    }
+    payload[field] = True
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_12/calculate", json=payload)
+    assert response.status_code == 422
