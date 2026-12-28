@@ -144,3 +144,24 @@ def test_electricity_draft_rejects_sub_paise_bill_amount():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_17/draft", json=payload)
     assert response.status_code == 422
+
+
+def test_electricity_response_exposes_structured_bill_and_reading_details():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["bill_period_start"] == "2026-11-01"
+    assert result["bill_period_end"] == "2026-11-30"
+    assert result["billed_units_kwh"] == "240"
+    assert result["billed_amount_inr"] == "1850.50"
+    assert result["issue_type"] == "unexpected_bill_amount"
+    assert result["reported_meter_reading_difference_kwh"] == "240"
+
+
+def test_electricity_response_uses_null_when_meter_readings_are_omitted():
+    payload = {**BASE, "meter_reading_previous": None, "meter_reading_current": None}
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+    assert response.status_code == 200
+    assert response.json()["reported_meter_reading_difference_kwh"] is None
