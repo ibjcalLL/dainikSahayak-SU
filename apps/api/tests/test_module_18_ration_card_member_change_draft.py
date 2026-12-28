@@ -124,7 +124,7 @@ def test_ration_card_response_exposes_change_and_authority_status():
     assert confirmed.status_code == 200
     assert confirmed.json()["change_type"] == "add_member"
     assert confirmed.json()["representative_authority_status"] == "self_reported_confirmed"
-    assert confirmed.json()["card_reference_provided"] is True
+    assert confirmed.json()["card_reference_provided"] == "true"
     assert unconfirmed.status_code == 200
     assert unconfirmed.json()["representative_authority_status"] == "not_confirmed"
-    assert unconfirmed.json()["card_reference_provided"] is False
+    assert unconfirmed.json()["card_reference_provided"] == "false"
