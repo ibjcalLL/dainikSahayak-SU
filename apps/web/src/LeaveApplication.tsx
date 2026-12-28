@@ -3,6 +3,7 @@ import { buildLeaveDraftExport } from "./leaveDraftExport.ts";
 import { buildLeaveDraftFilename } from "./leaveDraftFilename.ts";
 import { readLeaveDraftImport } from "./leaveDraftImport.ts";
 import { buildLeaveDraftPrintDocument } from "./leaveDraftPrint.ts";
+import { downloadBlob } from "./downloadBlob.ts";
 import { countLeaveDraftCodePoints, isLeaveDraftWithinLimit, LEAVE_DRAFT_MAX_CODE_POINTS } from "./leaveDraftLength.ts";
 import { parseLeaveDraftResponse, type LeaveDraftResponse } from "./leaveDraftResponse.ts";
 import { reviewLeaveDraftDates, type LeaveDateSnapshot } from "./leaveDraftDateReview.ts";
@@ -109,19 +110,10 @@ export default function LeaveApplication({ language }: { language: string }) {
           });
         }}>Copy draft</button><button type="button" className="copy-draft" onClick={() => {
           try {
-            const url = URL.createObjectURL(buildLeaveDraftExport(editableDraft));
-            const anchor = document.createElement("a");
-            anchor.href = url;
-            anchor.download = buildLeaveDraftFilename(institutionName);
-            anchor.hidden = true;
-            document.body.appendChild(anchor);
-            anchor.click();
-            anchor.remove();
-            window.setTimeout(() => URL.revokeObjectURL(url), 0);
-          } catch (caught) {
+            downloadBlob(buildLeaveDraftExport(editableDraft), buildLeaveDraftFilename(institutionName)); } catch (caught) {
             setError(caught instanceof Error ? caught.message : "Unable to export this draft.");
           }
-        }}>Export .txt</button><button type="button" className="copy-draft" onClick={() => { try { const url = URL.createObjectURL(buildLeaveDraftPrintDocument(editableDraft, result.draft_language)); const anchor = document.createElement("a"); anchor.href = url; anchor.download = buildLeaveDraftFilename(institutionName).replace(/\.txt$/, ".html"); anchor.hidden = true; document.body.appendChild(anchor); anchor.click(); anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 0); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to create a printable export."); } }}>Export printable .html</button><button type="button" className="copy-draft" onClick={() => { try { const url = URL.createObjectURL(buildLeaveDraftPrintDocument(editableDraft, result.draft_language)); const anchor = document.createElement("a"); anchor.href = url; anchor.target = "_blank"; anchor.rel = "noopener noreferrer"; anchor.hidden = true; document.body.appendChild(anchor); anchor.click(); anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to open the print view."); } }}>Open print view / Save as PDF</button></div></div>
+        }}>Export .txt</button><button type="button" className="copy-draft" onClick={() => { try { downloadBlob(buildLeaveDraftPrintDocument(editableDraft, result.draft_language), buildLeaveDraftFilename(institutionName).replace(/\.txt$/, ".html")); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to create a printable export."); } }}>Export printable .html</button><button type="button" className="copy-draft" onClick={() => { try { const url = URL.createObjectURL(buildLeaveDraftPrintDocument(editableDraft, result.draft_language)); const anchor = document.createElement("a"); anchor.href = url; anchor.target = "_blank"; anchor.rel = "noopener noreferrer"; anchor.hidden = true; document.body.appendChild(anchor); anchor.click(); anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to open the print view."); } }}>Open print view / Save as PDF</button></div></div>
         <label htmlFor="leave-draft-import">Import a previously exported .txt draft<input id="leave-draft-import" type="file" accept=".txt,text/plain" onChange={async (event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (!file) return; try { const imported = await readLeaveDraftImport(file); setDraftHistory(createLeaveDraftHistory(imported)); setError(""); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to import this draft."); } }} /></label>
         <label htmlFor="leave-draft-editor">Review and edit your draft</label>
         <textarea
