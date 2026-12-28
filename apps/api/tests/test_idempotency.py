@@ -76,5 +76,5 @@ def test_request_fingerprint_rejects_unicode_equivalent_object_keys():
     with pytest.raises(ValueError, match="duplicate Unicode-normalized"):
         idempotency_request_fingerprint(
             "user-1", "leave.create", "request-key-12345",
-            {"Café": "first", "Cafe\\u0301": "second"},
+            {"Café": "first", "Cafe" + chr(0x0301): "second"},
         )
