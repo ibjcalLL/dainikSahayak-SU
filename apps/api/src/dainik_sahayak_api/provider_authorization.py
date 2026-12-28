@@ -23,6 +23,7 @@ class ProviderAuthorization:
     provider_name: str | None = None
     selected_by_admin_id: str | None = None
     status: ProviderStatus = "unidentified"
+    review_cycle: int = 1
     eligibility_reviewer_id: str | None = None
     eligibility_evidence: str | None = None
     legal_reviewer_id: str | None = None
@@ -60,7 +61,7 @@ def _reviewer(actor: ProviderActor, role: str, record: ProviderAuthorization) ->
     return actor.user_id not in prior
 
 def _validate_record(record: ProviderAuthorization) -> None:
-    if not isinstance(record.integration_id, str) or record.integration_id not in INTEGRATION_IDS:
+    if not isinstance(record.integration_id, str) or record.integration_id not in INTEGRATION_IDS or type(record.review_cycle) is not int or record.review_cycle < 1:
         raise ValueError("Unsupported integration identifier")
     if record.external_calls_enabled is not False and record.status != "production_approved":
         raise ValueError("External calls may only be enabled in production-approved state")
@@ -135,7 +136,7 @@ def apply_provider_action(record: ProviderAuthorization, actor: ProviderActor, a
     if action == "reopen_review":
         if not selecting_admin or record.status != "suspended":
             raise ValueError("Only selecting administrator may reopen suspended provider")
-        return replace(record,status="candidate_identified",eligibility_reviewer_id=None,eligibility_evidence=None,
+        return replace(record,status="candidate_identified",review_cycle=record.review_cycle + 1,eligibility_reviewer_id=None,eligibility_evidence=None,
             legal_reviewer_id=None,legal_evidence=None,privacy_reviewer_id=None,privacy_evidence=None,
             sandbox_authorised_by_admin_id=None,sandbox_evidence=None,security_reviewer_id=None,security_evidence=None,
             operations_reviewer_id=None,operations_evidence=None,production_enabled_by_admin_id=None,
