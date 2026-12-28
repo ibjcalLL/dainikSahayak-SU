@@ -1,6 +1,10 @@
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from dainik_sahayak_api.main import app
+from dainik_sahayak_api.modules.grocery_shopping_manager import router
+
+app = FastAPI()
+app.include_router(router)
 
 
 def test_shopping_list_totals_user_estimates_and_marks_missing_prices():
