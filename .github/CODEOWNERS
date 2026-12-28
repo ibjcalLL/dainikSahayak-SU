@@ -1,6 +1,0 @@
-# Repository owner review is required for changes to release and security controls.
-/.github/ @ibjcalLL
-/apps/web/package.json @ibjcalLL
-/apps/web/capacitor.config.ts @ibjcalLL
-/docs/security/ @ibjcalLL
-/SECURITY.md @ibjcalLL

@@ -1,1 +1,0 @@
-cd4f6e319fdf8179f8b93b137cf0b8566518c0a23e73a328d0cdbbd725f106e0  android/app/build/outputs/apk/debug/app-debug.apk
