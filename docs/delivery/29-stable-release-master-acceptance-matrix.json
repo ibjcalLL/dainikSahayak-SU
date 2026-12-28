@@ -12807,9 +12807,9 @@
     "named_independent_reviewers_appointed": 0,
     "reviewer_role_slots": 1018,
     "contract_criteria_coverage": {
-      "sr04_with_structured_spec_criteria": 102,
+      "sr04_with_structured_spec_criteria": 81,
       "sr04_total": 102,
-      "sr04_without_parseable_structured_criteria": 0,
+      "sr04_without_parseable_structured_criteria": 21,
       "sr03_detailed_specs_approved": 0,
       "sr03_total": 38
     },
