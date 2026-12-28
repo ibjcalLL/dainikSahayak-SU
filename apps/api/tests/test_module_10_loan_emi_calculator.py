@@ -169,3 +169,16 @@ def test_loan_emi_calculator_rejects_boolean_tenure():
             "tenure_months": True,
         })
     assert response.status_code == 422
+
+
+def test_loan_emi_exposes_exact_paise_strings_alongside_numeric_display_values():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_10/calculate", json={
+            "principal_amount": "100000.01", "annual_interest_rate_percent": "12.0000", "tenure_months": 12,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["principal_amount_exact_inr"] == "100000.01"
+    assert result["monthly_emi_exact_inr"] == f'{result["monthly_emi"]:.2f}'
+    assert result["total_payment_exact_inr"] == f'{result["total_payment"]:.2f}'
+    assert result["total_interest_exact_inr"] == f'{result["total_interest"]:.2f}'
