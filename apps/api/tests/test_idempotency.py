@@ -40,3 +40,15 @@ def test_request_fingerprint_rejects_invalid_or_oversized_json(payload):
 def test_invalid_fingerprint_scope_is_rejected(principal, operation, key):
     with pytest.raises(ValueError):
         idempotency_fingerprint(principal, operation, key)
+
+
+@pytest.mark.parametrize("principal", ["user\u202eadmin", "user\u200bname", "user\nname"])
+def test_principal_scope_rejects_invisible_or_control_characters(principal):
+    with pytest.raises(ValueError, match="principal_id"):
+        idempotency_fingerprint(principal, "leave.create", "request-key-12345")
+
+
+def test_principal_scope_normalizes_unicode_before_fingerprinting():
+    composed = idempotency_fingerprint("caf\u00e9-user", "leave.create", "request-key-12345")
+    decomposed = idempotency_fingerprint("cafe\u0301-user", "leave.create", "request-key-12345")
+    assert composed == decomposed
