@@ -61,3 +61,9 @@ def test_allowlisted_audit_metadata_rejects_blank_values(value):
 def test_audit_metadata_rejects_unpaired_surrogate_values():
     with pytest.raises(ValueError):
         sanitize_audit_metadata({"reason_code": "bad" + chr(0xD800)})
+
+
+@pytest.mark.parametrize("key", ["reason_code\u202e", "reason_code\u200b", "reason_code" + chr(0xD800)])
+def test_audit_metadata_rejects_unsafe_unicode_in_keys_even_when_not_allowlisted(key):
+    with pytest.raises(ValueError, match="keys cannot contain"):
+        sanitize_audit_metadata({key: "value"})

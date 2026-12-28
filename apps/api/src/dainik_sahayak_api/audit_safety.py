@@ -17,6 +17,8 @@ def sanitize_audit_metadata(metadata: Mapping[str, object]) -> dict[str, str]:
     for raw_key, raw_value in metadata.items():
         if not isinstance(raw_key, str):
             raise ValueError("Audit metadata keys must be strings")
+        if any(unicodedata.category(char) in _FORBIDDEN_CATEGORIES for char in raw_key):
+            raise ValueError("Audit metadata keys cannot contain control or invisible formatting characters")
         key = raw_key.strip().casefold()
         if _SENSITIVE_KEY.search(key):
             raise ValueError("Sensitive audit metadata keys are prohibited")
