@@ -58,3 +58,11 @@ def test_cursor_pagination_rejects_non_snapshot_or_text_sequences(items):
 def test_cursor_pagination_validates_configuration_on_terminal_empty_page(scope, secret):
     with pytest.raises(ValueError):
         paginate_with_cursor([], limit=10, scope=scope, secret=secret)
+
+
+def test_cursor_pagination_rejects_signed_offset_beyond_snapshot():
+    from dainik_sahayak_api.pagination_cursor import encode_page_cursor
+
+    cursor = encode_page_cursor(offset=4, scope="modules", secret=SECRET)
+    with pytest.raises(ValueError, match="beyond the supplied snapshot"):
+        paginate_with_cursor([1, 2, 3], limit=2, scope="modules", secret=SECRET, cursor=cursor)
