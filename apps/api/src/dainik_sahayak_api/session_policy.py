@@ -11,6 +11,8 @@ class SessionPolicy:
     idle_lifetime: timedelta = timedelta(minutes=30)
 
     def __post_init__(self) -> None:
+        if not isinstance(self.absolute_lifetime, timedelta) or not isinstance(self.idle_lifetime, timedelta):
+            raise ValueError("Session lifetimes must be timedeltas")
         if self.absolute_lifetime <= timedelta(0) or self.idle_lifetime <= timedelta(0):
             raise ValueError("Session lifetimes must be positive")
         if self.idle_lifetime > self.absolute_lifetime:
@@ -18,6 +20,8 @@ class SessionPolicy:
 
 
 def session_expiry(created_at: datetime, policy: SessionPolicy = SessionPolicy()) -> datetime:
+    if not isinstance(policy, SessionPolicy):
+        raise ValueError("policy must be a SessionPolicy")
     _require_aware(created_at)
     return created_at + policy.absolute_lifetime
 
@@ -32,6 +36,8 @@ def is_session_active(
     policy: SessionPolicy = SessionPolicy(),
 ) -> bool:
     """Fail closed unless the server-side session is within both lifetime bounds."""
+    if not isinstance(policy, SessionPolicy):
+        return False
     try:
         for value in (created_at, expires_at, now):
             _require_aware(value)
