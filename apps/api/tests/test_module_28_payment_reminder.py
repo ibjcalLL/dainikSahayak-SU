@@ -84,3 +84,11 @@ def test_payment_reminder_requires_string_decimal_amount_input():
             json={**BASE, "amount_inr": 12500.50},
         )
     assert numeric.status_code == 422
+
+
+def test_module_exposes_reviewable_assumption_metadata():
+    with TestClient(app) as client:
+        result = client.post("/api/v1/modules/mod_28/draft", json=BASE).json()
+    assert result["module_code"] == "mod_28"
+    assert result["payment_purpose_user_reported"] == BASE["payment_purpose"]
+    assert result["reference_note_provided"] == "true"
