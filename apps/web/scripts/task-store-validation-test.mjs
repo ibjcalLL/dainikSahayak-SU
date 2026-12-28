@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { calculateSyncRetryDelay, calculateSyncRetryAt, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations } from "../src/taskStore.ts";
+import { calculateSyncRetryDelay, calculateSyncRetryAt, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
 assert.equal(makeUniqueTaskId([1700000000000], 1700000000000), 1700000000001, "same-millisecond task creation receives a distinct ID");
@@ -113,6 +113,18 @@ const expiredLease = leaseDueSyncOperations([
 assert.equal(expiredLease[0].leaseId, "123e4567-e89b-42d3-a456-426614174099", "expired leases can be reclaimed");
 assert.throws(() => leaseDueSyncOperations([validOperation], 200, 10, 999), /Invalid offline sync lease/, "too-short leases are rejected");
 assert.throws(() => leaseDueSyncOperations([validOperation], 200, 10, 60000, () => "not-a-uuid"), /invalid queue state/, "invalid lease IDs fail closed");
+
+
+const renewableLease = { ...validOperation, leaseId: "123e4567-e89b-42d3-a456-426614174050", leaseExpiresAt: 500 };
+const renewedLease = renewSyncOperationLease([renewableLease], renewableLease.idempotencyKey, renewableLease.leaseId, 400, 60000);
+assert.equal(renewedLease[0].leaseExpiresAt, 60400, "owned active leases can be extended from the supplied clock");
+assert.equal(renewedLease[0].attempts, renewableLease.attempts, "lease renewal does not mutate retry attempts");
+assert.equal(renewedLease[0].idempotencyKey, renewableLease.idempotencyKey, "lease renewal preserves idempotency identity");
+assert.throws(() => renewSyncOperationLease([renewableLease], renewableLease.idempotencyKey, "123e4567-e89b-42d3-a456-426614174051", 400, 60000), /no longer owned/, "stale workers cannot renew a lease owned by another worker");
+assert.throws(() => renewSyncOperationLease([{ ...renewableLease, leaseExpiresAt: 400 }], renewableLease.idempotencyKey, renewableLease.leaseId, 400, 60000), /expired/, "expired leases cannot be revived");
+assert.throws(() => renewSyncOperationLease([validOperation], validOperation.idempotencyKey, "123e4567-e89b-42d3-a456-426614174051", 400, 60000), /no longer owned/, "unleased operations cannot be renewed");
+assert.throws(() => renewSyncOperationLease([renewableLease], renewableLease.idempotencyKey, renewableLease.leaseId, 400, 999), /Invalid offline sync lease renewal/, "lease renewal duration is bounded");
+assert.throws(() => renewSyncOperationLease([renewableLease], "not-a-uuid", renewableLease.leaseId, 400, 60000), /Invalid offline sync lease renewal/, "lease renewal requires a canonical idempotency key");
 
 const replacement = mergeTaskSyncOperations([validOperation], [
   { kind: "task-upsert", taskId: 7, payload: { ...validTask, title: "Updated task" } }

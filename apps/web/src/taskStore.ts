@@ -406,6 +406,69 @@ export async function claimDueSyncOperations(now = Date.now(), limit = 100, leas
   } finally { database.close(); }
   }
 
+/** Renew an owned sync lease without changing retry state or its idempotency key. */
+export function renewSyncOperationLease(
+  operations: unknown,
+  idempotencyKey: string,
+  leaseId: string,
+  now = Date.now(),
+  leaseMs = 60000,
+): SyncOperation[] {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!isValidSyncQueue(operations) || !uuid.test(idempotencyKey) || !uuid.test(leaseId)
+    || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
+    || !Number.isSafeInteger(leaseMs) || leaseMs < 1000 || leaseMs > 300000
+    || now + leaseMs > 8640000000000000) {
+    throw new Error("Invalid offline sync lease renewal request.");
+  }
+  const matching = operations.find(item => item.idempotencyKey === idempotencyKey);
+  if (!matching || matching.leaseId !== leaseId
+    || matching.leaseExpiresAt === undefined || matching.leaseExpiresAt === null
+    || matching.leaseExpiresAt <= now) {
+    throw new Error("Sync operation lease is missing, expired or no longer owned.");
+  }
+  const renewed = operations.map(item => item.idempotencyKey === idempotencyKey
+    ? { ...item, leaseExpiresAt: Math.max(item.leaseExpiresAt ?? 0, now + leaseMs) }
+    : item);
+  if (!isValidSyncQueue(renewed)) throw new Error("Sync lease renewal produced invalid queue state.");
+  return renewed;
+}
+
+/** Persist a lease renewal atomically; stale workers cannot extend a replacement worker's lease. */
+export async function renewClaimedSyncOperation(
+  idempotencyKey: string,
+  leaseId: string,
+  now = Date.now(),
+  leaseMs = 60000,
+): Promise<number> {
+  const database = await openTaskDatabase();
+  try {
+    return await new Promise((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(OUTBOX_KEY);
+      let expiry = 0;
+      request.onsuccess = () => {
+        try {
+          const saved: unknown = request.result ?? [];
+          const updated = renewSyncOperationLease(saved, idempotencyKey, leaseId, now, leaseMs);
+          expiry = updated.find(item => item.idempotencyKey === idempotencyKey)!.leaseExpiresAt!;
+          store.put(updated, OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to renew offline sync lease."));
+        }
+      };
+      request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue for lease renewal."));
+      transaction.oncomplete = () => resolve(expiry);
+      transaction.onerror = () => reject(transaction.error ?? new Error("Unable to renew offline sync lease."));
+      transaction.onabort = () => reject(transaction.error ?? new Error("Offline sync lease renewal was aborted."));
+    });
+  } finally {
+    database.close();
+  }
+}
+
 export async function readDueSyncOperations(now = Date.now(), limit = 100): Promise<SyncOperation[]> {
   if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000 || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) {
     throw new Error("Invalid offline sync replay window.");
