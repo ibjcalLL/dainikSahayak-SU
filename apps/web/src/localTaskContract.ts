@@ -25,11 +25,15 @@ export function isCanonicalIsoTimestamp(value: unknown): value is string {
 
 export function isValidLocalTaskRecord(value: unknown): value is LocalTaskRecord {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const descriptors = Object.getOwnPropertyDescriptors(value);
-  const id = descriptors.id;
-  const title = descriptors.title;
-  const completed = descriptors.completed;
-  return Boolean(id && "value" in id && isValidLocalTaskId(id.value)
-    && title && "value" in title && isSafeLocalTaskTitle(title.value)
-    && completed && "value" in completed && typeof completed.value === "boolean");
+  try {
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return false;
+    const descriptors = Object.getOwnPropertyDescriptors(value);
+    const id = descriptors.id;
+    const title = descriptors.title;
+    const completed = descriptors.completed;
+    return Boolean(id && "value" in id && id.enumerable && isValidLocalTaskId(id.value)
+      && title && "value" in title && title.enumerable && isSafeLocalTaskTitle(title.value)
+      && completed && "value" in completed && completed.enumerable && typeof completed.value === "boolean");
+  } catch { return false; }
 }
