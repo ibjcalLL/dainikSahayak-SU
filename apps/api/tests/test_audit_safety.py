@@ -67,3 +67,9 @@ def test_audit_metadata_rejects_unpaired_surrogate_values():
 def test_audit_metadata_rejects_unsafe_unicode_in_keys_even_when_not_allowlisted(key):
     with pytest.raises(ValueError, match="keys cannot contain"):
         sanitize_audit_metadata({key: "value"})
+
+
+def test_audit_metadata_rejects_oversized_mapping_before_processing():
+    metadata = {f"unknown_{index}": "ignored" for index in range(65)}
+    with pytest.raises(ValueError, match="field count"):
+        sanitize_audit_metadata(metadata)
