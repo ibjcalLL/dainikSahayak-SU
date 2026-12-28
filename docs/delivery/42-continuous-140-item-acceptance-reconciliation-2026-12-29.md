@@ -38,7 +38,7 @@ Created `docs/delivery/41-complete-140-feature-contracts-draft.json`:
 - 102 SR-04 contract records.
 - 10 pre-existing detailed draft contracts retained.
 - 130 additional contract drafts created with source references, measurable cross-cutting acceptance gates, risk-based reviewer roles, negative/boundary controls and explicit evidence requirements.
-- All 102 module records now include source-specification acceptance criteria (552 criteria total): 81 specifications supplied structured acceptance tables and 21 supplied narrative acceptance bullets, transcribed with traceable IDs.
+- All 102 module records now include source-specification acceptance criteria (552 criteria total): 92 specifications supplied structured acceptance tables and 10 supplied narrative acceptance bullets, transcribed with traceable IDs.
 - All 38 SR-03 records have draft measurable contract criteria; the shared-capability register remains their only approved identity source, and no separate detailed capability specification has yet been independently approved.
 - All 140 contracts remain pending independent specialist approval. Narrative criteria still require specialist normalization of test fixtures, thresholds and evidence references before approval.
 
