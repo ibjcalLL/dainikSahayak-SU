@@ -75,3 +75,15 @@ def test_event_payload_rejects_control_formatting_and_surrogate_string_values(va
 def test_event_payload_preserves_indic_joiners_in_string_values():
     result = event(payload={"description": "কর্মী\u200dপরীক্ষা"})
     assert result.payload["description"] == "কর্মী\u200dপরীক্ষা"
+
+
+
+def test_event_payload_keys_are_bounded_by_utf8_bytes():
+    # 80 code points are permitted only when their encoded representation
+    # also fits the independent UTF-8 byte ceiling.
+    payload = {"é" * 80: "value"}
+    with pytest.raises(ValueError, match="bounded non-empty strings"):
+        create_platform_event(
+            event_id=uuid4(), event_type="record.created", schema_version=1,
+            producer="test", occurred_at=NOW, payload=payload,
+        )
