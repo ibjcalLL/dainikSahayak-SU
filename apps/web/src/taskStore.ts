@@ -914,6 +914,48 @@ export type SyncQueueSummary = {
 };
 
 /** Return privacy-safe outbox metadata without exposing task text or idempotency keys. */
+export type SyncQueueOperationStatus = {
+  idempotencyKey: string;
+  kind: SyncOperation["kind"];
+  taskId: number;
+  createdAt: number;
+  attempts: number;
+  nextAttemptAt: number;
+  lastError: string | null;
+  status: "ready" | "retry-scheduled" | "leased" | "dead-letter";
+  leaseExpiresAt: number | null;
+  deadLetteredAt: number | null;
+};
+
+/** Return bounded, payload-free queue diagnostics suitable for a recovery UI. */
+export function getSyncQueueOperationStatuses(
+  operations: unknown,
+  now = Date.now(),
+): SyncQueueOperationStatus[] {
+  if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
+    || !isValidSyncQueue(operations)) {
+    throw new Error("Invalid offline sync queue diagnostics input.");
+  }
+  return operations
+    .slice()
+    .sort((left, right) => left.createdAt - right.createdAt
+      || left.idempotencyKey.localeCompare(right.idempotencyKey))
+    .map(operation => ({
+      idempotencyKey: operation.idempotencyKey,
+      kind: operation.kind,
+      taskId: operation.taskId,
+      createdAt: operation.createdAt,
+      attempts: operation.attempts,
+      nextAttemptAt: operation.nextAttemptAt,
+      lastError: operation.lastError,
+      status: operation.deadLetteredAt != null ? "dead-letter"
+        : operation.leaseId != null && operation.leaseExpiresAt != null && operation.leaseExpiresAt > now ? "leased"
+        : operation.nextAttemptAt > now ? "retry-scheduled" : "ready",
+      leaseExpiresAt: operation.leaseExpiresAt ?? null,
+      deadLetteredAt: operation.deadLetteredAt ?? null,
+    }));
+}
+
 export function summarizeSyncQueue(operations: unknown, now = Date.now()): SyncQueueSummary {
   if (!Number.isSafeInteger(now) || now < 0 || now > 8640000000000000 || !isValidSyncQueue(operations)) {
     throw new Error("Invalid offline sync queue summary input.");
