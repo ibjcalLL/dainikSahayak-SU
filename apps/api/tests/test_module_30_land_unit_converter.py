@@ -111,3 +111,13 @@ def test_mutation_jurisdiction_normalizes_unicode_and_preserves_indic_joiners():
     assert valid.status_code == 200
     assert valid.json()["jurisdiction_user_entered"] == "পশ্চিমবঙ্গ\u200d জেলা"
     assert invalid.status_code == 422
+
+
+def test_land_conversion_exposes_factor_for_reproducible_review():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_30/convert",
+            json={"area": "1", "source_unit": "acre", "target_unit": "hectare"},
+        )
+    assert response.status_code == 200
+    assert response.json()["conversion_factor"] == "0.404685642240"
