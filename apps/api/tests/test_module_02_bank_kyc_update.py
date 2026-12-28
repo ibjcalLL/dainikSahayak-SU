@@ -71,3 +71,14 @@ def test_unexpected_fields_are_rejected_not_echoed():
         })
     assert response.status_code == 422
     assert "123456" not in response.text
+
+
+def test_sensitive_values_in_bank_name_are_rejected():
+    for value in ("123456789012", "My OTP 123456", "PIN 1234"):
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_02/prepare", json={
+                "request_kind": "kyc_update",
+                "bank_name": value,
+            })
+        assert response.status_code == 422
+        assert value not in response.text
