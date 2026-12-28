@@ -109,3 +109,16 @@ def test_gold_loan_estimator_rejects_non_finite_numeric_inputs():
 
     assert nan_response.status_code == 422
     assert infinite_response.status_code == 422
+
+
+def test_gold_loan_response_discloses_ltv_rate_and_calculation_basis():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_13/estimate", json={
+            "gold_weight_grams": 10, "purity_karat": 22, "market_price_per_gram": 6000,
+            "loan_to_value_percent": 70, "annual_interest_rate_percent": 11, "tenure_months": 12,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["loan_to_value_percent"] == 70
+    assert result["annual_interest_rate_percent"] == 11
+    assert result["calculation_basis"] == "purity_adjusted_value_with_simple_interest"

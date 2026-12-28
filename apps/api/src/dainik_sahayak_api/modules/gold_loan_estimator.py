@@ -45,6 +45,9 @@ def estimate_gold_loan(payload: GoldLoanEstimateRequest) -> dict[str, float | in
         "estimated_simple_interest": round(estimated_simple_interest, 2),
         "estimated_total_repayment": round(total_repayment, 2),
         "tenure_months": payload.tenure_months,
+        "loan_to_value_percent": payload.loan_to_value_percent,
+        "annual_interest_rate_percent": payload.annual_interest_rate_percent,
+        "calculation_basis": "purity_adjusted_value_with_simple_interest",
         "interest_method": "simple_interest_estimate",
         "persistence": "not_saved",
         "notice": (
