@@ -4,11 +4,11 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
+    "commit": "351792d72f2e9e29d5458bc07e69f07de359bae3",
     "audit_date": "2026-12-29",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0"
+    "main_commit": "351792d72f2e9e29d5458bc07e69f07de359bae3"
   },
   "scope": {
     "target": 102,
@@ -6484,12 +6484,12 @@
     "reconciliation_note": "The live main matrix contained 71/102 mapping_evidence records and 31 missing records before command 1, not 42. Command 1 mapped mod_01–mod_21; command 2 maps mod_22–mod_31. The final matrix now has evidence records for all 102 modules."
   },
   "reconciliation": {
-    "audited_against_main_sha": "5557a34046ee18d4499d4eae0b0f0615f7ee5ac0",
+    "audited_against_main_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
     "audited_at_utc": "2026-12-29",
     "inventory_items": 102,
     "formal_acceptance_count": 0,
-    "mapped_artifact_path_entries": 180,
-    "mapped_artifact_paths_present_on_main": 180,
+    "mapped_artifact_path_entries": 190,
+    "mapped_artifact_paths_present_on_main": 190,
     "missing_mapped_paths": [],
     "engineering_batch": {
       "items": [
@@ -6510,6 +6510,7 @@
       "ci_policy": "Each listed PR's relevant checks passed on its exact head; mod_17 PR changed only the web decimal-input path, so its FastAPI suite was not rerun by that PR.",
       "formal_acceptance": "none; each module remains not_accepted"
     },
-    "status_policy": "Recent engineering evidence is not full module completion. Provider integrations, persistence, end-to-end workflows, domain/security/privacy/accessibility reviews and formal acceptance remain separate gates."
+    "status_policy": "Recent engineering evidence is not full module completion. Provider integrations, persistence, end-to-end workflows, domain/security/privacy/accessibility reviews and formal acceptance remain separate gates.",
+    "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted."
   }
 }
