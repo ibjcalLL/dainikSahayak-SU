@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 
-type DraftResult = { draft: string; notice: string; persistence: "not_saved"; submission: "not_submitted" };
+type DraftResult = { draft: string; notice: string; persistence: "not_saved"; submission: "not_submitted"; mobile_number_included: boolean };
 
 export default function KccApplicationDraft() {
   const [form, setForm] = useState({
@@ -8,6 +8,7 @@ export default function KccApplicationDraft() {
     district: "", state: "West Bengal", landholding_acres: "1", crop_and_season: "",
     requested_credit_limit_inr: "50000", purpose: "crop_cultivation", bank_branch: ""
   });
+  const [includeMobileInDraft, setIncludeMobileInDraft] = useState(false);
   const [result, setResult] = useState<DraftResult | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -30,7 +31,8 @@ export default function KccApplicationDraft() {
           ...form,
           landholding_acres: Number(form.landholding_acres),
           requested_credit_limit_inr: Number(form.requested_credit_limit_inr),
-          bank_branch: form.bank_branch || null
+          bank_branch: form.bank_branch || null,
+          include_mobile_in_draft: includeMobileInDraft
         })
       });
       const payload = await response.json();
@@ -56,6 +58,7 @@ export default function KccApplicationDraft() {
         <label>Applicant name<input required maxLength={120} value={form.applicant_name} onChange={e => change("applicant_name", e.target.value)} /></label>
         <label>Parent / spouse name<input required maxLength={120} value={form.parent_or_spouse_name} onChange={e => change("parent_or_spouse_name", e.target.value)} /></label>
         <label>Mobile number<input required inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} value={form.mobile_number} onChange={e => change("mobile_number", e.target.value)} /></label>
+        <label className="checkbox-label"><input type="checkbox" checked={includeMobileInDraft} onChange={e => setIncludeMobileInDraft(e.target.checked)} /> Include my mobile number in the generated draft (optional)</label>
         <label>Village<input required maxLength={120} value={form.village} onChange={e => change("village", e.target.value)} /></label>
         <label>District<input required maxLength={120} value={form.district} onChange={e => change("district", e.target.value)} /></label>
         <label>State<input required maxLength={100} value={form.state} onChange={e => change("state", e.target.value)} /></label>
