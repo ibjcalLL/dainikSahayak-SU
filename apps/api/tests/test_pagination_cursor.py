@@ -46,3 +46,14 @@ def test_cursor_decoder_rejects_boolean_version_even_though_true_equals_one():
     token = base64.urlsafe_b64encode(payload + signature).rstrip(b"=").decode("ascii")
     with pytest.raises(ValueError, match="version or offset"):
         decode_page_cursor(token=token, scope="modules", secret=SECRET)
+
+
+
+def test_cursor_rejects_noncanonical_base64url_pad_bits():
+    token = encode_page_cursor(offset=1, scope="modules", secret=SECRET)
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+    last = alphabet.index(token[-1])
+    # For a one-byte final quantum, the lower four bits are padding and must be zero.
+    alias = token[:-1] + alphabet[(last & 0b110000) | ((last + 1) & 0b001111)]
+    with pytest.raises(ValueError, match="cursor token is invalid"):
+        decode_page_cursor(token=alias, scope="modules", secret=SECRET)
