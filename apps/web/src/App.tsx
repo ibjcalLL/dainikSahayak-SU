@@ -35,7 +35,7 @@ type Copy = {
   localDemo: string; organiser: string; demoTasks: string; mitraBoundary: string;
   companion: string; restrictedArea: string; adminPanel: string; inactive: string;
   adminIntro: string; adminUsername: string; otpContact: string; profileState: string;
-  notActivated: string; adminUnavailable: string; adminSecurityNote: string;
+  notActivated: string; adminUnavailable: string; adminSecurityNote: string; providerGovernance: string;
   owner: string; developer: string;
 };
 const copy: Record<Language, Copy> = {
@@ -82,6 +82,7 @@ const copy: Record<Language, Copy> = {
     adminUsername: "Admin username", otpContact: "OTP contact", profileState: "Profile status",
     notActivated: "Activate hoyni · kono privilege nei", adminUnavailable: "Prototype-e admin login available noy",
     adminSecurityNote: "Ei app-e password store hoy na. Activate korar age secure backend-e OTP delivery, credential verification, account recovery, audit log ebong role enforcement implement o security review korte hobe. Ei client-e kono OTP address ba credential nei.",
+    providerGovernance: "Admin ekhane provider select korben. Independent eligibility, legal, privacy, security o operations approval ebong sandbox proof-er por production access activate hobe. Admin authentication o server-side control approve na howa porjonto ei workflow inactive thakbe.",
     owner: "App Owner: Dr. Patitpaban Pal", developer: "Developed by: Owner"
   },
   "हिन्दी": {
@@ -97,6 +98,7 @@ const copy: Record<Language, Copy> = {
     adminUsername: "एडमिन उपयोगकर्ता नाम", otpContact: "ओटीपी संपर्क", profileState: "प्रोफ़ाइल स्थिति",
     notActivated: "सक्रिय नहीं · कोई विशेष अधिकार नहीं", adminUnavailable: "प्रोटोटाइप में एडमिन लॉगिन उपलब्ध नहीं है",
     adminSecurityNote: "इस ऐप में कोई पासवर्ड संग्रहीत नहीं है। सक्रिय करने से पहले सुरक्षित बैकएंड पर ओटीपी वितरण, पहचान सत्यापन, खाता पुनर्प्राप्ति, ऑडिट लॉग और भूमिका नियंत्रण लागू करके सुरक्षा समीक्षा करनी होगी। इस क्लाइंट में कोई ओटीपी पता या प्रमाण-पत्र शामिल नहीं है।",
+    providerGovernance: "एडमिन यहाँ प्रदाता चुनेगा। स्वतंत्र पात्रता, कानूनी, गोपनीयता, सुरक्षा और संचालन अनुमोदन तथा सैंडबॉक्स प्रमाण के बाद ही प्रोडक्शन पहुँच सक्रिय होगी। एडमिन प्रमाणीकरण और सर्वर नियंत्रण स्वीकृत होने तक यह सुविधा निष्क्रिय रहेगी।",
     owner: "ऐप के स्वामी: डॉ. पतितपाबन पाल", developer: "निर्माता: स्वामी"
   },
   Hinglish: {
@@ -112,6 +114,7 @@ const copy: Record<Language, Copy> = {
     adminUsername: "Admin username", otpContact: "OTP contact", profileState: "Profile status",
     notActivated: "Activate nahi hua · koi privileges nahi", adminUnavailable: "Prototype mein admin login available nahi hai",
     adminSecurityNote: "Is app mein password store nahi hota. Activate karne se pehle secure backend par OTP delivery, credential verification, account recovery, audit logging aur role enforcement implement karke security review karna hoga. Is client mein koi OTP address ya credential embedded nahi hai.",
+    providerGovernance: "Admin yahan provider select karega. Independent eligibility, legal, privacy, security aur operations approval aur sandbox proof ke baad hi production access activate hoga. Admin authentication aur server-side control approve hone tak yeh workflow inactive rahega.",
     owner: "App Owner: Dr. Patitpaban Pal", developer: "Developed by: Owner"
   }
 };
@@ -432,6 +435,7 @@ export default function App() {
         </dl>
         <button className="admin-disabled-button" type="button" disabled aria-disabled="true">{text.adminUnavailable}</button>
         <p className="demo-note">{text.adminSecurityNote}</p>
+        <p className="demo-note">{text.providerGovernance}</p>
       </section>
 
       <footer className="footer">
