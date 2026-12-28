@@ -79,3 +79,11 @@ def test_single_integration_status_endpoint_returns_only_requested_fail_closed_r
     assert "integrations" not in payload
     assert missing.status_code == 404
     assert malformed.status_code == 422
+
+
+def test_registry_readiness_counts_are_derived_from_registry_records():
+    payload = list_integration_readiness()
+    assert payload["provider_selected_count"] == sum(bool(item["provider"]) for item in payload["integrations"])
+    assert payload["externally_enabled_count"] == sum(item["external_calls_enabled"] is True for item in payload["integrations"])
+    assert payload["external_calls_enabled"] is False
+    assert payload["overall_status"] == "not_ready"
