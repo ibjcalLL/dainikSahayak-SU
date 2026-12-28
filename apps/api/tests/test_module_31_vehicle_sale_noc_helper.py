@@ -126,3 +126,14 @@ def test_vehicle_sale_consideration_requires_string_decimal_input():
             },
         )
     assert response.status_code == 422
+
+
+def test_vehicle_finance_status_is_never_presented_as_verified():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_31/transfer-checklist",
+            json={"finance_status": "no_known_finance", "jurisdiction": "West Bengal"},
+        )
+    assert response.status_code == 200
+    assert response.json()["finance_status_verified"] is False
+    assert response.json()["finance_status_confirmation_required"] is False
