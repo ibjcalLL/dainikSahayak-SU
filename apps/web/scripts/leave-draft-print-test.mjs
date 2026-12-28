@@ -35,4 +35,9 @@ assert.throws(() => buildLeaveDraftPrintDocument("x".repeat(100_001)), /100 KB/)
 assert.throws(() => buildLeaveDraftPrintDocument("বাংলা".repeat(20_000)), /100 KB/);
 assert.throws(() => buildLeaveDraftPrintDocument("draft", "xx"), /supported document language/);
 assert.throws(() => buildLeaveDraftPrintDocument("draft", "<img>"), /supported document language/);
+for (const unsafe of ["bad\\u0000text", "bad\\u007ftext", "bad\\u202etext", "bad\\u2066text"]) {
+  assert.throws(() => buildLeaveDraftPrintDocument(unsafe), /control or directional override/);
+}
+assert.doesNotThrow(() => buildLeaveDraftPrintDocument("বাংলা\\nहिन्दी\\tעברית"));
+
 console.log("Leave draft printable export tests passed.");
