@@ -1,7 +1,7 @@
 from math import isfinite
 
 from fastapi import APIRouter
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_13", tags=["mod_13-gold-loan-estimator"])
 
