@@ -411,6 +411,104 @@ export async function claimDueSyncOperations(now = Date.now(), limit = 100, leas
   } finally { database.close(); }
   }
 
+/** Release only the lease token currently owned by this worker. */
+export function releaseSyncOperationLease(
+  operations: unknown,
+  idempotencyKey: string,
+  leaseId: string,
+): SyncOperation[] {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!isValidSyncQueue(operations) || !uuid.test(idempotencyKey) || !uuid.test(leaseId)) {
+    throw new Error("Invalid offline sync lease release request.");
+  }
+  const matching = operations.find(item => item.idempotencyKey === idempotencyKey);
+  if (!matching || matching.leaseId !== leaseId) {
+    throw new Error("Sync operation lease is missing or no longer owned.");
+  }
+  const released = operations.map(item => item.idempotencyKey === idempotencyKey
+    ? { ...item, leaseId: null, leaseExpiresAt: null }
+    : item);
+  if (!isValidSyncQueue(released)) throw new Error("Sync lease release produced invalid queue state.");
+  return released;
+}
+
+/** Persist a lease release atomically after a worker aborts or abandons an operation. */
+export async function releaseClaimedSyncOperation(idempotencyKey: string, leaseId: string): Promise<void> {
+  const database = await openTaskDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(OUTBOX_KEY);
+      request.onsuccess = () => {
+        try {
+          store.put(releaseSyncOperationLease(request.result ?? [], idempotencyKey, leaseId), OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to release offline sync lease."));
+        }
+      };
+      request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue for lease release."));
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error ?? new Error("Unable to release offline sync lease."));
+      transaction.onabort = () => reject(transaction.error ?? new Error("Offline sync lease release was aborted."));
+    });
+  } finally {
+    database.close();
+  }
+}
+
+/** Requeue a quarantined operation only after an explicit recovery request. */
+export function retryDeadLetteredSyncOperation(
+  operations: unknown,
+  idempotencyKey: string,
+  now = Date.now(),
+): SyncOperation[] {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!isValidSyncQueue(operations) || !uuid.test(idempotencyKey)
+    || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000) {
+    throw new Error("Invalid dead-letter recovery request.");
+  }
+  const matching = operations.find(item => item.idempotencyKey === idempotencyKey);
+  if (!matching || matching.deadLetteredAt == null) {
+    throw new Error("Quarantined sync operation was not found.");
+  }
+  const recovered = operations.map(item => {
+    if (item.idempotencyKey !== idempotencyKey) return item;
+    const { deadLetteredAt: _deadLetteredAt, ...retained } = item;
+    return { ...retained, attempts: 0, nextAttemptAt: now, lastError: null,
+      leaseId: null, leaseExpiresAt: null };
+  });
+  if (!isValidSyncQueue(recovered)) throw new Error("Dead-letter recovery produced invalid queue state.");
+  return recovered;
+}
+
+/** Persist manual dead-letter recovery atomically without changing the operation identity. */
+export async function retryQuarantinedSyncOperation(idempotencyKey: string, now = Date.now()): Promise<void> {
+  const database = await openTaskDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(OUTBOX_KEY);
+      request.onsuccess = () => {
+        try {
+          store.put(retryDeadLetteredSyncOperation(request.result ?? [], idempotencyKey, now), OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to recover quarantined sync operation."));
+        }
+      };
+      request.onerror = () => reject(request.error ?? new Error("Unable to read offline sync queue for recovery."));
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error ?? new Error("Unable to recover quarantined sync operation."));
+      transaction.onabort = () => reject(transaction.error ?? new Error("Dead-letter recovery was aborted."));
+    });
+  } finally {
+    database.close();
+  }
+}
+
 /** Renew an owned sync lease without changing retry state or its idempotency key. */
 export function renewSyncOperationLease(
   operations: unknown,
