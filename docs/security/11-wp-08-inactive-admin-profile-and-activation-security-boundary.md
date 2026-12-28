@@ -71,3 +71,11 @@ The inactive Admin User Control Panel is the intended operator surface for exter
 The admin must not be able to approve their own specialist reviews, edit reviewer decisions, bypass missing evidence, or enable an unidentified provider. A security reviewer may suspend an integration immediately. Every state transition must be server-authorized and auditable.
 
 Current state remains inactive. The backend policy state machine and database migration are an implementation foundation only; no authenticated admin endpoint, live provider credential, external provider call or active admin UI control is enabled by this extension. Activation remains blocked by the requirements in Sections 4–6.
+
+## 8. Provider authorization head eligibility
+
+The provider control head is a named, active, individually authenticated project administrator appointed through a recorded owner-governance decision. Require phishing-resistant MFA, verified authority, security/privacy training, conflict disclosure and step-up authentication for activation/revocation. A deputy must be separately appointed and accountable; shared accounts are prohibited.
+
+Five different specialist humans are mandatory per integration: eligibility, legal/regulatory, privacy/data protection, security, and operations/reliability. Each must demonstrate role competence, be independent of the selecting administrator and provider implementation, disclose conflicts, use MFA and hold a scoped, time-limited reviewer role. No administrator may fill a reviewer seat; no person may fill two seats. Legal review must be by qualified counsel or a formally appointed competent reviewer for the relevant jurisdiction. App ownership does not substitute for independent review.
+
+The migration and policy code establish role names and validation foundations only. Identity proofing, MFA, active-session validation, live DB RBAC enforcement, reviewer qualification records, transaction-bound audit insertion, revocation propagation and independent security acceptance remain mandatory before the inactive admin panel can be activated.

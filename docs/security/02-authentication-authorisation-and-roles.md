@@ -80,4 +80,9 @@ Provider production activation requires distinct, independently authenticated re
 
 The selecting administrator cannot occupy any reviewer slot. One person cannot satisfy multiple independent reviewer roles. The server must derive roles from trusted identity/session and database assignments; client-supplied roles are never authoritative. All transitions require evidence references and tamper-evident audit events. Default deny applies: no provider calls until the exact integration is production-approved by the required reviewers and explicitly activated by the selecting administrator.
 
+
+### Eligibility of provider-authorization heads
+
+Only named humans with verified identity, phishing-resistant MFA, competence/training and conflict disclosure may hold provider-authorization roles. The selecting administrator is an active, explicitly appointed control head and cannot fill any specialist seat. Five distinct reviewers are mandatory: eligibility (official provider access), legal/regulatory (qualified counsel or competent appointed reviewer), privacy/data protection, independent application/API security, and operations/SRE. Provider/vendor personnel, conflicted persons, implementers reviewing their own work, shared accounts and administrator-role holders are disqualified from specialist seats. Role grants are least-privilege, integration-scoped, time-bounded and periodically recertified. The same person cannot fill two seats, even if multiple roles are assigned.
+
 This is a policy requirement and engineering foundation, not evidence that the inactive admin profile, authenticated admin API or provider connection is already active.
