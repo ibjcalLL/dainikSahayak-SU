@@ -1,6 +1,10 @@
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from dainik_sahayak_api.main import app
+from dainik_sahayak_api.modules.bill_reminder import router
+
+app = FastAPI()
+app.include_router(router)
 
 
 def test_bill_reminder_preparation_masks_reference_and_never_claims_payment():
