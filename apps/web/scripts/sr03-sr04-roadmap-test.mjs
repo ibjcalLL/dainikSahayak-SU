@@ -36,7 +36,7 @@ const capabilityIds = ledger.capability_backlog.flatMap((wave) => wave.capabilit
 assert.equal(new Set(capabilityIds).size, 38, "capability backlog must cover each capability exactly once");
 assert.deepEqual([...capabilityIds].sort(), ledger.capability_mapping.map((x) => x.id).sort());
 const moduleIds = ledger.module_backlog_groups.flatMap((group) => {
-  const match = group.ids.match(/^mod_(\d{2})–mod_(\d{2})$/);
+  const match = group.ids.match(/^mod_(\d{2})[-–]mod_(\d{2})$/);
   assert.ok(match, `invalid module wave range: ${group.ids}`);
   const start = Number(match[1]), end = Number(match[2]);
   return Array.from({ length: end - start + 1 }, (_, i) => `mod_${String(start + i).padStart(2, "0")}`);
