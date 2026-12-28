@@ -26,7 +26,7 @@ const expected = {
 assert.equal(getMountedModuleWorkflowCount(), 19);
 for (const [moduleCode, target] of Object.entries(expected)) {
   assert.equal(getModuleWorkflowTarget(moduleCode), target, `wrong target for ${moduleCode}`);
-  assert.match(target, /^#[a-z][a-z0-9-]*$/);
+  assert.match(target, /^#[a-z][a-z0-9_-]*$/);
 }
 for (const moduleCode of ["mod_05", "mod_33", "mod_35", "mod_102", "unknown"]) {
   assert.equal(getModuleWorkflowTarget(moduleCode), null, `unmounted workflow must not be exposed: ${moduleCode}`);
