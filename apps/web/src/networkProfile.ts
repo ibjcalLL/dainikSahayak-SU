@@ -21,7 +21,7 @@ type NavigatorWithConnection = Pick<Navigator, "onLine"> & {
 
 /** Read optional browser network hints without treating missing hints as a fast connection. */
 export function getNetworkProfile(
-  navigatorLike: NavigatorWithConnection = navigator,
+  navigatorLike: NavigatorWithConnection = typeof navigator === "undefined" ? { onLine: true } : navigator,
 ): NetworkProfile {
   if (navigatorLike.onLine === false) {
     return {
