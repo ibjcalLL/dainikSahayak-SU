@@ -44,7 +44,7 @@ def test_event_envelope_rejects_invalid_fields(changes):
         event(**changes)
 
 
-@pytest.mark.parametrize("key", ["bad\\nkey", "bad\\x00key", "bad\\u202ekey", "bad\\ud800key"])
+@pytest.mark.parametrize("key", ["bad" + chr(10) + "key", "bad" + chr(0) + "key", "bad" + chr(0x202E) + "key", "bad" + chr(0xD800) + "key"])
 def test_event_payload_rejects_unsafe_object_keys(key):
     with pytest.raises(ValueError, match="control or formatting"):
         event(payload={key: "value"})
