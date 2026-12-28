@@ -35,7 +35,7 @@ def _validate_json_value(value: object, depth: int = 0, budget: list[int] | None
         for key, item in value.items():
             if any(unicodedata.category(char) in {"Cc", "Cf", "Cs"} for char in key):
                 raise ValueError("sync payload object keys cannot contain control or invisible formatting characters")
-            _validate_json_value(item, depth + 1)
+            _validate_json_value(item, depth + 1, budget)
         return
     raise ValueError("sync payload must contain only JSON values")
 def canonical_sync_payload_sha256(payload: object) -> str:
