@@ -113,3 +113,18 @@ def test_ration_card_draft_normalises_decomposed_unicode_names():
     assert response.status_code == 200
     assert "Café Das" in response.json()["draft"]
     assert "Cafe\u0301 Das" not in response.json()["draft"]
+
+
+def test_ration_card_response_exposes_change_and_authority_status():
+    with TestClient(app) as client:
+        confirmed = client.post("/api/v1/modules/mod_18/draft", json=BASE)
+        unconfirmed = client.post("/api/v1/modules/mod_18/draft", json={
+            **BASE, "representative_authority_confirmed": False, "card_reference_last_four": None,
+        })
+    assert confirmed.status_code == 200
+    assert confirmed.json()["change_type"] == "add_member"
+    assert confirmed.json()["representative_authority_status"] == "self_reported_confirmed"
+    assert confirmed.json()["card_reference_provided"] is True
+    assert unconfirmed.status_code == 200
+    assert unconfirmed.json()["representative_authority_status"] == "not_confirmed"
+    assert unconfirmed.json()["card_reference_provided"] is False
