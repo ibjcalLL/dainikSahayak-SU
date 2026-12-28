@@ -25,6 +25,8 @@ def sanitize_audit_metadata(metadata: Mapping[str, object]) -> dict[str, str]:
         if not isinstance(raw_value, str):
             raise ValueError("Audit metadata values must be strings")
         value = unicodedata.normalize("NFC", raw_value).strip()
+        if not value:
+            raise ValueError("Audit metadata values must not be blank")
         if any(unicodedata.category(char) in _FORBIDDEN_CATEGORIES for char in value):
             raise ValueError("Audit metadata cannot contain control or invisible formatting characters")
         if len(value) > _MAX_VALUE_LENGTH:
