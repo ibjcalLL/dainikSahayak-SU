@@ -60,7 +60,7 @@ def test_operation_scope_rejects_invisible_or_control_characters(operation):
         idempotency_fingerprint("user-1", operation, "request-key-12345")
 
 
-@pytest.mark.parametrize("key", ["bad\\nkey", "zero\\u200bwidth", "hidden\\u202evalue"])
+@pytest.mark.parametrize("key", ["bad\nkey", "zero\u200bwidth", "hidden\u202evalue"])
 def test_request_fingerprint_rejects_unsafe_unicode_in_object_keys(key):
     with pytest.raises(ValueError, match="object keys cannot contain"):
         idempotency_request_fingerprint("user-1", "leave.create", "request-key-12345", {key: "value"})
