@@ -116,3 +116,9 @@ def test_receipt_rejects_non_string_outcome_without_type_error(receipt_engine, o
     with pytest.raises(ValueError, match="outcome"):
         record_offline_sync_receipt(receipt_engine, user_id=uuid.uuid4(), operation_id=uuid.uuid4(),
             module_code="mod_01", payload={"ok": True}, outcome=outcome)
+
+
+@pytest.mark.parametrize("key", ["bad" + chr(10) + "key", "zero" + chr(0x200B) + "width", "surrogate" + chr(0xD800)])
+def test_payload_digest_rejects_unsafe_unicode_object_keys(key):
+    with pytest.raises(ValueError, match="object keys cannot contain"):
+        canonical_sync_payload_sha256({key: "value"})
