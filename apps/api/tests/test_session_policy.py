@@ -53,3 +53,27 @@ def test_policy_rejects_invalid_lifetime_relationships():
         SessionPolicy(absolute_lifetime=timedelta(minutes=1), idle_lifetime=timedelta(minutes=2))
     with pytest.raises(ValueError):
         SessionPolicy(absolute_lifetime=timedelta(0), idle_lifetime=timedelta(minutes=1))
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"absolute_lifetime": 3600},
+    {"idle_lifetime": 30},
+    {"absolute_lifetime": None},
+    {"idle_lifetime": True},
+])
+def test_policy_rejects_non_timedelta_lifetime_types(kwargs):
+    with pytest.raises(ValueError, match="timedeltas"):
+        SessionPolicy(**kwargs)
+
+
+def test_session_helpers_fail_closed_for_invalid_policy_objects():
+    with pytest.raises(ValueError, match="SessionPolicy"):
+        session_expiry(NOW, policy=None)
+    assert not is_session_active(
+        created_at=NOW - timedelta(minutes=1),
+        expires_at=NOW + timedelta(hours=1),
+        last_seen_at=NOW,
+        revoked_at=None,
+        now=NOW,
+        policy=None,
+    )
