@@ -70,7 +70,7 @@ def _validate_json(value: object, depth: int = 0, budget: list[int] | None = Non
             normalized_keys.add(normalized_key)
             if any(unicodedata.category(char) in {"Cc", "Cf", "Cs"} for char in key):
                 raise ValueError("request payload object keys cannot contain control or invisible formatting characters")
-            _validate_json(item, depth + 1)
+            _validate_json(item, depth + 1, budget)
         return
     raise ValueError("request payload must contain only JSON values")
 
