@@ -26,10 +26,11 @@ CREATE TABLE IF NOT EXISTS provider_authorization_workflows (
   selected_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
   production_enabled_at timestamptz,
+  production_enabled_by_admin_id uuid REFERENCES user_accounts(id),
   suspended_reason text,
   CHECK (
     (external_calls_enabled = false)
-    OR (workflow_status = 'production_approved' AND production_enabled_at IS NOT NULL)
+    OR (workflow_status = 'production_approved' AND production_enabled_at IS NOT NULL AND production_enabled_by_admin_id = selected_by_admin_id)
   )
 );
 
