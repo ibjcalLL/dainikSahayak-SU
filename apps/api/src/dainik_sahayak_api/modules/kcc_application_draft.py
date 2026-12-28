@@ -65,6 +65,7 @@ def create_kcc_application_draft(payload: KccApplicationDraftRequest) -> dict[st
         "allied_activities": "Allied agricultural activities",
     }
     branch_line = f"Bank / branch: {payload.bank_branch}\n" if payload.bank_branch else ""
+    mobile_line = f"Mobile: {payload.mobile_number}" if payload.include_mobile_in_draft else "Mobile: [add only if required by the bank]"
     draft = (
         "To,\nThe Branch Manager\n"
         f"{payload.bank_branch or '[Bank and branch name]'}\n\n"
