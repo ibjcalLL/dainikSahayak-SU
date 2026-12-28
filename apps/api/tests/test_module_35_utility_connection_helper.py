@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
@@ -111,3 +112,10 @@ def test_utility_helper_rejects_blank_optional_provider_and_overlong_issue_text(
         )
     assert blank_provider.status_code == 422
     assert oversized.status_code == 422
+
+
+@pytest.mark.parametrize("field,value", [("locality", 123), ("provider_name_user_selected", True), ("consumer_reference_masked", 123456), ("issue_summary", False)])
+def test_utility_helper_rejects_non_string_text_fields(field, value):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_35/prepare", json=_payload(**{field: value}))
+    assert response.status_code == 422
