@@ -40,7 +40,7 @@ class BankPreparationRequest(BaseModel):
         cleaned = _clean_text(value)
         if re.search(r"(?<![0-9])[0-9]{12,19}(?![0-9])", cleaned):
             raise ValueError("Do not enter full account or card numbers.")
-        if re.search(r"(?i)\\b(?:otp|pin|cvv|password)\\b", cleaned):
+        if re.search(r"(?i)\b(?:otp|pin|cvv|password)\b", cleaned):
             raise ValueError("Do not enter banking secrets.")
         return cleaned
 
