@@ -16,7 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .config import settings
 from .database import check_database_connection, engine
 from .integration_registry import get_integration_readiness, list_integration_readiness
-from .request_context import resolve_request_id
+from .request_context import RequestIdLogFilter, reset_current_request_id, resolve_request_id, set_current_request_id
 from .modules.gold_loan_estimator import router as gold_loan_estimator_router
 from .modules.crop_input_cost_calculator import router as crop_input_cost_calculator_router
 from .modules.mandi_harvest_profit_calculator import router as mandi_harvest_profit_calculator_router
@@ -129,6 +129,7 @@ class SharedCapabilitySummary(BaseModel):
 
 
 logger = logging.getLogger("dainik_sahayak.api")
+logger.addFilter(RequestIdLogFilter())
 
 def reject_unicode_control_characters(value: str) -> None:
     if any(
@@ -193,18 +194,23 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
 async def add_security_headers(request, call_next):
     request_id, _generated = resolve_request_id(request.headers.get("X-Request-ID"))
     request.state.request_id = request_id
-    response = await call_next(request)
-    response.headers["X-Request-ID"] = request_id
-    response.headers.setdefault("Cache-Control", "no-store")
-    response.headers.setdefault("Pragma", "no-cache")
-    response.headers.setdefault("X-Content-Type-Options", "nosniff")
-    response.headers.setdefault("X-Frame-Options", "DENY")
-    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
-    response.headers.setdefault("Permissions-Policy", "camera=(self), microphone=(self), geolocation=(self)")
-    response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")
-    response.headers.setdefault("Cross-Origin-Resource-Policy", "same-site")
-    response.headers.setdefault("X-Permitted-Cross-Domain-Policies", "none")
-    return response
+    context_token = set_current_request_id(request_id)
+    try:
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = request_id
+        response.headers.setdefault("Cache-Control", "no-store")
+        response.headers.setdefault("Pragma", "no-cache")
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("Permissions-Policy", "camera=(self), microphone=(self), geolocation=(self)")
+        response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+        response.headers.setdefault("Cross-Origin-Resource-Policy", "same-site")
+        response.headers.setdefault("X-Permitted-Cross-Domain-Policies", "none")
+        return response
+    finally:
+        reset_current_request_id(context_token)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
