@@ -1,4 +1,6 @@
 import logging
+import dainik_sahayak_api.main as api_main
+from dainik_sahayak_api.request_context import get_current_request_id
 
 from fastapi.testclient import TestClient
 import pytest
@@ -340,13 +342,9 @@ def test_cors_exposes_request_id_on_actual_response():
 
 
 def test_request_id_is_attached_to_logs_and_context_is_reset(monkeypatch, caplog):
-    from sqlalchemy.exc import SQLAlchemyError
-    import dainik_sahayak_api.main as api_main
-    from dainik_sahayak_api.request_context import get_current_request_id
-
     def fail_readiness():
         assert get_current_request_id() == "request-correlation-123"
-        raise SQLAlchemyError("database details must not be logged")
+        raise api_main.SQLAlchemyError("database details must not be logged")
 
     monkeypatch.setattr(api_main, "check_database_connection", fail_readiness)
     with caplog.at_level(logging.WARNING, logger="dainik_sahayak.api"):
@@ -361,10 +359,6 @@ def test_request_id_is_attached_to_logs_and_context_is_reset(monkeypatch, caplog
 
 
 def test_invalid_request_id_is_generated_and_attached_to_log_context(monkeypatch, caplog):
-    import logging
-    import dainik_sahayak_api.main as api_main
-    from dainik_sahayak_api.request_context import get_current_request_id
-
     def fail_readiness():
         assert get_current_request_id() is not None
         raise api_main.SQLAlchemyError("safe failure")
