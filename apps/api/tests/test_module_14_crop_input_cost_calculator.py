@@ -160,3 +160,17 @@ def test_crop_input_estimator_rejects_excess_decimal_precision():
             },
         )
     assert response.status_code == 422
+
+
+def test_crop_input_response_echoes_user_supplied_rate_and_price_assumptions():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_14/estimate", json={
+            "land_area_acres": 2, "seed_rate_kg_per_acre": 8, "seed_price_per_kg": 120,
+            "fertilizer_rate_kg_per_acre": 50, "fertilizer_price_per_kg": 30,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["seed_rate_kg_per_acre"] == 8
+    assert result["seed_price_per_kg"] == 120
+    assert result["fertilizer_rate_kg_per_acre"] == 50
+    assert result["fertilizer_price_per_kg"] == 30
