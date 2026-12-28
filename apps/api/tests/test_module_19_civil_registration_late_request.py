@@ -149,4 +149,4 @@ def test_civil_registration_response_exposes_structured_request_context():
     assert result["event_type"] == "birth"
     assert result["event_date"] == "2020-04-12"
     assert result["registration_search_status"] == "not_checked"
-    assert result["supporting_document_category_count"] == 2
+    assert result["supporting_document_category_count"] == "2"
