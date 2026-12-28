@@ -91,4 +91,4 @@ def test_receipt_rejects_invalid_metadata(receipt_engine, kwargs):
     }
     values.update(kwargs)
     with pytest.raises(ValueError):
-        record_offline_sync_receipt(receipt_engine, engine=receipt_engine, **values)
+        record_offline_sync_receipt(receipt_engine, **values)
