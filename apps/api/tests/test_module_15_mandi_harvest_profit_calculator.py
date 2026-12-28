@@ -161,3 +161,13 @@ def test_mandi_estimator_rejects_excess_money_precision():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
     assert response.status_code == 422
+
+
+def test_mandi_estimator_classifies_profit_break_even_and_loss():
+    for sale_price, expected in [(2500, "profit"), (500, "loss"), (690, "break_even")]:
+        payload = _payload()
+        payload["sale_price_per_quintal"] = sale_price
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+        assert response.status_code == 200
+        assert response.json()["profit_status"] == expected
