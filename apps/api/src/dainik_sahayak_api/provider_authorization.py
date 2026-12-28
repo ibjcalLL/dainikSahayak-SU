@@ -156,6 +156,22 @@ def apply_provider_action(
         return replace(record, status="suspended", external_calls_enabled=False,
                        suspended_reason=reason.strip())
 
+    if action == "reopen_review":
+        if not is_admin or actor.user_id != record.selected_by_admin_id or record.status != "suspended":
+            raise ValueError("Only the selecting administrator may reopen a suspended provider for fresh review")
+        return replace(
+            record,
+            status="candidate_identified",
+            eligibility_reviewer_id=None, eligibility_evidence=None,
+            legal_reviewer_id=None, legal_evidence=None,
+            privacy_reviewer_id=None, privacy_evidence=None,
+            sandbox_authorised_by_admin_id=None, sandbox_evidence=None,
+            security_reviewer_id=None, security_evidence=None,
+            operations_reviewer_id=None, operations_evidence=None,
+            production_enabled_by_admin_id=None,
+            external_calls_enabled=False, suspended_reason=None,
+        )
+
     if action == "revoke":
         if not is_admin or not record.selected_by_admin_id:
             raise ValueError("Administrator is required to revoke provider authorization")
