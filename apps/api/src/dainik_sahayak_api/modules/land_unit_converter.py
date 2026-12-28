@@ -117,6 +117,10 @@ def convert_land_area(payload: LandAreaConversionRequest) -> dict[str, object]:
         "input_area": format(payload.area, "f"),
         "source_unit": payload.source_unit,
         "converted_area": format(converted.quantize(Decimal("0.000001")), "f"),
+        "conversion_factor": format(
+            (_SQUARE_METRES_PER_UNIT[payload.source_unit] / _SQUARE_METRES_PER_UNIT[payload.target_unit]).quantize(Decimal("0.000000000001")),
+            "f",
+        ),
         "target_unit": payload.target_unit,
         "conversion_basis": "Exact square-metre definitions for the listed units.",
         "regional_units_supported": False,
