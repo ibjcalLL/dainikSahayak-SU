@@ -55,11 +55,17 @@ export function selectDueSyncOperations(operations: unknown, now = Date.now(), l
     || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) throw new Error("Invalid offline sync selection request.");
   const activeTasks = new Set(operations.filter(operation => operation.leaseId != null
     && operation.leaseExpiresAt != null && operation.leaseExpiresAt > now).map(operation => operation.taskId));
-  return operations.filter(operation => operation.deadLetteredAt == null && operation.nextAttemptAt <= now
+  const selectedTasks = new Set(activeTasks);
+  const due = operations.filter(operation => operation.deadLetteredAt == null && operation.nextAttemptAt <= now
     && !activeTasks.has(operation.taskId)
     && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
     .slice().sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey))
-    .slice(0, limit).map(operation => ({
+    .filter(operation => {
+      if (selectedTasks.has(operation.taskId)) return false;
+      selectedTasks.add(operation.taskId);
+      return true;
+    });
+  return due.slice(0, limit).map(operation => ({
       ...operation,
       payload: operation.payload ? { ...operation.payload } : null,
     }));
@@ -373,11 +379,16 @@ export function leaseDueSyncOperations(
     || typeof createKey !== "function") throw new Error("Invalid offline sync lease request.");
   const activeTasks = new Set(operations.filter(operation => operation.leaseId != null
     && operation.leaseExpiresAt != null && operation.leaseExpiresAt > now).map(operation => operation.taskId));
+  const selectedTasks = new Set(activeTasks);
   const claimable = operations.filter(operation => operation.deadLetteredAt == null && operation.nextAttemptAt <= now
     && !activeTasks.has(operation.taskId)
     && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
     .sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey))
-    .slice(0, limit);
+    .filter(operation => {
+      if (selectedTasks.has(operation.taskId)) return false;
+      selectedTasks.add(operation.taskId);
+      return true;
+    }).slice(0, limit);
   const claimed = new Map(claimable.map(operation => [operation.idempotencyKey, {
     ...operation, leaseId: createKey(), leaseExpiresAt: now + leaseMs,
   }]));
