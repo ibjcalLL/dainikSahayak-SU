@@ -52,6 +52,7 @@ const copy: Record<Language, Copy> = {
     adminUsername: "Admin username", otpContact: "OTP contact", profileState: "Profile state",
     notActivated: "Not activated · No privileges", adminUnavailable: "Admin login unavailable in prototype",
     adminSecurityNote: "No password is stored in this app. OTP delivery, credential verification, account recovery, audit logging and role enforcement must be implemented on a secure backend and security-reviewed before activation. No OTP address or credential is embedded in this client.",
+    providerGovernance: "The administrator will select providers here. Independent eligibility, legal, privacy, security and operations approvals plus sandbox evidence are required before production access can be activated. This workflow remains inactive until admin authentication and server-side controls are approved.",
     owner: "App Owner: Dr. Patitpaban Pal", developer: "Developed by: Owner"
   },
   "বাংলা": {
