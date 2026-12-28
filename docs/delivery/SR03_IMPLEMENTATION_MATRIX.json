@@ -1049,14 +1049,30 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No eSign provider selected or authorised.",
+        "No signing API, signer identity flow, document-hash signing, receipt validation or revocation integration found."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "role": "related_provider_readiness_inventory",
+          "limitation": "INT-04 eSign provider is unidentified; external calls are disabled. This is a fail-closed inventory, not a signature adapter."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "role": "related_safety_test",
+          "limitation": "Tests prove provider absence and fail-closed behaviour only; no signing, signature validation, receipt, revocation or provider sandbox is tested."
+        }
+      ]
     },
     {
       "capability_id": "24",
@@ -1066,14 +1082,40 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No authorised agency API, agency registry, consented gateway, request/receipt tracking or provider sandbox is implemented.",
+        "Government provider eligibility and legal authorisation remain unverified."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "role": "related_provider_readiness_inventory",
+          "limitation": "INT-02 government portals/status APIs are unidentified and external calls are disabled; registry is not a gateway."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "role": "related_safety_test",
+          "limitation": "Tests only that unknown integrations remain unavailable and status is reported accurately."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
+          "role": "adjacent_manual_guidance",
+          "limitation": "Provides issuer-channel guidance; explicitly does not check issuer status, submit applications or verify documents."
+        },
+        {
+          "path": "apps/api/tests/test_module_29_identity_document_helper.py",
+          "role": "adjacent_guidance_test",
+          "limitation": "Tests guidance-only behaviour, not authorised government API routing."
+        }
+      ]
     },
     {
       "capability_id": "25",
@@ -1083,14 +1125,40 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No DigiLocker API client, OAuth/consent flow, document metadata retrieval or token lifecycle found.",
+        "Provider eligibility and API terms are unverified."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "role": "related_provider_readiness_inventory",
+          "limitation": "INT-03 DigiLocker/document access provider is unidentified and external calls are disabled."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "role": "related_safety_test",
+          "limitation": "Tests fail-closed readiness only; no DigiLocker authorisation, token, document retrieval or revocation flow."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
+          "role": "adjacent_manual_guidance",
+          "limitation": "Manual official-channel checklist only; it collects no identifiers and does not connect to DigiLocker."
+        },
+        {
+          "path": "apps/api/tests/test_module_29_identity_document_helper.py",
+          "role": "adjacent_guidance_test",
+          "limitation": "Tests safe guidance boundaries, not DigiLocker connectivity."
+        }
+      ]
     },
     {
       "capability_id": "26",
@@ -1100,14 +1168,40 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No UPI gateway adapter, merchant onboarding, signed callback, idempotent payment execution, refund or settlement reconciliation found.",
+        "Payment provider eligibility and approval remain unverified."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "role": "related_provider_readiness_inventory",
+          "limitation": "INT-01 UPI provider is unidentified and external calls are disabled."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "role": "related_safety_test",
+          "limitation": "Tests provider absence and fail-closed status only; no payment intent, callback signature, refund or reconciliation."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
+          "role": "adjacent_payment_related_draft",
+          "limitation": "Creates an unsent reminder from user-reported data; response states payment_status=not_verified and no payment is collected."
+        },
+        {
+          "path": "apps/api/tests/test_module_28_payment_reminder.py",
+          "role": "adjacent_draft_test",
+          "limitation": "Tests reminder drafting and explicit non-payment/non-verification disclosures only."
+        }
+      ]
     },
     {
       "capability_id": "27",
@@ -1117,14 +1211,40 @@
       "technical_design_status": "pending",
       "source_paths": [],
       "test_paths": [],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "not_individually_run_in_this_mapping_command",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified"
+      "blockers": [
+        "No shared push/SMS/email delivery router, scheduler, provider adapter, receipt tracking, retry policy or channel opt-out service found.",
+        "Remote notification provider is unidentified and disabled."
+      ],
+      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
+      "mapping_status": "mapped_with_gaps",
+      "related_artifacts": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+          "role": "related_provider_readiness_inventory",
+          "limitation": "INT-09 push/SMS/email provider is unidentified and external calls are disabled; safe fallback is described but not implemented as a delivery engine."
+        },
+        {
+          "path": "apps/api/tests/test_integration_registry.py",
+          "role": "related_safety_test",
+          "limitation": "Tests provider unavailability only; no scheduler, channel router, delivery receipt, retry or opt-out implementation."
+        },
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
+          "role": "adjacent_reminder_content_only",
+          "limitation": "Generates copyable reminder text; it does not schedule or send notifications."
+        },
+        {
+          "path": "apps/api/tests/test_module_28_payment_reminder.py",
+          "role": "adjacent_content_test",
+          "limitation": "Tests draft generation only; no delivery behaviour."
+        }
+      ]
     },
     {
       "capability_id": "28",
@@ -1352,11 +1472,11 @@
   ],
   "mapping_progress": {
     "total_capabilities": 38,
-    "previously_mapped": 19,
+    "previously_mapped": 24,
     "mapped_this_command": 5,
-    "mapped_total": 24,
-    "remaining_unmapped": 14,
-    "command_window": "2 of 5",
+    "mapped_total": 29,
+    "remaining_unmapped": 9,
+    "command_window": "3 of 5",
     "mapping_is_not_implementation_or_acceptance": true
   }
 }
