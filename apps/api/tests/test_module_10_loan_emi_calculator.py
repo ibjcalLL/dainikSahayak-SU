@@ -152,3 +152,18 @@ def test_loan_emi_response_discloses_rate_and_repayment_frequency():
     assert response.status_code == 200
     assert response.json()["annual_interest_rate_percent"] == 10
     assert response.json()["repayment_frequency"] == "monthly"
+
+
+
+def test_loan_emi_rejects_numeric_coercion_for_decimal_inputs():
+    with TestClient(app) as client:
+        for value in (100000, 100000.0, True):
+            response = client.post("/api/v1/modules/mod_10/calculate", json={
+                "principal_amount": value, "annual_interest_rate_percent": "12", "tenure_months": 12,
+            })
+            assert response.status_code == 422
+        for value in (12, 12.0, True):
+            response = client.post("/api/v1/modules/mod_10/calculate", json={
+                "principal_amount": "100000", "annual_interest_rate_percent": value, "tenure_months": 12,
+            })
+            assert response.status_code == 422
