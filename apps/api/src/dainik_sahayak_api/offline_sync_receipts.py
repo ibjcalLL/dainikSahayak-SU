@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import uuid
 from dataclasses import dataclass
@@ -28,10 +29,35 @@ class OfflineSyncReceiptResult:
     duplicate: bool
 
 
+def _validate_json_value(value: object, depth: int = 0) -> None:
+    if depth > 16:
+        raise ValueError("sync payload nesting exceeds the permitted depth")
+    if value is None or type(value) in {str, bool, int}:
+        return
+    if type(value) is float:
+        if not math.isfinite(value):
+            raise ValueError("sync payload numbers must be finite")
+        return
+    if type(value) is list:
+        if len(value) > 10000:
+            raise ValueError("sync payload array is too large")
+        for item in value:
+            _validate_json_value(item, depth + 1)
+        return
+    if type(value) is dict:
+        if len(value) > 10000 or any(type(key) is not str for key in value):
+            raise ValueError("sync payload object keys must be bounded strings")
+        for item in value.values():
+            _validate_json_value(item, depth + 1)
+        return
+    raise ValueError("sync payload must contain only JSON values")
+
+
 def canonical_sync_payload_sha256(payload: object) -> str:
     """Hash bounded canonical JSON so key ordering cannot change operation identity."""
-    if not isinstance(payload, dict) or any(not isinstance(key, str) for key in payload):
-        raise ValueError("sync payload must be a JSON object with string keys")
+    if type(payload) is not dict:
+        raise ValueError("sync payload must be a JSON object")
+    _validate_json_value(payload)
     try:
         canonical = json.dumps(
             payload, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")
@@ -89,7 +115,7 @@ def record_offline_sync_receipt(
             )
         existing = connection.execute(
             text(
-                "SELECT id, payload_sha256, outcome FROM offline_sync_receipts "
+                "SELECT id, module_code, payload_sha256, outcome FROM offline_sync_receipts "
                 "WHERE user_id = :user_id AND operation_id = :operation_id"
             ),
             {"user_id": str(user_id), "operation_id": str(operation_id)},
@@ -97,8 +123,8 @@ def record_offline_sync_receipt(
         if existing is None:
             raise RuntimeError("offline sync receipt conflict could not be resolved")
         existing_digest = str(existing["payload_sha256"]).strip()
-        if existing_digest != digest:
-            raise OfflineSyncReceiptConflict("operation identifier was reused with a different payload")
+        if existing_digest != digest or existing["module_code"] != module_code:
+            raise OfflineSyncReceiptConflict("operation identifier was reused with different operation content")
         return OfflineSyncReceiptResult(
             receipt_id=uuid.UUID(str(existing["id"])),
             payload_sha256=existing_digest,

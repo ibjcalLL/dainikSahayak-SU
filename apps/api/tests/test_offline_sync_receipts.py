@@ -74,6 +74,10 @@ def test_payload_digest_is_canonical_and_rejects_non_json_or_oversized_values():
     with pytest.raises(ValueError):
         canonical_sync_payload_sha256({1: "non-string key"})
     with pytest.raises(ValueError):
+        canonical_sync_payload_sha256({"nested": {1: "non-string key"}})
+    with pytest.raises(ValueError):
+        canonical_sync_payload_sha256({"tuple": (1, 2)})
+    with pytest.raises(ValueError):
         canonical_sync_payload_sha256({"large": "x" * 1_048_577})
 
 
@@ -92,3 +96,16 @@ def test_receipt_rejects_invalid_metadata(receipt_engine, kwargs):
     values.update(kwargs)
     with pytest.raises(ValueError):
         record_offline_sync_receipt(receipt_engine, **values)
+
+
+def test_operation_id_cannot_be_reused_for_a_different_module(receipt_engine):
+    user_id, operation_id = uuid.uuid4(), uuid.uuid4()
+    record_offline_sync_receipt(
+        receipt_engine, user_id=user_id, operation_id=operation_id,
+        module_code="mod_01", payload={"same": True}, outcome="accepted",
+    )
+    with pytest.raises(OfflineSyncReceiptConflict):
+        record_offline_sync_receipt(
+            receipt_engine, user_id=user_id, operation_id=operation_id,
+            module_code="mod_02", payload={"same": True}, outcome="accepted",
+        )
