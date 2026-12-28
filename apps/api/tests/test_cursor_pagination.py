@@ -46,3 +46,9 @@ def test_cursor_pagination_has_no_cursor_for_empty_or_final_pages():
 def test_cursor_pagination_rejects_invalid_or_unbounded_maximum_limits(max_limit):
     with pytest.raises(ValueError, match="max_limit"):
         paginate_with_cursor([1], limit=1, scope="modules", secret=SECRET, max_limit=max_limit)
+
+
+@pytest.mark.parametrize("items", ["abc", b"abc", bytearray(b"abc"), iter([1, 2])])
+def test_cursor_pagination_rejects_non_snapshot_or_text_sequences(items):
+    with pytest.raises(ValueError, match="non-text sequence"):
+        paginate_with_cursor(items, limit=2, scope="modules", secret=SECRET)
