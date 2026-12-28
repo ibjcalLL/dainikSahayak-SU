@@ -109,11 +109,11 @@ def create_electricity_complaint_draft(payload: ElectricityComplaintRequest) -> 
         "module_name": "Electricity Bill / Meter Complaint Draft",
         "bill_period_start": payload.bill_period_start.isoformat(),
         "bill_period_end": payload.bill_period_end.isoformat(),
-        "billed_units_kwh": float(payload.billed_units_kwh),
-        "billed_amount_inr": float(payload.billed_amount_inr.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
+        "billed_units_kwh": format(payload.billed_units_kwh.normalize(), 'f'),
+        "billed_amount_inr": format(payload.billed_amount_inr.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), 'f'),
         "issue_type": payload.issue_type,
         "reported_meter_reading_difference_kwh": (
-            float(payload.meter_reading_current - payload.meter_reading_previous)
+            format((payload.meter_reading_current - payload.meter_reading_previous).normalize(), 'f')
             if payload.meter_reading_previous is not None and payload.meter_reading_current is not None else None
         ),
         "draft": draft,
