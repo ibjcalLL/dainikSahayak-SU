@@ -162,3 +162,14 @@ def test_kcc_draft_rejects_excess_decimal_places():
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_16/draft", json=payload)
         assert response.status_code == 422, field
+
+
+def test_kcc_response_exposes_structured_declared_assumptions():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_16/draft", json=_payload())
+    assert response.status_code == 200
+    result = response.json()
+    assert result["purpose"] == "crop_cultivation"
+    assert result["landholding_acres_as_declared"] == 1.5
+    assert result["requested_credit_limit_inr_as_declared"] == 75000
+    assert result["crop_and_season_as_declared"] == "Paddy, Kharif"
