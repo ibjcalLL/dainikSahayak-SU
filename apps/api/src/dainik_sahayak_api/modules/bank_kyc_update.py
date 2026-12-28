@@ -35,7 +35,14 @@ class BankPreparationRequest(BaseModel):
     @field_validator("bank_name")
     @classmethod
     def validate_bank_name(cls, value: str | None) -> str | None:
-        return _clean_text(value) if value is not None else None
+        if value is None:
+            return None
+        cleaned = _clean_text(value)
+        if re.search(r"(?<![0-9])[0-9]{12,19}(?![0-9])", cleaned):
+            raise ValueError("Do not enter full account or card numbers.")
+        if re.search(r"(?i)\\b(?:otp|pin|cvv|password)\\b", cleaned):
+            raise ValueError("Do not enter banking secrets.")
+        return cleaned
 
     @field_validator("masked_customer_reference")
     @classmethod
