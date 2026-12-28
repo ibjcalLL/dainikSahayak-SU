@@ -31,9 +31,13 @@ Configure these in the repository's protected release environment (or repository
 
 Never commit a keystore, passwords, signing properties, or decoded key material. Restrict access to the release environment and back up the keystore securely outside GitHub; loss of the signing key can prevent future updates under the same Android identity.
 
+## v1.0.0 basic speech and safe voice-command requirement
+
+The approved all-140 v1.0.0 scope includes basic, working AI Mitra speech and safe voice commands. The minimum release evidence must cover user-invoked microphone permission, speech-to-text and text-to-speech on supported devices/locales, transcript review/correction/cancellation, visible listening state, graceful text fallback, safe read-only navigation/search intents, privacy disclosures, and negative authorization tests. Speech recognition alone must never authorize consequential actions. Advanced contextual and cross-module voice orchestration, broader code-switching and verified offline speech-model capabilities are v2.0.0 expansion work; they do not replace or defer the basic v1.0.0 requirement.
+
 ## Remaining mandatory blockers
 
-- **Release scope is unresolved.** Approve a bounded v1.0.0 feature list with working functionality and per-feature acceptance evidence. The 140-item programme is not automatically the v1.0.0 release scope.
+- **Release scope is approved as all 140 items.** The v1.0.0 target includes all 38 SR-03 shared capabilities and all 102 SR-04 modules. This is a scope commitment, not a claim of implementation or acceptance. Every item must pass its own measurable implementation, test, integration, security/privacy/domain-review and release-evidence gates before a signed candidate can be treated as release-ready.
 - **Signing secrets are not configured by this code change.** They must be added securely by an authorized repository/environment administrator.
 - **Release QA is outstanding.** Complete physical-device installation/upgrade testing, supported Android matrix, accessibility/localisation, privacy/security, data migration/backup/restore, crash/monitoring, operational support and release-note checks.
 - **Public distribution remains a separate approval.** A successful workflow artifact is a signed release candidate, not an automatically published or store-approved release.
