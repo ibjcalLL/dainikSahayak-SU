@@ -35,6 +35,7 @@ export type SyncOperation = {
   lastError: string | null;
   leaseId?: string | null;
   leaseExpiresAt?: number | null;
+  deadLetteredAt?: number | null;
 };
 
 /** Return the earliest future retry timestamp without exposing queued payloads. */
@@ -44,7 +45,7 @@ export function getNextSyncRetryAt(operations: unknown, now = Date.now()): numbe
   }
   const scheduled = operations
     .map(item => item.nextAttemptAt)
-    .filter(timestamp => timestamp > now);
+    .filter((timestamp, index) => timestamp > now && operations[index].deadLetteredAt == null);
   return scheduled.length ? Math.min(...scheduled) : null;
 }
 
@@ -52,7 +53,7 @@ export function getNextSyncRetryAt(operations: unknown, now = Date.now()): numbe
 export function selectDueSyncOperations(operations: unknown, now = Date.now(), limit = 100): SyncOperation[] {
   if (!isValidSyncQueue(operations) || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000
     || !Number.isSafeInteger(limit) || limit < 1 || limit > 1000) throw new Error("Invalid offline sync selection request.");
-  return operations.filter(operation => operation.nextAttemptAt <= now
+  return operations.filter(operation => operation.deadLetteredAt == null && operation.nextAttemptAt <= now
     && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
     .slice().sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey))
     .slice(0, limit).map(operation => ({
@@ -94,7 +95,7 @@ function isSyncOperation(value: unknown): value is SyncOperation {
   // Inspect own enumerable data descriptors so validation cannot invoke accessors
   // or accept fields supplied only through an untrusted prototype.
   const keys = Reflect.ownKeys(value);
-  const allowedKeys = new Set(["idempotencyKey", "kind", "taskId", "payload", "createdAt", "attempts", "nextAttemptAt", "lastError", "leaseId", "leaseExpiresAt"]);
+  const allowedKeys = new Set(["idempotencyKey", "kind", "taskId", "payload", "createdAt", "attempts", "nextAttemptAt", "lastError", "leaseId", "leaseExpiresAt", "deadLetteredAt"]);
   if (keys.some(key => typeof key !== "string" || !allowedKeys.has(key))) return false;
   const descriptors = Object.getOwnPropertyDescriptors(value);
   if (keys.some(key => {
@@ -123,7 +124,11 @@ function isSyncOperation(value: unknown): value is SyncOperation {
         && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.leaseId)
         && Number.isSafeInteger(item.leaseExpiresAt)
         && Number(item.leaseExpiresAt) >= 0
-        && Number(item.leaseExpiresAt) <= 8640000000000000));
+        && Number(item.leaseExpiresAt) <= 8640000000000000))
+    && (item.deadLetteredAt === undefined || item.deadLetteredAt === null
+      || (Number.isSafeInteger(item.deadLetteredAt) && Number(item.deadLetteredAt) >= 0
+        && Number(item.deadLetteredAt) <= 8640000000000000
+        && item.attempts === 30 && item.leaseId == null && item.leaseExpiresAt == null));
 }
 
 export async function enqueueTaskSync(kind: SyncOperation["kind"], taskId: number, payload: LocalTask | null): Promise<SyncOperation> {
@@ -357,7 +362,7 @@ export function leaseDueSyncOperations(
     || !Number.isSafeInteger(leaseMs) || leaseMs < 1000 || leaseMs > 300000
     || now + leaseMs > 8640000000000000
     || typeof createKey !== "function") throw new Error("Invalid offline sync lease request.");
-  const claimable = operations.filter(operation => operation.nextAttemptAt <= now
+  const claimable = operations.filter(operation => operation.deadLetteredAt == null && operation.nextAttemptAt <= now
     && (operation.leaseExpiresAt === undefined || operation.leaseExpiresAt === null || operation.leaseExpiresAt <= now))
     .sort((left, right) => left.createdAt - right.createdAt || left.idempotencyKey.localeCompare(right.idempotencyKey))
     .slice(0, limit);
@@ -475,7 +480,7 @@ export async function readDueSyncOperations(now = Date.now(), limit = 100): Prom
   }
   const pending = await readPendingSyncOperations();
   return pending
-    .filter(operation => operation.nextAttemptAt <= now)
+    .filter(operation => operation.deadLetteredAt == null && operation.nextAttemptAt <= now)
     .sort((left, right) => left.createdAt - right.createdAt
       || left.idempotencyKey.localeCompare(right.idempotencyKey))
     .slice(0, limit);
@@ -505,10 +510,48 @@ export function calculateSyncRetryAt(attempts: number, now = Date.now()): number
   return retryAt;
 }
 
-export async function recordSyncFailure(idempotencyKey: string, message: string, leaseId?: string): Promise<void> {
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)
-    || typeof message !== "string") throw new Error("Invalid sync failure details.");
+/** Apply one failed delivery, permanently quarantining the operation at the retry ceiling. */
+export function applySyncOperationFailure(
+  operations: unknown,
+  idempotencyKey: string,
+  message: string,
+  now = Date.now(),
+  leaseId?: string,
+): SyncOperation[] {
+  if (!isValidSyncQueue(operations)
+    || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)
+    || typeof message !== "string" || !Number.isSafeInteger(now) || now < 0 || now > 8640000000000000) {
+    throw new Error("Invalid sync failure details.");
+  }
+  const matching = operations.find(item => item.idempotencyKey === idempotencyKey);
+  if (!matching) throw new Error("Sync operation was not found in the pending queue.");
+  if (matching.deadLetteredAt != null) throw new Error("Sync operation is already quarantined for manual recovery.");
+  if ((matching.leaseId != null && matching.leaseId !== leaseId)
+    || (leaseId !== undefined && matching.leaseId !== leaseId)
+    || (matching.leaseId != null && (matching.leaseExpiresAt == null || matching.leaseExpiresAt <= now))) {
+    throw new Error("Sync operation lease is missing, expired or no longer owned.");
+  }
   const safeMessage = sanitizeSyncError(message);
+  const updated = operations.map(item => {
+    if (item.idempotencyKey !== idempotencyKey) return item;
+    const attempts = Math.min(30, item.attempts + 1);
+    const quarantined = attempts >= 30;
+    return {
+      ...item,
+      attempts,
+      nextAttemptAt: quarantined ? now : calculateSyncRetryAt(attempts, now),
+      lastError: safeMessage,
+      leaseId: null,
+      leaseExpiresAt: null,
+      ...(quarantined ? { deadLetteredAt: now } : {}),
+    };
+  });
+  if (!isValidSyncQueue(updated)) throw new Error("Sync failure produced invalid queue state.");
+  return updated;
+}
+
+/** Persist failure state atomically; the thirtieth failure is retained for manual recovery. */
+export async function recordSyncFailure(idempotencyKey: string, message: string, leaseId?: string): Promise<void> {
   const database = await openTaskDatabase();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -516,25 +559,16 @@ export async function recordSyncFailure(idempotencyKey: string, message: string,
       const store = transaction.objectStore(STORE_NAME);
       const request = store.get(OUTBOX_KEY);
       request.onsuccess = () => {
-        const saved: unknown = request.result ?? [];
-        if (!isValidSyncQueue(saved)) { transaction.abort(); reject(new Error("Offline sync queue is invalid.")); return; }
-        const matching = saved.find(item => item.idempotencyKey === idempotencyKey);
-        if (!matching) { transaction.abort(); reject(new Error("Sync operation was not found in the pending queue.")); return; }
-        if ((matching.leaseId !== undefined && matching.leaseId !== null && matching.leaseId !== leaseId)
-          || (leaseId !== undefined && matching.leaseId !== leaseId)
-          || (matching.leaseId !== undefined && matching.leaseId !== null
-            && (matching.leaseExpiresAt === undefined || matching.leaseExpiresAt === null || matching.leaseExpiresAt <= Date.now()))) {
-          transaction.abort(); reject(new Error("Sync operation lease is missing, expired or no longer owned.")); return;
+        try {
+          const saved: unknown = request.result ?? [];
+          const updated = applySyncOperationFailure(saved, idempotencyKey, message, Date.now(), leaseId);
+          store.put(updated, OUTBOX_KEY);
+        } catch (error) {
+          transaction.abort();
+          reject(error instanceof Error ? error : new Error("Unable to record sync failure."));
         }
-        const updated = saved.map(item => {
-          if (item.idempotencyKey !== idempotencyKey) return item;
-          const attempts = Math.min(30, item.attempts + 1);
-          const nextAttemptAt = calculateSyncRetryAt(attempts);
-          return { ...item, attempts, nextAttemptAt, lastError: safeMessage, leaseId: null, leaseExpiresAt: null };
-        });
-        store.put(updated, OUTBOX_KEY);
       };
-      request.onerror = () => reject(request.error ?? new Error("Unable to update sync retry state."));
+      request.onerror = () => reject(request.error ?? new Error("Unable to read sync failure state."));
       transaction.oncomplete = () => resolve();
       transaction.onerror = () => reject(transaction.error ?? new Error("Unable to record sync retry state."));
       transaction.onabort = () => reject(transaction.error ?? new Error("Sync retry update aborted."));
@@ -691,6 +725,7 @@ export type SyncQueueSummary = {
   dueCount: number;
   scheduledCount: number;
   failedCount: number;
+  deadLetterCount: number;
   oldestPendingAt: number | null;
 };
 
@@ -700,12 +735,14 @@ export function summarizeSyncQueue(operations: unknown, now = Date.now()): SyncQ
     throw new Error("Invalid offline sync queue summary input.");
   }
   const ordered = [...operations].sort((left, right) => left.createdAt - right.createdAt);
-  const dueCount = ordered.filter(item => item.nextAttemptAt <= now).length;
+  const active = ordered.filter(item => item.deadLetteredAt == null);
+  const dueCount = active.filter(item => item.nextAttemptAt <= now).length;
   return {
-    pendingCount: ordered.length,
+    pendingCount: active.length,
     dueCount,
-    scheduledCount: ordered.length - dueCount,
+    scheduledCount: active.length - dueCount,
     failedCount: ordered.filter(item => item.attempts > 0 || item.lastError !== null).length,
-    oldestPendingAt: ordered[0]?.createdAt ?? null,
+    deadLetterCount: ordered.length - active.length,
+    oldestPendingAt: active[0]?.createdAt ?? null,
   };
 }
