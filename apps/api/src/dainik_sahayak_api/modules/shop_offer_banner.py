@@ -24,15 +24,15 @@ class OfferDraftRequest(BaseModel):
         cleaned = value.strip()
         if not cleaned:
             raise ValueError("This field must contain non-whitespace text")
-        if any(unicodedata.category(character) == "Cc" for character in value):
-            raise ValueError("Control characters are not allowed.")
+        if any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in value):
+            raise ValueError("Control or invisible formatting characters are not allowed.")
         return cleaned
 
     @field_validator("terms")
     @classmethod
     def strip_optional_terms(cls, value: str | None) -> str | None:
-        if value is not None and any(unicodedata.category(character) == "Cc" for character in value):
-            raise ValueError("Control characters are not allowed.")
+        if value is not None and any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in value):
+            raise ValueError("Control or invisible formatting characters are not allowed.")
         return value.strip() if value is not None else None
 
     @model_validator(mode="after")
