@@ -3,14 +3,12 @@ import { lowDataRequestInit, type NetworkProfile } from "./networkProfile";
 import { readBoundedResponseText } from "./boundedResponse";
 import {
   normalizeCatalogueSearchTerm,
-  parseCapabilitySearchPayload,
-  parseServiceSearchPayload,
-  type CapabilitySearchResult,
-  type ServiceSearchResult,
+  parseUnifiedCataloguePayload,
+  type UnifiedCatalogueResult,
 } from "./cataloguePayload";
 
-type SearchResult = ServiceSearchResult;
-type CapabilityResult = CapabilitySearchResult;
+type SearchResult = Extract<UnifiedCatalogueResult, { kind: "module" }>;
+type CapabilityResult = Extract<UnifiedCatalogueResult, { kind: "capability" }>;
 
 type SearchLanguage = "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn";
 const searchCopy: Record<SearchLanguage, {
@@ -82,35 +80,22 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
         throw new Error("You are offline. Reconnect to search the live service catalogue.");
       }
       const requestInit = { ...lowDataRequestInit(networkProfile), signal: controller.signal };
-      let serviceResponse: Response;
-      let capabilityResponse: Response;
-      if (networkProfile.constrained) {
-        // Avoid competing requests on a constrained connection.
-        serviceResponse = await fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, requestInit);
-        if (!serviceResponse.ok) throw new Error("Service search is temporarily unavailable.");
-        capabilityResponse = await fetch(`${baseUrl}/api/v1/search/capabilities?q=${encodeURIComponent(term)}`, requestInit);
-      } else {
-        [serviceResponse, capabilityResponse] = await Promise.all([
-          fetch(`${baseUrl}/api/v1/search?q=${encodeURIComponent(term)}`, requestInit),
-          fetch(`${baseUrl}/api/v1/search/capabilities?q=${encodeURIComponent(term)}`, requestInit)
-        ]);
-      }
-      if (!serviceResponse.ok || !capabilityResponse.ok) throw new Error("Catalogue search is temporarily unavailable.");
-      const [serviceText, capabilityText] = await Promise.all([
-        readBoundedResponseText(serviceResponse, 65_536),
-        readBoundedResponseText(capabilityResponse, 32_768),
-      ]);
-      let servicePayload: unknown;
-      let capabilityPayload: unknown;
+      const response = await fetch(
+        `${baseUrl}/api/v1/catalog/search?q=${encodeURIComponent(term)}&limit=100`,
+        requestInit,
+      );
+      if (!response.ok) throw new Error("Catalogue search is temporarily unavailable.");
+      const responseText = await readBoundedResponseText(response, 65_536);
+      let payload: unknown;
       try {
-        servicePayload = JSON.parse(serviceText);
-        capabilityPayload = JSON.parse(capabilityText);
+        payload = JSON.parse(responseText);
       } catch {
         throw new Error("The catalogue returned malformed data. Please try again.");
       }
+      const page = parseUnifiedCataloguePayload(payload);
       if (sequence !== requestSequence.current) return;
-      setResults(parseServiceSearchPayload(servicePayload));
-      setCapabilities(parseCapabilitySearchPayload(capabilityPayload));
+      setResults(page.results.filter((item): item is SearchResult => item.kind === "module"));
+      setCapabilities(page.results.filter((item): item is CapabilityResult => item.kind === "capability"));
       setSearched(true);
     } catch (caught) {
       if (controller.signal.aborted || (caught instanceof Error && caught.name === "AbortError")) return;
@@ -145,14 +130,14 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
       {searched && results.length === 0 && capabilities.length === 0 && <p className="demo-note" role="status">{copy.noResults}</p>}
       {searched && (results.length > 0 || capabilities.length > 0) && <p className="demo-note" role="status" aria-live="polite">{copy.resultCount} {results.length} {copy.services.toLowerCase()} · {capabilities.length} {copy.capabilities.toLowerCase()}.</p>}
       {results.length > 0 && <><h3 className="search-results-heading">{copy.services}</h3><ul className="service-search-results" aria-live="polite">
-        {results.map(item => <li key={item.module_code}>
-          <div><strong>{item.display_name}</strong><small>{item.module_code}</small></div>
+        {results.map(item => <li key={item.id}>
+          <div><strong>{item.display_name}</strong><small>{item.id}</small></div>
           <span>{item.lifecycle_status}</span>
         </li>)}
       </ul></>}
       {capabilities.length > 0 && <><h3 className="search-results-heading">{copy.capabilities}</h3><ul className="service-search-results" aria-live="polite">
-        {capabilities.map(item => <li key={item.capability_id}>
-          <div><strong>{item.display_name}</strong><small>Capability {item.capability_id}</small></div>
+        {capabilities.map(item => <li key={item.id}>
+          <div><strong>{item.display_name}</strong><small>Capability {item.id}</small></div>
           <span>{item.lifecycle_status}</span>
         </li>)}
       </ul></>}
