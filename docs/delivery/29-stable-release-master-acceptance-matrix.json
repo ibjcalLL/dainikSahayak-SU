@@ -60,9 +60,9 @@
       }
     },
     "capability_inventory": {
-      "capabilities_with_source_and_test_paths": 17,
+      "capabilities_with_source_and_test_paths": 20,
       "capabilities_with_source_paths_only": 1,
-      "capabilities_with_no_mapped_source_or_test_paths": 20,
+      "capabilities_with_no_mapped_source_or_test_paths": 17,
       "formally_accepted": 0
     },
     "android": {
@@ -4260,7 +4260,7 @@
     {
       "track": "SR-03",
       "status": "incomplete",
-      "acceptance": "17/38 capabilities have mapped source/test path pairs; SR03-19 to SR03-23 now have bounded API implementation evidence; 0/38 accepted. Capability 22 and 23 remain provider-unavailable; full functionality, E2E and device verification remain pending."
+      "acceptance": "20/38 capabilities have mapped source/test path pairs; SR03-19 to SR03-23 now have bounded API implementation evidence; 0/38 accepted. Capability 22 and 23 remain provider-unavailable; full functionality, E2E and device verification remain pending."
     },
     {
       "track": "SR-04",
