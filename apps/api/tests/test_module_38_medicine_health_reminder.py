@@ -78,3 +78,10 @@ def test_medicine_reminder_rejects_coerced_non_integer_weekday_values(weekdays):
             json={**BASE, "repeat_rule": "weekly", "weekdays": weekdays},
         )
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize("value", ["true", "false", 1, 0])
+def test_medicine_reminder_rejects_coerced_transcription_confirmation(value):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_38/prepare", json={**BASE, "user_confirms_transcription": value})
+    assert response.status_code == 422

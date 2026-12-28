@@ -4,7 +4,7 @@ from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_validator
 
 router = APIRouter(prefix="/api/v1/modules/mod_38", tags=["mod_38-medicine-health-reminder"])
 
@@ -37,7 +37,7 @@ class MedicineReminderPreparationRequest(BaseModel):
     timezone_name: str = Field(min_length=1, max_length=80)
     repeat_rule: RepeatRule
     weekdays: list[StrictInt] = Field(default_factory=list, max_length=7)
-    user_confirms_transcription: bool
+    user_confirms_transcription: StrictBool
 
     @field_validator("medicine_label", "schedule_text", "timezone_name")
     @classmethod
