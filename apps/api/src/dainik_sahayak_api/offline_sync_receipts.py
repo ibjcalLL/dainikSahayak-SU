@@ -1,6 +1,6 @@
 """Durable, principal-scoped offline sync receipt persistence."""
 from __future__ import annotations
-import hashlib, json, math, re, uuid
+import hashlib, json, math, re, unicodedata, uuid
 from dataclasses import dataclass
 from typing import Literal
 from sqlalchemy import text
@@ -28,7 +28,10 @@ def _validate_json_value(value: object, depth: int = 0) -> None:
         return
     if type(value) is dict:
         if len(value) > 10000 or any(type(key) is not str for key in value): raise ValueError("sync payload object keys must be bounded strings")
-        for item in value.values(): _validate_json_value(item, depth + 1)
+        for key, item in value.items():
+            if any(unicodedata.category(char) in {"Cc", "Cf", "Cs"} for char in key):
+                raise ValueError("sync payload object keys cannot contain control or invisible formatting characters")
+            _validate_json_value(item, depth + 1)
         return
     raise ValueError("sync payload must contain only JSON values")
 def canonical_sync_payload_sha256(payload: object) -> str:
