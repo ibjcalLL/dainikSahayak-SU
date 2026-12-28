@@ -165,3 +165,11 @@ def test_electricity_response_uses_null_when_meter_readings_are_omitted():
         response = client.post("/api/v1/modules/mod_17/draft", json=payload)
     assert response.status_code == 200
     assert response.json()["reported_meter_reading_difference_kwh"] is None
+
+
+def test_electricity_complaint_rejects_boolean_meter_and_billing_values():
+    for field in ("billed_units_kwh", "billed_amount_inr", "meter_reading_previous", "meter_reading_current"):
+        payload = {**BASE, field: True}
+        with TestClient(app) as client:
+            response = client.post("/api/v1/modules/mod_17/draft", json=payload)
+        assert response.status_code == 422, field
