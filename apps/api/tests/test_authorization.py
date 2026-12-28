@@ -95,3 +95,11 @@ def test_malformed_grant_fields_fail_closed_without_raising():
             DELEGATE, RESOURCE, "read", now=NOW, grant=candidate,
             purpose_code="family_assistance",
         )
+
+
+def test_malformed_grant_action_collection_fails_closed_without_raising():
+    for candidate in (grant(actions=None), grant(actions=[]), grant(actions="read")):
+        assert not authorize_resource_action(
+            DELEGATE, RESOURCE, "read", now=NOW, grant=candidate,
+            purpose_code="family_assistance",
+        )
