@@ -20,6 +20,10 @@ def test_provider_workflow_is_fail_closed_and_auditable():
     assert "provider_authorization_reviews_no_mutation" in sql
     assert "CREATE TABLE IF NOT EXISTS provider_authorization_events" in sql
     assert "provider_authorization_events_no_mutation" in sql
+    assert "sandbox_authorised_by_admin_id" in sql
+    assert "sandbox_evidence_reference" in sql
+    assert "validate_provider_authorization_reviewer" in sql
+    assert "validate_provider_authorization_workflow" in sql
     assert "BEFORE UPDATE OR DELETE" in sql
     assert "ON DELETE RESTRICT" in sql
     assert "VALUES ('0007_provider_authorization_workflow')" in sql
