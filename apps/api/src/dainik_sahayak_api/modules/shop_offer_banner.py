@@ -21,7 +21,7 @@ class OfferDraftRequest(BaseModel):
     @field_validator("shop_name", "offer_title", "offer_description", "price_text")
     @classmethod
     def strip_required_text(cls, value: str) -> str:
-        cleaned = value.strip()
+        cleaned = unicodedata.normalize("NFC", value).strip()
         if not cleaned:
             raise ValueError("This field must contain non-whitespace text")
         if any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in value):
@@ -33,7 +33,7 @@ class OfferDraftRequest(BaseModel):
     def strip_optional_terms(cls, value: str | None) -> str | None:
         if value is not None and any(unicodedata.category(character) in {"Cc", "Cf", "Cs"} for character in value):
             raise ValueError("Control or invisible formatting characters are not allowed.")
-        return value.strip() if value is not None else None
+        return unicodedata.normalize("NFC", value).strip() if value is not None else None
 
     @model_validator(mode="after")
     def validate_dates(self):

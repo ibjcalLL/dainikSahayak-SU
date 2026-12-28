@@ -137,3 +137,14 @@ def test_offer_draft_rejects_invisible_unicode_formatting_in_copy_fields():
         )
     assert response.status_code == 422
     assert "Winter" not in response.text
+
+
+def test_offer_draft_normalizes_decomposed_unicode_in_copy_fields():
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_34/draft",
+            json=_valid_offer(shop_name="Cafe\u0301 Store", terms="Re\u0301serve stock"),
+        )
+    assert response.status_code == 200
+    assert response.json()["editable_copy"].startswith("Café Store\n")
+    assert "Terms: Réserve stock" in response.json()["editable_copy"]
