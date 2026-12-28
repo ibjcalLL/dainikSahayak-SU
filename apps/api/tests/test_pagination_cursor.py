@@ -21,3 +21,15 @@ def test_cursor_rejects_invalid_offsets(offset):
 
 def test_cursor_requires_strong_secret():
     with pytest.raises(ValueError): encode_page_cursor(offset=0,scope="modules",secret=b"short")
+
+
+@pytest.mark.parametrize("scope", ["module\nadmin", "module\u202eadmin", "module\u200badmin"])
+def test_cursor_rejects_control_and_invisible_scope_characters(scope):
+    with pytest.raises(ValueError, match="scope"):
+        encode_page_cursor(offset=0, scope=scope, secret=SECRET)
+
+
+def test_cursor_scope_is_unicode_normalized_for_stable_signatures():
+    composed = encode_page_cursor(offset=3, scope="caf\u00e9", secret=SECRET)
+    decomposed = encode_page_cursor(offset=3, scope="cafe\u0301", secret=SECRET)
+    assert composed == decomposed
