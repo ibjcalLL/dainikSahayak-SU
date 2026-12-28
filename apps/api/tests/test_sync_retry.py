@@ -56,3 +56,8 @@ def test_retry_scheduler_rejects_non_policy_objects(policy):
 def test_jitter_rejects_invalid_policy_before_other_arguments():
     with pytest.raises(TypeError, match="RetryPolicy"):
         retry_delay_with_jitter(1, random_value=float("nan"), policy={})
+
+
+def test_jitter_rejects_boolean_random_sample():
+    with pytest.raises((TypeError, ValueError)):
+        retry_delay_with_jitter(1, random_value=True)
