@@ -11,6 +11,10 @@ class LockoutPolicy:
     lock_duration: timedelta = timedelta(minutes=15)
 
     def __post_init__(self) -> None:
+        if isinstance(self.max_failed_attempts, bool) or not isinstance(self.max_failed_attempts, int):
+            raise ValueError("max_failed_attempts must be an integer")
+        if not isinstance(self.lock_duration, timedelta):
+            raise ValueError("lock_duration must be a timedelta")
         if not 1 <= self.max_failed_attempts <= 20:
             raise ValueError("max_failed_attempts must be between 1 and 20")
         if not timedelta(seconds=1) <= self.lock_duration <= timedelta(hours=24):
