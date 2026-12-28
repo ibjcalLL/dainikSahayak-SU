@@ -92,7 +92,7 @@ def create_ration_card_member_change_draft(
         f"I, {payload.applicant_name}, request that you guide me and {action}.\n"
         f"{reference_line}"
         f"Household member name (as provided): {payload.household_member_name}\n"
-        + (f"Requested corrected name (as provided): {payload.corrected_member_name}\n" if payload.change_type == "name_correction" else "")
+        f"{name_line}"
         f"Relationship (as declared by applicant): {payload.relationship_as_declared}\n"
         f"{context_label}: {payload.reason_or_context}\n\n"
         f"{authority_line}"
