@@ -80,3 +80,13 @@ def test_sip_scenario_uses_decimal_rounding_for_fractional_contributions():
     assert result["monthly_contribution"] == 1000.1
     assert result["total_contributions"] == 12001.2
     assert round(result["illustrative_scenarios"]["assumed_return"], 2) == result["illustrative_scenarios"]["assumed_return"]
+
+
+def test_sip_response_discloses_contribution_timing_and_frequency():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_11/sip-scenario", json={
+            "monthly_contribution": 500, "annual_assumed_return_percent": 6, "tenure_months": 12,
+        })
+    assert response.status_code == 200
+    assert response.json()["contribution_timing"] == "month_end"
+    assert response.json()["compounding_frequency"] == "monthly"
