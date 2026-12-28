@@ -5678,7 +5678,11 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
+      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
     },
     {
       "item_id": "SR04-mod_02",
@@ -5788,7 +5792,11 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
+      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
     },
     {
       "item_id": "SR04-mod_03",
@@ -5898,7 +5906,11 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
+      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
     },
     {
       "item_id": "SR04-mod_04",
@@ -5993,7 +6005,11 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
+      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
     },
     {
       "item_id": "SR04-mod_05",
@@ -6093,7 +6109,11 @@
           "appointment_status": "pending_authorized_independent_reviewer"
         }
       ],
-      "acceptance_commit_sha": null
+      "acceptance_commit_sha": null,
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
+      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
     },
     {
       "item_id": "SR04-mod_06",
@@ -6241,7 +6261,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
+      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
     },
     {
       "item_id": "SR04-mod_07",
@@ -6396,7 +6420,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
+      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
     },
     {
       "item_id": "SR04-mod_08",
@@ -6551,7 +6579,11 @@
       "formal_acceptance": "not_accepted",
       "acceptance_commit_sha": null,
       "approval_status": "pending",
-      "contract_approval": "pending_independent_review"
+      "contract_approval": "pending_independent_review",
+      "source_specification_acceptance_criteria": [],
+      "specification_acceptance_criteria_count": 0,
+      "specification_acceptance_section": "Section 15 — Acceptance criteria and test traceability",
+      "contract_review_note": "No parseable MOD acceptance rows found; specification section requires manual criteria completion."
     },
     {
       "item_id": "SR04-mod_09",
