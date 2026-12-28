@@ -86,3 +86,12 @@ def test_noc_preserves_indic_joiners_and_rejects_surrogate_codepoints():
         valid = client.post("/api/v1/modules/mod_25/draft", json=payload)
     assert valid.status_code == 200
     assert "অঞ্জনা\u200d দাস" in valid.json()["draft"]
+
+
+def test_module_exposes_reviewable_assumption_metadata():
+    with TestClient(app) as client:
+        result = client.post("/api/v1/modules/mod_25/draft", json=BASE).json()
+    assert result["module_code"] == "mod_25"
+    assert result["effective_date_user_reported"] == BASE["effective_date"]
+    assert result["expiry_date_user_reported"] == BASE["expiry_date"]
+    assert result["signatory_role_provided"] == "false"
