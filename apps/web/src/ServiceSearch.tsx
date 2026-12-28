@@ -36,6 +36,8 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [pagination, setPagination] = useState<import("./cataloguePayload").CataloguePagination | null>(null);
+  const [pageLoading, setPageLoading] = useState(false);
   const activeRequest = useRef<AbortController | null>(null);
   const requestSequence = useRef(0);
 
@@ -71,7 +73,7 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
         const responseText = await readBoundedResponseText(response, 16_384);
         const payload: unknown = JSON.parse(responseText);
         if (!controller.signal.aborted) setSuggestions(parseCatalogueSuggestionsPayload(payload));
-      } catch (caught) {
+      } catch {
         if (!controller.signal.aborted) setSuggestions([]);
       }
     }, 250);
@@ -91,6 +93,7 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
     setResults([]);
     setCapabilities([]);
     setSearched(false);
+    setPagination(null);
   }
 
   async function search(event: FormEvent<HTMLFormElement>) {
@@ -142,6 +145,7 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
       if (sequence !== requestSequence.current) return;
       setResults(page.results.filter((item): item is SearchResult => item.kind === "module"));
       setCapabilities(page.results.filter((item): item is CapabilityResult => item.kind === "capability"));
+      setPagination(page.pagination);
       setSearched(true);
     } catch (caught) {
       if (controller.signal.aborted || (caught instanceof Error && caught.name === "AbortError")) return;
@@ -153,6 +157,58 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
       if (sequence === requestSequence.current) {
         activeRequest.current = null;
         setLoading(false);
+      }
+    }
+  }
+
+  async function loadMore() {
+    if (!pagination?.has_more || pagination.next_offset === null || pageLoading) return;
+    let term: string;
+    try {
+      term = normalizeCatalogueSearchTerm(query);
+    } catch {
+      setError("Enter a valid search query before loading more results.");
+      return;
+    }
+    activeRequest.current?.abort();
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    const sequence = ++requestSequence.current;
+    setPageLoading(true);
+    setError("");
+    try {
+      const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "";
+      const baseUrl = configuredBaseUrl.endsWith("/") ? configuredBaseUrl.slice(0, -1) : configuredBaseUrl;
+      if (networkProfile.label === "offline") throw new Error("You are offline. Reconnect to load more results.");
+      const params = new URLSearchParams({
+        q: term, limit: String(pagination.limit), offset: String(pagination.next_offset),
+        ...(lifecycleFilter ? { lifecycle_status: lifecycleFilter } : {}),
+        ...(kindFilter ? { kind: kindFilter } : {}),
+      });
+      const response = await fetch(`${baseUrl}/api/v1/catalog/search?${params.toString()}`,
+        { ...lowDataRequestInit(networkProfile), signal: controller.signal });
+      if (!response.ok) throw new Error("More catalogue results are temporarily unavailable.");
+      const responseText = await readBoundedResponseText(response, 65_536);
+      const page = parseUnifiedCataloguePayload(JSON.parse(responseText));
+      if (page.pagination.offset !== pagination.next_offset) throw new Error("The catalogue returned an unexpected page.");
+      if (sequence !== requestSequence.current) return;
+      setResults(current => {
+        const known = new Set(current.map(item => item.id));
+        return [...current, ...page.results.filter((item): item is SearchResult => item.kind === "module" && !known.has(item.id))];
+      });
+      setCapabilities(current => {
+        const known = new Set(current.map(item => item.id));
+        return [...current, ...page.results.filter((item): item is CapabilityResult => item.kind === "capability" && !known.has(item.id))];
+      });
+      setPagination(page.pagination);
+    } catch (caught) {
+      if (!controller.signal.aborted && sequence === requestSequence.current) {
+        setError(caught instanceof Error ? caught.message : "Unable to load more catalogue results.");
+      }
+    } finally {
+      if (sequence === requestSequence.current) {
+        activeRequest.current = null;
+        setPageLoading(false);
       }
     }
   }
@@ -200,6 +256,9 @@ export default function ServiceSearch({ networkProfile, language }: { networkPro
           <span>{item.lifecycle_status}</span>
         </li>)}
       </ul></>}
+      {pagination?.has_more && <button type="button" className="copy-draft" onClick={loadMore} disabled={pageLoading || loading}>
+        {pageLoading ? "Loading…" : "Load more results"}
+      </button>}
       <p className="demo-note">{copy.boundary}</p>
     </section>
   );
