@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { downloadBlob } from "../src/downloadBlob.ts";
 
 function harness(options = {}) {
-  const events: string[] = [];
+  const events = [];
   let anchor;
   const environment = {
     createObjectURL(blob) { assert.equal(blob.type, "text/plain"); events.push("create-url"); return "blob:test"; },
