@@ -96,3 +96,13 @@ def test_fee_concession_normalises_decomposed_unicode_in_notes():
         response = client.post("/api/v1/modules/mod_23/draft", json=payload)
     assert response.status_code == 200
     assert "Café contribution" in response.json()["draft"]
+
+
+def test_fee_concession_response_exposes_applicant_stated_assumptions():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_23/draft", json=BASE)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["stated_circumstances"] == ",".join(BASE["stated_circumstances"])
+    assert result["requested_concession"] == BASE["requested_concession"]
+    assert result["document_category_count"] == str(len(BASE["document_categories"]))
