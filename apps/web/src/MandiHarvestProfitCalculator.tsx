@@ -1,22 +1,28 @@
 import { useState, type FormEvent } from "react";
 
 type Estimate = {
-  estimated_harvest_quantity_quintals: number;
-  estimated_gross_revenue: number;
-  estimated_cultivation_cost: number;
-  estimated_harvesting_cost: number;
-  estimated_transport_cost: number;
-  market_fees_total: number;
-  other_cost_total: number;
-  estimated_total_cost: number;
-  estimated_net_profit: number;
-  estimated_profit_per_acre: number;
+  estimated_harvest_quantity_quintals: string;
+  estimated_gross_revenue: string;
+  estimated_cultivation_cost: string;
+  estimated_harvesting_cost: string;
+  estimated_transport_cost: string;
+  market_fees_total: string;
+  other_cost_total: string;
+  estimated_total_cost: string;
+  estimated_net_profit: string;
+  estimated_profit_per_acre: string;
   notice: string;
 };
 
-const money = (value: number) => new Intl.NumberFormat("en-IN", {
-  style: "currency", currency: "INR", maximumFractionDigits: 2
-}).format(value);
+const groupedDecimal = (value: string) => {
+  const negative = value.startsWith("-");
+  const unsigned = negative ? value.slice(1) : value;
+  const [whole = "0", fraction] = unsigned.split(".");
+  const grouped = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(BigInt(whole || "0"));
+  return (negative ? "-" : "") + grouped + (fraction === undefined ? "" : "." + fraction);
+};
+const money = (value: string) => "₹" + groupedDecimal(value);
+const quantity = (value: string) => groupedDecimal(value);
 
 export default function MandiHarvestProfitCalculator() {
   const [area, setArea] = useState("2");
@@ -86,12 +92,13 @@ export default function MandiHarvestProfitCalculator() {
       {result && <section className="leave-result" aria-live="polite">
         <h3>Illustrative mandi estimate</h3>
         <dl className="loan-summary">
-          <div><dt>Estimated harvest</dt><dd>{result.estimated_harvest_quantity_quintals.toLocaleString("en-IN")} quintals</dd></div>
+          <div><dt>Estimated harvest</dt><dd>{quantity(result.estimated_harvest_quantity_quintals)} quintals</dd></div>
           <div><dt>Gross revenue</dt><dd>{money(result.estimated_gross_revenue)}</dd></div>
           <div><dt>Cultivation cost</dt><dd>{money(result.estimated_cultivation_cost)}</dd></div>
           <div><dt>Harvesting cost</dt><dd>{money(result.estimated_harvesting_cost)}</dd></div>
           <div><dt>Transport cost</dt><dd>{money(result.estimated_transport_cost)}</dd></div>
-          <div><dt>Market and other costs</dt><dd>{money(result.market_fees_total + result.other_cost_total)}</dd></div>
+          <div><dt>Market fees</dt><dd>{money(result.market_fees_total)}</dd></div>
+          <div><dt>Other costs</dt><dd>{money(result.other_cost_total)}</dd></div>
           <div><dt>Total costs</dt><dd>{money(result.estimated_total_cost)}</dd></div>
           <div><dt>Estimated net profit / loss</dt><dd>{money(result.estimated_net_profit)}</dd></div>
           <div><dt>Profit / loss per acre</dt><dd>{money(result.estimated_profit_per_acre)}</dd></div>

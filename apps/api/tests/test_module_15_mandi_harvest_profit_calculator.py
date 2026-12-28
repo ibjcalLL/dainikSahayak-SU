@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from fastapi.testclient import TestClient
 
 from dainik_sahayak_api.main import app
@@ -23,14 +25,14 @@ def test_mandi_estimator_calculates_revenue_costs_and_profit():
     assert response.status_code == 200
     result = response.json()
     assert result["module_code"] == "mod_15"
-    assert result["estimated_harvest_quantity_quintals"] == 20
-    assert result["estimated_gross_revenue"] == 50000
-    assert result["estimated_cultivation_cost"] == 10000
-    assert result["estimated_harvesting_cost"] == 2000
-    assert result["estimated_transport_cost"] == 1000
-    assert result["estimated_total_cost"] == 13800
-    assert result["estimated_net_profit"] == 36200
-    assert result["estimated_profit_per_acre"] == 18100
+    assert result["estimated_harvest_quantity_quintals"] == "20.00"
+    assert result["estimated_gross_revenue"] == "50000.00"
+    assert result["estimated_cultivation_cost"] == "10000.00"
+    assert result["estimated_harvesting_cost"] == "2000.00"
+    assert result["estimated_transport_cost"] == "1000.00"
+    assert result["estimated_total_cost"] == "13800.00"
+    assert result["estimated_net_profit"] == "36200.00"
+    assert result["estimated_profit_per_acre"] == "18100.00"
     assert result["persistence"] == "not_saved"
 
 
@@ -40,7 +42,7 @@ def test_mandi_estimator_supports_loss_scenarios():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
     assert response.status_code == 200
-    assert response.json()["estimated_net_profit"] < 0
+    assert Decimal(response.json()["estimated_net_profit"]) < 0
 
 
 def test_mandi_estimator_rejects_invalid_and_unknown_inputs():
@@ -70,7 +72,7 @@ def test_mandi_estimator_allows_zero_variable_charges_and_optional_costs():
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
     assert response.status_code == 200
     result = response.json()
-    assert result["estimated_total_cost"] == 0
+    assert result["estimated_total_cost"] == "0.00"
     assert result["estimated_net_profit"] == result["estimated_gross_revenue"]
 
 
@@ -105,13 +107,13 @@ def test_mandi_estimator_accepts_documented_upper_bounds_with_finite_results():
 
     assert response.status_code == 200
     result = response.json()
-    assert result["estimated_harvest_quantity_quintals"] == 1_000_000_000
-    assert result["estimated_gross_revenue"] == 10_000_000_000_000_000
-    assert result["estimated_net_profit"] > 0
+    assert result["estimated_harvest_quantity_quintals"] == "1000000000.00"
+    assert result["estimated_gross_revenue"] == "10000000000000000.00"
+    assert Decimal(result["estimated_net_profit"]) > 0
     for key, value in result.items():
         if key.startswith("estimated_"):
-            assert isinstance(value, (int, float))
-            assert value >= 0 or key == "estimated_net_profit"
+            assert isinstance(value, str)
+            assert Decimal(value) >= 0 or key == "estimated_net_profit"
 
 
 def test_mandi_estimator_rejects_values_above_each_documented_upper_bound():
@@ -132,7 +134,7 @@ def test_mandi_estimator_rejects_values_above_each_documented_upper_bound():
             response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
         assert response.status_code == 422, field
 
- 
+
 def test_mandi_estimator_uses_decimal_arithmetic_for_fractional_inputs():
     payload = _payload()
     payload.update({
@@ -149,10 +151,10 @@ def test_mandi_estimator_uses_decimal_arithmetic_for_fractional_inputs():
         response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
     assert response.status_code == 200
     result = response.json()
-    assert result["estimated_harvest_quantity_quintals"] == 0.03
-    assert result["estimated_gross_revenue"] == 0.0
-    assert result["estimated_total_cost"] == 0.02
-    assert result["estimated_net_profit"] == -0.02
+    assert result["estimated_harvest_quantity_quintals"] == "0.03"
+    assert result["estimated_gross_revenue"] == "0.00"
+    assert result["estimated_total_cost"] == "0.02"
+    assert result["estimated_net_profit"] == "-0.02"
 
 
 def test_mandi_estimator_rejects_excess_money_precision():
