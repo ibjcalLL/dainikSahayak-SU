@@ -51,7 +51,12 @@ def _validate_json(value: object, depth: int = 0) -> None:
     if isinstance(value, Mapping):
         if len(value) > 10000 or any(not isinstance(key, str) for key in value):
             raise ValueError("request payload object keys must be bounded strings")
+        normalized_keys: set[str] = set()
         for key, item in value.items():
+            normalized_key = unicodedata.normalize("NFC", key)
+            if normalized_key in normalized_keys:
+                raise ValueError("request payload object keys contain duplicate Unicode-normalized names")
+            normalized_keys.add(normalized_key)
             if any(unicodedata.category(char) in {"Cc", "Cf", "Cs"} for char in key):
                 raise ValueError("request payload object keys cannot contain control or invisible formatting characters")
             _validate_json(item, depth + 1)
