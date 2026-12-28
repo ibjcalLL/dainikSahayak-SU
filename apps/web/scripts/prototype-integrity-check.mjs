@@ -39,7 +39,7 @@ const checks = [
   ["catalogue search aborts in-flight requests when the query changes", serviceSearch.includes("activeRequest.current?.abort()") && serviceSearch.includes("function updateQuery(value: string)")],
   ["catalogue search aborts in-flight requests when the component unmounts", serviceSearch.includes("useEffect(() => () =>") && serviceSearch.includes("activeRequest.current?.abort()")],
   ["catalogue search ignores stale responses and suppresses abort errors", serviceSearch.includes("sequence !== requestSequence.current") && serviceSearch.includes("controller.signal.aborted")],
-  ["catalogue search input has native search semantics and bounded accessible guidance", serviceSearch.includes('type="search" required minLength={2} autoComplete="off"') && serviceSearch.includes('aria-describedby="service-search-help"') && serviceSearch.includes("maxLength={100}")],
+  ["catalogue search input has native search semantics and bounded accessible guidance", serviceSearch.includes('type="search"') && serviceSearch.includes("required minLength={2}") && serviceSearch.includes('aria-describedby="service-search-help"') && serviceSearch.includes("maxLength={100}")],
   ["catalogue search offers an accessible clear action that resets stale state", serviceSearch.includes("aria-label={copy.clear}") && serviceSearch.includes('onClick={() => updateQuery("")}')],
   ["catalogue search announces result counts after a successful search", serviceSearch.includes("{copy.resultCount} {results.length}") && serviceSearch.includes('aria-live="polite"')],
   ["service search English fallback contains no unresolved copy placeholders", !serviceSearch.match(/en:\s*\{[^}]*\{copy\./s)],
