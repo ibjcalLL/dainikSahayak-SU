@@ -86,3 +86,12 @@ def test_resume_draft_omits_empty_optional_experience():
     assert response.status_code == 200
     draft = response.json()["editable_resume"]
     assert "WORK EXPERIENCE" not in draft
+
+
+def test_resume_draft_omits_absent_optional_experience():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_06/draft", json=_valid_resume(experience=None))
+    assert response.status_code == 200
+    draft = response.json()["editable_resume"]
+    assert "WORK EXPERIENCE" not in draft
+    assert draft.endswith("B.A., Example College, 2024")
