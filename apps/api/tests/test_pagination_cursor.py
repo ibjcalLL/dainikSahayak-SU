@@ -1,3 +1,7 @@
+import base64
+import hashlib
+import hmac
+import json
 import pytest
 from dainik_sahayak_api.pagination_cursor import decode_page_cursor,encode_page_cursor
 SECRET=b"test-only-cursor-secret-material-32-bytes"
@@ -36,12 +40,7 @@ def test_cursor_scope_is_unicode_normalized_for_stable_signatures():
 
 
 def test_cursor_decoder_rejects_boolean_version_even_though_true_equals_one():
-    import base64
-    import hashlib
-    import hmac
-    import json
-
-    payload = json.dumps({"v": True, "o": 0, "s": "modules"}).encode()
+    payload = json.dumps({"v": True, "o": 0, "s": "modules"}, sort_keys=True, separators=(",", ":")).encode()
     signature = hmac.new(SECRET, payload, hashlib.sha256).digest()
     token = base64.urlsafe_b64encode(payload + signature).rstrip(b"=").decode("ascii")
     with pytest.raises(ValueError, match="version or offset"):
@@ -59,3 +58,11 @@ def test_cursor_rejects_noncanonical_base64url_pad_bits():
     alias = token[:-1] + alphabet[(last & ~padding_mask) | ((last + 1) & padding_mask)]
     with pytest.raises(ValueError, match="cursor token is invalid"):
         decode_page_cursor(token=alias, scope="modules", secret=SECRET)
+
+
+def test_cursor_rejects_signed_noncanonical_json_with_duplicate_keys():
+    payload = b'{"v":1,"o":0,"s":"modules","s":"modules"}'
+    signature = hmac.new(SECRET, payload, hashlib.sha256).digest()
+    token = base64.urlsafe_b64encode(payload + signature).rstrip(b"=").decode("ascii")
+    with pytest.raises(ValueError, match="cursor token is invalid"):
+        decode_page_cursor(token=token, scope="modules", secret=SECRET)

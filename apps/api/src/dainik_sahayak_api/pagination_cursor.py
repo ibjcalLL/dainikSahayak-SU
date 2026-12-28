@@ -37,6 +37,9 @@ def decode_page_cursor(*, token: str, scope: str, secret: bytes) -> int:
         if not hmac.compare_digest(signature,hmac.new(secret,payload,hashlib.sha256).digest()): raise ValueError("invalid signature")
         data=json.loads(payload)
     except (ValueError,UnicodeDecodeError,json.JSONDecodeError) as error: raise ValueError("cursor token is invalid") from error
+    canonical_payload = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    if not hmac.compare_digest(canonical_payload, payload):
+        raise ValueError("cursor token is invalid")
     if not isinstance(data,dict) or set(data)!={"v","o","s"}: raise ValueError("cursor payload schema is invalid")
     offset=data["o"]
     if isinstance(data["v"], bool) or not isinstance(data["v"], int) or data["v"] != 1 or isinstance(offset,bool) or not isinstance(offset,int): raise ValueError("cursor payload version or offset is invalid")
