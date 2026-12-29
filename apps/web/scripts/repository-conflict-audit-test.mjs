@@ -38,10 +38,11 @@ try {
   runFixture("binary-is-skipped", { "assets/image.bin": "PNG\u0000binary" }, 0, /skipped 1 binary/);
   runFixture("duplicate-imports", { "src/app.ts": "import { useState } from \"react\";\nimport { useState } from \"react\";\n" }, 1, /duplicate import declaration/);
   runFixture("duplicate-python-imports", { "src/api.py": "from fastapi import FastAPI\nfrom fastapi import FastAPI\n" }, 1, /duplicate import declaration/);
+  runFixture("cross-language-duplicate-imports", { "src/app.mts": "import { value } from \"pkg\";\nimport { value } from \"pkg\";\n", "src/Component.vue": "import { value } from \"pkg\";\nimport { value } from \"pkg\";\n", "src/Widget.svelte": "import { value } from \"pkg\";\nimport { value } from \"pkg\";\n", "src/main.go": "import \"fmt\"\nimport \"fmt\"\n", "src/lib.rs": "use std::fmt;\nuse std::fmt;\n", "src/Main.kt": "import kotlin.collections.List\nimport kotlin.collections.List\n", "src/Main.swift": "import Foundation\nimport Foundation\n", "src/main.dart": "import 'dart:math';\nimport 'dart:math';\n", "src/Main.cs": "using System;\nusing System;\n", "src/task.rb": "require(\"json\")\nrequire(\"json\")\n", "src/Service.php": "use App\\Service;\nuse App\\Service;\n" }, 1, /duplicate import declaration/);
   runFixture("duplicate-routes", { "src/api.py": "@app.get(\"/health\")\n@app.get(\"/health\")\n" }, 1, /duplicate route registration/);
   runFixture("distinct-route-methods", { "src/api.py": "@app.get(\"/health\")\n@app.post(\"/health\")\n" }, 0, /PASS no exact duplicate route registrations/);
   runFixture("duplicate-files-are-review-only", { "src/one.ts": "export const same = true;\n", "src/two.ts": "export const same = true;\n" }, 0, /byte-identical source\/configuration files/);
-  console.log("PASS repository conflict audit fixtures: 18/18");
+  console.log("PASS repository conflict audit fixtures: 19/19");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }

@@ -10,7 +10,8 @@ const ignoredDirectories = new Set([
   ".git", "node_modules", "dist", "coverage", ".gradle", "build", ".next", ".vite"
 ]);
 const duplicateCheckExtensions = new Set([
-  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".java", ".py", ".json", ".yml",
+  ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".html",
+  ".java", ".kt", ".kts", ".cs", ".go", ".rs", ".swift", ".dart", ".rb", ".php", ".py", ".json", ".yml",
   ".yaml", ".toml", ".gradle", ".kts", ".sh", ".ps1"
 ]);
 const conflictStart = /^<<<<<<<(?: .*)?$/;
@@ -53,7 +54,8 @@ function inspectFile(path) {
   if (duplicateCheckExtensions.has(extension)) {
     for (let index = 0; index < lines.length; index += 1) {
       const normalized = lines[index].trim();
-      if (/^(?:import\s.+|from\s+.+\s+import\s+.+)$/.test(normalized)) {
+      const importDeclaration = /^(?:import\s.+|from\s+.+\s+import\s+.+|using\s+[\w.]+;?|use\s+[\w:*{}, ]+;|require\s*\(.+\))$/;
+      if (importDeclaration.test(normalized)) {
         const previous = imports.get(normalized);
         if (previous !== undefined) {
           duplicateImportFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate import declaration`);
