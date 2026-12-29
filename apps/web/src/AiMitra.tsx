@@ -7,6 +7,7 @@ import { detectSensitiveDisclosure, normalizeAssistantQuery } from "./assistantQ
 import { getNetworkProfile, lowDataRequestInit } from "./networkProfile";
 import { resolveOfflineAssistantReply } from "./offlineAssistant";
 import { hasNativeSystemSpeech, nativeListen, nativeSpeak, nativeStopListening, nativeStopSpeaking } from "./systemSpeech";
+import { getInterfaceLocale, getSpeechRecognitionLocale } from "./languageContract";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
@@ -30,7 +31,7 @@ const messages: Record<Language, { intro: string; placeholder: string; send: str
   Hinglish: { intro: "Namaste. Main services find karne aur next safe step samjhane mein help kar sakta hoon.", placeholder: "AI Mitra se poochhein…", send: "Poochhein", boundary: "Prototype assistant · voice aapke device/browser se chalta hai; koi external action ya payment nahi hota.", empty: "Kam se kam 2 characters likhein.", help: "Service name ya module ID likhein. Main catalogue search kar sakta hoon; application submit ya payment nahi kar sakta.", noMatch: "Catalogue mein match nahi mila. Chhota naam try karein.", unavailable: "Service catalogue abhi available nahi hai.", timeout: "Request ka time khatam hua. Phir try karein.", matched: "Approved catalogue results", listen: "🎙 Bolen", stop: "Sunna band karein", speak: "🔊 Reply sunein", voiceUnavailable: "Is browser mein voice input nahi hai. Type kar sakte hain.", listening: "Sun raha hoon… naturally boliye, phir thoda pause karein.", voiceError: "Microphone permission check karke phir try karein.", phonetic: "Phonetic guide", phoneticNote: "Yeh approximate sound guide hai; accent aur dialect se pronunciation badalta hai." }
 };
 
-const recognitionLocale: Record<Language,string> = { English:"en-IN", "বাংলা":"bn-IN", Banglish:"bn-IN", "हिन्दी":"hi-IN", Hinglish:"hi-IN" };
+
 
 export default function AiMitra({ language }: { language: Language }) {
   const [query, setQuery] = useState("");
@@ -96,7 +97,7 @@ export default function AiMitra({ language }: { language: Language }) {
       setListening(true);
       setVoicePreview(messages[language].listening);
       try {
-        const transcript = await nativeListen(recognitionLocale[language]);
+        const transcript = await nativeListen(getSpeechRecognitionLocale(language));
         if (transcript.trim()) updateQuery(collectSpeechTranscript([{ 0: { transcript }, isFinal: true }]).final ?? transcript.trim());
         else setError(messages[language].voiceError);
       } catch {
@@ -112,7 +113,7 @@ export default function AiMitra({ language }: { language: Language }) {
     if (!Recognition) { setError(messages[language].voiceUnavailable); return; }
     try {
       const instance = new Recognition();
-      instance.lang = recognitionLocale[language];
+      instance.lang = getSpeechRecognitionLocale(language);
       instance.interimResults = true;
       instance.maxAlternatives = 1;
       instance.onresult = event => {
@@ -136,7 +137,7 @@ export default function AiMitra({ language }: { language: Language }) {
   async function speakReply() {
     if (hasNativeSystemSpeech()) {
       try {
-        const spoken = await nativeSpeak(reply, recognitionLocale[language]);
+        const spoken = await nativeSpeak(reply, getSpeechRecognitionLocale(language));
         if (spoken) return;
       } catch {
         // Fall through to the browser speech engine when Android has no voice data.
@@ -145,7 +146,7 @@ export default function AiMitra({ language }: { language: Language }) {
     if (!("speechSynthesis" in window)) { setError(messages[language].voiceUnavailable); return; }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(reply);
-    utterance.lang = recognitionLocale[language];
+    utterance.lang = getSpeechRecognitionLocale(language);
     utterance.rate = 0.94;
     utterance.pitch = 1;
     window.speechSynthesis.speak(utterance);
@@ -203,7 +204,7 @@ export default function AiMitra({ language }: { language: Language }) {
   const detectedScript = detectIndicScript(query);
   const phonetic = graphemeToPhoneme(query, detectedScript);
   const reconstructedText = phonemeToGrapheme(phonemeInput, detectedScript);
-  const sectionLocale = language === "বাংলা" ? "bn" : language === "हिन्दी" ? "hi" : "en";
+  const sectionLocale = getInterfaceLocale(language);
 
   return <section id="ai-mitra" lang={sectionLocale} className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title" aria-busy={busy}>
     <div className="panel-heading"><div><p className="eyebrow">DAINIK SAHAYAK AI MITRA</p><h2 id="ai-mitra-title">AI Mitra · {language}</h2></div><span className="count-pill">Voice + text</span></div>
