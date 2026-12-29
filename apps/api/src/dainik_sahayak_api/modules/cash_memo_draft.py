@@ -1,22 +1,16 @@
 """Deterministic local cash-memo preview; GST compliance is not assessed."""
 from __future__ import annotations
 
-import unicodedata
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 router = APIRouter(prefix="/api/v1/modules/mod_07", tags=["mod_07-cash-memo"])
 CENT = Decimal("0.01")
 
-
-def _clean(value: str) -> str:
-    value = unicodedata.normalize("NFC", value.strip())
-    if not value or any(unicodedata.category(ch) in {"Cc", "Cs", "Zl", "Zp"} for ch in value):
-        raise ValueError("Enter plain text without control characters.")
-    return value
 
 
 def _money(value: Decimal) -> Decimal:

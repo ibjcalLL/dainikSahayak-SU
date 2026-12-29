@@ -1,29 +1,17 @@
-import unicodedata
 from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 router = APIRouter(prefix="/api/v1/modules/mod_23", tags=["mod_23-fee-concession-application"])
 
 
-def _normalise_safe_text(value: str) -> str:
-    value = unicodedata.normalize("NFC", value).strip()
-    if any(
-        unicodedata.category(character) in {"Cc", "Cs"}
-        or (
-            unicodedata.category(character) == "Cf"
-            and character not in (chr(0x200C), chr(0x200D))
-        )
-        for character in value
-    ):
-        raise ValueError("Control and directional formatting characters are not allowed.")
-    return value
-
-
 DocumentCategory = Literal["income_proof", "fee_receipt", "student_identity", "academic_record", "guardian_request", "other"]
 Circumstance = Literal["financial_hardship", "single_income_household", "multiple_dependants", "temporary_disruption", "other"]
+
+
 
 
 class FeeConcessionRequest(BaseModel):

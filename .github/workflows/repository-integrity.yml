@@ -27,9 +27,20 @@ jobs:
         with:
           node-version: 24
 
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
       - name: Scan every UTF-8 text file for merge-conflict markers
         working-directory: apps/web
         run: npm run audit:repository-conflicts
+
+      - name: Audit structurally identical Python implementations
+        run: python apps/api/scripts/audit_duplicate_python_implementations.py .
+
+      - name: Test Python implementation audit
+        run: PYTHONPATH=.:apps/api/src python apps/api/tests/test_duplicate_python_implementation_audit.py && PYTHONPATH=.:apps/api/src python apps/api/tests/test_text_safety.py
 
       - name: Run conflict audit regression fixtures
         working-directory: apps/web

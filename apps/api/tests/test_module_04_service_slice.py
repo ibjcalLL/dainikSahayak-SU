@@ -1,15 +1,8 @@
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 import pytest
 
 from dainik_sahayak_api.modules.rent_agreement_draft import router
 
 
-@pytest.fixture
-def client():
-    app = FastAPI()
-    app.include_router(router)
-    return TestClient(app)
 
 
 def payload():

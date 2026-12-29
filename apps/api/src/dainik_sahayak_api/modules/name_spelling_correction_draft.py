@@ -1,25 +1,11 @@
-import unicodedata
 from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 router = APIRouter(prefix="/api/v1/modules/mod_21", tags=["mod_21-name-spelling-correction"])
-
-
-def _normalise_safe_text(value: str) -> str:
-    value = unicodedata.normalize("NFC", value).strip()
-    if any(
-        unicodedata.category(character) in {"Cc", "Cs"}
-        or (
-            unicodedata.category(character) == "Cf"
-            and character not in (chr(0x200C), chr(0x200D))
-        )
-        for character in value
-    ):
-        raise ValueError("Control and directional formatting characters are not allowed.")
-    return value
 
 
 DocumentCategory = Literal[
@@ -28,6 +14,8 @@ DocumentCategory = Literal[
 ]
 CorrectionType = Literal["spelling", "name_order", "expanded_name", "other"]
 Purpose = Literal["education", "employment", "banking", "government_record", "other"]
+
+
 
 
 class NameSpellingCorrectionRequest(BaseModel):

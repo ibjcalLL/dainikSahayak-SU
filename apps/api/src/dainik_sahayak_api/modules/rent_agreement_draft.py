@@ -1,23 +1,17 @@
 """Editable rental agreement draft; not legal advice or statutory validation."""
 from __future__ import annotations
 
-import unicodedata
 from datetime import date
 from decimal import Decimal
 from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 router = APIRouter(prefix="/api/v1/modules/mod_04", tags=["mod_04-rent-agreement-draft"])
 AgreementKind = Literal["residential", "commercial"]
 
-
-def _clean(value: str) -> str:
-    value = unicodedata.normalize("NFC", value.strip())
-    if not value or any(unicodedata.category(ch) in {"Cc", "Cs", "Zl", "Zp"} for ch in value):
-        raise ValueError("Enter plain text without control characters.")
-    return value
 
 
 class RentAgreementRequest(BaseModel):
