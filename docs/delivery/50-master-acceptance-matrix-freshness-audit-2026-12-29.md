@@ -5,7 +5,7 @@
 - Matrix source commit: `bcaeaba92c801ea464ee2e4a0c5144460b3fdffd`
 - Matrix baseline main SHA: `bcaeaba92c801ea464ee2e4a0c5144460b3fdffd`
 
-<badge>Historical snapshot — not current-main evidence</badge>
+**Disposition: historical snapshot — not current-main evidence.**
 
 ## Finding
 
