@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
-  "generated_from_ref": "9d74a75bb01d2db27d6310e649c27756cb1dd370",
-  "source_commit": "9d74a75bb01d2db27d6310e649c27756cb1dd370",
-  "generated_at_utc": "2026-12-29T16:04:05.000Z",
+  "generated_from_ref": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+  "source_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+  "generated_at_utc": "2026-12-29T19:49:52.286Z",
   "scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38,
@@ -5321,22 +5321,25 @@
       "risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping": "WP-07 R3 High Wave G first-pass semantic review complete; independent agriculture/input-quality/market-source/security/privacy approval pending",
       "release_decision": "Open",
-      "implementation_status": "not_verified",
-      "test_status": "no_dedicated_module_test_artifact",
+      "implementation_status": "partial_evidence_only",
+      "test_status": "test_artifact_present_execution_not_verified_by_inventory",
       "integration_status": "not_verified_by_repository_inventory",
       "formal_acceptance": "not_accepted",
       "repository_evidence": {
         "specification_file": "docs/modules/specifications/mod_57-seed-fertilizer-market-comparison.md",
         "specification_present": true,
-        "api_domain_source_file": null,
-        "api_source_present": false,
-        "dedicated_api_test_file": null,
-        "api_test_present": false,
+        "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "api_source_present": true,
+        "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+        "api_test_present": true,
         "ui_component_file": null,
         "ui_component_present": false,
-        "implementation_evidence": [],
-        "api_source_test_pair_present": false,
-        "artifact_assessment": "not_verified"
+        "implementation_evidence": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+          "apps/api/tests/test_sr04_modules_57_71.py"
+        ],
+        "api_source_test_pair_present": true,
+        "artifact_assessment": "partial_evidence_only"
       },
       "dependency_audit": {
         "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -12891,7 +12894,8 @@
     "contracts_approved": 0,
     "named_independent_reviewers_appointed": 0,
     "rule": "No item is accepted until all applicable evidence gates pass on one exact commit and an independent authorized reviewer records the decision.",
-    "continuous_acceptance": true
+    "continuous_acceptance": true,
+    "current_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9"
   },
   "contract_artifact": {
     "path": "docs/delivery/41-complete-140-feature-contracts-draft.json",
@@ -12907,15 +12911,15 @@
     "module_specs_with_narrative_acceptance_criteria": 10
   },
   "continuous_acceptance_reconciliation": {
-    "audited_source_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
-    "latest_main_sha_at_reconciliation": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
+    "audited_source_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+    "latest_main_sha_at_reconciliation": "15dd108ac5753051f44c1a7977ae74c0290518c9",
     "sr03_status_counts": {
-      "partial_evidence_only": 20,
-      "not_verified": 18
+      "partial_evidence_only": 37,
+      "not_verified": 1
     },
     "sr04_status_counts": {
-      "partial_evidence_only": 31,
-      "not_verified": 71
+      "partial_evidence_only": 32,
+      "not_verified": 70
     },
     "total_items": 140,
     "formal_acceptance_count": 0,
@@ -12934,13 +12938,13 @@
       "formal_contract_approvals": 0
     },
     "next_gates": [
-      "Revalidate all mapped artifacts and integration paths against current main SHA bcaeaba92c801ea464ee2e4a0c5144460b3fdffd.",
+      "Revalidate all mapped artifacts and integration paths against current main SHA 15dd108ac5753051f44c1a7977ae74c0290518c9.",
       "Independently review and approve all 140 versioned feature contracts; owner scope/governance approval is not specialist approval.",
       "Appoint named, conflict-screened independent reviewers to all risk-required role slots; do not invent identities.",
       "Execute per-item positive, negative, boundary, regression, integration and E2E tests on exact candidate commits.",
       "Record security, privacy, accessibility/localisation, domain, provider and operations evidence as applicable.",
       "Accept items individually only after every applicable gate passes; preserve 0/140 until then."
     ],
-    "current_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd"
+    "current_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9"
   }
 }
