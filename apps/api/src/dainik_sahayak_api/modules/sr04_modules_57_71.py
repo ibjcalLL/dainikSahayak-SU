@@ -188,7 +188,7 @@ def compare_seed_fertilizer_quotes(payload: SeedFertilizerComparisonRequest) -> 
             raise HTTPException(status_code=422, detail="quote_date cannot be in the future.")
         per_unit = quote.price / quote.quantity
         age_days = (today - quote.quote_date).days
-        ranked.append({
+        item = {
             "product": quote.product, "market": quote.market, "location": quote.location,
             "seller_label": quote.seller_label, "quoted_price": str(quote.price),
             "currency": quote.currency, "quantity": str(quote.quantity), "unit": quote.unit,
@@ -196,8 +196,10 @@ def compare_seed_fertilizer_quotes(payload: SeedFertilizerComparisonRequest) -> 
             "quote_date": quote.quote_date.isoformat(), "quote_age_days": age_days,
             "freshness": "fresh_within_30_days" if age_days <= 30 else "stale_over_30_days",
             "seller_verified": False, "product_quality_verified": False,
-        })
-    ranked.sort(key=lambda item: Decimal(item["price_per_unit"]))
+        }
+        ranked.append((per_unit, item))
+    ranked.sort(key=lambda entry: entry[0])
+    ranked = [item for _, item in ranked]
     for rank, item in enumerate(ranked, start=1):
         item["price_rank"] = rank
     return {
