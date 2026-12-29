@@ -5,13 +5,14 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "057b125c23ab6524dbbd50965d4c90cbbbce369f",
+    "reconciled_main_commit": "02e2a792a466f5f84feeea6d663147521357223e",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "351792d72f2e9e29d5458bc07e69f07de359bae3",
-    "baseline_mismatch": "The source matrices still reference an older commit. This tracker preserves their item statuses and records later merged PR evidence without upgrading implementation or acceptance status."
+    "source_matrix_baseline_commit": "11523b32233f7cae64693c8122097de8f5d2f4fc",
+    "baseline_mismatch": "PR #378 revalidated the mapped SR-03 and SR-04 paths against main at 11523b32233f7cae64693c8122097de8f5d2f4fc (89/89 and 193/193 present). PR #378 merged as 02e2a792a466f5f84feeea6d663147521357223e. Item implementation and acceptance statuses were preserved; path presence is not functional verification.",
+    "matrix_reconciliation_pr": 378
   },
   "scope": {
     "sr03": 38,
