@@ -1,7 +1,7 @@
 # 140-item reconciliation and cross-cutting delivery tracker
 
 - Reconciled main commit: `ee2ecfcde4d12ffd1fb7593aef64a1de9817411e`
-- Current-main mapped-path audit tree SHA: `ee2ecfcde4d12ffd1fb7593aef64a1de9817411e` (78/78 unique SR-03 paths and 180/180 unique SR-04 paths present)
+- Current-main audit commit: `ee2ecfcde4d12ffd1fb7593aef64a1de9817411e` (78/78 unique SR-03 paths and 180/180 unique SR-04 paths present)
 - Scope: 38 SR-03 + 102 SR-04 = 140 items
 - Formal acceptance: **0 / 140**
 
@@ -33,7 +33,7 @@ Merged PRs are linked as post-baseline evidence. They do not automatically upgra
 |---|---:|---:|---:|---:|
 | SR-03 | 38 | 37 | 1 | 0 |
 | SR-04 | 102 | 31 | 71 | 0 |
-| **Total** | **140** | **51** | **89** | **0** |
+| **Total** | **140** | **68** | **72** | **0** |
 
 Current-main provenance and mapped-path membership were revalidated against main `ee2ecfcde4d12ffd1fb7593aef64a1de9817411e`. The current recursive tree contains 78 unique mapped SR-03 source/test paths and 180 unique mapped SR-04 specification/source/test/UI paths; all were present. The JSON companion preserves all 140 item rows and statuses. This is a path-presence audit only; no implementation, integration, test execution or acceptance status was promoted.
 
