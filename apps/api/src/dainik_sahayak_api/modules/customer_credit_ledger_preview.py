@@ -1,7 +1,6 @@
 """Deterministic, non-persistent customer credit-ledger calculation preview."""
 from __future__ import annotations
 
-import unicodedata
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Literal
@@ -13,12 +12,7 @@ router = APIRouter(prefix="/api/v1/modules/mod_08", tags=["mod_08-customer-credi
 CENT = Decimal("0.01")
 
 
-def _clean(value: str) -> str:
-    value = unicodedata.normalize("NFC", value.strip())
-    if not value or any(unicodedata.category(ch) in {"Cc", "Cs", "Zl", "Zp"} for ch in value):
-        raise ValueError("Enter plain text without control characters.")
-    return value
-
+from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 class LedgerEntry(BaseModel):
     model_config = ConfigDict(extra="forbid")
