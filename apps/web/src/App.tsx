@@ -19,6 +19,7 @@ import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import Modules39To41 from "./Modules39To41";
 import Modules43To46 from "./Modules43To46";
+import Modules47To56 from "./Modules47To56";
 import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
 import { createUniqueTaskId, commitLocalTasksWithSync, readLocalTasks, readPendingSyncOperations, writeLocalTasks } from "./taskStore";
@@ -461,6 +462,7 @@ export default function App() {
       <ShopOfferBanner />
       <Modules39To41 />
       <Modules43To46 />
+      <Modules47To56 />
 
       <section className="panel admin-panel" aria-labelledby="admin-panel-title">
         <div className="panel-heading">
