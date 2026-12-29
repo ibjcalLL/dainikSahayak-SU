@@ -423,6 +423,6 @@ assert.equal(getSyncQueueOperationStatuses([exactExpiryOperation], 4999)[0].stat
 assert.equal(getSyncQueueOperationStatuses([exactExpiryOperation], 5000)[0].status, "ready",
   "a lease is expired at the exact leaseExpiresAt boundary");
 assert.equal(getSyncQueueOperationStatuses([exactExpiryOperation], 5001)[0].status, "ready");
-const reclaimed = leaseDueSyncOperations([exactExpiryOperation], "123e4567-e89b-42d3-a456-426614174081", 5000, 1000, 1);
+const reclaimed = leaseDueSyncOperations([exactExpiryOperation], 5000, 1, 1000, () => "123e4567-e89b-42d3-a456-426614174081");
 assert.equal(reclaimed.length, 1, "another worker may reclaim an exactly expired lease");
 assert.equal(reclaimed[0].leaseId, "123e4567-e89b-42d3-a456-426614174081");
