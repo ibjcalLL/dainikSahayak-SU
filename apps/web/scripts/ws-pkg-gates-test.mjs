@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const tracker=JSON.parse(readFileSync("../../docs/delivery/43-140-item-reconciliation-and-cross-workstream-tracker.json","utf8"));
+const item=tracker.workstreams.find(x=>x.id==="WS-PKG");
+assert.ok(item);
+assert.equal(item.status,"planned_not_implemented_or_verified");
+assert.ok(item.scope.some(x=>x.includes("Server-side entitlement enforcement")));
+assert.ok(item.scope.some(x=>x.includes("Upgrade/downgrade/cancel/refund/receipt lifecycle")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("client cannot self-grant entitlements")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("failure/refund/cancellation tests")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("pricing assumptions")));
+assert.ok(item.dependencies.includes("Authentication, permissions, audit and notification foundations"));
+assert.ok(item.evidence_required.some(x=>x.includes("Payment sandbox traces with synthetic accounts")));
+console.log("WS-PKG entitlement and billing acceptance gates: passed");
