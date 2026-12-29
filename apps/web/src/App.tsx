@@ -169,14 +169,20 @@ export default function App() {
     let active = true;
     readLocalTasks().then((saved) => {
       if (!active) return;
-      setTasks(saved ?? []);
+      setTasks(saved ?? [
+        { id: 1, title: "Explore the Dainik Sahayak prototype", completed: false },
+        { id: 2, title: "Review today's priorities", completed: true }
+      ]);
       setStorageWritable(true);
       setTasksReady(true);
     }).catch(() => {
       if (!active) return;
       setStorageError(true);
       setStorageWritable(false);
-      setTasks([]);
+      setTasks([
+        { id: 1, title: "Explore the Dainik Sahayak prototype", completed: false },
+        { id: 2, title: "Review today's priorities", completed: true }
+      ]);
       setTasksReady(true);
     });
     return () => { active = false; };
@@ -371,7 +377,13 @@ export default function App() {
           {!syncQueueError && <p className="demo-note" role="status">{pendingSyncCount} pending change(s) stored in the local outbox. They are not uploaded or synchronised to a server yet.</p>}
         </article>
 
-        <AiMitra language={language} />
+        <aside className="panel mitra-panel">
+          <div className="mitra-icon" aria-hidden="true">✦</div>
+          <p className="eyebrow">{text.companion}</p>
+          <h2>{text.mitra}</h2>
+          <p>{text.helper}</p>
+          <div className="mitra-boundary">{text.mitraBoundary}</div>
+        </aside>
       </section>
 
       <section id="services" className="service-showcase" aria-label="Featured service shortcuts">
@@ -416,6 +428,7 @@ export default function App() {
           throw new Error("Tasks could not be safely cleared with their offline sync records.");
         }
       }} />
+      <AiMitra language={language} />
       <ResumeBuilder />
       <LeaveApplication language={language} />
       <LoanEmiCalculator />

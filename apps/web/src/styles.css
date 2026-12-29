@@ -428,11 +428,3 @@ body { color:var(--ink); background:radial-gradient(ellipse at 12% 0%,#e7f5ff 0,
 @media (max-width:700px) { .region-selector { grid-template-columns:1fr;padding:16px; }.region-options { grid-template-columns:1fr 1fr; } }
 @media (max-width:440px) { .region-options { grid-template-columns:1fr; }.region-option { min-height:64px; } }
 @media (prefers-reduced-motion:reduce) { .region-option { transition:none; } }
-
-
-/* The actual AI Mitra workflow is promoted into the primary dashboard grid. */
-.content-grid > .ai-mitra-panel { margin-top: 0; min-width: 0; height: 100%; }
-.content-grid > .ai-mitra-panel .ai-mitra-reply { flex: 1; }
-@media (max-width: 680px) {
-  .content-grid > .ai-mitra-panel { height: auto; }
-}
