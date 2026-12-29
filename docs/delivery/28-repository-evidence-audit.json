@@ -3032,22 +3032,28 @@
       "name": "Speech-to-text and text-to-speech",
       "source_files": [
         "apps/web/src/indicSpeech.ts",
-        "apps/web/src/speechTranscript.ts"
+        "apps/web/src/speechTranscript.ts",
+        "apps/web/src/systemSpeech.ts",
+        "apps/web/android/app/src/main/java/in/dainiksahayak/supremeultra/SystemSpeechEnginePlugin.java"
       ],
       "test_files": [
         "apps/web/scripts/indic-speech-test.mjs",
-        "apps/web/scripts/speech-transcript-test.mjs"
+        "apps/web/scripts/speech-transcript-test.mjs",
+        "apps/web/scripts/system-speech-engine-test.mjs"
       ],
       "source_files_present": [
         "apps/web/src/indicSpeech.ts",
-        "apps/web/src/speechTranscript.ts"
+        "apps/web/src/speechTranscript.ts",
+        "apps/web/src/systemSpeech.ts",
+        "apps/web/android/app/src/main/java/in/dainiksahayak/supremeultra/SystemSpeechEnginePlugin.java"
       ],
       "test_files_present": [
         "apps/web/scripts/indic-speech-test.mjs",
-        "apps/web/scripts/speech-transcript-test.mjs"
+        "apps/web/scripts/speech-transcript-test.mjs",
+        "apps/web/scripts/system-speech-engine-test.mjs"
       ],
-      "source_evidence_count": 2,
-      "test_evidence_count": 2,
+      "source_evidence_count": 4,
+      "test_evidence_count": 3,
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted"
     },
@@ -3556,7 +3562,8 @@
     "app_id": "in.dainiksahayak.supremeultra",
     "namespace": "in.dainiksahayak.supremeultra",
     "manifest_permissions": [
-      "android.permission.INTERNET"
+      "android.permission.INTERNET",
+      "android.permission.RECORD_AUDIO"
     ],
     "signed_release": "not_configured_or_verified_by_debug_workflow",
     "device_acceptance": "not_verified",
