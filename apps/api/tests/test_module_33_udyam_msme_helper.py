@@ -174,3 +174,33 @@ def test_missing_pan_attention_is_localized(language, expected_fragment):
     item = next(x for x in response.json()["checklist"] if x["id"] == "resolve_pan_requirement")
     assert expected_fragment in item["label"]
     assert item["status"] == "attention_required"
+
+ 
+def test_udyam_prepare_preserves_user_reported_boolean_declarations_without_collecting_identifiers():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_33/prepare", json=_payload(
+            proprietor_or_authorised_person_has_pan=False,
+            gst_registration_applicable_or_obtained=True,
+        ))
+    assert response.status_code == 200
+    result = response.json()
+    assert result["reported_declarations"] == {
+        "proprietor_or_authorised_person_has_pan": False,
+        "gst_registration_applicable_or_obtained": True,
+    }
+    assert "pan_number" not in result["enterprise_summary"]
+    assert "pan_number" not in result["reported_declarations"]
+
+
+def test_udyam_prepare_preserves_unanswered_declarations_as_null():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_33/prepare", json=_payload(
+            proprietor_or_authorised_person_has_pan=None,
+            gst_registration_applicable_or_obtained=None,
+        ))
+    assert response.status_code == 200
+    result = response.json()
+    assert result["reported_declarations"] == {
+        "proprietor_or_authorised_person_has_pan": None,
+        "gst_registration_applicable_or_obtained": None,
+    }
