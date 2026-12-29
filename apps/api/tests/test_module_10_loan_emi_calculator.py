@@ -1,4 +1,5 @@
 import json
+import math
 
 from fastapi.testclient import TestClient
 
@@ -76,7 +77,6 @@ def test_loan_emi_calculator_rejects_non_finite_numeric_inputs():
 
 
 def test_loan_emi_calculator_handles_maximum_permitted_rate_and_tenure():
-    import math
 
     with TestClient(app) as client:
         response = client.post(
@@ -210,3 +210,18 @@ def test_loan_emi_one_month_zero_interest_has_no_interest_component():
     result = response.json()
     assert result["monthly_emi_exact_inr"] == "10000.00"
     assert result["total_interest_exact_inr"] == "0.00"
+
+ 
+def test_loan_emi_remains_finite_at_all_declared_upper_bounds():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_10/calculate", json={
+            "principal_amount": "1000000000.00",
+            "annual_interest_rate_percent": "100.0000",
+            "tenure_months": 600,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert math.isfinite(result["monthly_emi"]) and result["monthly_emi"] > 0
+    assert math.isfinite(result["total_payment"]) and result["total_payment"] > result["principal_amount"]
+    assert result["total_interest_exact_inr"] == f'{result["total_payment_exact_inr"] and (float(result["total_payment_exact_inr"]) - 1000000000):.2f}'
+    assert result["persistence"] == "not_saved"
