@@ -43,7 +43,7 @@ try {
   runFixture("duplicate-routes", { "src/api.py": "@app.get(\"/health\")\n@app.get(\"/health\")\n" }, 1, /duplicate route registration/);
   runFixture("distinct-route-methods", { "src/api.py": "@app.get(\"/health\")\n@app.post(\"/health\")\n" }, 0, /PASS no exact duplicate route registrations/);
   runFixture("duplicate-files-are-review-only", { "src/one.ts": "export const same = true;\n", "src/two.ts": "export const same = true;\n" }, 0, /byte-identical UTF-8 text files/);
-  runFixture("duplicate-xml-android-resource-files-are-review-only", { "res/mipmap-anydpi-v26/ic_launcher.xml": "<adaptive-icon />\\n", "res/mipmap-anydpi-v26/ic_launcher_round.xml": "<adaptive-icon />\\n" }, 0, /byte-identical UTF-8 text files/);
+  runFixture("duplicate-xml-android-resource-files-are-review-only", { "res/mipmap-anydpi-v26/ic_launcher.xml": "<adaptive-icon />\\n", "res/mipmap-anydpi-v26/ic_launcher_round.xml": "<adaptive-icon />\\n" }, 0, /ic_launcher\\.xml = .*ic_launcher_round\\.xml/);
   runFixture("duplicate-extensionless-text-files-are-review-only", { "docs/NOTICE": "same notice\\n", "docs/NOTICE.copy": "same notice\\n" }, 0, /byte-identical UTF-8 text files/);
   console.log("PASS repository conflict audit fixtures: 21/21");
 } finally {
