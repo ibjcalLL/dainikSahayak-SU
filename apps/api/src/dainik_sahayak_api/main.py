@@ -70,6 +70,7 @@ from .modules.family_calendar import router as family_calendar_router
 from .modules.bill_reminder import router as bill_reminder_router
 from .modules.scheme_discovery import router as scheme_discovery_router
 from .modules.sr04_modules_43_56 import router as sr04_modules_43_56_router
+from .modules.sr04_modules_57_71 import router as sr04_modules_57_71_router
 
 def normalize_catalogue_term(value: str) -> str:
     """Normalise Unicode canonically and collapse whitespace for multilingual catalogue search."""
@@ -570,3 +571,4 @@ app.include_router(family_calendar_router)
 app.include_router(bill_reminder_router)
 app.include_router(scheme_discovery_router)
 app.include_router(sr04_modules_43_56_router)
+app.include_router(sr04_modules_57_71_router)
