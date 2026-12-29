@@ -21,3 +21,8 @@ def test_accessibility_preferences_reject_invalid_text_scale(scale):
 def test_accessibility_preferences_require_typed_contract():
     with pytest.raises(ValueError):
         validate_accessibility_preferences({"text_scale": 1.5})
+
+@pytest.mark.parametrize("scale", [float("nan"), float("inf"), float("-inf")])
+def test_accessibility_preferences_reject_non_finite_text_scale(scale):
+    with pytest.raises(ValueError, match="finite"):
+        validate_accessibility_preferences(AccessibilityPreferences(text_scale=scale))

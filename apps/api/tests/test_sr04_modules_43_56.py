@@ -185,3 +185,31 @@ def test_all_fourteen_module_routes_are_registered():
     with TestClient(app) as client:
         paths = set(client.get("/openapi.json").json()["paths"])
     assert expected <= paths
+
+
+def test_module_43_rejects_boolean_reminder_offsets_and_unicode_bidi_controls():
+    boolean_offset = post("/api/v1/modules/mod_43/prepare", {"document_type": "Licence", "owner_label": "Self", "expiry_date": "2027-01-01", "reminder_offsets_days": [True]})
+    bidi = post("/api/v1/modules/mod_43/prepare", {"document_type": "Licence" + chr(0x202e), "owner_label": "Self", "expiry_date": "2027-01-01"})
+    assert boolean_offset.status_code == 422 and bidi.status_code == 422
+
+
+def test_module_44_rejects_unmasked_references_and_duplicate_evidence():
+    base = {"department": "Municipal Office", "jurisdiction": "Kolkata", "incident_date": "2026-12-01", "facts": "Street light has not worked for several days.", "desired_remedy": "Please inspect and repair the street light."}
+    assert post("/api/v1/modules/mod_44/prepare", {**base, "reference_masked": "123456789012"}).status_code == 422
+    assert post("/api/v1/modules/mod_44/prepare", {**base, "evidence_checklist": ["Photo", "Photo"]}).status_code == 422
+
+
+def test_module_45_rejects_duplicate_preferences_and_topics():
+    assert post("/api/v1/modules/mod_45/plan", {"assistance_topics": ["daily_tasks"], "accessibility_preferences": ["large_text", "large_text"]}).status_code == 422
+    assert post("/api/v1/modules/mod_45/plan", {"assistance_topics": ["daily_tasks", "daily_tasks"]}).status_code == 422
+
+
+def test_module_46_rejects_coerced_fee_flag_and_bidi_listing_text():
+    listing = {"title": "Office Assistant", "employer": "Example Ltd", "location": "Kolkata", "source_url": "https://example.org/jobs/1"}
+    assert post("/api/v1/modules/mod_46/filter", {"query": "assistant", "listings": [{**listing, "asks_for_fee": "true"}]}).status_code == 422
+    assert post("/api/v1/modules/mod_46/filter", {"query": "assistant", "listings": [{**listing, "title": "Office" + chr(0x202e) + "Assistant"}]}).status_code == 422
+
+
+def test_module_47_rejects_unmasked_candidate_reference():
+    response = post("/api/v1/modules/mod_47/prepare", {"exam_name": "Board Exam", "board_or_institution": "State Board", "candidate_reference_masked": "123456789012"})
+    assert response.status_code == 422
