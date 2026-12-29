@@ -1,4 +1,5 @@
 import json
+import math
 
 from fastapi.testclient import TestClient
 
@@ -76,7 +77,6 @@ def test_loan_emi_calculator_rejects_non_finite_numeric_inputs():
 
 
 def test_loan_emi_calculator_handles_maximum_permitted_rate_and_tenure():
-    import math
 
     with TestClient(app) as client:
         response = client.post(
@@ -213,7 +213,6 @@ def test_loan_emi_one_month_zero_interest_has_no_interest_component():
 
  
 def test_loan_emi_remains_finite_at_all_declared_upper_bounds():
-    import math
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_10/calculate", json={
             "principal_amount": "1000000000.00",
