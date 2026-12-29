@@ -29,6 +29,10 @@ const expected = {
   mod_31: "#mod_31-title",
   mod_32: "#mod_32-title",
   mod_33: "#mod_33-title",
+  mod_30: "#mod_30-title",
+  mod_31: "#mod_31-title",
+  mod_32: "#mod_32-title",
+  mod_33: "#mod_33-title",
   mod_34: "#offer-title",
 };
 
