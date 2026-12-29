@@ -28,6 +28,7 @@ import Modules30To34 from "./Modules30To34";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
 import { readDashboardPreferences, writeDashboardPreferences } from "./dashboardPreferences";
 import { mergeImportedTasks } from "./localTaskMerge";
+import { readCentralCommandMode, writeCentralCommandMode, type CentralCommandMode } from "./centralCommandMode";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type ServiceRegion = "domestic" | "international";
@@ -144,6 +145,7 @@ export default function App() {
   const [online, setOnline] = useState(navigator.onLine);
   const [networkProfile, setNetworkProfile] = useState<NetworkProfile>(() => getNetworkProfile());
   const [serviceRegion, setServiceRegion] = useState<ServiceRegion>("domestic");
+  const [commandMode, setCommandMode] = useState<CentralCommandMode>(() => readCentralCommandMode());
   const text = copy[language];
   const completedCount = useMemo(() => tasks.filter((task) => task.completed).length, [tasks]);
 
@@ -164,6 +166,10 @@ export default function App() {
   useEffect(() => {
     setPreferencesStorageError(!writeDashboardPreferences({ language, textScale }));
   }, [language, textScale]);
+
+  useEffect(() => {
+    writeCentralCommandMode(commandMode);
+  }, [commandMode]);
 
   useEffect(() => {
     let active = true;
@@ -306,6 +312,19 @@ export default function App() {
         <p className="region-disclaimer" role="status">{serviceRegion === "domestic" ? "India domestic experience selected. Government, payment and live-provider integrations remain subject to verified availability." : "International experience selected. This changes the experience context only; it does not enable country services, payments or legal coverage."}</p>
       </section>
 
+      <section className="central-command-panel" aria-labelledby="central-command-title">
+        <div className="central-command-heading">
+          <div><p className="eyebrow">ONE CENTRAL COMMAND · THREE MODES</p><h2 id="central-command-title">How would you like to use Dainik Sahayak?</h2><p>Choose one operating mode. Your selection is saved on this device and can be changed any time.</p></div>
+          <span className="primary-mode-pill">Voice is primary</span>
+        </div>
+        <div className="command-mode-options" role="group" aria-label="Central command mode">
+          <button type="button" className={commandMode === "voice" ? "command-mode-option is-selected" : "command-mode-option"} aria-pressed={commandMode === "voice"} onClick={() => setCommandMode("voice")}><strong>🎙 Voice mode</strong><small>Primary · speak naturally</small></button>
+          <button type="button" className={commandMode === "text" ? "command-mode-option is-selected" : "command-mode-option"} aria-pressed={commandMode === "text"} onClick={() => setCommandMode("text")}><strong>⌨ Text mode</strong><small>Type a request or command</small></button>
+          <button type="button" className={commandMode === "manual" ? "command-mode-option is-selected" : "command-mode-option"} aria-pressed={commandMode === "manual"} onClick={() => setCommandMode("manual")}><strong>☷ Manual mode</strong><small>Use dashboards and controls</small></button>
+        </div>
+        <p className="command-mode-status" role="status">{commandMode === "voice" ? "Voice mode selected · use the central microphone below to speak. Review results before any sensitive action." : commandMode === "text" ? "Text mode selected · type requests in the central command box below." : "Manual mode selected · use the service directory, dashboards and on-screen controls directly. Voice and text command input are paused."}</p>
+      </section>
+
       <section className="global-trust-strip" aria-label="Platform principles">
         <div><span className="trust-symbol">✦</span><span><strong>India rooted</strong><small>Local-first service discovery</small></span></div>
         <div><span className="trust-symbol">◎</span><span><strong>Globally welcoming</strong><small>Designed for diverse communities</small></span></div>
@@ -371,7 +390,7 @@ export default function App() {
           {!syncQueueError && <p className="demo-note" role="status">{pendingSyncCount} pending change(s) stored in the local outbox. They are not uploaded or synchronised to a server yet.</p>}
         </article>
 
-        <AiMitra language={language} />
+        {commandMode === "manual" ? <section className="panel manual-mode-panel" aria-labelledby="manual-mode-title"><p className="eyebrow">MANUAL MODE</p><h2 id="manual-mode-title">Your dashboards and controls</h2><p>Browse the service directory, open a module dashboard and complete its available on-screen steps. The central voice/text command input is paused while manual mode is active.</p><a className="hero-cta" href="#module-directory-title">Open service dashboards →</a></section> : <AiMitra language={language} mode={commandMode} />}
       </section>
 
       <section id="services" className="service-showcase" aria-label="Featured service shortcuts">
