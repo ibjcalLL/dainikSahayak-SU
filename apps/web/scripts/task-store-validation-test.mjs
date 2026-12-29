@@ -411,3 +411,18 @@ assert.match(appSource, /Do not save passwords, PINs, OTPs, bank credentials/, "
 assert.match(appSource, /not uploaded or synchronised to a server/, "task UI must not imply server sync");
 assert.match(appSource, /no backup\/recovery service is enabled/, "task UI must disclose the backup boundary");
 console.log("Offline task local-storage privacy boundary: passed");
+
+ 
+const exactExpiryOperation = {
+  ...validOperation,
+  leaseId: "123e4567-e89b-42d3-a456-426614174080",
+  leaseExpiresAt: 5000,
+  nextAttemptAt: 0,
+};
+assert.equal(getSyncQueueOperationStatuses([exactExpiryOperation], 4999)[0].status, "leased");
+assert.equal(getSyncQueueOperationStatuses([exactExpiryOperation], 5000)[0].status, "ready",
+  "a lease is expired at the exact leaseExpiresAt boundary");
+assert.equal(getSyncQueueOperationStatuses([exactExpiryOperation], 5001)[0].status, "ready");
+const reclaimed = leaseDueSyncOperations([exactExpiryOperation], 5000, 1, 1000, () => "123e4567-e89b-42d3-a456-426614174081");
+assert.equal(reclaimed.length, 1, "another worker may reclaim an exactly expired lease");
+assert.equal(reclaimed[0].leaseId, "123e4567-e89b-42d3-a456-426614174081");
