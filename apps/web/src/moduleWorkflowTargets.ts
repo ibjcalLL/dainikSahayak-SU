@@ -31,6 +31,9 @@ const MODULE_WORKFLOW_TARGETS: Readonly<Record<string, string>> = Object.freeze(
   mod_32: "#mod_32-title",
   mod_33: "#mod_33-title",
   mod_34: "#offer-title",
+  mod_39: "#mod-39-title",
+  mod_40: "#mod-40-title",
+  mod_41: "#mod-41-title",
 });
 
 export function getModuleWorkflowTarget(moduleCode: string): string | null {
