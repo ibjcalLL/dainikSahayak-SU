@@ -7,14 +7,14 @@
   },
   "inventory": {
     "specification_files": 102,
-    "api_module_source_files": 31,
-    "dedicated_module_test_files": 31,
+    "api_module_source_files": 32,
+    "dedicated_module_test_files": 32,
     "top_level_ui_components": 16,
-    "modules_with_api_source": 31,
-    "modules_with_dedicated_api_test": 31,
+    "modules_with_api_source": 32,
+    "modules_with_dedicated_api_test": 32,
     "modules_with_ui_component": 16,
-    "modules_with_api_source_test_pair": 31,
-    "modules_with_any_partial_evidence": 31,
+    "modules_with_api_source_test_pair": 32,
+    "modules_with_any_partial_evidence": 32,
     "modules_accepted": 0,
     "capabilities_with_source_and_test_evidence": 14,
     "capabilities_source_only": 0,
@@ -1654,20 +1654,23 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave G first-pass semantic review complete; independent agriculture/input-quality/market-source/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
       "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released",
       "repository_evidence": {
         "specification_present": true,
-        "api_source_present": false,
-        "api_test_present": false,
+        "api_source_present": true,
+        "api_test_present": true,
         "ui_component_present": false,
-        "api_source_test_pair_present": false,
-        "assessment": "not_verified"
+        "api_source_test_pair_present": true,
+        "assessment": "partial_evidence_only"
       }
     },
     {
