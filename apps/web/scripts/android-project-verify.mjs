@@ -42,6 +42,32 @@ if (minSdkMatches.length === 0) {
   console.log(`PASS minSdk declarations meet API 31+: ${minSdkMatches.join(", ")}`);
 }
 
+
+const capacitorConfigPath = join(root, "capacitor.config.ts");
+const appGradlePath = join(androidDir, "app/build.gradle");
+if (existsSync(capacitorConfigPath) && existsSync(appGradlePath)) {
+  const capacitorConfig = readFileSync(capacitorConfigPath, "utf8");
+  const appGradle = readFileSync(appGradlePath, "utf8");
+  const configuredAppId = capacitorConfig.match(/\bappId\s*:\s*["']([^"']+)["']/)?.[1];
+  const gradleApplicationId = appGradle.match(/\bapplicationId\s+["']([^"']+)["']/)?.[1];
+  const gradleNamespace = appGradle.match(/\bnamespace\s*=\s*["']([^"']+)["']/)?.[1];
+  if (!configuredAppId) failures.push("Could not identify appId in capacitor.config.ts.");
+  if (!gradleApplicationId) failures.push("Could not identify applicationId in android/app/build.gradle.");
+  if (!gradleNamespace) failures.push("Could not identify namespace in android/app/build.gradle.");
+  if (configuredAppId && gradleApplicationId && configuredAppId !== gradleApplicationId) {
+    failures.push(`Capacitor appId (${configuredAppId}) does not match Android applicationId (${gradleApplicationId}).`);
+  } else if (configuredAppId && gradleApplicationId) {
+    console.log(`PASS application ID matches Capacitor config: ${configuredAppId}`);
+  }
+  if (configuredAppId && gradleNamespace && configuredAppId !== gradleNamespace) {
+    failures.push(`Capacitor appId (${configuredAppId}) does not match Android namespace (${gradleNamespace}).`);
+  } else if (configuredAppId && gradleNamespace) {
+    console.log(`PASS Android namespace matches Capacitor appId: ${gradleNamespace}`);
+  }
+} else {
+  failures.push("Cannot verify application identity: capacitor.config.ts or android/app/build.gradle is missing.");
+}
+
 const wrapperPath = join(androidDir, "gradle/wrapper/gradle-wrapper.properties");
 if (existsSync(wrapperPath)) {
   const wrapperText = readFileSync(wrapperPath, "utf8");
