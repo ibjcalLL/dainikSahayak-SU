@@ -1,6 +1,6 @@
 # Eight-track programme scope reconciliation — 2026-12-29
 
-- Audited main commit: `d97dd6e287630107ee803a8c71b384977b97924a`
+- Audited main commit: `34779129ead7c19b5c907503df2dce070ae08721`
 - Audit type: authoritative track-definition and cross-workstream evidence reconciliation
 - This is **not** a full source-path, runtime, item-level, integration, test-execution, security, or acceptance audit.
 

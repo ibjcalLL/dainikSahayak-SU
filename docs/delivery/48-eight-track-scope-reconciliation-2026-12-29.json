@@ -2,7 +2,7 @@
   "schema_version": 1,
   "programme": "Dainik Sahayak Supreme Ultra",
   "audit_date": "2026-12-29",
-  "audited_main_commit": "d97dd6e287630107ee803a8c71b384977b97924a",
+  "audited_main_commit": "34779129ead7c19b5c907503df2dce070ae08721",
   "audit_boundary": "Track-definition and cross-workstream evidence reconciliation only. This is not a full item-level implementation, path, test-execution, integration, security, or acceptance audit.",
   "authoritative_track_ids": [
     "SR-01",
