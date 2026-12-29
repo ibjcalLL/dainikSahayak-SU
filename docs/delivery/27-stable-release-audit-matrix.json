@@ -1229,11 +1229,14 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave G first-pass semantic review complete; independent agriculture/input-quality/market-source/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
       "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
