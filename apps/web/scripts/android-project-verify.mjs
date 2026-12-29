@@ -48,9 +48,9 @@ const appGradlePath = join(androidDir, "app/build.gradle");
 if (existsSync(capacitorConfigPath) && existsSync(appGradlePath)) {
   const capacitorConfig = readFileSync(capacitorConfigPath, "utf8");
   const appGradle = readFileSync(appGradlePath, "utf8");
-  const configuredAppId = capacitorConfig.match(/\\bappId\\s*:\\s*["']([^"']+)["']/)?.[1];
-  const gradleApplicationId = appGradle.match(/\\bapplicationId\\s+["']([^"']+)["']/)?.[1];
-  const gradleNamespace = appGradle.match(/\\bnamespace\\s*=\\s*["']([^"']+)["']/)?.[1];
+  const configuredAppId = capacitorConfig.match(/\bappId\s*:\s*["']([^"']+)["']/)?.[1];
+  const gradleApplicationId = appGradle.match(/\bapplicationId\s+["']([^"']+)["']/)?.[1];
+  const gradleNamespace = appGradle.match(/\bnamespace\s*=\s*["']([^"']+)["']/)?.[1];
   if (!configuredAppId) failures.push("Could not identify appId in capacitor.config.ts.");
   if (!gradleApplicationId) failures.push("Could not identify applicationId in android/app/build.gradle.");
   if (!gradleNamespace) failures.push("Could not identify namespace in android/app/build.gradle.");
