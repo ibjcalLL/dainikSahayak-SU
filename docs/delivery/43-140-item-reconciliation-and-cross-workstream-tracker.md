@@ -31,7 +31,7 @@ Merged PRs are linked as post-baseline evidence. They do not automatically upgra
 
 | Scope | Planned | Partial evidence | Not verified | Formally accepted |
 |---|---:|---:|---:|---:|
-| SR-03 | 38 | 20 | 18 | 0 |
+| SR-03 | 38 | 37 | 1 | 0 |
 | SR-04 | 102 | 31 | 71 | 0 |
 | **Total** | **140** | **51** | **89** | **0** |
 
