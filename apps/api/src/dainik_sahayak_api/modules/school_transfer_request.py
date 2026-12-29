@@ -3,6 +3,7 @@ from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 router = APIRouter(prefix="/api/v1/modules/mod_22", tags=["mod_22-school-transfer-certificate"])
 
@@ -13,7 +14,6 @@ Purpose = Literal["school_admission", "relocation", "personal_record", "other"]
 
 
 
-from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 class SchoolTransferRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
