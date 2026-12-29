@@ -17,6 +17,7 @@ import FeeConcessionApplication from "./FeeConcessionApplication";
 import MedicalLeaveApplication from "./MedicalLeaveApplication";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
+import Modules39To41 from "./Modules39To41";
 import ResumeBuilder from "./ResumeBuilder";
 import AiMitra from "./AiMitra";
 import { createUniqueTaskId, commitLocalTasksWithSync, readLocalTasks, readPendingSyncOperations, writeLocalTasks } from "./taskStore";
@@ -457,6 +458,7 @@ export default function App() {
       <MedicalLeaveApplication />
       <ServiceSearch networkProfile={networkProfile} language={languageTag[language] as "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn"} />
       <ShopOfferBanner />
+      <Modules39To41 />
 
       <section className="panel admin-panel" aria-labelledby="admin-panel-title">
         <div className="panel-heading">
