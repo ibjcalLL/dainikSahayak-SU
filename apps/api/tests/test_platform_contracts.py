@@ -312,7 +312,7 @@ def test_capability_catalogue_api_matches_all_38_authoritative_register_names(mo
         / "01-shared-platform-capability-register.md"
     )
     register_text = register_path.read_text(encoding="utf-8")
-    registered = re.findall(r"^\\|\\s*(\\d{2})\\s*\\|\\s*(.*?)\\s*\\|", register_text, re.MULTILINE)
+    registered = re.findall(r"^\|\s*(\d{2})\s*\|\s*(.*?)\s*\|", register_text, re.MULTILINE)
     expected = [(identifier, name) for identifier, name in registered if 1 <= int(identifier) <= 38]
     assert [identifier for identifier, _ in expected] == [f"{number:02d}" for number in range(1, 39)]
 
