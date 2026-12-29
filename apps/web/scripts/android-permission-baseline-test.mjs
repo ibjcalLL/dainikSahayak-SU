@@ -11,6 +11,7 @@ for(const permission of ["CAMERA","READ_MEDIA_IMAGES","READ_EXTERNAL_STORAGE","A
 assert.match(variables,/minSdkVersion\s*=\s*31\b/);
 assert.match(variables,/compileSdkVersion\s*=\s*36\b/);
 assert.match(variables,/targetSdkVersion\s*=\s*36\b/);
+assert.match(manifest,/android:allowBackup="false"/, "Android app data backup remains disabled until encrypted backup/restore is designed and accepted");
 assert.doesNotMatch(manifest,/usesCleartextTraffic\s*=\s*"true"/);
 assert.doesNotMatch(manifest,/android:name="[^"]*(?:Microphone|AudioCapture|AlwaysOn)[^"]*Service"/i);
 console.log("SR-08 Android 12+ least-privilege manifest baseline: passed");
