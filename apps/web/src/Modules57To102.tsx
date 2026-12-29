@@ -45,14 +45,15 @@ const SPECS: Record<number, ModuleSpec> = {
   95: { title: "Legal Notice & Reply Draft Assistant", fields: "document_type sender_role recipient_role issue_summary event_date requested_response_date source_reference", required: "document_type sender_role recipient_role issue_summary" },
   96: { title: "Public Service Directory", fields: "listing_name service_category locality public_contact hours_note source_reference verified_date listing_status", required: "listing_name service_category locality listing_status" },
   97: { title: "Email & Message Drafting Assistant", fields: "purpose audience tone language subject draft_text recipient_syntax_checked", required: "purpose audience tone language draft_text" },
-  98: { title: "Image & Document Editing Studio", fields: "source_label operation output_format page_or_frame_count redaction_requested preview_confirmed", required: "source_label operation output_format" },
-  99: { title: "QR Code & Barcode Utility", fields: "format payload_text human_label error_correction destination_previewed", required: "format payload_text human_label" },
+  98: { title: "Image & Document Editing Studio", fields: "source_label operation output_format page_or_frame_count preview_confirmed", required: "source_label operation output_format" },
+  99: { title: "QR Code & Barcode Utility", fields: "format payload_text human_label error_correction", required: "format payload_text human_label" },
   100: { title: "Password & Digital Account Safety Manager", fields: "service_nickname account_category safety_task completion_date review_date user_reported_complete", required: "service_nickname account_category safety_task" },
   101: { title: "Digital File Converter & Compressor", fields: "source_label input_format output_format operation quality_preset estimated_size_bytes output_previewed", required: "source_label input_format output_format operation" },
   102: { title: "Village-Specific Products & Artisan Marketplace", fields: "seller_display_label locality product_label category provenance_statement price_amount currency listing_state", required: "seller_display_label locality product_label category listing_state" },
 };
 const NUMERIC = new Set(["hours_estimate","quoted_cost","animal_count","stock_count","price","estimated_cost","purchase_price","traveller_count","budget_amount","target_value","principal","annual_rate_percent","payment_amount","amount","quantity","reorder_threshold","metric_value","target_score","progress_percent","duration_minutes","water_ml","area_value","water_reading","hours","price_amount","estimated_size_bytes","page_or_frame_count"]);
-const BOOLEAN = new Set(["sharing_opt_in","consent_to_contact","applicant_reviewed","redaction_requested","preview_confirmed","destination_previewed","user_reported_complete","recipient_syntax_checked","output_previewed"]);
+const BOOLEAN = new Set(["sharing_opt_in","consent_to_contact","applicant_reviewed","preview_confirmed","user_reported_complete","recipient_syntax_checked","output_previewed"]);
+const ARRAY_FIELDS = new Set(["stops","reminder_offsets_days"]);
 const DATE = new Set(["rental_start","rental_end","record_date","due_date","warranty_expiry","purchase_date","travel_date","start_date","review_date","occasion_date","transaction_date","next_follow_up_date","target_date","study_date","interview_date","session_date","appointment_date","document_date","planned_date","claim_date","activity_date","sowing_date","harvest_date","assignment_date","event_date","notice_date","meeting_date","submission_date","requested_response_date","verified_date","completion_date"]);
 const CHOICES: Record<string,string[]> = {
  sharing_opt_in:["true","false"],sharing_scope:["private","explicit_grant_only"],priority:["low","normal","high"],
@@ -105,7 +106,7 @@ export default function Modules57To102(){
   if(choices)return <label key={key}>{titleCase(key)}<select required={SPECS[n].required.split(" ").includes(key)} value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}><option value="">Select…</option>{choices.map(c=><option key={c} value={c}>{c.replaceAll("_"," ")}</option>)}</select></label>;
   if(BOOLEAN.has(key))return <label className="checkbox-label" key={key}><input type="checkbox" checked={Boolean(val(n,key))} onChange={e=>update(n,key,e.target.checked)}/>{titleCase(key)}</label>;
   const type=DATE.has(key)?"date":NUMERIC.has(key)?"number":"text";
-  return <label key={key}>{titleCase(key)}<input required={SPECS[n].required.split(" ").includes(key)} type={type} min={type==="number"?"0":undefined} value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/></label>;
+  return <label key={key}>{titleCase(key)}{ARRAY_FIELDS.has(key)?<input type="text" placeholder="Comma-separated values" value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/>:<input required={SPECS[n].required.split(" ").includes(key)} type={type} min={type==="number"?"0":undefined} value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/>}</label>;
  }
  function panel(n:number,title:string,fields:React.ReactNode){
   return <section className="panel" id={`mod-${n}-title`} aria-labelledby={`mod-${n}-heading`} key={n}>
