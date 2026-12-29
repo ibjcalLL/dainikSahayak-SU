@@ -82,8 +82,8 @@
         },
         {
           "path": "docs/specifications/shared-capabilities/SC-01-multilingual-voice-assistant.md",
-          "exists_on_baseline": true,
-          "scope": "draft capability-level functional, privacy, runtime and acceptance specification; owner/specialist review pending"
+          "exists_on_baseline": false,
+          "scope": "new draft capability-level functional, privacy, runtime and acceptance specification present on this PR branch; pending merge and owner/specialist review"
         }
       ],
       "ui_paths": [
