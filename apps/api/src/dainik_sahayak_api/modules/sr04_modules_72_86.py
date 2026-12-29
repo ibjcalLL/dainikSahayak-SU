@@ -85,7 +85,7 @@ def prepare(module: str, payload: PreparationInput) -> dict[str, Any]:
         if key in DATE_FIELDS and value is not None:
             try:
                 text_value = str(value)
-                if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", text_value):
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text_value):
                     raise ValueError
                 date.fromisoformat(text_value)
             except (ValueError, TypeError):
