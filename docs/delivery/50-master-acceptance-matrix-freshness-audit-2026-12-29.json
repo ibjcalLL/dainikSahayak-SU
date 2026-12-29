@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "audited_main_commit": "d97dd6e287630107ee803a8c71b384977b97924a",
+  "matrix_path": "docs/delivery/29-stable-release-master-acceptance-matrix.json",
+  "matrix_source_commit": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
+  "matrix_baseline_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
+  "matrix_scope": {
+    "service_modules": 102,
+    "shared_platform_capabilities": 38,
+    "tracks": [
+      "SR-01",
+      "SR-02",
+      "SR-03",
+      "SR-04",
+      "SR-05",
+      "SR-06",
+      "SR-07",
+      "SR-08"
+    ]
+  },
+  "staleness": {
+    "is_stale": true,
+    "source_commit_matches_audited_main": false,
+    "baseline_sha_matches_audited_main": false
+  },
+  "authoritative_item_matrices": {
+    "sr03": "docs/delivery/stable-release-capability-evidence-matrix.json",
+    "sr04": "docs/delivery/stable-release-module-acceptance-matrix.json"
+  },
+  "current_authoritative_status_counts": {
+    "sr03": {
+      "partial_evidence_only": 37,
+      "not_verified": 1
+    },
+    "sr04": {
+      "partial_evidence_only": 31,
+      "not_verified": 71
+    },
+    "formally_accepted": 0
+  },
+  "required_action": "Rebuild the master acceptance matrix from current authoritative SR-03/SR-04 matrices and current-main evidence in a separately reviewed change. Do not treat this historical snapshot as current acceptance evidence.",
+  "interpretation": "Staleness audit only; it does not alter or promote item implementation, integration, verification, or acceptance status."
+}
