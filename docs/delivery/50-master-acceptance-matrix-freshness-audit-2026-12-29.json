@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_main_commit": "394696a329b3ef45590516994158e7021afff2c2",
+  "audited_main_commit": "ee2ecfcde4d12ffd1fb7593aef64a1de9817411e",
   "matrix_path": "docs/delivery/29-stable-release-master-acceptance-matrix.json",
   "matrix_source_commit": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
   "matrix_baseline_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",

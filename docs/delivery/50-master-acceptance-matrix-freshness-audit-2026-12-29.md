@@ -1,6 +1,6 @@
 # Master acceptance matrix freshness audit — 2026-12-29
 
-- Audited main commit: `394696a329b3ef45590516994158e7021afff2c2`
+- Audited main commit: `ee2ecfcde4d12ffd1fb7593aef64a1de9817411e`
 - Matrix: `docs/delivery/29-stable-release-master-acceptance-matrix.json`
 - Matrix source commit: `bcaeaba92c801ea464ee2e4a0c5144460b3fdffd`
 - Matrix baseline main SHA: `bcaeaba92c801ea464ee2e4a0c5144460b3fdffd`
