@@ -261,7 +261,7 @@ export default function App() {
         <div className="accessibility-tools" role="group" aria-label="Text size controls">
           <button type="button" onClick={() => setTextScale(value => Math.max(0.9, Math.round((value - 0.1) * 10) / 10))} aria-label="Decrease text size" disabled={textScale <= 0.9}>A−</button>
           <span aria-live="polite" aria-label={`Text size ${Math.round(textScale * 100)} percent`}>{Math.round(textScale * 100)}%</span>
-          <button type="button" onClick={() => setTextScale(value => Math.min(1.3, Math.round((value + 0.1) * 10) / 10))} aria-label="Increase text size" disabled={textScale >= 1.3}>A+</button>
+          <button type="button" onClick={() => setTextScale(value => Math.min(2.0, Math.round((value + 0.1) * 10) / 10))} aria-label="Increase text size" disabled={textScale >= 1.3}>A+</button>
         </div>
         <label className="language-picker">
           <span className="sr-only">{text.chooseLanguage}</span>
