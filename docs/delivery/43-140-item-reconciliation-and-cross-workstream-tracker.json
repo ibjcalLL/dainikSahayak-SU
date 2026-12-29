@@ -5,7 +5,7 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "ad8bac03821dd5d597323e65aef6ca7511b1780d",
+    "reconciled_main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
@@ -14,7 +14,9 @@
     "baseline_mismatch": "PR #403 refreshed both authoritative matrices to main a631f1b5909f070532ef48777829ce299d9e56b5 after exact-path revalidation (SR-03 89/89; SR-04 193/193; 282/282 total). PR #404 then corrected SR-03 capability 06 evidence: an OCR-result validator and OCR-specific test source exist, but no OCR engine/file ingestion/extraction workflow is verified. Tracker reconciled to merged main 026d486e8add36a1e402353f7d14f6b64cc2b7d4. No formal acceptance inferred.",
     "matrix_reconciliation_pr": 403,
     "tracker_reconciliation_note": "Tracker reconciliation commit updated after PR #405 merged. Current authoritative matrices remain based on audited main a631f1b5909f070532ef48777829ce299d9e56b5; PR #404's OCR correction is reflected in the SR-03 matrix and tracker. PR #405 changed only this tracker, not the two matrices or their item-level implementation evidence. This record does not claim new implementation or acceptance.",
-    "latest_tracker_reconciliation_pr": 405
+    "latest_tracker_reconciliation_pr": 405,
+    "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+    "evidence_audit_note": "The 88 previously not_verified entries were reconciled against the current Git tree. 27 have direct partial source/test evidence (16 SR-03, 11 SR-04) and are reclassified partial_evidence_only; 61 remain not_verified. No formal acceptance was granted. See the item-level audit for exact paths and limitations."
   },
   "scope": {
     "sr03": 38,
@@ -24,12 +26,12 @@
   },
   "status_counts": {
     "sr03": {
-      "partial_evidence_only": 21,
-      "not_verified": 17
+      "partial_evidence_only": 37,
+      "not_verified": 1
     },
     "sr04": {
-      "partial_evidence_only": 31,
-      "not_verified": 71
+      "partial_evidence_only": 42,
+      "not_verified": 60
     }
   },
   "merged_pr_reconciliation": [
@@ -316,15 +318,23 @@
       "id": "SR03-12",
       "name": "Location-aware service discovery",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capability_12_location.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capability_12_location.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI."
+      }
     },
     {
       "id": "SR03-13",
@@ -353,29 +363,45 @@
       "id": "SR03-14",
       "name": "One-command workflows across multiple services",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capability_14_workflow_plan.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capability_14_workflow_plan.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation."
+      }
     },
     {
       "id": "SR03-15",
       "name": "Plugin architecture for future expansion",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capability_15_plugin_manifest.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capability_15_plugin_manifest.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions."
+      }
     },
     {
       "id": "SR03-16",
@@ -538,127 +564,199 @@
       "id": "SR03-24",
       "name": "Government Integration Gateway",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Government gateway readiness and consented request preview only; no authorised agency API or submission."
+      }
     },
     {
       "id": "SR03-25",
       "name": "DigiLocker Integration Adapter",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access."
+      }
     },
     {
       "id": "SR03-26",
       "name": "UPI Payment Gateway Adapter",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement."
+      }
     },
     {
       "id": "SR03-27",
       "name": "Smart Notification Delivery (push, SMS, email)",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry."
+      }
     },
     {
       "id": "SR03-28",
       "name": "Family Emergency Alert Engine",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation."
+      }
     },
     {
       "id": "SR03-29",
       "name": "Voice Command Workflow Engine",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capabilities_29_33.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine."
+      }
     },
     {
       "id": "SR03-30",
       "name": "Intelligent Recommendation Engine",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capabilities_29_33.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop."
+      }
     },
     {
       "id": "SR03-31",
       "name": "User Feedback & Rating Engine",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capabilities_29_33.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Feedback schema validation only; no persistence, moderation, owner response or publication."
+      }
     },
     {
       "id": "SR03-32",
       "name": "Helpdesk & Support Engine",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capabilities_29_33.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations."
+      }
     },
     {
       "id": "SR03-33",
@@ -668,17 +766,19 @@
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_verified_by_inventory",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
       "source_paths": [
-        "apps/web/src/localTaskImport.ts",
-        "apps/web/src/localTaskExport.ts"
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
       ],
       "test_paths": [
-        "apps/web/scripts/local-task-import-test.mjs",
-        "apps/web/scripts/local-task-export-test.mjs"
+        "apps/api/tests/test_shared_capabilities_29_33.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Versioned data-export preview validation only; no file creation, import, persistence or sync."
+      }
     },
     {
       "id": "SR03-34",
@@ -709,78 +809,88 @@
       "id": "SR03-35",
       "name": "Advanced Fraud & Risk Detection",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capabilities_34_38.py"
+      ],
       "post_baseline_evidence": {
-        "prs": [
-          369
-        ],
-        "note": "Explainable fraud/risk signals only; no automated fraud finding/blocking."
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals."
       }
     },
     {
       "id": "SR03-36",
       "name": "Automated Backup & Disaster Recovery",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capabilities_34_38.py"
+      ],
       "post_baseline_evidence": {
-        "prs": [
-          369
-        ],
-        "note": "Backup manifest validation only; no backup storage/restore proof."
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill."
       }
     },
     {
       "id": "SR03-37",
       "name": "Service Quality & Availability Monitoring",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
       "source_paths": [
-        null
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py"
       ],
-      "test_paths": [],
+      "test_paths": [
+        "apps/api/tests/test_shared_capabilities_34_38.py"
+      ],
       "post_baseline_evidence": {
-        "prs": [
-          369
-        ],
-        "note": "Caller-supplied aggregate quality summary only; no telemetry/verified availability."
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification."
       }
     },
     {
       "id": "SR03-38",
       "name": "Admin & Platform Management Console",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capabilities_34_38.py"
+      ],
       "post_baseline_evidence": {
-        "prs": [
-          369
-        ],
-        "note": "Admin policy preview only; no authorization enforcement or privileged operations."
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console."
       }
     },
     {
@@ -805,25 +915,33 @@
       "id": "SR04-mod_02",
       "name": "Bank KYC Update / Mobile Number Change",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/bank_kyc_update.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_02_bank_kyc_update.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Bank KYC/mobile-change preparation checklist and editable draft only; no bank identity verification, account update, persistence or submission."
+      }
     },
     {
       "id": "SR04-mod_03",
       "name": "Lost Cheque / ATM Card Block Request",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
       "source_paths": [
         "apps/api/src/dainik_sahayak_api/modules/lost_cheque_atm_incident.py"
@@ -831,17 +949,21 @@
       "test_paths": [
         "apps/api/tests/test_module_03_service_slice.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation."
+      }
     },
     {
       "id": "SR04-mod_04",
       "name": "House / Shop Rent Agreement Draft",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
       "source_paths": [
         "apps/api/src/dainik_sahayak_api/modules/rent_agreement_draft.py"
@@ -849,17 +971,21 @@
       "test_paths": [
         "apps/api/tests/test_module_04_service_slice.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration."
+      }
     },
     {
       "id": "SR04-mod_05",
       "name": "Lost Mobile / Document Police Complaint Draft",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
       "source_paths": [
         "apps/api/src/dainik_sahayak_api/modules/lost_property_complaint_draft.py"
@@ -867,7 +993,11 @@
       "test_paths": [
         "apps/api/tests/test_module_05_service_slice.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Police complaint draft slice only; no police submission, acknowledgement or case tracking."
+      }
     },
     {
       "id": "SR04-mod_06",
@@ -891,11 +1021,11 @@
       "id": "SR04-mod_07",
       "name": "Cash Memo / GST-Ready Retail Bill",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
       "source_paths": [
         "apps/api/src/dainik_sahayak_api/modules/cash_memo_draft.py"
@@ -903,17 +1033,21 @@
       "test_paths": [
         "apps/api/tests/test_module_07_service_slice.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing."
+      }
     },
     {
       "id": "SR04-mod_08",
       "name": "Customer Udhaar (Credit) Ledger & Reminder",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
       "source_paths": [
         "apps/api/src/dainik_sahayak_api/modules/customer_credit_ledger_preview.py"
@@ -921,21 +1055,33 @@
       "test_paths": [
         "apps/api/tests/test_module_08_service_slice.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation."
+      }
     },
     {
       "id": "SR04-mod_09",
       "name": "Staff / Worker Monthly Salary Slip",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/salary_slip_preview.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_09_salary_slip_preview.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence."
+      }
     },
     {
       "id": "SR04-mod_10",
@@ -1488,57 +1634,89 @@
       "id": "SR04-mod_39",
       "name": "Grocery & Household Shopping Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/grocery_shopping_manager.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_39_shopping_manager.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Shopping-list and user-estimated subtotal preview only; no verified retailer pricing, orders, payment or persistence."
+      }
     },
     {
       "id": "SR04-mod_40",
       "name": "Family Calendar & Reminder Centre",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/family_calendar.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_40_family_calendar.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Timezone-aware event preview only; no calendar persistence/sync, invitation or notification scheduling."
+      }
     },
     {
       "id": "SR04-mod_41",
       "name": "All-in-One Bill Reminder",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/bill_reminder.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_41_bill_reminder.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Bill reminder preparation only; no durable scheduler, biller lookup, payment or notification delivery."
+      }
     },
     {
       "id": "SR04-mod_42",
       "name": "Government Scheme Discovery Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/scheme_discovery.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_42_scheme_discovery.py"
+      ],
+      "post_baseline_evidence": {
+        "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
+        "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "note": "Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission."
+      }
     },
     {
       "id": "SR04-mod_43",
