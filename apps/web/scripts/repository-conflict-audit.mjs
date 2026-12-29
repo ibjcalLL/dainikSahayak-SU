@@ -10,7 +10,8 @@ const ignoredDirectories = new Set([
   ".git", "node_modules", "dist", "coverage", ".gradle", "build", ".next", ".vite"
 ]);
 const duplicateCheckExtensions = new Set([
-  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".java", ".py", ".json", ".yml",
+  ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".html",
+  ".java", ".kt", ".kts", ".cs", ".go", ".rs", ".swift", ".dart", ".rb", ".php", ".py", ".json", ".yml",
   ".yaml", ".toml", ".gradle", ".kts", ".sh", ".ps1"
 ]);
 const conflictStart = /^<<<<<<<(?: .*)?$/;
