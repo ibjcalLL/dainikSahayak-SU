@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const tracker=JSON.parse(readFileSync("../../docs/delivery/43-140-item-reconciliation-and-cross-workstream-tracker.json","utf8"));
+const item=tracker.workstreams.find(x=>x.id==="WS-SEG");
+assert.ok(item);
+assert.equal(item.status,"planned_partial_foundations_not_accepted");
+assert.ok(item.scope.some(x=>x.includes("Senior mode: scalable typography, plain language, simplified choices")));
+assert.ok(item.scope.some(x=>x.includes("Trusted-contact assistance with explicit, revocable consent")));
+assert.ok(item.scope.some(x=>x.includes("Family profiles, role-scoped sharing and privacy")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("never grants default family access")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("consent, revocation and authorization")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("older-adult participants")));
+assert.ok(item.evidence_required.some(x=>x.includes("Screen-reader/magnification/large-text")));
+console.log("WS-SEG accessibility, autonomy and consent gates: passed");
