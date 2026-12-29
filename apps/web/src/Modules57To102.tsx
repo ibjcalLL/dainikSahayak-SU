@@ -59,8 +59,8 @@ const CHOICES: Record<string,string[]> = {
  sharing_opt_in:["true","false"],sharing_scope:["private","explicit_grant_only"],priority:["low","normal","high"],
  travel_mode:["walk","cycle","transit","rail","bus","car","flight","other"],direction:["credit","debit"],
  attendance_status:["present","absent","excused","unknown"],membership_status:["invited","active","suspended","exited"],
- applicant_reviewed:["true","false"],redaction_requested:["true","false"],destination_previewed:["true","false"],
- consent_to_contact:["true","false"],recipient_syntax_checked:["true","false"],error_correction:["true","false"],
+applicant_reviewed:["true","false"],
+ consent_to_contact:["true","false"],recipient_syntax_checked:["true","false"],
  preview_confirmed:["true","false"],user_reported_complete:["true","false"],output_previewed:["true","false"],
  listing_status:["draft","active","inactive","closed"],listing_state:["draft","preview_only","active","inactive"],
  status:["planned","in_progress","completed","cancelled","unknown"],currency:["INR","USD","BDT","OTHER"],
@@ -90,6 +90,7 @@ export default function Modules57To102(){
     for(const key of SPECS[n].fields.split(" ")){const v=val(n,key);if(v===""||v===false)continue;
       if(NUMERIC.has(key)) fields[key]=Number(v);
       else if(BOOLEAN.has(key)) fields[key]=v===true||v==="true";
+      else if(ARRAY_FIELDS.has(key)) fields[key]=String(v).split(",").map(x=>x.trim()).filter(Boolean).map(x=>key==="reminder_offsets_days"?Number(x):x);
       else fields[key]=v;
     }
     body={fields};
