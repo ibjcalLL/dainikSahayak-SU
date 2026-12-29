@@ -1,3 +1,7 @@
+import re
+from pathlib import Path
+from types import SimpleNamespace
+
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
@@ -298,3 +302,42 @@ def test_capability_search_applies_pagination_after_matching(monkeypatch):
 
     assert response.status_code == 200
     assert [item["capability_id"] for item in response.json()["results"]] == ["02"]
+
+
+def test_capability_catalogue_api_matches_all_38_authoritative_register_names(monkeypatch):
+    register_path = (
+        Path(__file__).resolve().parents[3]
+        / "docs"
+        / "platform"
+        / "01-shared-platform-capability-register.md"
+    )
+    register_text = register_path.read_text(encoding="utf-8")
+    registered = re.findall(r"^\|\s*(\d{2})\s*\|\s*(.*?)\s*\|", register_text, re.MULTILINE)
+    expected = [(identifier, name) for identifier, name in registered if 1 <= int(identifier) <= 38]
+    assert [identifier for identifier, _ in expected] == [f"{number:02d}" for number in range(1, 39)]
+
+    class FakeConnection:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def execute(self, *_args, **_kwargs):
+            return [
+                SimpleNamespace(
+                    capability_id=identifier,
+                    display_name=name,
+                    lifecycle_status="planned",
+                )
+                for identifier, name in expected
+            ]
+
+    monkeypatch.setattr(api.engine, "connect", lambda: FakeConnection())
+    with TestClient(app) as client:
+        response = client.get("/api/v1/capabilities")
+
+    assert response.status_code == 200
+    actual = response.json()["capabilities"]
+    assert [(item["capability_id"], item["display_name"]) for item in actual] == expected
+    assert len(actual) == 38
