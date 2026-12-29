@@ -7,7 +7,7 @@ assert.deepEqual(registry.tracks.map(track => track.id), registry.authoritative_
 assert.equal(registry.v1_release_item_scope.sr03, 38);
 assert.equal(registry.v1_release_item_scope.sr04, 102);
 assert.equal(registry.v1_release_item_scope.total, 140);
-assert.equal(registry.v1_release_item_scope.formal_acceptance, 0);
+assert.equal(registry.v1_release_item_scope.formally_accepted, 0);
 const sr07 = registry.tracks.find(track => track.id === "SR-07");
 assert.equal(sr07.name, null);
 assert.equal(sr07.definition_status, "unresolved_in_retrieved_authoritative_records");
