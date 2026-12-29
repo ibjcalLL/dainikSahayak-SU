@@ -7,12 +7,12 @@ from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 router = APIRouter(prefix="/api/v1/modules/mod_04", tags=["mod_04-rent-agreement-draft"])
 AgreementKind = Literal["residential", "commercial"]
 
 
-from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 class RentAgreementRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
