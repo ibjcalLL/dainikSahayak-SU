@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { calculateSyncRetryDelay, calculateSyncRetryAt, applySyncOperationFailure, getNextSyncRetryAt, selectDueSyncOperations, createUniqueTaskId as makeUniqueTaskId, isValidLocalTask, isValidLocalTaskCollection, isValidSyncQueue, sanitizeSyncError, summarizeSyncQueue, mergeTaskSyncOperations, leaseDueSyncOperations, renewSyncOperationLease, releaseSyncOperationLease, retryDeadLetteredSyncOperation, discardDeadLetteredSyncOperation, retrySyncOperationNow, getSyncQueueOperationStatuses } from "../src/taskStore.ts";
 
 assert.equal(makeUniqueTaskId([], 1700000000000), 1700000000000, "first task uses the current timestamp");
@@ -403,3 +404,10 @@ assert.equal(diagnostics[0].lastError, null, "queue diagnostics expose only vali
 assert.throws(() => getSyncQueueOperationStatuses([], -1), /Invalid offline sync queue diagnostics input/,
   "queue diagnostics reject invalid clocks");
 console.log("Sync queue diagnostics: state classification and payload privacy assertions passed.");
+
+const appSource = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
+assert.match(appSource, /not separately encrypted by this feature/, "local task storage must disclose the app-level encryption boundary");
+assert.match(appSource, /Do not save passwords, PINs, OTPs, bank credentials/, "task UI must warn against storing credentials");
+assert.match(appSource, /not uploaded or synchronised to a server/, "task UI must not imply server sync");
+assert.match(appSource, /no backup\/recovery service is enabled/, "task UI must disclose the backup boundary");
+console.log("Offline task local-storage privacy boundary: passed");

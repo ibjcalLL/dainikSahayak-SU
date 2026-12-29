@@ -385,6 +385,7 @@ export default function App() {
             ))}
           </ul>
           <p className="demo-note">{text.demoTasks}</p>
+          <p className="demo-note" role="note">Privacy note: tasks are stored in this app's local device/browser storage and are not separately encrypted by this feature. Do not save passwords, PINs, OTPs, bank credentials or other highly sensitive information here. This task outbox is not uploaded or synchronised to a server, and no backup/recovery service is enabled.</p>
           {storageError && <p className="leave-error" role="alert">Local storage is unavailable. Changes may not survive reload.</p>}
           {syncQueueError && <p className="leave-error" role="status">Offline sync queue is unavailable. Your task remains local and has not been synced.</p>}
           {!syncQueueError && <p className="demo-note" role="status">{pendingSyncCount} pending change(s) stored in the local outbox. They are not uploaded or synchronised to a server yet.</p>}
