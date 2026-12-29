@@ -126,3 +126,23 @@ def test_gst_profit_returns_exact_paise_strings_without_counting_gst_as_profit()
     assert result["customer_total_exact_inr"] == "0.16"
     assert result["total_cost_exact_inr"] == "0.12"
     assert result["profit_exact_inr"] == "0.03"
+
+ 
+def test_gst_profit_loss_case_keeps_gst_separate_from_negative_shop_margin():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_12/calculate", json={
+            "purchase_cost": "600.00",
+            "selling_price_before_tax": "500.00",
+            "additional_expenses": "100.00",
+            "gst_rate_percent": "18.0000",
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["illustrative_gst_amount_exact_inr"] == "90.00"
+    assert result["customer_total_exact_inr"] == "590.00"
+    assert result["total_cost_exact_inr"] == "700.00"
+    assert result["profit_exact_inr"] == "-200.00"
+    assert result["profit_status"] == "loss"
+    assert result["sales_margin_percent"] == -40
+    assert result["cost_markup_percent"] == -28.57
+    assert result["persistence"] == "not_saved"
