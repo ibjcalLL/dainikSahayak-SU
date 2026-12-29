@@ -1,19 +1,117 @@
-/* Script-aware Noto fallbacks. Google Fonts provides web-optimized WOFF2 online;
-   installed platform Noto families keep text readable offline. */
-:lang(bn), :lang(as) { font-family: "Noto Sans Bengali", "Noto Sans", "Nirmala UI", system-ui, sans-serif; }
-:lang(hi), :lang(mr), :lang(ne), :lang(sa), :lang(kok) { font-family: "Noto Sans Devanagari", "Noto Sans", "Nirmala UI", system-ui, sans-serif; }
-:lang(gu) { font-family: "Noto Sans Gujarati", "Noto Sans", system-ui, sans-serif; }
-:lang(pa) { font-family: "Noto Sans Gurmukhi", "Noto Sans", system-ui, sans-serif; }
-:lang(or), :lang(od) { font-family: "Noto Sans Oriya", "Noto Sans Odia", "Noto Sans", system-ui, sans-serif; }
-:lang(ta) { font-family: "Noto Sans Tamil", "Noto Sans", system-ui, sans-serif; }
-:lang(te) { font-family: "Noto Sans Telugu", "Noto Sans", system-ui, sans-serif; }
-:lang(kn) { font-family: "Noto Sans Kannada", "Noto Sans", system-ui, sans-serif; }
-:lang(ml) { font-family: "Noto Sans Malayalam", "Noto Sans", system-ui, sans-serif; }
-:lang(si) { font-family: "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif; }
-:lang(mni) { font-family: "Noto Sans Meetei Mayek", "Noto Sans", system-ui, sans-serif; }
-:lang(sat) { font-family: "Noto Sans Ol Chiki", "Noto Sans", system-ui, sans-serif; }
-:lang(ur) { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Noto Sans Arabic", "Noto Sans", system-ui, sans-serif; }
-:lang(ar) { font-family: "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif; }
+/* Bundled SIL Open Font License Noto variable TTFs are preferred offline and online.
+   Google Fonts WOFF2 remains a secondary fallback for Latin/symbol coverage. */
+@font-face {
+  font-family: "Noto Sans Bengali Local";
+  src: url("/fonts/NotoSansBengali/NotoSansBengali[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari Local";
+  src: url("/fonts/NotoSansDevanagari/NotoSansDevanagari[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Gujarati Local";
+  src: url("/fonts/NotoSansGujarati/NotoSansGujarati[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Gurmukhi Local";
+  src: url("/fonts/NotoSansGurmukhi/NotoSansGurmukhi[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Oriya Local";
+  src: url("/fonts/NotoSansOriya/NotoSansOriya[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Tamil Local";
+  src: url("/fonts/NotoSansTamil/NotoSansTamil[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Telugu Local";
+  src: url("/fonts/NotoSansTelugu/NotoSansTelugu[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Kannada Local";
+  src: url("/fonts/NotoSansKannada/NotoSansKannada[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Malayalam Local";
+  src: url("/fonts/NotoSansMalayalam/NotoSansMalayalam[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Sinhala Local";
+  src: url("/fonts/NotoSansSinhala/NotoSansSinhala[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Meetei Mayek Local";
+  src: url("/fonts/NotoSansMeeteiMayek/NotoSansMeeteiMayek[wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Ol Chiki Local";
+  src: url("/fonts/NotoSansOlChiki/NotoSansOlChiki[wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Arabic Local";
+  src: url("/fonts/NotoSansArabic/NotoSansArabic[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu Local";
+  src: url("/fonts/NotoNastaliqUrdu/NotoNastaliqUrdu[wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:lang(bn), :lang(as) { font-family: "Noto Sans Bengali Local", "Noto Sans Bengali", "Noto Sans", "Nirmala UI", system-ui, sans-serif; }
+:lang(hi), :lang(mr), :lang(ne), :lang(sa), :lang(kok) { font-family: "Noto Sans Devanagari Local", "Noto Sans Devanagari", "Noto Sans", "Nirmala UI", system-ui, sans-serif; }
+:lang(gu) { font-family: "Noto Sans Gujarati Local", "Noto Sans Gujarati", "Noto Sans", system-ui, sans-serif; }
+:lang(pa) { font-family: "Noto Sans Gurmukhi Local", "Noto Sans Gurmukhi", "Noto Sans", system-ui, sans-serif; }
+:lang(or), :lang(od) { font-family: "Noto Sans Oriya Local", "Noto Sans Oriya", "Noto Sans Odia", "Noto Sans", system-ui, sans-serif; }
+:lang(ta) { font-family: "Noto Sans Tamil Local", "Noto Sans Tamil", "Noto Sans", system-ui, sans-serif; }
+:lang(te) { font-family: "Noto Sans Telugu Local", "Noto Sans Telugu", "Noto Sans", system-ui, sans-serif; }
+:lang(kn) { font-family: "Noto Sans Kannada Local", "Noto Sans Kannada", "Noto Sans", system-ui, sans-serif; }
+:lang(ml) { font-family: "Noto Sans Malayalam Local", "Noto Sans Malayalam", "Noto Sans", system-ui, sans-serif; }
+:lang(si) { font-family: "Noto Sans Sinhala Local", "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif; }
+:lang(mni) { font-family: "Noto Sans Meetei Mayek Local", "Noto Sans Meetei Mayek", "Noto Sans", system-ui, sans-serif; }
+:lang(sat) { font-family: "Noto Sans Ol Chiki Local", "Noto Sans Ol Chiki", "Noto Sans", system-ui, sans-serif; }
+:lang(ur) { font-family: "Noto Nastaliq Urdu Local", "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Noto Sans Arabic Local", "Noto Sans Arabic", "Noto Sans", system-ui, sans-serif; }
+:lang(ar) { font-family: "Noto Sans Arabic Local", "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif; }
 :lang(en), :lang(bn-Latn), :lang(hi-Latn) { font-family: "Noto Sans", Inter, system-ui, sans-serif; }
 :lang(bn), :lang(as), :lang(hi), :lang(mr), :lang(ne), :lang(sa), :lang(kok), :lang(gu), :lang(pa), :lang(or), :lang(od), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(si), :lang(mni), :lang(sat) { font-feature-settings: "kern" 1, "liga" 1; }
 .indic-text, .ai-mitra-reply, .service-search-results { unicode-bidi: plaintext; overflow-wrap: anywhere; }
