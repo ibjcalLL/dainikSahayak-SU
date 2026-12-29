@@ -7,14 +7,16 @@ import { spawnSync } from "node:child_process";
 const verifier = new URL("./android-project-verify.mjs", import.meta.url);
 const appId = "in.dainiksahayak.supremeultra";
 
-async function runCase(name, { configuredAppId = appId, applicationId = appId, namespace = appId, minSdk = 31, extraPermission = "" } = {}, expectedStatus = 0, expectedOutput = "") {
+async function runCase(name, { configuredAppId = appId, applicationId = appId, namespace = appId, minSdk = 31, extraPermission = "", gradleKotlinDsl = false } = {}, expectedStatus = 0, expectedOutput = "") {
   const root = await mkdtemp(join(tmpdir(), "dainik-android-verifier-"));
   try {
     await mkdir(join(root, "android", "gradle", "wrapper"), { recursive: true });
     await mkdir(join(root, "android", "app", "src", "main"), { recursive: true });
     await writeFile(join(root, "android", "gradlew"), "#!/bin/sh\n");
     await writeFile(join(root, "android", "gradle", "wrapper", "gradle-wrapper.properties"), "distributionUrl=https\\://services.gradle.org/distributions/gradle-9.8.2-bin.zip\n");
-    await writeFile(join(root, "android", "app", "build.gradle"), `android {\n  namespace = "${namespace}"\n  defaultConfig {\n    applicationId "${applicationId}"\n    minSdk ${minSdk}\n  }\n}\n`);
+    const gradleFile = gradleKotlinDsl ? "build.gradle.kts" : "build.gradle";
+    const applicationIdLine = gradleKotlinDsl ? `applicationId = "${applicationId}"` : `applicationId "${applicationId}"`;
+    await writeFile(join(root, "android", "app", gradleFile), `android {\n  namespace = "${namespace}"\n  defaultConfig {\n    ${applicationIdLine}\n    minSdk = ${minSdk}\n  }\n}\n`);
     await writeFile(join(root, "android", "app", "src", "main", "AndroidManifest.xml"), `<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n${extraPermission}\n</manifest>\n`);
     await writeFile(join(root, "capacitor.config.ts"), `const config = { appId: "${configuredAppId}" };\nexport default config;\n`);
 
@@ -27,6 +29,7 @@ async function runCase(name, { configuredAppId = appId, applicationId = appId, n
 }
 
 await runCase("matching application identity");
+await runCase("matching Kotlin DSL application identity", { gradleKotlinDsl: true });
 await runCase("matching but unapproved application identity", { configuredAppId: "in.example.unapproved", applicationId: "in.example.unapproved", namespace: "in.example.unapproved" }, 1, "does not match approved application ID");
 await runCase("Capacitor app ID drift", { configuredAppId: "in.example.wrong" }, 1, "does not match Android applicationId");
 await runCase("application ID drift", { applicationId: "in.example.wrong" }, 1, "does not match Android applicationId");
@@ -35,4 +38,4 @@ await runCase("missing namespace", { namespace: "" }, 1, "Could not identify nam
 await runCase("unsupported minimum SDK", { minSdk: 30 }, 1, "below API 31");
 await runCase("high-risk permission", { extraPermission: '<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />' }, 1, "high-risk");
 
-console.log("PASS: Android project verifier integration fixtures (8/8), including Capacitor and Gradle identity drift, missing declarations, SDK floor and high-risk permission.");
+console.log("PASS: Android project verifier integration fixtures (9/9), including Groovy and Kotlin DSL and Gradle identity drift, missing declarations, SDK floor and high-risk permission.");
