@@ -5,14 +5,16 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "026d486e8add36a1e402353f7d14f6b64cc2b7d4",
+    "reconciled_main_commit": "ad8bac03821dd5d597323e65aef6ca7511b1780d",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
     "source_matrix_baseline_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
     "baseline_mismatch": "PR #403 refreshed both authoritative matrices to main a631f1b5909f070532ef48777829ce299d9e56b5 after exact-path revalidation (SR-03 89/89; SR-04 193/193; 282/282 total). PR #404 then corrected SR-03 capability 06 evidence: an OCR-result validator and OCR-specific test source exist, but no OCR engine/file ingestion/extraction workflow is verified. Tracker reconciled to merged main 026d486e8add36a1e402353f7d14f6b64cc2b7d4. No formal acceptance inferred.",
-    "matrix_reconciliation_pr": 403
+    "matrix_reconciliation_pr": 403,
+    "tracker_reconciliation_note": "Tracker reconciliation commit updated after PR #405 merged. Current authoritative matrices remain based on audited main a631f1b5909f070532ef48777829ce299d9e56b5; PR #404's OCR correction is reflected in the SR-03 matrix and tracker. PR #405 changed only this tracker, not the two matrices or their item-level implementation evidence. This record does not claim new implementation or acceptance.",
+    "latest_tracker_reconciliation_pr": 405
   },
   "scope": {
     "sr03": 38,
