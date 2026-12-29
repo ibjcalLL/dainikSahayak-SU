@@ -4,10 +4,19 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "351792d72f2e9e29d5458bc07e69f07de359bae3",
+    "commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
     "audit_date": "2026-12-29",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "351792d72f2e9e29d5458bc07e69f07de359bae3"
+    "main_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
+    "path_revalidation": {
+      "audited_main_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
+      "method": "Git tree exact-path existence check for every path reference nested under all 38/102 item records, including specification, source, test, UI, integration and mapping evidence paths",
+      "unique_referenced_paths": 89,
+      "missing_paths": 0,
+      "implementation_statuses_changed": 0,
+      "formal_acceptance_statuses_changed": 0,
+      "limitation": "Path existence only; no content, execution, runtime, integration, security, privacy, domain review or formal acceptance is inferred."
+    }
   },
   "scope": {
     "target": 38,
