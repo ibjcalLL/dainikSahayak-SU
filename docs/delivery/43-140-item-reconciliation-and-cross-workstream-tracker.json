@@ -5,14 +5,14 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "02e2a792a466f5f84feeea6d663147521357223e",
+    "reconciled_main_commit": "026d486e8add36a1e402353f7d14f6b64cc2b7d4",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "11523b32233f7cae64693c8122097de8f5d2f4fc",
-    "baseline_mismatch": "PR #378 revalidated the mapped SR-03 and SR-04 paths against main at 11523b32233f7cae64693c8122097de8f5d2f4fc (89/89 and 193/193 present). PR #378 merged as 02e2a792a466f5f84feeea6d663147521357223e. Item implementation and acceptance statuses were preserved; path presence is not functional verification.",
-    "matrix_reconciliation_pr": 378
+    "source_matrix_baseline_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
+    "baseline_mismatch": "PR #403 refreshed both authoritative matrices to main a631f1b5909f070532ef48777829ce299d9e56b5 after exact-path revalidation (SR-03 89/89; SR-04 193/193; 282/282 total). PR #404 then corrected SR-03 capability 06 evidence: an OCR-result validator and OCR-specific test source exist, but no OCR engine/file ingestion/extraction workflow is verified. Tracker reconciled to merged main 026d486e8add36a1e402353f7d14f6b64cc2b7d4. No formal acceptance inferred.",
+    "matrix_reconciliation_pr": 403
   },
   "scope": {
     "sr03": 38,
@@ -22,8 +22,8 @@
   },
   "status_counts": {
     "sr03": {
-      "partial_evidence_only": 20,
-      "not_verified": 18
+      "partial_evidence_only": 21,
+      "not_verified": 17
     },
     "sr04": {
       "partial_evidence_only": 31,
@@ -54,6 +54,18 @@
       "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/373",
       "scope": "Unicode font coverage",
       "disposition": "merged; bundled fonts and source contract test do not replace physical-device visual QA"
+    },
+    {
+      "pr": 403,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/403",
+      "scope": "SR-03 and SR-04 mapped-path revalidation against main",
+      "disposition": "merged; 282/282 unique referenced paths present at audited baseline; path presence is not functional verification"
+    },
+    {
+      "pr": 404,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/404",
+      "scope": "SR-03 capability 06 OCR validator/test evidence correction",
+      "disposition": "merged; capability reclassified partial evidence only; OCR engine, ingestion, extraction and acceptance remain open"
     }
   ],
   "items": [
@@ -179,19 +191,24 @@
       "id": "SR03-06",
       "name": "OCR and document scanning",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "test_source_present_execution_not_individually_verified",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/shared_capability_06_ocr.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_shared_capability_06_ocr.py"
+      ],
       "post_baseline_evidence": {
         "prs": [
-          370
+          370,
+          404
         ],
-        "note": "OCR language/script metadata contract merged; OCR engine invocation remains explicitly unavailable."
+        "note": "PR #370 added Indic OCR language/script metadata contract. PR #404 records existing untrusted OCR-result validator and OCR-specific pytest source; it does not invoke an OCR engine or implement image/PDF ingestion or text extraction. End-to-end OCR remains unverified."
       }
     },
     {
