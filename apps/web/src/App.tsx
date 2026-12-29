@@ -131,6 +131,7 @@ const languageTag: Record<Language, string> = {
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => readDashboardPreferences().language);
+  const [marketView, setMarketView] = useState<"india" | "global">("india");
   const [textScale, setTextScale] = useState(() => readDashboardPreferences().textScale);
   const [preferencesStorageError, setPreferencesStorageError] = useState(false);
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -322,6 +323,29 @@ export default function App() {
           <small>{text.localDemo}</small>
           <small className="network-hint" role="status">{networkProfile.label === "offline" ? "Offline · local features only" : networkProfile.label === "reduced-data" ? `Reduced data · ${networkProfile.reason.replaceAll("-", " ")}${networkProfile.downlinkMbps === null ? "" : ` · ${networkProfile.downlinkMbps} Mbps`}${networkProfile.rttMs === null ? "" : ` · ${networkProfile.rttMs} ms RTT`}` : `Network profile · ${networkProfile.effectiveType}`}</small>
         </article>
+      </section>
+
+      <section className="market-experience" aria-labelledby="market-experience-title">
+        <div className="market-heading">
+          <div><p className="eyebrow">ONE PLATFORM · TWO CONTEXTS</p><h2 id="market-experience-title">A helpful experience, wherever life takes you</h2><p>Choose the context that best matches the services you want to explore. Your choice changes the guidance shown here; it does not activate external providers or country-specific services.</p></div>
+          <div className="market-switch" role="group" aria-label="Experience context">
+            <button type="button" aria-pressed={marketView === "india"} onClick={() => setMarketView("india")}>🇮🇳 India &amp; local</button>
+            <button type="button" aria-pressed={marketView === "global"} onClick={() => setMarketView("global")}>🌍 International</button>
+          </div>
+        </div>
+        {marketView === "india" ? (
+          <div className="market-content market-india">
+            <div className="market-emblem" aria-hidden="true">🇮🇳</div>
+            <div><span className="market-kicker">DOMESTIC EXPERIENCE</span><h3>Built around everyday needs in India</h3><p>Explore family, education, farming, public-service preparation and small-business workflows, with multilingual guidance and familiar local terminology.</p><div className="market-tags"><span>বাংলা · हिन्दी · English</span><span>Rural &amp; urban needs</span><span>Family and business</span></div></div>
+            <div className="market-side-note"><strong>Local-first, not provider-verified</strong><small>Government, payment, identity and other external integrations remain subject to approval and live verification.</small></div>
+          </div>
+        ) : (
+          <div className="market-content market-global">
+            <div className="market-emblem" aria-hidden="true">🌍</div>
+            <div><span className="market-kicker">INTERNATIONAL EXPERIENCE</span><h3>Ready to adapt across borders</h3><p>A clear foundation for future country packs: local language, currency, date and time formats, accessibility, privacy notices and region-specific service discovery.</p><div className="market-tags"><span>Locale-aware design</span><span>Time-zone ready</span><span>Country-specific policy gates</span></div></div>
+            <div className="market-side-note"><strong>Country availability is not yet claimed</strong><small>Payments, tax, legal rules, data residency, support and local providers need country-by-country approval before launch.</small></div>
+          </div>
+        )}
       </section>
 
       <section className="dashboard-counts" aria-label="Platform catalogue overview">
