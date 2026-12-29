@@ -125,4 +125,4 @@ def prepare(module: str, payload: PreparationInput) -> dict[str, Any]:
     }
 
 for _module in CONTRACTS:
-    router.add_api_route(f"/api/v1/modules/{_module}/prepare", make_preparation_handler(_module, prepare), methods=["POST"], name=f"prepare_{_module}")
+    router.add_api_route(f"/api/v1/modules/{_module}/prepare", make_preparation_handler(_module, prepare, PreparationInput), methods=["POST"], name=f"prepare_{_module}")
