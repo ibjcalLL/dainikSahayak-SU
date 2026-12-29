@@ -1,3 +1,6 @@
+from math import isfinite
+
+
 def prepare_location_query(*, latitude: float, longitude: float, user_consent: bool,
                           precision: str = "coarse") -> dict:
     """Prepare a minimised location query; never fetches or stores device location."""
@@ -7,6 +10,8 @@ def prepare_location_query(*, latitude: float, longitude: float, user_consent: b
         raise ValueError("Coordinates must be numeric.")
     if not isinstance(latitude, (int, float)) or not isinstance(longitude, (int, float)):
         raise ValueError("Coordinates must be numeric.")
+    if not isfinite(latitude) or not isfinite(longitude):
+        raise ValueError("Coordinates must be finite numbers.")
     if not -90 <= latitude <= 90 or not -180 <= longitude <= 180:
         raise ValueError("Coordinates are outside valid geographic bounds.")
     if precision not in {"coarse", "fine"}:

@@ -9,6 +9,8 @@ def validate_plugin_manifest(manifest: dict) -> dict:
     if not isinstance(manifest, dict):
         raise ValueError("Plugin manifest must be an object.")
     required = {"plugin_id", "version", "permissions", "enabled"}
+    if set(manifest) - required:
+        raise ValueError("Plugin manifest contains unsupported fields.")
     if not required.issubset(manifest):
         raise ValueError("Plugin manifest is missing required fields.")
     plugin_id, version, permissions = manifest["plugin_id"], manifest["version"], manifest["permissions"]
@@ -16,7 +18,9 @@ def validate_plugin_manifest(manifest: dict) -> dict:
         raise ValueError("Plugin ID is invalid.")
     if not isinstance(version, str) or not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version):
         raise ValueError("Plugin version must use semantic MAJOR.MINOR.PATCH.")
-    if not isinstance(permissions, list) or len(permissions) != len(set(permissions)):
+    if (not isinstance(permissions, list)
+            or any(not isinstance(permission, str) for permission in permissions)
+            or len(permissions) != len(set(permissions))):
         raise ValueError("Plugin permissions must be a unique list.")
     unknown = set(permissions) - _ALLOWED_PERMISSIONS
     if unknown:
