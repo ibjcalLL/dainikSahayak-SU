@@ -3,6 +3,7 @@ from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 router = APIRouter(prefix="/api/v1/modules/mod_21", tags=["mod_21-name-spelling-correction"])
 
@@ -16,7 +17,6 @@ Purpose = Literal["education", "employment", "banking", "government_record", "ot
 
 
 
-from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 class NameSpellingCorrectionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
