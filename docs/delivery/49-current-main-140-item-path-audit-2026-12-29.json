@@ -21,5 +21,16 @@
     "missing": 0,
     "modules_checked": 102
   },
-  "interpretation": "Exact path presence only; no functional, test-execution, integration, security, device or formal acceptance is implied."
+  "interpretation": "Exact path presence only; no functional, test-execution, integration, security, device or formal acceptance is implied.",
+  "status_counts": {
+    "sr03": {
+      "partial_evidence_only": 37,
+      "not_verified": 1
+    },
+    "sr04": {
+      "partial_evidence_only": 31,
+      "not_verified": 71
+    },
+    "formally_accepted": 0
+  }
 }
