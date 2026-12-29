@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  isBigIntLiteral,
   isComputedPropertyName,
   isGetAccessorDeclaration,
   isIdentifier,
@@ -36,12 +37,14 @@ function staticPropertyName(name) {
     return name.text;
   }
   if (isNumericLiteral(name)) return normalizeNumericPropertyName(name.text);
+  if (isBigIntLiteral(name)) return normalizeNumericPropertyName(`${name.text}n`);
   if (isComputedPropertyName(name)) {
     const expression = name.expression;
     if (isStringLiteral(expression) || isNoSubstitutionTemplateLiteral(expression)) {
       return expression.text;
     }
     if (isNumericLiteral(expression)) return normalizeNumericPropertyName(expression.text);
+    if (isBigIntLiteral(expression)) return normalizeNumericPropertyName(`${expression.text}n`);
   }
   return null;
 }
