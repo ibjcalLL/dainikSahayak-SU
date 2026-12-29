@@ -37,3 +37,9 @@ assert.equal(detectSensitiveDisclosure("My key is sk-abcdefghijklmnopqrstuvwxyz1
 assert.equal(detectSensitiveDisclosure("Token ghp_abcdefghijklmnopqrstuvwxyz123456"), "api-key");
 assert.equal(detectSensitiveDisclosure("github_pat_abcdefghijklmnopqrstuvwxyz123456"), "api-key");
 assert.equal(detectSensitiveDisclosure("How do I create an API key?"), null);
+
+assert.equal(detectSensitiveDisclosure("AWS access key AKIAIOSFODNN7EXAMPLE"), "api-key");
+assert.equal(detectSensitiveDisclosure("Google API key AIzaSyAFAKEKEY012345678901234567890123"), "api-key");
+assert.equal(detectSensitiveDisclosure("-----BEGIN OPENSSH PRIVATE KEY-----"), "api-key");
+assert.equal(detectSensitiveDisclosure("postgresql://demo:fake-password@db.example.invalid/app"), "api-key");
+assert.equal(detectSensitiveDisclosure("What is an AWS access key?"), null);
