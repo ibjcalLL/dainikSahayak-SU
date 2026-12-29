@@ -1,7 +1,7 @@
 # 140-item reconciliation and cross-cutting delivery tracker
 
 - Reconciled main commit: `02e2a792a466f5f84feeea6d663147521357223e`
-- Source matrices still reference: `11523b32233f7cae64693c8122097de8f5d2f4fc`
+- Mapped-path audit tree SHA: `11523b32233f7cae64693c8122097de8f5d2f4fc` (PR #378; 89/89 SR-03 and 193/193 SR-04 paths present)
 - Scope: 38 SR-03 + 102 SR-04 = 140 items
 - Formal acceptance: **0 / 140**
 
@@ -12,6 +12,7 @@ Merged PRs are linked as post-baseline evidence. They do not automatically upgra
 
 | PR | Scope | Disposition |
 |---|---|---|
+| [#378](https://github.com/ibjcalLL/dainikSahayak-SU/pull/378) | SR-03/SR-04 mapped-path reconciliation | Merged; 89/89 and 193/193 paths present; no item status promoted |
 | [#369](https://github.com/ibjcalLL/dainikSahayak-SU/pull/369) | SR-03 34–38; SR-04 mod_30–34 | Merged; bounded implementation only |
 | [#370](https://github.com/ibjcalLL/dainikSahayak-SU/pull/370) | Indic OCR language/script hints | Merged; OCR engine not invoked |
 | [#371](https://github.com/ibjcalLL/dainikSahayak-SU/pull/371) | SR-03 capability 07 native Android speech | Merged; device/provider acceptance remains |
