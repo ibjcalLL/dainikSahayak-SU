@@ -7,6 +7,15 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 router = APIRouter(prefix="/api/v1/modules/mod_21", tags=["mod_21-name-spelling-correction"])
 
 
+DocumentCategory = Literal[
+    "identity_document", "education_record", "bank_record",
+    "employment_record", "birth_record", "other",
+]
+CorrectionType = Literal["spelling", "name_order", "expanded_name", "other"]
+Purpose = Literal["education", "employment", "banking", "government_record", "other"]
+
+
+
 from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 class NameSpellingCorrectionRequest(BaseModel):
