@@ -1,5 +1,4 @@
 from datetime import date, time
-import unicodedata
 from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -11,18 +10,7 @@ router = APIRouter(prefix="/api/v1/modules/mod_38", tags=["mod_38-medicine-healt
 RepeatRule = Literal["once", "daily", "weekly"]
 
 
-def _clean_health_text(value: str) -> str:
-    cleaned = unicodedata.normalize("NFC", value).strip()
-    if not cleaned:
-        raise ValueError("Enter non-blank text.")
-    if any(
-        unicodedata.category(char) in {"Cc", "Cs"}
-        or (unicodedata.category(char) == "Cf" and char not in {"\u200c", "\u200d"})
-        for char in cleaned
-    ):
-        raise ValueError("Control characters are not allowed.")
-    return cleaned
-
+from dainik_sahayak_api.text_safety import clean_user_label as _clean_health_text
 
 class MedicineReminderPreparationRequest(BaseModel):
     """Collect only user-transcribed instructions for a review-only reminder preview."""
