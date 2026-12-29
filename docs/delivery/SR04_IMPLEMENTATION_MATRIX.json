@@ -4,20 +4,20 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-    "audit_date": "2026-12-29",
+    "commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
+    "audit_date": "2026-12-30",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "main_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
     "path_revalidation": {
-      "audited_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-      "method": "Exact recursive Git tree blob-path existence check across every nested path reference in every item record and evidence object.",
-      "unique_referenced_paths": 213,
+      "audited_main_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
+      "method": "Exact recursive Git tree blob-path existence check across all nested path references in every module record and evidence object.",
+      "unique_referenced_paths": 215,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path presence and evidence mapping only; no test execution, runtime behaviour, functional completeness, integration, security/privacy or formal acceptance is inferred."
+      "limitation": "Path presence and evidence mapping only; no test execution, runtime behaviour, functional completeness, UI-to-API integration, security/privacy or formal acceptance is inferred."
     }
   },
   "scope": {
@@ -144,7 +144,13 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/BankKycUpdate.tsx",
+          "exists_on_baseline": true,
+          "scope": "Mounted preparation UI with editable client-side draft and checklist; it currently does not call the mod_02 API, persist data, verify bank identity or submit a request."
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -154,9 +160,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-29",
+        "reviewed_at": "2026-12-30",
         "mapping_status": "mapped_partial_implementation",
-        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_02-bank-kyc-update-mobile-number-change.md",
@@ -176,7 +182,12 @@
             "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
           }
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/BankKycUpdate.tsx",
+            "exists_on_baseline": true
+          }
+        ],
         "integration_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -187,6 +198,16 @@
             "path": "apps/api/tests/test_module_02_bank_kyc_update.py",
             "exists_on_baseline": true,
             "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          },
+          {
+            "path": "apps/web/src/App.tsx",
+            "exists_on_baseline": true,
+            "scope": "BankKycUpdate component imported and mounted in the main web application."
+          },
+          {
+            "path": "apps/web/src/moduleWorkflowTargets.ts",
+            "exists_on_baseline": true,
+            "scope": "mod_02 navigation target maps to #bank-kyc-title."
           }
         ],
         "dependency_audit": {
@@ -197,11 +218,12 @@
         },
         "evidence_gaps": [
           "Bank KYC/mobile-change preparation checklist and editable draft only; no bank identity verification, account update, persistence or submission.",
-          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
           "Test source exists but its execution and pass result were not individually confirmed in this audit.",
-          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified.",
+          "The mounted BankKycUpdate UI currently creates a local in-memory draft and checklist; it does not invoke the mod_02 API endpoint, so UI-to-API integration remains unverified.",
+          "No bank identity verification, account update, durable persistence, provider submission or acknowledgement is implemented."
         ],
-        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+        "mapping_note": "API source/test and mounted UI paths are present. The UI is currently a client-only workflow and is not wired to the API; classification remains partial evidence only. Path presence does not establish execution, integration or acceptance."
       },
       "notes": "partial_evidence_only: Bank KYC/mobile-change preparation checklist and editable draft only; no bank identity verification, account update, persistence or submission."
     },
@@ -242,9 +264,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-29",
+        "reviewed_at": "2026-12-30",
         "mapping_status": "mapped_partial_implementation",
-        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_03-lost-cheque-atm-card-block-request.md",
@@ -330,9 +352,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-29",
+        "reviewed_at": "2026-12-30",
         "mapping_status": "mapped_partial_implementation",
-        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_04-house-shop-rent-agreement-draft.md",
@@ -418,9 +440,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-29",
+        "reviewed_at": "2026-12-30",
         "mapping_status": "mapped_partial_implementation",
-        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_05-lost-mobile-document-police-complaint-draft.md",
@@ -585,9 +607,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-29",
+        "reviewed_at": "2026-12-30",
         "mapping_status": "mapped_partial_implementation",
-        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_07-cash-memo-gst-ready-retail-bill.md",
@@ -673,9 +695,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-29",
+        "reviewed_at": "2026-12-30",
         "mapping_status": "mapped_partial_implementation",
-        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_08-customer-udhaar-credit-ledger-reminder.md",
@@ -761,9 +783,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-29",
+        "reviewed_at": "2026-12-30",
         "mapping_status": "mapped_partial_implementation",
-        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_09-staff-worker-monthly-salary-slip.md",
@@ -3399,7 +3421,7 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-29",
+        "reviewed_at": "2026-12-30",
         "mapping_status": "mapped_partial_implementation",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
@@ -3443,7 +3465,7 @@
           "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
         "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
-        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b"
       },
       "notes": "partial_evidence_only: Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission."
     },
@@ -8232,8 +8254,8 @@
     "reconciliation_note": "The live main matrix contained 71/102 mapping_evidence records and 31 missing records before command 1, not 42. Command 1 mapped mod_01–mod_21; command 2 maps mod_22–mod_31. The final matrix now has evidence records for all 102 modules."
   },
   "reconciliation": {
-    "audited_against_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-    "audited_at_utc": "2026-12-29",
+    "audited_against_main_sha": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
+    "audited_at_utc": "2026-12-30",
     "inventory_items": 102,
     "formal_acceptance_count": 0,
     "mapped_artifact_path_entries": 190,
@@ -8259,23 +8281,23 @@
       "formal_acceptance": "none; each module remains not_accepted"
     },
     "status_policy": "Recent engineering evidence is not full module completion. Provider integrations, persistence, end-to-end workflows, domain/security/privacy/accessibility reviews and formal acceptance remain separate gates.",
-    "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted.",
-    "latest_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-    "full_tree_audit_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "refresh_note": "Refreshed against exact main tree 838fbb614fdc89f6cd842fa0f8c400cfa0c8124b. Corrected mod_02 UI mapping and recorded its client-only/no-API-call limitation. No implementation, test execution, integration or acceptance status promoted.",
+    "latest_main_sha": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
+    "full_tree_audit_sha": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
     "full_tree_revalidation": "complete_path_presence_only",
     "current_tree_audit": {
-      "audited_at_utc": "2026-12-29",
-      "audited_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-      "unique_mapped_paths": 213,
-      "present_paths": 213,
+      "audited_at_utc": "2026-12-30",
+      "audited_main_sha": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
+      "unique_mapped_paths": 215,
+      "present_paths": 215,
       "missing_paths": [],
       "scope": "Mapped artifact path existence only; does not verify runtime behaviour, test execution, integration completeness, security, domain correctness or acceptance."
     }
   },
-  "current_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+  "current_main_sha": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
   "evidence_reconciliation": {
-    "audit_date": "2026-12-29",
-    "audited_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "audit_date": "2026-12-30",
+    "audited_main_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
     "previously_not_verified": 60,
     "reclassified_partial_evidence": 14,
     "still_not_verified": 46,
@@ -8303,7 +8325,7 @@
       "status": "partial_evidence_only",
       "formal_acceptance": "none"
     },
-    "note": "PR #414 is merged. The module-specific API slices remain bounded metadata previews; do not interpret route registration or CI as full module acceptance."
+    "note": "Revalidated the mapped evidence paths against exact main tree 838fbb614fdc89f6cd842fa0f8c400cfa0c8124b. mod_02 has a mounted UI artifact but it is not wired to its API; modules 03–05, 07–09 and 42 still have no dedicated mapped UI. Existing implementation and formal acceptance statuses are unchanged."
   },
   "status_counts": {
     "sr04": {
