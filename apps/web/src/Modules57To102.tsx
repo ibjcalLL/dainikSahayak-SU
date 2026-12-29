@@ -103,11 +103,11 @@ export default function Modules57To102(){
   finally{setLoading(false);}
  }
  function input(n:number,key:string){
-  const choices=CHOICES[key];
+  const choices=n===102&&key==="currency"?["INR"]:CHOICES[key];
   if(choices)return <label key={key}>{titleCase(key)}<select required={SPECS[n].required.split(" ").includes(key)} value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}><option value="">Select…</option>{choices.map(c=><option key={c} value={c}>{c.replaceAll("_"," ")}</option>)}</select></label>;
   if(BOOLEAN.has(key))return <label className="checkbox-label" key={key}><input type="checkbox" checked={Boolean(val(n,key))} onChange={e=>update(n,key,e.target.checked)}/>{titleCase(key)}</label>;
   const type=DATE.has(key)?"date":NUMERIC.has(key)?"number":"text";
-  return <label key={key}>{titleCase(key)}{ARRAY_FIELDS.has(key)?<input type="text" placeholder="Comma-separated values" value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/>:<input required={SPECS[n].required.split(" ").includes(key)} type={type} min={type==="number"?"0":undefined} value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/>}</label>;
+  return <label key={key}>{titleCase(key)}{ARRAY_FIELDS.has(key)?<input type="text" placeholder="Comma-separated values" value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/>:<input required={SPECS[n].required.split(" ").includes(key)} type={type} min={type==="number"?"0":undefined} step={type==="number"?"any":undefined} value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/>}</label>;
  }
  function panel(n:number,title:string,fields:React.ReactNode){
   return <section className="panel" id={`mod-${n}-title`} aria-labelledby={`mod-${n}-heading`} key={n}>
