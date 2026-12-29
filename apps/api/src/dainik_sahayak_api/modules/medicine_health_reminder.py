@@ -4,13 +4,13 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_validator
+from dainik_sahayak_api.text_safety import clean_user_label as _clean_health_text
 
 router = APIRouter(prefix="/api/v1/modules/mod_38", tags=["mod_38-medicine-health-reminder"])
 
 RepeatRule = Literal["once", "daily", "weekly"]
 
 
-from dainik_sahayak_api.text_safety import clean_user_label as _clean_health_text
 
 class MedicineReminderPreparationRequest(BaseModel):
     """Collect only user-transcribed instructions for a review-only reminder preview."""
