@@ -88,3 +88,14 @@ def test_module_57_rejects_incomparable_quotes_and_future_dates():
     future_response = client.post("/api/v1/modules/mod_57/compare-quotes", json={"quotes":[base,{**future,"seller_label":"Seller B"}]})
     assert response.status_code == 422
     assert future_response.status_code == 422
+
+def test_module_57_ranks_with_full_precision_before_rounding_display():
+    response = client.post("/api/v1/modules/mod_57/compare-quotes", json={"quotes": [
+        {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller A","price":"0.01","currency":"INR","quantity":"0.999","unit":"kg","quote_date":"2026-12-29"},
+        {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller B","price":"0.01","currency":"INR","quantity":"1.000","unit":"kg","quote_date":"2026-12-29"}
+    ]})
+    assert response.status_code == 200
+    quotes = response.json()["quotes"]
+    assert [item["seller_label"] for item in quotes] == ["Seller B", "Seller A"]
+    assert [item["price_per_unit"] for item in quotes] == ["0.0100", "0.0100"]
+    assert [item["price_rank"] for item in quotes] == [1, 2]
