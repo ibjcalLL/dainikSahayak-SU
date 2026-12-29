@@ -33,7 +33,7 @@ const messages: Record<Language, { intro: string; placeholder: string; send: str
 
 
 
-export default function AiMitra({ language }: { language: Language }) {
+export default function AiMitra({ language, mode }: { language: Language; mode: "voice" | "text" }) {
   const [query, setQuery] = useState("");
   const [reply, setReply] = useState(messages[language].intro);
   const [results, setResults] = useState<Result[]>([]);
@@ -98,7 +98,7 @@ export default function AiMitra({ language }: { language: Language }) {
       setVoicePreview(messages[language].listening);
       try {
         const transcript = await nativeListen(getSpeechRecognitionLocale(language));
-        if (transcript.trim()) updateQuery(collectSpeechTranscript([{ 0: { transcript }, isFinal: true }]).final ?? transcript.trim());
+        if (transcript.trim()) { const finalText = collectSpeechTranscript([{ 0: { transcript }, isFinal: true }]).final ?? transcript.trim(); updateQuery(finalText); void ask(undefined, finalText); }
         else setError(messages[language].voiceError);
       } catch {
         setError(messages[language].voiceError);
@@ -120,7 +120,7 @@ export default function AiMitra({ language }: { language: Language }) {
         const { preview, final } = collectSpeechTranscript(event.results);
         if (!preview) return;
         setVoicePreview(preview);
-        if (final) { updateQuery(final); setVoicePreview(""); }
+        if (final) { updateQuery(final); setVoicePreview(""); void ask(undefined, final); }
       };
       instance.onerror = () => { setListening(false); setVoicePreview(""); recognition.current = null; setError(messages[language].voiceError); };
       instance.onend = () => { setListening(false); setVoicePreview(""); recognition.current = null; };
@@ -152,11 +152,11 @@ export default function AiMitra({ language }: { language: Language }) {
     window.speechSynthesis.speak(utterance);
   }
 
-  async function ask(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function ask(event?: FormEvent<HTMLFormElement>, commandOverride?: string) {
+    event?.preventDefault();
     const copy = messages[language];
     let term: string;
-    try { term = normalizeAssistantQuery(query); }
+    try { term = normalizeAssistantQuery(commandOverride ?? query); }
     catch (caught) { setError(caught instanceof Error ? caught.message : copy.empty); return; }
     if (detectSensitiveDisclosure(term)) {
       const warning = {"English":"For your safety, do not share passwords, PINs, OTPs or card security codes. Remove the secret and ask again.","বাংলা":"আপনার নিরাপত্তার জন্য পাসওয়ার্ড, PIN, OTP বা কার্ডের নিরাপত্তা কোড দেবেন না। গোপন তথ্য মুছে আবার জিজ্ঞাসা করুন।","Banglish":"Safety-r jonno password, PIN, OTP ba card security code share korben na. Secret muche abar jiggesh korun.","हिन्दी":"आपकी सुरक्षा के लिए पासवर्ड, PIN, OTP या कार्ड सुरक्षा कोड साझा न करें। गोपनीय जानकारी हटाकर फिर पूछें।","Hinglish":"Safety ke liye password, PIN, OTP ya card security code share na karein. Secret hata kar phir poochhein."};
@@ -207,20 +207,20 @@ export default function AiMitra({ language }: { language: Language }) {
   const sectionLocale = getInterfaceLocale(language);
 
   return <section id="ai-mitra" lang={sectionLocale} className="panel ai-mitra-panel" aria-labelledby="ai-mitra-title" aria-busy={busy}>
-    <div className="panel-heading"><div><p className="eyebrow">DAINIK SAHAYAK AI MITRA</p><h2 id="ai-mitra-title">AI Mitra · {language}</h2></div><span className="count-pill">Voice + text</span></div>
+    <div className="panel-heading"><div><p className="eyebrow">DAINIK SAHAYAK AI MITRA</p><h2 id="ai-mitra-title">AI Mitra · {language}</h2></div><span className="count-pill">{mode === "voice" ? "Voice mode · primary" : "Text mode"}</span></div>
     <p className="ai-mitra-reply" role="status" aria-live="polite">{reply}</p>
-    <div className="voice-controls">
+    {mode === "voice" && <div className="voice-controls">
       <button type="button" onClick={toggleVoiceInput} aria-pressed={listening} disabled={busy}>{listening ? messages[language].stop : messages[language].listen}</button>
       <button type="button" onClick={speakReply}> {messages[language].speak}</button>
       <button type="button" onClick={() => setPhoneticVisible(value => !value)} aria-pressed={phoneticVisible} disabled={query.trim().length === 0}>{messages[language].phonetic}</button>
-    </div>
+    </div>}
     {listening && <p className="voice-hint" role="status" aria-live="polite">{messages[language].listening}{voicePreview ? ` “${voicePreview}”` : ""}</p>}
     {phoneticVisible && <div className="phonetic-guide"><strong>{detectedScript}</strong><p className="indic-text" lang={sectionLocale}>{query}</p><p>{phonetic || "—"}</p><small>{messages[language].phoneticNote}</small><label className="phoneme-label" htmlFor="ai-mitra-phoneme-input">Phoneme sequence → script graphemes</label><input id="ai-mitra-phoneme-input" value={phonemeInput} onChange={event => setPhonemeInput(event.target.value)} placeholder="Example: k tʃ" autoComplete="off" /><p className="indic-text" lang={sectionLocale}>{reconstructedText || "—"}</p></div>}
-    <form className="task-form" onSubmit={ask}>
+    {mode === "text" && <form className="task-form" onSubmit={ask}>
       <label className="sr-only" htmlFor="ai-mitra-query">{messages[language].placeholder}</label>
       <input id="ai-mitra-query" className="indic-text" value={query} onChange={event => updateQuery(event.target.value)} placeholder={messages[language].placeholder} maxLength={1200} minLength={2} required autoComplete="off" aria-describedby="ai-mitra-boundary" />
       <button type="submit" disabled={busy || query.trim().length < 2}>{busy ? "…" : messages[language].send}</button>
-    </form>
+    </form>}
     {error && <p className="leave-error" role="alert">{error}</p>}
     {results.length > 0 && <><h3 className="search-results-heading">{messages[language].matched}</h3><ul className="service-search-results">{results.map(item => <li key={item.module_code}><div><strong>{item.display_name}</strong><small>{item.module_code}</small></div><span>{item.lifecycle_status}</span></li>)}</ul></>}
     <p className="demo-note" id="ai-mitra-boundary">{messages[language].boundary}</p>
