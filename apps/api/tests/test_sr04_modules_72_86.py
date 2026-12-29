@@ -1,3 +1,5 @@
+import json
+
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -59,7 +61,13 @@ def test_non_finite_measurements_and_quantities_are_rejected():
         ("mod_86", {**CASES["mod_86"], "duration_minutes": float("inf")}),
     ]
     for module, fields in cases:
-        response = client.post(f"/api/v1/modules/{module}/prepare", json={"fields": fields})
+        # HTTPX's json= encoder rejects NaN/Infinity before the API receives them.
+        # Send standards-tolerant raw JSON so the API boundary itself is exercised.
+        response = client.post(
+            f"/api/v1/modules/{module}/prepare",
+            content=json.dumps({"fields": fields}, allow_nan=True),
+            headers={"content-type": "application/json"},
+        )
         assert response.status_code == 422
 
 
