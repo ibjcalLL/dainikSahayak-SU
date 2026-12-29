@@ -1106,12 +1106,12 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [
-        "Programme owner must select an eligible UPI payment provider and establish documented merchant/legal onboarding.",
-        "Authorised provider sandbox and production credentials are not available in repository evidence.",
+        "Programme owner must select an eligible UPI payment provider and establish documented merchant/legal onboarding; no provider selection or authorization evidence is present.",
+        "Authorised provider sandbox and production credentials are not available in repository evidence; no live or sandbox payment calls may be enabled.",
         "Payment intent/session adapter, signed webhook verification, idempotency, reconciliation, refunds/disputes and operational support are not implemented.",
-        "Explicit user confirmation, transaction audit, UPI security review and provider-specific tests are required."
+        "Explicit user confirmation, transaction audit, UPI security review and provider-specific integration tests are required."
       ],
-      "notes": "Still not_verified. Existing INT-01 readiness registry is fail-closed (provider=null; external_calls_enabled=false). No payment adapter, credentials or provider authorisation were found. This batch deliberately does not create a simulated payment flow.",
+      "notes": "Command 1/2 re-audit: confirmed the existing INT-01 registry is intentionally fail-closed (provider=null; external_calls_enabled=false) and its tests cover defensive copies, exact lookup and non-cacheable status endpoints. This is governance/readiness evidence only, not payment execution. No provider-specific payment adapter or authorization can be truthfully implemented until the programme owner selects an eligible provider and access is formally granted.",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
@@ -1141,8 +1141,54 @@
         "Explicit consent/confirmation and transaction audit",
         "UPI-specific security and integration tests"
       ],
-      "mapping_note": "UPI integration family INT-01 remains Unidentified, provider=null and external_calls_enabled=false. The integration registry is governance/readiness plumbing, not a UPI payment implementation. No payment adapter source or payment adapter tests were found.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Verified against apps/api/src/dainik_sahayak_api/integration_registry.py, apps/api/tests/test_integration_registry.py and docs/platform/04-external-provider-eligibility-and-integration-register.md. INT-01 remains unidentified with external calls disabled. No simulated payment flow, credentials, adapter or live transaction is claimed. Status remains not_verified pending owner/provider/legal/security gates.",
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_evidence": {
+        "specification_review": {
+          "path": "docs/platform/04-external-provider-eligibility-and-integration-register.md",
+          "reviewed": true,
+          "review_scope": "INT-01 UPI provider selection, merchant eligibility, sandbox/production authorization, callback security, refunds/disputes and operational gates",
+          "approval_status": "governance_register_only_provider_unidentified_no_authorization"
+        },
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
+              "exists_on_baseline": true,
+              "scope": "fail-closed readiness registry only; no payment adapter"
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_integration_registry.py",
+              "exists_on_baseline": true,
+              "scope": "registry/status endpoint behavior only; no payment execution tests"
+            }
+          ],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "existing_test_sources_mapped_execution_not_claimed_in_this_audit"
+        },
+        "integration_evidence": {
+          "integration_id": "INT-01",
+          "provider": null,
+          "status": "unidentified",
+          "external_calls_enabled": false,
+          "api_or_provider_integration": "none",
+          "payment_execution": "not_implemented"
+        },
+        "dependency_evidence": {
+          "status": "provider_and_merchant_onboarding_required_before_implementation",
+          "verified_payment_provider_edges": 0
+        },
+        "explicit_gaps": [
+          "Owner decision and named eligible provider are absent.",
+          "No authorised sandbox or production credentials/access evidence.",
+          "No payment intent/session adapter or provider-specific API contract.",
+          "No signed webhook verification, replay protection, idempotency or reconciliation.",
+          "No refunds/disputes, operational support or merchant settlement evidence.",
+          "No independent UPI security/privacy/legal review or end-to-end tests."
+        ]
+      }
     },
     {
       "capability_id": "12",
