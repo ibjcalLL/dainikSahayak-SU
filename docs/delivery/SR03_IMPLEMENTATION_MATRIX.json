@@ -4,19 +4,19 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+    "commit": "457a8b28639e337964b71d741d7739ef2a3a5a1f",
     "audit_date": "2026-12-29",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+    "main_commit": "457a8b28639e337964b71d741d7739ef2a3a5a1f",
     "path_revalidation": {
-      "audited_main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
-      "method": "Exact Git tree blob-path existence check for all nested path references in all item records, including specification, source, test, UI, integration and related evidence paths.",
+      "audited_main_commit": "457a8b28639e337964b71d741d7739ef2a3a5a1f",
+      "method": "Exact recursive Git tree blob-path existence check for all nested path references in every item record, including specification, source, test, UI, integration and related evidence paths.",
       "unique_referenced_paths": 103,
       "missing_paths": 0,
       "missing_path_list": [],
-      "implementation_statuses_changed": 17,
+      "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path existence and evidence mapping only; no test execution, runtime, functionality, integration, security/privacy or formal acceptance is inferred."
+      "limitation": "Path presence and evidence mapping only; no test execution, runtime, functionality, integration, security/privacy or formal acceptance is inferred."
     }
   },
   "scope": {
