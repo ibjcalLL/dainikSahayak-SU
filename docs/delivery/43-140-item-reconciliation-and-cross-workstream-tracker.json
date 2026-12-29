@@ -5,20 +5,20 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
+    "reconciled_main_commit": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
+    "source_matrix_baseline_commit": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
     "baseline_mismatch": null,
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main cfdb4ffa86c109579ca18136eaef3a0b4687bad5. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses unchanged; path presence is not functional verification.",
+    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main abf3f3e424f8244a1c8220dd969a50a68b1e0dca. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses unchanged; path presence is not functional verification.",
     "latest_tracker_reconciliation_pr": 422,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
     "evidence_audit_note": "Current authoritative SR-03 and SR-04 matrices were re-read at the audited main baseline. Statuses preserved: SR-03 37 partial_evidence_only and 1 not_verified; SR-04 31 partial_evidence_only and 71 not_verified. No item formally accepted. Path presence does not promote implementation status.",
     "current_main_path_audit": {
-      "audited_main_commit": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
+      "audited_main_commit": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
       "capability_unique_paths": 78,
       "capability_paths_present": 78,
       "capability_paths_missing": 0,
@@ -87,6 +87,72 @@
         "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/450",
         "scope": "Customer credit-ledger preview safety tests",
         "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 451,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/451",
+        "scope": "Final n2 140-item and eight-track provenance refresh",
+        "disposition": "merged; bounded change with successful relevant CI; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 452,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/452",
+        "scope": "SR-02 exact session idle and absolute expiry boundary tests",
+        "disposition": "merged; bounded change with successful relevant CI; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 453,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/453",
+        "scope": "SR-02 Argon2id algorithm contract assertion",
+        "disposition": "merged; bounded change with successful relevant CI; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 454,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/454",
+        "scope": "mod_11 minimum negative assumed return regression",
+        "disposition": "merged; bounded change with successful relevant CI; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 455,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/455",
+        "scope": "mod_15 negative net and per-acre loss regression",
+        "disposition": "merged; bounded change with successful relevant CI; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 456,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/456",
+        "scope": "mod_33 preserve user-reported PAN/GST declarations",
+        "disposition": "merged; bounded change with successful relevant CI; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 457,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/457",
+        "scope": "mod_06 resume text sanitizer; initial CI failed due escaped fixtures, corrected by PR #462",
+        "disposition": "merged; original API run failed because of shared resume Unicode fixture regression; corrected on PR #462 and full API suite passed"
+      },
+      {
+        "pr": 458,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/458",
+        "scope": "mod_14 exact fractional cost-per-acre output regression",
+        "disposition": "merged; bounded change with successful relevant CI; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 459,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/459",
+        "scope": "mod_10 one-month EMI regression; initial CI inherited #457 fixture failure, full suite passed after #462",
+        "disposition": "merged; original API run failed because of shared resume Unicode fixture regression; corrected on PR #462 and full API suite passed"
+      },
+      {
+        "pr": 460,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/460",
+        "scope": "mod_12 GST/loss separation regression; initial CI inherited #457 fixture failure, full suite passed after #462",
+        "disposition": "merged; original API run failed because of shared resume Unicode fixture regression; corrected on PR #462 and full API suite passed"
+      },
+      {
+        "pr": 462,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/462",
+        "scope": "mod_06 Unicode allowlist and actual-codepoint fixture correction; 1086 API tests passed",
+        "disposition": "merged; bounded change with successful relevant CI; no item-level formal acceptance inferred"
       }
     ]
   },
