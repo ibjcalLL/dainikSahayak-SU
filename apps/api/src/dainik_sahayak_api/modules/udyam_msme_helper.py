@@ -111,6 +111,10 @@ def prepare_udyam_checklist(payload: UdyamPreparationRequest) -> dict:
     return {
         "module_code": "mod_33",
         "module_name": "Small Shop / Udyam MSME Helper",
+        "reported_declarations": {
+            "proprietor_or_authorised_person_has_pan": payload.proprietor_or_authorised_person_has_pan,
+            "gst_registration_applicable_or_obtained": payload.gst_registration_applicable_or_obtained,
+        },
         "enterprise_summary": {
             "enterprise_name": payload.enterprise_name,
             "enterprise_type": payload.enterprise_type.value,
