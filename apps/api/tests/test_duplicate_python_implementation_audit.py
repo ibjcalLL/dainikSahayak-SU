@@ -41,6 +41,22 @@ class DuplicatePythonImplementationAuditTests(unittest.TestCase):
             self.assertFalse(errors)
             self.assertEqual(duplicates, [])
 
+
+    def test_does_not_group_functions_with_different_decorators(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "one.py").write_text(
+                "@router.get('/items')\\ndef calculate(value):\\n    first = value + 1\\n    second = first * 2\\n    return second\\n",
+                encoding="utf-8",
+            )
+            (root / "two.py").write_text(
+                "@router.post('/items')\\ndef transform(value):\\n    first = value + 1\\n    second = first * 2\\n    return second\\n",
+                encoding="utf-8",
+            )
+            duplicates, errors = find_duplicate_implementations(root)
+            self.assertFalse(errors)
+            self.assertEqual(duplicates, [])
+
     def test_ignores_nested_helpers_and_tiny_wrappers(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
