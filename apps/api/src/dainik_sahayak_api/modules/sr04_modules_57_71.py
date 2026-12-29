@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 import unicodedata
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(tags=["sr04-modules-57-71"])
@@ -181,12 +181,10 @@ class SeedFertilizerComparisonRequest(BaseModel):
 @router.post("/api/v1/modules/mod_57/compare-quotes")
 def compare_seed_fertilizer_quotes(payload: SeedFertilizerComparisonRequest) -> dict:
     """Compare only user-entered price-per-unit values without seller endorsement."""
-    from datetime import date as _date
-    today = _date.today()
+    today = date.today()
     ranked = []
     for quote in payload.quotes:
         if quote.quote_date > today:
-            from fastapi import HTTPException
             raise HTTPException(status_code=422, detail="quote_date cannot be in the future.")
         per_unit = quote.price / quote.quantity
         age_days = (today - quote.quote_date).days
