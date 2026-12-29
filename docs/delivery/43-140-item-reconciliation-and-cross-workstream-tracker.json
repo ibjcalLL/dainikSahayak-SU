@@ -1,0 +1,2509 @@
+{
+  "schema_version": 1,
+  "programme": "Dainik Sahayak Supreme Ultra",
+  "document": "140-item reconciliation and cross-cutting delivery tracker",
+  "generated_at": "2026-12-29",
+  "source_of_truth": {
+    "branch": "main",
+    "reconciled_main_commit": "057b125c23ab6524dbbd50965d4c90cbbbce369f",
+    "source_matrices": [
+      "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
+      "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
+    ],
+    "source_matrix_baseline_commit": "351792d72f2e9e29d5458bc07e69f07de359bae3",
+    "baseline_mismatch": "The source matrices still reference an older commit. This tracker preserves their item statuses and records later merged PR evidence without upgrading implementation or acceptance status."
+  },
+  "scope": {
+    "sr03": 38,
+    "sr04": 102,
+    "total": 140,
+    "formally_accepted": 0
+  },
+  "status_counts": {
+    "sr03": {
+      "partial_evidence_only": 20,
+      "not_verified": 18
+    },
+    "sr04": {
+      "partial_evidence_only": 31,
+      "not_verified": 71
+    }
+  },
+  "merged_pr_reconciliation": [
+    {
+      "pr": 369,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/369",
+      "scope": "SR-03 34–38; SR-04 mod_30–mod_34",
+      "disposition": "merged; bounded implementations only; per-item full verification and acceptance still required"
+    },
+    {
+      "pr": 370,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/370",
+      "scope": "Indic OCR language/script contract",
+      "disposition": "merged; metadata contract only; OCR engine is not invoked"
+    },
+    {
+      "pr": 371,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/371",
+      "scope": "SR-03 capability 07 native Android STT/TTS",
+      "disposition": "merged; device/provider availability and full runtime acceptance remain unverified"
+    },
+    {
+      "pr": 373,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/373",
+      "scope": "Unicode font coverage",
+      "disposition": "merged; bundled fonts and source contract test do not replace physical-device visual QA"
+    }
+  ],
+  "items": [
+    {
+      "id": "SR03-01",
+      "name": "Multilingual voice assistant",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/indicSpeech.ts",
+        "apps/web/src/speechTranscript.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/indic-speech-test.mjs",
+        "apps/web/scripts/speech-transcript-test.mjs"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-02",
+      "name": "Bengali, Banglish, Hindi, Hinglish and English interface",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/indic-fonts.css",
+        "apps/web/src/indicSpeech.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/indic-text-smoke-test.mjs",
+        "apps/web/scripts/indic-phonetics-test.mjs"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          370,
+          373
+        ],
+        "note": "Indic OCR language/script contract and Unicode font coverage merged; complete locale coverage and visual/device QA remain unverified."
+      }
+    },
+    {
+      "id": "SR03-03",
+      "name": "Offline and online operating modes",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/networkProfile.ts",
+        "apps/web/src/taskStore.ts",
+        "apps/web/src/localTaskImport.ts",
+        "apps/web/src/localTaskExport.ts",
+        "apps/web/src/offlineAssistant.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/network-profile-test.mjs",
+        "apps/web/scripts/task-store-validation-test.mjs",
+        "apps/web/scripts/local-task-import-test.mjs",
+        "apps/web/scripts/local-task-export-test.mjs",
+        "apps/web/scripts/offline-assistant-test.mjs"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-04",
+      "name": "AI-powered question-answering assistant",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/AiMitra.tsx",
+        "apps/web/src/assistantQuery.ts",
+        "apps/web/src/boundedResponse.ts",
+        "apps/web/src/offlineAssistant.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/assistant-query-test.mjs",
+        "apps/web/scripts/bounded-response-test.mjs",
+        "apps/web/scripts/assistant-privacy-test.mjs",
+        "apps/web/scripts/offline-assistant-test.mjs"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-05",
+      "name": "Document creation, editing and PDF export",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/printableDocument.ts",
+        "apps/web/src/leaveDraftPrint.ts",
+        "apps/web/src/LeaveApplication.tsx"
+      ],
+      "test_paths": [
+        "apps/web/scripts/printable-document-test.mjs",
+        "apps/web/scripts/leave-draft-print-test.mjs",
+        "apps/web/scripts/leave-draft-print-ui-test.mjs"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-06",
+      "name": "OCR and document scanning",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": {
+        "prs": [
+          370
+        ],
+        "note": "OCR language/script metadata contract merged; OCR engine invocation remains explicitly unavailable."
+      }
+    },
+    {
+      "id": "SR03-07",
+      "name": "Speech-to-text and text-to-speech",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/indicSpeech.ts",
+        "apps/web/src/speechTranscript.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/indic-speech-test.mjs",
+        "apps/web/scripts/speech-transcript-test.mjs"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          371
+        ],
+        "note": "Native Android STT/TTS bridge merged; provider/device availability and end-to-end voice acceptance remain unverified."
+      }
+    },
+    {
+      "id": "SR03-08",
+      "name": "Family profiles and controlled sharing",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/authorization.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_authorization.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-09",
+      "name": "Daily reminders and intelligent notifications",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py",
+        "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_38_medicine_health_reminder.py",
+        "apps/api/tests/test_module_28_payment_reminder.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-10",
+      "name": "Secure local database and backup",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/taskStore.ts",
+        "apps/web/src/localTaskImport.ts",
+        "apps/web/src/localTaskExport.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/task-store-validation-test.mjs",
+        "apps/web/scripts/local-task-import-test.mjs",
+        "apps/web/scripts/local-task-export-test.mjs"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-11",
+      "name": "Verified UPI payment integration",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-12",
+      "name": "Location-aware service discovery",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-13",
+      "name": "Search across all services",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/ServiceSearch.tsx",
+        "apps/web/src/directoryPayload.ts",
+        "apps/web/src/cataloguePayload.ts",
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ],
+      "test_paths": [
+        "apps/web/scripts/directory-payload-test.mjs",
+        "apps/web/scripts/catalogue-payload-test.mjs",
+        "apps/api/tests/test_catalog.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-14",
+      "name": "One-command workflows across multiple services",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-15",
+      "name": "Plugin architecture for future expansion",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-16",
+      "name": "Accessibility support for senior citizens",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/styles.css"
+      ],
+      "test_paths": [
+        "apps/web/scripts/accessibility-source-contract-test.mjs"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-17",
+      "name": "Data export, deletion and privacy controls",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/PrivacyControls.tsx",
+        "apps/web/src/localTaskExport.ts",
+        "apps/web/src/localTaskImport.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/assistant-privacy-test.mjs",
+        "apps/web/scripts/local-task-export-test.mjs",
+        "apps/web/scripts/local-task-import-test.mjs"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-18",
+      "name": "Modular architecture for future expansion to 100+ services",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/ModuleDirectory.tsx",
+        "apps/web/src/directoryPayload.ts",
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ],
+      "test_paths": [
+        "apps/web/scripts/directory-payload-test.mjs",
+        "apps/api/tests/test_catalog.py",
+        "apps/api/tests/test_platform_contracts.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-19",
+      "name": "Personalised Smart Dashboard",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "partial_api_route_mounted_full_capability_workflow_not_verified",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/dashboardPreferences.ts",
+        "apps/api/src/dainik_sahayak_api/dashboard_personalization.py"
+      ],
+      "test_paths": [
+        "apps/web/scripts/dashboard-preferences-test.mjs",
+        "apps/api/tests/test_sr03_19_dashboard_personalization.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-20",
+      "name": "Intelligent Task Automation",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "partial_api_route_mounted_full_capability_workflow_not_verified",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/taskAutomation.ts",
+        "apps/api/src/dainik_sahayak_api/task_automation.py"
+      ],
+      "test_paths": [
+        "apps/web/scripts/task-automation-test.mjs",
+        "apps/api/tests/test_sr03_20_task_automation.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-21",
+      "name": "Universal Form Autofill Engine",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "bounded_api_route_mounted; full_form_workflow_not_verified",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/form_autofill_preview.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr03_21_form_autofill_preview.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-22",
+      "name": "Document Authenticity & Verification Adapter",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "fail_closed_readiness_route_mounted; provider_unavailable",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/document_verification_readiness.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr03_22_document_verification_readiness.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-23",
+      "name": "Digital Signature & eSign Integration",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "fail_closed_readiness_route_mounted; provider_unavailable",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/esign_readiness.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr03_23_esign_readiness.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-24",
+      "name": "Government Integration Gateway",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-25",
+      "name": "DigiLocker Integration Adapter",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-26",
+      "name": "UPI Payment Gateway Adapter",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-27",
+      "name": "Smart Notification Delivery (push, SMS, email)",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-28",
+      "name": "Family Emergency Alert Engine",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-29",
+      "name": "Voice Command Workflow Engine",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-30",
+      "name": "Intelligent Recommendation Engine",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-31",
+      "name": "User Feedback & Rating Engine",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-32",
+      "name": "Helpdesk & Support Engine",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-33",
+      "name": "Data Import & Export Engine",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/localTaskImport.ts",
+        "apps/web/src/localTaskExport.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/local-task-import-test.mjs",
+        "apps/web/scripts/local-task-export-test.mjs"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR03-34",
+      "name": "Low-Bandwidth Optimisation Engine",
+      "group": "SR-03 shared capability",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/web/src/networkProfile.ts",
+        "apps/web/src/boundedResponse.ts"
+      ],
+      "test_paths": [
+        "apps/web/scripts/network-profile-test.mjs",
+        "apps/web/scripts/bounded-response-test.mjs"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Low-bandwidth payload budget recommendation only; live network measurement/adaptation not established."
+      }
+    },
+    {
+      "id": "SR03-35",
+      "name": "Advanced Fraud & Risk Detection",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Explainable fraud/risk signals only; no automated fraud finding/blocking."
+      }
+    },
+    {
+      "id": "SR03-36",
+      "name": "Automated Backup & Disaster Recovery",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Backup manifest validation only; no backup storage/restore proof."
+      }
+    },
+    {
+      "id": "SR03-37",
+      "name": "Service Quality & Availability Monitoring",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        null
+      ],
+      "test_paths": [],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Caller-supplied aggregate quality summary only; no telemetry/verified availability."
+      }
+    },
+    {
+      "id": "SR03-38",
+      "name": "Admin & Platform Management Console",
+      "group": "SR-03 shared capability",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Admin policy preview only; no authorization enforcement or privileged operations."
+      }
+    },
+    {
+      "id": "SR04-mod_01",
+      "name": "Leave Application (School / Office)",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/leave_application.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_01_leave_application.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_02",
+      "name": "Bank KYC Update / Mobile Number Change",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_03",
+      "name": "Lost Cheque / ATM Card Block Request",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/lost_cheque_atm_incident.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_03_service_slice.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_04",
+      "name": "House / Shop Rent Agreement Draft",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/rent_agreement_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_04_service_slice.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_05",
+      "name": "Lost Mobile / Document Police Complaint Draft",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/lost_property_complaint_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_05_service_slice.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_06",
+      "name": "Job Biodata / Resume Builder",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/resume_builder.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_06_resume_builder.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_07",
+      "name": "Cash Memo / GST-Ready Retail Bill",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/cash_memo_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_07_service_slice.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_08",
+      "name": "Customer Udhaar (Credit) Ledger & Reminder",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/customer_credit_ledger_preview.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_08_service_slice.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_09",
+      "name": "Staff / Worker Monthly Salary Slip",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_10",
+      "name": "Loan EMI & Total Interest Calculator",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/loan_emi_calculator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_10_loan_emi_calculator.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_11",
+      "name": "Post Office RD / SIP Savings Estimator",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/savings_estimator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_11_savings_estimator.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_12",
+      "name": "GST Tax & Shop Profit Margin Calculator",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/gst_profit_calculator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_12_gst_profit_calculator.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_13",
+      "name": "Gold Loan Value & Interest Estimator",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/gold_loan_estimator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_13_gold_loan_estimator.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_14",
+      "name": "Crop Fertilizer & Seed Cost Calculator",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/crop_input_cost_calculator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_14_crop_input_cost_calculator.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_15",
+      "name": "Mandi Harvest Profit & Transport Calculator",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/mandi_harvest_profit_calculator.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_15_mandi_harvest_profit_calculator.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_16",
+      "name": "Kisan Credit Card (KCC) Application Draft",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/kcc_application_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_16_kcc_application_draft.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_17",
+      "name": "Electricity Bill / Meter Complaint Draft",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/electricity_bill_complaint_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_17_electricity_bill_complaint_draft.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_18",
+      "name": "Ration Card Member Add / Name Correction",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/ration_card_member_change_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_18_ration_card_member_change_draft.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_19",
+      "name": "Birth / Death Certificate Late Registration Request",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/civil_registration_late_request.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_19_civil_registration_late_request.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_20",
+      "name": "Character / Domicile Certificate Application",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/character_domicile_application_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_20_character_domicile_draft.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_21",
+      "name": "Name / Spelling Correction Affidavit Draft",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/name_spelling_correction_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_21_name_spelling_correction_draft.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_22",
+      "name": "School Transfer Certificate (TC) Request",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/school_transfer_request.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_22_school_transfer_request.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_23",
+      "name": "School / College Fee Concession Application",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/fee_concession_application.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_23_fee_concession_application.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_24",
+      "name": "Medical Leave Application",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/medical_leave_application.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_24_medical_leave_application.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_25",
+      "name": "Employer No Objection Certificate (NOC)",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/employer_noc_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_25_employer_noc_draft.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_26",
+      "name": "Job Resignation Letter",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/resignation_letter.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_26_resignation_letter.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_27",
+      "name": "Traditional Marriage Biodata Formatter",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/marriage_biodata_formatter.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_27_marriage_biodata_formatter.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_28",
+      "name": "Money Recovery / Cheque Bounce Reminder",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_28_payment_reminder.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_29",
+      "name": "Aadhaar / PAN / Voter ID Helper",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_29_identity_document_helper.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_30",
+      "name": "Land Unit Converter & Mutation Draft",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/land_unit_converter.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_30_land_unit_converter.py"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Land unit conversion and mutation draft bounded implementation merged; verify complete module workflow independently."
+      }
+    },
+    {
+      "id": "SR04-mod_31",
+      "name": "Vehicle Sale NOC & RC Helper",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/vehicle_sale_noc_helper.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Vehicle sale NOC/RC helper bounded implementation merged; verify complete module workflow independently."
+      }
+    },
+    {
+      "id": "SR04-mod_32",
+      "name": "Old Age / Widow Pension Application",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/pension_application_preparation.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_32_pension_application_preparation.py"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Pension application preparation bounded implementation merged; verify complete module workflow independently."
+      }
+    },
+    {
+      "id": "SR04-mod_33",
+      "name": "Small Shop / Udyam MSME Helper",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/udyam_msme_helper.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_33_udyam_msme_helper.py"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Udyam/MSME helper bounded implementation merged; verify complete module workflow independently."
+      }
+    },
+    {
+      "id": "SR04-mod_34",
+      "name": "Shop Offer & Festival WhatsApp Banner",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/shop_offer_banner.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_34_shop_offer_banner.py"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          369
+        ],
+        "note": "Shop offer banner bounded implementation merged; verify complete module workflow independently."
+      }
+    },
+    {
+      "id": "SR04-mod_35",
+      "name": "LPG Gas & Water Connection Helper",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/utility_connection_helper.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_35_utility_connection_helper.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_36",
+      "name": "Income & Scholarship Certificate Draft",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/income_scholarship_certificate.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_36_income_scholarship_certificate.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_37",
+      "name": "Family Budget & Expense Manager",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/family_budget_expense_manager.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_37_family_budget_expense_manager.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_38",
+      "name": "Medicine & Health Reminder",
+      "group": "SR-04 module",
+      "implementation_status": "partial_evidence_only",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "security_privacy_status": "not_verified",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_module_38_medicine_health_reminder.py"
+      ],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_39",
+      "name": "Grocery & Household Shopping Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_40",
+      "name": "Family Calendar & Reminder Centre",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_41",
+      "name": "All-in-One Bill Reminder",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_42",
+      "name": "Government Scheme Discovery Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_43",
+      "name": "Document Expiry & Renewal Reminder",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_44",
+      "name": "Public Grievance & Complaint Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_45",
+      "name": "Senior Citizen Assistance",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_46",
+      "name": "Job Vacancy Finder",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_47",
+      "name": "Exam & Admit Card Reminder",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_48",
+      "name": "Student Study Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_49",
+      "name": "Online Application Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_50",
+      "name": "Translation & Letter Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_51",
+      "name": "OCR Document Reader",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_52",
+      "name": "Voice Typing & Dictation",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_53",
+      "name": "Digital Safety Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_54",
+      "name": "Phone & Internet Troubleshooter",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_55",
+      "name": "Crop Disease Identification Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_56",
+      "name": "Weather & Rainfall Alert",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_57",
+      "name": "Seed & Fertilizer Market Comparison",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_58",
+      "name": "Farm Equipment Rental Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_59",
+      "name": "Dairy & Livestock Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_60",
+      "name": "Farmer Marketplace",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_61",
+      "name": "Fisheries & Poultry Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_62",
+      "name": "Family Emergency Contact Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_63",
+      "name": "Family Document Vault",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_64",
+      "name": "Household Maintenance Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_65",
+      "name": "Home Inventory Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_66",
+      "name": "Family Task & Responsibility Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_67",
+      "name": "Travel & Journey Planner",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_68",
+      "name": "Personal Goal & Habit Tracker",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_69",
+      "name": "Birthday, Anniversary & Occasion Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_70",
+      "name": "Personal Loan & Debt Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_71",
+      "name": "Bank Transaction & Account Book",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_72",
+      "name": "Personal Income & Tax Record Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_73",
+      "name": "Small Business Stock & Inventory Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_74",
+      "name": "Supplier & Vendor Management",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_75",
+      "name": "Business Customer CRM",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_76",
+      "name": "Business Sales & Performance Dashboard",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_77",
+      "name": "Online Learning & Course Tracker",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_78",
+      "name": "Competitive Exam Preparation Centre",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_79",
+      "name": "Interview Preparation Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_80",
+      "name": "Skill Development & Career Planner",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_81",
+      "name": "Student Attendance & Academic Record Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_82",
+      "name": "Doctor Appointment & Visit Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_83",
+      "name": "Health Record & Medical Report Vault",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_84",
+      "name": "Family Health & Vaccination Tracker",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_85",
+      "name": "Health Insurance & Claim Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_86",
+      "name": "Fitness, Water & Wellness Tracker",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_87",
+      "name": "Farm Land & Crop Planning Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_88",
+      "name": "Irrigation & Water Management Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_89",
+      "name": "Farm Labour & Work Management",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_90",
+      "name": "Agricultural Insurance & Claim Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_91",
+      "name": "Farmer Cooperative & Group Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_92",
+      "name": "Government Application Status Tracker",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_93",
+      "name": "RTI Application Drafting Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_94",
+      "name": "Consumer Rights & Complaint Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_95",
+      "name": "Legal Notice & Reply Draft Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_96",
+      "name": "Public Service Directory",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_97",
+      "name": "Email & Message Drafting Assistant",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_98",
+      "name": "Image & Document Editing Studio",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_99",
+      "name": "QR Code & Barcode Utility",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_100",
+      "name": "Password & Digital Account Safety Manager",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_101",
+      "name": "Digital File Converter & Compressor",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    },
+    {
+      "id": "SR04-mod_102",
+      "name": "Village-Specific Products & Artisan Marketplace",
+      "group": "SR-04 module",
+      "implementation_status": "not_verified",
+      "formal_acceptance": "not_accepted",
+      "acceptance_criteria_status": "pending_specification_review",
+      "integration_status": "not_verified",
+      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "security_privacy_status": "not_verified",
+      "source_paths": [],
+      "test_paths": [],
+      "post_baseline_evidence": null
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "WS-PKG",
+      "name": "Freemium, Premium and Family package model",
+      "status": "planned_not_implemented_or_verified",
+      "owner": "Programme owner to appoint",
+      "scope": [
+        "Free/freemium entitlement catalogue and limits",
+        "Premium individual entitlement catalogue",
+        "Family plan roles, consent and sharing boundaries",
+        "Server-side entitlement enforcement and usage metering",
+        "Upgrade/downgrade/cancel/refund/receipt lifecycle",
+        "Payment provider selection, sandbox and production approval",
+        "Abuse, billing privacy, tax and customer-support controls"
+      ],
+      "acceptance_gates": [
+        "Approved package/feature/limit matrix with no unapproved pricing assumptions",
+        "Server-side authorization tests prove client cannot self-grant entitlements",
+        "Payment sandbox and failure/refund/cancellation tests pass",
+        "Receipts, tax treatment, privacy, security and support operations reviewed",
+        "Independent product, finance/legal, security and QA sign-off"
+      ],
+      "dependencies": [
+        "SR-03 capability 08, 17, 18, 38",
+        "Authentication, permissions, audit and notification foundations"
+      ],
+      "evidence_required": [
+        "Versioned package catalogue",
+        "Entitlement API and policy tests",
+        "Payment sandbox traces with synthetic accounts",
+        "Billing lifecycle and reconciliation tests",
+        "Approved pricing/tax/legal decision record"
+      ]
+    },
+    {
+      "id": "WS-SEG",
+      "name": "General, senior-citizen and family-inclusive experience",
+      "status": "planned_partial_foundations_not_accepted",
+      "scope": [
+        "General user journey and unified navigation",
+        "Senior mode: scalable typography, plain language, simplified choices",
+        "Voice/text alternatives and accessibility",
+        "Trusted-contact assistance with explicit, revocable consent",
+        "Family profiles, role-scoped sharing and privacy",
+        "Older-adult usability studies and assistive-technology testing"
+      ],
+      "acceptance_gates": [
+        "All key flows pass WCAG-informed accessibility and Android assistive-technology tests",
+        "Senior mode preserves autonomy and never grants default family access",
+        "Trusted-contact consent, revocation and authorization are tested end to end",
+        "Language, low-literacy, failure and offline scenarios pass with older-adult participants",
+        "Specialist ageing/accessibility, privacy/security and QA sign-off"
+      ],
+      "dependencies": [
+        "SR-03 01,02,07,08,09,16,17",
+        "SR-04 mod_45 Senior Citizen Assistance"
+      ],
+      "evidence_required": [
+        "Reviewed journey and accessibility specifications",
+        "Screen-reader/magnification/large-text test results",
+        "Consent and authorization regression tests",
+        "Usability study protocol and findings",
+        "Device/language matrix and defect closure"
+      ]
+    },
+    {
+      "id": "WS-BIZ",
+      "name": "Small-business and professional business model",
+      "status": "planned_partial_module_foundations_not_accepted",
+      "scope": [
+        "Starter and Pro feature bundles (proposal pending approval)",
+        "Billing/invoice, customer credit ledger and reminders",
+        "Stock, supplier/vendor and customer CRM",
+        "Sales/performance dashboard and reporting",
+        "Udyam/MSME guidance and shop offer tools",
+        "Business identity, roles, audit, export and tax boundaries"
+      ],
+      "acceptance_gates": [
+        "Business owner approves target segments and package boundaries",
+        "Accounting/tax outputs are clearly labelled estimates or drafts unless verified",
+        "Ledger/inventory operations have persistence, concurrency and audit tests",
+        "Role separation, backup/export, privacy and recovery pass",
+        "Pilot businesses validate workflows; independent domain/security/QA sign-off"
+      ],
+      "dependencies": [
+        "SR-04 mod_07,08,09,12,33,34,73,74,75,76",
+        "SR-03 13,17,34,35,37,38"
+      ],
+      "evidence_required": [
+        "Approved business workflow and package matrix",
+        "API/UI integration and persistence evidence",
+        "Ledger reconciliation and inventory consistency tests",
+        "Domain review of tax/accounting disclaimers",
+        "Pilot feedback and production support runbook"
+      ]
+    },
+    {
+      "id": "WS-INTL",
+      "name": "International exposure and country readiness",
+      "status": "planned_not_implemented_or_verified",
+      "scope": [
+        "Country-by-country rollout criteria and market selection",
+        "Locale catalogue, script shaping, RTL and language QA",
+        "Currency, number, date, timezone and calendar conventions",
+        "Country-specific privacy, consumer, tax and data-residency review",
+        "Local payment/settlement providers and refunds",
+        "Country-specific government/provider integrations and support"
+      ],
+      "acceptance_gates": [
+        "A country readiness dossier is approved before enabling that country",
+        "Locale and RTL test corpus passes on supported Android/web devices",
+        "Currency, rounding, tax, timezones and formats pass country-specific tests",
+        "Legal/privacy/data transfer/payment/provider approvals are documented",
+        "Local support, incident response and rollback are operationally tested"
+      ],
+      "dependencies": [
+        "SR-03 02,06,11,12,24-27,37,38",
+        "SR-04 mod_96, mod_102 and relevant country modules"
+      ],
+      "evidence_required": [
+        "Country launch checklist and market decision",
+        "Reviewed translation catalogue and RTL screenshots",
+        "Country tax/payment/legal assessments",
+        "Provider sandbox and settlement reconciliation",
+        "Country support and incident runbooks"
+      ]
+    }
+  ],
+  "governance": {
+    "status_separation": [
+      "planned",
+      "partial_evidence_only",
+      "implemented",
+      "integrated",
+      "verified",
+      "accepted"
+    ],
+    "rules": [
+      "Merged PR evidence may be linked to an item but does not automatically change its implementation_status.",
+      "No item may be marked accepted without measurable item-specific criteria, exact-commit CI, integration/runtime evidence, security/privacy/accessibility/domain reviews as applicable, and authorized independent reviewer sign-off.",
+      "No package pricing, payment provider, country launch, legal basis or data residency decision is implied by this tracker.",
+      "The 140-item v1.0.0 scope remains unchanged; cross-cutting workstreams are additional release gates, not replacements for item acceptance."
+    ],
+    "release_gate": "Do not sign or publish v1.0.0 until all 140 items are individually formally accepted and all applicable cross-cutting workstream gates pass."
+  }
+}
