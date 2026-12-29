@@ -5916,33 +5916,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_72-personal-income-tax-record-manager.md",
         "specification_review": "Reviewed the complete 22-heading detailed specification (13176 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
         "specification_commit_blob": "21aa6710d5360b4939090a9bbe88e8d67d13d18f",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "repository_inventory": {
           "module_api_source_files_present": 31,
           "dedicated_module_test_files_present": 31,
@@ -5961,14 +5977,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
-          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
-          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
-          "Candidate cross-module references mod_71 require owner/contract review; none is a verified dependency edge.",
-          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_73",
@@ -5980,33 +5999,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_73-small-business-stock-inventory-manager.md",
         "specification_review": "Reviewed the complete 23-heading detailed specification (13400 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
         "specification_commit_blob": "2144767345bf3fbb6f953d68408cab7359772814",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "repository_inventory": {
           "module_api_source_files_present": 31,
           "dedicated_module_test_files_present": 31,
@@ -6023,14 +6058,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
-          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
-          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
-          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
-          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_74",
@@ -6042,33 +6080,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_74-supplier-vendor-management.md",
         "specification_review": "Reviewed the complete 23-heading detailed specification (13491 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (5 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
         "specification_commit_blob": "2d5d824132584c462c98b04ac16b8401a84f0eaf",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "repository_inventory": {
           "module_api_source_files_present": 31,
           "dedicated_module_test_files_present": 31,
@@ -6085,14 +6139,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
-          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
-          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
-          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
-          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_75",
@@ -6104,33 +6161,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_75-business-customer-crm.md",
         "specification_review": "Reviewed the complete 21-heading detailed specification (13191 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (7 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
         "specification_commit_blob": "2b5904100ddbb062d863bbf9107c23c8e0db72f5",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "repository_inventory": {
           "module_api_source_files_present": 31,
           "dedicated_module_test_files_present": 31,
@@ -6147,14 +6220,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
-          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
-          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
-          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
-          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_76",
@@ -6166,33 +6242,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "11e796a4bd8a43102123b44ac2fe3c62f025152a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_76-business-sales-performance-dashboard.md",
         "specification_review": "Reviewed the complete 21-heading detailed specification (13335 characters), including purpose/outcomes, scope/exclusions, functional requirements, journeys/workflow states, inputs/validation/outputs, data ownership/classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared platform and AI boundaries, accessibility/localisation, safety/threat controls, observability, acceptance criteria (7 distinct AC identifiers), dependencies/open decisions and release readiness. Specification is still Drafting; acceptance criteria are not evidence of executed tests.",
         "specification_commit_blob": "d7f8a23df496d6c1ce25058c53ffdfed1a677f48",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "repository_inventory": {
           "module_api_source_files_present": 31,
           "dedicated_module_test_files_present": 31,
@@ -6209,14 +6301,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No dedicated module-specific API source or test artifact is recorded in the authoritative matrix or present in the repository tree.",
-          "No dedicated module-specific web UI component is recorded or present in the repository tree; the generic module directory is catalogue/navigation only.",
-          "No module-specific API router or provider integration registration was found; the shared integration registry is a fail-closed provider-family inventory with no selected providers or enabled external calls.",
-          "Dependency audit found no explicit cross-module references in its reviewed sections; no dependency edge is verified.",
-          "Acceptance criteria in the draft specification are proposed test requirements only; no execution, workflow integration, provider authorisation, specialist approval, security/privacy review or formal acceptance is evidenced."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_77",
@@ -6228,33 +6323,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R2 — Elevated (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_77-online-learning-course-tracker.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: learner, student and employment-preparation records, including minor/guardian authority and licensed-content controls. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "83ddbff9b7051897f35317b4ea1b57923e3633aa",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6262,15 +6373,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_78",
@@ -6282,33 +6395,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_78-competitive-exam-preparation-centre.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: learner, student and employment-preparation records, including minor/guardian authority and licensed-content controls. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "08a5f448e0e4f8856d567b67f0b3f2b369018117",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6316,15 +6445,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_79",
@@ -6336,33 +6467,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R2 — Elevated (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_79-interview-preparation-assistant.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: learner, student and employment-preparation records, including minor/guardian authority and licensed-content controls. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "20df005322e5eb246d8856baa3654a59d42efa04",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6370,15 +6517,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_80",
@@ -6390,33 +6539,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R2 — Elevated (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_80-skill-development-career-planner.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: learner, student and employment-preparation records, including minor/guardian authority and licensed-content controls. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "b2fdf8c72619723492e2cf428e8e071c613a793d",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6424,15 +6589,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_81",
@@ -6444,33 +6611,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_81-student-attendance-academic-record-manager.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: learner, student and employment-preparation records, including minor/guardian authority and licensed-content controls. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "884e1d4d1531bc7e9600656fde94a4bfd65f97a7",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6478,15 +6661,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_82",
@@ -6498,33 +6683,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_82-doctor-appointment-visit-manager.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: health, appointment, insurance and medical-report records, requiring strict consent, data minimisation, clinical/provider boundaries and privacy review. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "f98d9e4682dc3b0228bc199f7007151a6e646ba5",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6532,15 +6733,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_83",
@@ -6552,33 +6755,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_83-health-record-medical-report-vault.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: health, appointment, insurance and medical-report records, requiring strict consent, data minimisation, clinical/provider boundaries and privacy review. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "e142d237b2e0c67c9d0fca000ac99e01611f9875",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6586,15 +6805,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_84",
@@ -6606,33 +6827,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_84-family-health-vaccination-tracker.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: health, appointment, insurance and medical-report records, requiring strict consent, data minimisation, clinical/provider boundaries and privacy review. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "2e84d3c4dd559b1b6f494bbf2a219b16be0207a3",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6640,15 +6877,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_85",
@@ -6660,33 +6899,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_85-health-insurance-claim-assistant.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: health, appointment, insurance and medical-report records, requiring strict consent, data minimisation, clinical/provider boundaries and privacy review. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "32e91d3835c55dc8a679b167f7dc5d3b54be6a2c",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6694,15 +6949,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_86",
@@ -6714,33 +6971,49 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "repository_audit_commit": "09cad8cbf0457825af0b8d283837c0e0a74678d8",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_86-fitness-water-wellness-tracker.md",
         "specification_review": "Reviewed the complete detailed specification and all numbered sections for purpose/outcomes, scope/exclusions, functional requirements, journeys/states, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared capability dependencies, AI Mitra boundaries where specified, accessibility/localisation, safety/privacy/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Domain-specific review focus: health, appointment, insurance and medical-report records, requiring strict consent, data minimisation, clinical/provider boundaries and privacy review. The specification remains Drafting; its acceptance criteria are proposed only and are not evidence of executed tests.",
         "specification_commit_blob": "b3f9f78ac44ead5066a9f818d67af2ab1250d35b",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+        ],
+        "test_paths": [
+          "apps/api/tests/test_sr04_modules_72_86.py"
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          "apps/api/src/dainik_sahayak_api/main.py"
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -6748,15 +7021,17 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "The detailed specification exists but is still Drafting; product/domain and engineering owners are unassigned and required independent specialist approvals remain pending.",
-          "No dedicated module-specific API source, router registration or module test file is recorded in the matrix or present in the audited repository module/test inventories.",
-          "No dedicated module-specific web workflow component or module UI registration was found; generic module directory/navigation is not implementation evidence.",
-          "No module-specific provider integration registration or authorised external provider was found. The shared integration registry is fail-closed, lists provider identities as unidentified and keeps all external calls disabled.",
-          "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
-          "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
+          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
+          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
+          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+      },
+      "integration_paths": [
+        "apps/api/src/dainik_sahayak_api/main.py"
+      ]
     },
     {
       "module_id": "mod_87",
@@ -7704,8 +7979,8 @@
   },
   "status_counts": {
     "sr04": {
-      "partial_evidence_only": 71,
-      "not_verified": 31,
+      "partial_evidence_only": 86,
+      "not_verified": 16,
       "accepted": 0
     }
   }
