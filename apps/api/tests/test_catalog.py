@@ -550,3 +550,44 @@ def test_shared_capability_list_filters_by_valid_lifecycle_status(monkeypatch):
     assert in_development.status_code == 200
     assert [item["capability_id"] for item in in_development.json()["capabilities"]] == ["02"]
     assert invalid.status_code == 422
+
+
+def test_module_catalogue_page_returns_stable_last_page_and_continuation_metadata(monkeypatch):
+    rows = [
+        {"module_code": f"mod_{number:02d}", "display_name": f"Module {number}", "lifecycle_status": "planned"}
+        for number in range(1, 103)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/modules/page", params={"limit": 20, "offset": 100})
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert [item["module_code"] for item in payload["items"]] == ["mod_101", "mod_102"]
+    assert payload["pagination"] == {
+        "limit": 20,
+        "offset": 100,
+        "total": 102,
+        "has_more": False,
+        "next_offset": None,
+    }
+
+
+def test_module_catalogue_page_rejects_out_of_range_bounds(monkeypatch):
+    rows = [
+        {"module_code": f"mod_{number:02d}", "display_name": f"Module {number}", "lifecycle_status": "planned"}
+        for number in range(1, 103)
+    ]
+    monkeypatch.setattr(main, "engine", FakeEngine({"modules": rows, "capabilities": []}))
+
+    with TestClient(main.app) as client:
+        zero_limit = client.get("/api/v1/modules/page", params={"limit": 0})
+        oversized_limit = client.get("/api/v1/modules/page", params={"limit": 101})
+        negative_offset = client.get("/api/v1/modules/page", params={"offset": -1})
+        excessive_offset = client.get("/api/v1/modules/page", params={"offset": 100001})
+
+    assert zero_limit.status_code == 422
+    assert oversized_limit.status_code == 422
+    assert negative_offset.status_code == 422
+    assert excessive_offset.status_code == 422
