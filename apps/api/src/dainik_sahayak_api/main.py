@@ -43,6 +43,7 @@ from .modules.payment_reminder_draft import router as payment_reminder_draft_rou
 from .modules.identity_document_helper import router as identity_document_helper_router
 from .shared_capabilities_29_33 import router as shared_capabilities_29_33_router
 from .shared_capabilities_34_38 import router as shared_capabilities_34_38_router
+from .shared_capabilities_34_38 import router as shared_capabilities_34_38_router
 from .modules.land_unit_converter import router as land_unit_converter_router
 from .modules.vehicle_sale_noc_helper import router as vehicle_sale_noc_helper_router
 from .modules.pension_application_preparation import router as pension_application_preparation_router
@@ -542,6 +543,7 @@ app.include_router(marriage_biodata_formatter_router)
 app.include_router(payment_reminder_draft_router)
 app.include_router(identity_document_helper_router)
 app.include_router(shared_capabilities_29_33_router)
+app.include_router(shared_capabilities_34_38_router)
 app.include_router(shared_capabilities_34_38_router)
 app.include_router(land_unit_converter_router)
 app.include_router(vehicle_sale_noc_helper_router)
