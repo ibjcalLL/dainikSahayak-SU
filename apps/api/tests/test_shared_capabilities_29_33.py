@@ -60,6 +60,24 @@ def test_helpdesk_prepares_redacted_preview_without_ticket_or_contact():
     assert data["delivery"] == "not_sent"
 
 
+def test_helpdesk_redacts_inline_and_whitespace_separated_secrets_without_regex_backtracking():
+    for description in (
+        "Please review OTP:123456 and PIN=7788",
+        "Please review password     hunter2",
+        "Please review OTP:    123456",
+    ):
+        response = client.post(
+            "/api/v1/shared/sr03/32/helpdesk/prepare",
+            json={"topic": "security", "description": description},
+        )
+        assert response.status_code == 200
+        preview = response.json()["description_preview"]
+        assert "123456" not in preview
+        assert "7788" not in preview
+        assert "hunter2" not in preview
+        assert "[REDACTED_SECRET]" in preview
+
+
 def test_helpdesk_rejects_contact_details_and_unknown_fields():
     response = client.post("/api/v1/shared/sr03/32/helpdesk/prepare", json={"topic": "account", "description": "I cannot access my account", "email": "x@example.com"})
     assert response.status_code == 422
