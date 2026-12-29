@@ -55,7 +55,7 @@ function inspectFile(path) {
 
   if (extension === ".py") {
     for (let index = 0; index < lines.length; index += 1) {
-const declaration = lines[index].match(/^(?:async\s+)?(?:def|class)\s+([A-Za-z_][A-Za-z0-9_]*)\b/);
+      const declaration = lines[index].match(/^(?:async\s+)?(?:def|class)\s+([A-Za-z_][A-Za-z0-9_]*)\b/);
       if (!declaration) continue;
       const name = declaration[1];
       const previous = topLevelPythonDeclarations.get(name);
