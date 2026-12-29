@@ -16,3 +16,10 @@ assert.equal(normalizeAssistantQuery("👨‍👩‍👧‍👦".repeat(100)), "
 assert.equal(normalizeAssistantQuery("ক্‌ষ"), "ক্‌ষ", "Bengali ZWNJ shaping controls are preserved");
 assert.equal(normalizeAssistantQuery("👨‍👩‍👧‍👦"), "👨‍👩‍👧‍👦", "emoji ZWJ sequences are preserved");
 console.log("PASS: 13 AI Mitra query validation checks");
+
+ 
+assert.throws(() => normalizeAssistantQuery("transfer funds\u202e now"), /unsupported control characters/);
+assert.throws(() => normalizeAssistantQuery("secret\u2066value\u2069"), /unsupported control characters/);
+assert.equal(normalizeAssistantQuery("বাংলা\u200d ভাষা"), "বাংলা\u200d ভাষা");
+assert.equal(normalizeAssistantQuery("हिंदी\u200c पाठ"), "हिंदी\u200c पाठ");
+assert.equal(normalizeAssistantQuery("Cafe\u0301 service"), "Café service");
