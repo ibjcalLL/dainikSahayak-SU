@@ -1,9 +1,9 @@
 # Unicode font coverage
 
-The web client requests Google Fonts Noto families for Latin, Bengali, Devanagari, Gujarati, Gurmukhi, Odia, Tamil, Telugu, Kannada, Malayalam, Sinhala, Meetei Mayek, Ol Chiki, Arabic, Urdu Nastaliq and Symbols 2. Google Fonts serves browser-optimized WOFF2 assets. Script-specific CSS stacks fall back to installed platform fonts, including Android's Noto families, when offline.
+The web client bundles 14 variable TrueType Noto fonts under `apps/web/public/fonts`: Bengali, Devanagari, Gujarati, Gurmukhi, Odia, Tamil, Telugu, Kannada, Malayalam, Sinhala, Meetei Mayek, Ol Chiki, Arabic and Urdu Nastaliq. Each family directory contains its upstream SIL Open Font License 1.1 notice. Font files are served locally by the web app and packaged into the Capacitor web assets, so these script fonts do not require a network connection or Google Fonts availability.
 
-The app root receives a language tag from the selected UI language. The script-specific selectors allow the browser to choose appropriate glyph designs and shaping engines. No single font covers every Unicode script.
+Google Fonts supplies optional WOFF2 fallback families for Latin and Symbols 2. CSS uses local script-specific TTFs first, then Google Fonts, then installed platform fonts. The app root receives a language tag from the selected UI language. No single font covers every Unicode script; script-specific families and the platform shaping engine are required.
 
-This change does not bundle TTF/OTF files into the APK. Android uses platform-installed fonts offline; web uses Google Fonts WOFF2 online and local system fallbacks offline. If deterministic bundled TTF/OTF coverage is required, the exact static font assets must be selected, licensed, packaged and checked against APK size and target-device shaping.
+The bundled variable TTF files add approximately 7 MB before compression to web assets/APK. Validate final APK size and test actual shaping on supported Android versions. The automated source contract verifies the TTF assets, per-family licenses, CSS registration and language selectors. It does not replace visual QA for conjuncts, combining marks, bidirectional text, line breaking, or missing glyphs.
 
-The source contract test verifies configured families and fallback selectors. It does not replace visual QA for conjuncts, combining marks, bidirectional text, line breaking, or missing glyphs.
+The web fonts are TTF; no OTF files are currently bundled. Google Fonts WOFF2 is retained as a secondary online fallback.
