@@ -5,25 +5,25 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "9d74a75bb01d2db27d6310e649c27756cb1dd370",
+    "reconciled_main_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "9d74a75bb01d2db27d6310e649c27756cb1dd370",
+    "source_matrix_baseline_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
     "baseline_mismatch": null,
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main 9d74a75bb01d2db27d6310e649c27756cb1dd370. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses unchanged; path presence is not functional verification.",
+    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 evidence matrices and exact recursive Git tree at audited main 15dd108ac5753051f44c1a7977ae74c0290518c9. SR-03: 78/78 unique mapped source/test paths present. SR-04: 182/182 unique mapped specification/source/test/UI paths present. Item statuses remain evidence-only; path presence is not functional verification.",
     "latest_tracker_reconciliation_pr": 475,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
-    "evidence_audit_note": "Current authoritative matrices retain SR-03 37 partial_evidence_only + 1 not_verified; SR-04 31 partial_evidence_only + 71 not_verified; 0/140 formally accepted. Path presence is not functional verification.",
+    "evidence_audit_note": "Current authoritative matrices retain SR-03 37 partial_evidence_only + 1 not_verified; SR-04 32 partial_evidence_only + 70 not_verified; 0/140 formally accepted. Path presence is not functional verification.",
     "current_main_path_audit": {
-      "audited_main_commit": "9d74a75bb01d2db27d6310e649c27756cb1dd370",
+      "audited_main_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
       "capability_unique_paths": 78,
       "capability_paths_present": 78,
       "capability_paths_missing": 0,
-      "module_unique_paths": 180,
-      "module_paths_present": 180,
+      "module_unique_paths": 182,
+      "module_paths_present": 182,
       "module_paths_missing": 0,
       "audit_boundary": "Exact mapped source/test/specification/UI path presence only; no functional verification or acceptance."
     },
@@ -240,8 +240,8 @@
       "not_verified": 1
     },
     "sr04": {
-      "partial_evidence_only": 31,
-      "not_verified": 71
+      "partial_evidence_only": 32,
+      "not_verified": 70
     }
   },
   "merged_pr_reconciliation": [
