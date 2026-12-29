@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as ts from "typescript";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const ts = require("typescript");
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const targetRoot = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
