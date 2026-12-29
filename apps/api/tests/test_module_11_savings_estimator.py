@@ -137,3 +137,20 @@ def test_sip_scenario_handles_lowest_permitted_negative_return_without_non_finit
     assert result["illustrative_gain_or_loss"] < 0
     assert result["illustrative_scenarios"]["zero_return"] == 600000
     assert result["persistence"] == "not_saved"
+
+ 
+def test_sip_scenario_remains_finite_at_maximum_contribution_rate_and_horizon():
+    import math
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_11/sip-scenario", json={
+            "monthly_contribution": "10000000.00",
+            "annual_assumed_return_percent": "100.0000",
+            "tenure_months": 600,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert math.isfinite(result["illustrative_scenarios"]["assumed_return"])
+    assert result["illustrative_scenarios"]["assumed_return"] > result["total_contributions"]
+    assert result["total_contributions_exact_inr"] == "6000000000.00"
+    assert result["persistence"] == "not_saved"
+    assert "not investment advice" in result["notice"]
