@@ -1,5 +1,12 @@
-/* Bundled SIL Open Font License Noto variable TTFs are preferred offline and online.
-   Google Fonts WOFF2 remains a secondary fallback for Latin/symbol coverage. */
+/* Bundled SIL Open Font License Noto TTFs are preferred offline and online.
+   Google Fonts WOFF2 remains a secondary fallback for Latin and unbundled scripts. */
+@font-face {
+  font-family: "Noto Sans Symbols 2 Local";
+  src: url("/fonts/NotoSansSymbols2/NotoSansSymbols2-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 @font-face {
   font-family: "Noto Sans Bengali Local";
   src: url("/fonts/NotoSansBengali/NotoSansBengali[wdth,wght].ttf") format("truetype");
