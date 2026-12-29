@@ -1,11 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "audit_date": "2026-12-27",
+  "audit_date": "2026-12-29",
   "scope": {
-    "shared_capabilities": 38
+    "shared_capabilities": 38,
+    "service_modules": 102,
+    "total_release_items": 140
   },
   "source_of_mapping": "apps/web/scripts/repository-evidence-audit.mjs capabilityEvidence map on main; reconciled with docs/platform/01-shared-platform-capability-register.md and docs/delivery/28-repository-evidence-audit.json",
-  "interpretation": "Source/test path presence is repository evidence only. It does not prove that the feature is complete, tests were run specifically for this capability, runtime/provider access exists, end-to-end integration works, or acceptance is granted.",
+  "interpretation": "This inventory is synchronized from the authoritative SR-03 matrix. Mapped paths and status fields are evidence pointers, not proof of working end-to-end capability. Partial evidence and not_verified remain distinct. No formal acceptance is inferred.",
   "counts": {
     "capabilities_with_source_and_test_paths": 14,
     "capabilities_with_source_paths_only": 0,
@@ -630,7 +632,7 @@
       "owner": "Dr. Patitpaban Pal"
     }
   ],
-  "source_commit": "28b66ce21dc91fe44b8b5c3218a5be6f77ef7217",
+  "source_commit": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
   "application_owner_sign_off": {
     "status": "approved",
     "owner": "Dr. Patitpaban Pal",
@@ -641,5 +643,13 @@
       "total_items": 140
     },
     "effect": "Application/programme owner sign-off only. This does not constitute formal technical acceptance, waive evidence gates, change implementation or integration status, or authorise provider access or release."
+  },
+  "path_audit": {
+    "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+    "method": "Exact recursive Git tree blob-path membership check for every source and test file mapped from the authoritative SR-03 matrix.",
+    "source_path_references": 0,
+    "test_path_references": 0,
+    "missing_paths": [],
+    "interpretation": "Repository path presence only; it does not prove implementation completeness, focused test execution, runtime/device operation, provider authorization, end-to-end integration or formal acceptance."
   }
 }
