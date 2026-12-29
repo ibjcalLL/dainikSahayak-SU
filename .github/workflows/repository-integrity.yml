@@ -40,7 +40,7 @@ jobs:
         run: python apps/api/scripts/audit_duplicate_python_implementations.py .
 
       - name: Test Python implementation audit
-        run: python apps/api/tests/test_duplicate_python_implementation_audit.py && python apps/api/tests/test_text_safety.py
+        run: PYTHONPATH=.:apps/api/src python apps/api/tests/test_duplicate_python_implementation_audit.py && PYTHONPATH=.:apps/api/src python apps/api/tests/test_text_safety.py
 
       - name: Run conflict audit regression fixtures
         working-directory: apps/web
