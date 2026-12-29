@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+const cap=JSON.parse(readFileSync("../../docs/delivery/stable-release-capability-evidence-matrix.json","utf8"));
+const mod=JSON.parse(readFileSync("../../docs/delivery/stable-release-module-acceptance-matrix.json","utf8"));
+const tracker=JSON.parse(readFileSync("../../docs/delivery/43-140-item-reconciliation-and-cross-workstream-tracker.json","utf8"));
+const audit=JSON.parse(readFileSync("../../docs/delivery/49-current-main-140-item-path-audit-2026-12-29.json","utf8"));
+const present=path=>existsSync("../../"+path);
+const capPaths=[...new Set(cap.capabilities.flatMap(item=>[...item.source_files,...item.test_files]))];
+const modulePaths=[...new Set(mod.modules.flatMap(item=>[item.specification_path,...(item.repository_evidence?.implementation_evidence??[]),item.repository_evidence?.api_domain_source_file,item.repository_evidence?.dedicated_api_test_file,item.repository_evidence?.ui_component_file].filter(Boolean)))];
+assert.equal(cap.capabilities.length,38); assert.equal(mod.modules.length,102); assert.equal(tracker.scope.total,140); assert.equal(tracker.scope.formally_accepted,0);
+assert.equal(audit.audited_main_commit,cap.source_commit); assert.equal(audit.audited_main_commit,mod.source_commit); assert.equal(audit.audited_main_commit,tracker.source_of_truth.reconciled_main_commit);
+assert.equal(capPaths.length,78); assert.equal(modulePaths.length,180); assert.ok(capPaths.every(present)); assert.ok(modulePaths.every(present));
+assert.equal(cap.counts.formally_accepted,0); assert.equal(mod.audit_summary.formal_module_acceptance_count,0);
+console.log("current-main 140-item mapped-path audit: passed");
