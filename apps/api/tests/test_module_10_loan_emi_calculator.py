@@ -182,3 +182,31 @@ def test_loan_emi_exposes_exact_paise_strings_alongside_numeric_display_values()
     assert result["monthly_emi_exact_inr"] == f'{result["monthly_emi"]:.2f}'
     assert result["total_payment_exact_inr"] == f'{result["total_payment"]:.2f}'
     assert result["total_interest_exact_inr"] == f'{result["total_interest"]:.2f}'
+
+
+def test_loan_emi_one_month_term_equals_principal_plus_one_month_interest():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_10/calculate", json={
+            "principal_amount": "10000.00",
+            "annual_interest_rate_percent": "12.0000",
+            "tenure_months": 1,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["monthly_emi_exact_inr"] == "10100.00"
+    assert result["total_payment_exact_inr"] == "10100.00"
+    assert result["total_interest_exact_inr"] == "100.00"
+    assert result["persistence"] == "not_saved"
+
+
+def test_loan_emi_one_month_zero_interest_has_no_interest_component():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_10/calculate", json={
+            "principal_amount": "10000.00",
+            "annual_interest_rate_percent": "0",
+            "tenure_months": 1,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["monthly_emi_exact_inr"] == "10000.00"
+    assert result["total_interest_exact_inr"] == "0.00"
