@@ -9,8 +9,10 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 import unicodedata
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from ..preparation_http import make_preparation_handler
 
 router = APIRouter(tags=["sr04-modules-72-86"])
 
@@ -116,14 +118,5 @@ def prepare(module: str, payload: PreparationInput) -> dict[str, Any]:
         "notice": "Metadata preview only. No sensitive record storage, provider verification, tax/clinical/insurance decision or external action occurred.",
     }
 
-def _handler(module: str):
-    def handler(payload: PreparationInput):
-        try:
-            return prepare(module, payload)
-        except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
-    handler.__name__ = f"prepare_{module}"
-    return handler
-
 for _module in CONTRACTS:
-    router.add_api_route(f"/api/v1/modules/{_module}/prepare", _handler(_module), methods=["POST"], name=f"prepare_{_module}")
+    router.add_api_route(f"/api/v1/modules/{_module}/prepare", make_preparation_handler(_module, prepare), methods=["POST"], name=f"prepare_{_module}")

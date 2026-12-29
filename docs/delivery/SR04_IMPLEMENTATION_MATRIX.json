@@ -7043,20 +7043,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7084,8 +7094,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
           "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_88",
@@ -7097,20 +7116,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7138,8 +7167,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
           "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_89",
@@ -7151,20 +7189,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7192,8 +7240,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
           "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_90",
@@ -7205,20 +7262,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7246,8 +7313,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
           "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_91",
@@ -7259,20 +7335,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7300,8 +7386,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of all conceptual dependencies, and zero dependency edges are verified.",
           "Draft acceptance criteria have no linked dedicated test artifacts or CI execution evidence. End-to-end behavior, security/privacy/accessibility/localisation/performance review, provider authorisation and formal acceptance remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration or acceptance.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_92",
@@ -7313,20 +7408,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7355,8 +7460,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "Government status lookup is conditional on written agency/provider authorisation and explicit per-application consent; portal scraping, credential/OTP capture and submission are out of scope."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_93",
@@ -7368,20 +7482,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7410,8 +7534,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "Legal/procedural outputs remain editable preparation only; source freshness, jurisdiction, applicant review and qualified legal/domain escalation are required; no unsupported submission or outcome claim."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_94",
@@ -7423,20 +7556,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7465,8 +7608,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "Legal/procedural outputs remain editable preparation only; source freshness, jurisdiction, applicant review and qualified legal/domain escalation are required; no unsupported submission or outcome claim."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_95",
@@ -7478,20 +7630,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7524,8 +7686,17 @@
           "The bounded dependency audit identified candidate cross-module references mod_04, mod_28, mod_94 in the designated sections; these are unverified references, not dependency edges, and require source-location, product-owner and architecture validation.",
           "Legal/procedural outputs remain editable preparation only; source freshness, jurisdiction, applicant review and qualified legal/domain escalation are required; no unsupported submission or outcome claim."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_96",
@@ -7537,20 +7708,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7579,8 +7760,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "Directory records require authoritative source, jurisdiction, checked date and stale/unavailable handling; location use must be purpose-limited and consent-aware."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_97",
@@ -7592,20 +7782,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R2 — Elevated (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7634,8 +7834,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "No connected email provider is approved; copyable drafts remain the fallback and sending requires an authorised least-privilege connector plus explicit per-message confirmation."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_98",
@@ -7647,20 +7856,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7689,8 +7908,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "File access must remain user-selected and scoped; preserve originals, sandbox parsers/editors, validate outputs and avoid content/path logging; remote processing remains separately consent-gated."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_99",
@@ -7702,20 +7930,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R2 — Elevated (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7744,8 +7982,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "QR/barcode content is untrusted input; validate encoded payloads and clearly distinguish generated codes from scanned destinations; no verified dedicated QR/barcode workflow was located."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_100",
@@ -7757,20 +8004,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7799,8 +8056,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "Critical safety boundary: no secrets are stored, generated, autofilled, synced or shared; only non-secret checklist metadata is permitted."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_101",
@@ -7812,20 +8078,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7854,8 +8130,17 @@
           "The bounded dependency audit found no explicit cross-module references in specification sections 10 and 16; this does not establish absence of conceptual dependencies outside those reviewed sections.",
           "File access must remain user-selected and scoped; preserve originals, sandbox parsers/editors, validate outputs and avoid content/path logging; remote processing remains separately consent-gated."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     },
     {
       "module_id": "mod_102",
@@ -7867,20 +8152,30 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr04_modules_87_102.py",
+          "exists_on_baseline": false
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
-      "integration_status": "not_verified",
+      "test_execution_status": "test_source_added_ci_execution_pending",
+      "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
         "reviewed_at": "2026-12-28",
         "mapping_status": "mapped_with_gaps",
@@ -7912,8 +8207,17 @@
           "The bounded dependency audit identified candidate cross-module references mod_60, mod_74 in the designated sections; these are unverified references, not dependency edges, and require source-location, product-owner and architecture validation.",
           "Candidate references to mod_60 and mod_74 are optional/adjacent marketplace relationships until owner/architecture validation; cross-module identity/data access is not implied. Payments, shipping and later international phases remain gated."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness.",
+        "implementation_slice": "Module-specific fail-closed preparation route registered in FastAPI; metadata preview only, with allowlisted fields and explicit non-persistence/non-action response."
+      },
+      "evidence_gaps": [
+        "Only a bounded metadata-preview endpoint and focused route tests are added; no durable persistence, authenticated owner-scoped CRUD, attributable history, correction/deletion, reminders, export or complete module journey is evidenced.",
+        "No dedicated module UI workflow or independent end-to-end, accessibility, localisation, performance, security/privacy or domain-specialist acceptance evidence is supplied.",
+        "No authorised external provider connection or provider-confirmed data is implemented; legal, government, agricultural, insurance, directory, marketplace and other consequential decisions/actions remain out of scope.",
+        "For file-oriented modules, this slice validates metadata only and does not inspect, edit, redact, convert, compress or export file content.",
+        "For digital account safety, credential/password/OTP/recovery secrets are deliberately not accepted; this is not a password vault.",
+        "For marketplace, this slice does not verify sellers/provenance, publish listings, execute payments, arrange fulfilment or handle disputes."
+      ]
     }
   ],
   "mapping_progress": {
@@ -7968,19 +8272,42 @@
       "scope": "Mapped artifact path existence only; does not verify runtime behaviour, test execution, integration completeness, security, domain correctness or acceptance."
     }
   },
-  "current_main_sha": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+  "current_main_sha": "f9ebfdfb3c6b3542ce16920413172e81dcf75406",
   "evidence_reconciliation": {
     "audit_date": "2026-12-29",
     "audited_main_commit": "572cb4216100151e9fdd57a99295fb90d68967ac",
     "previously_not_verified": 60,
     "reclassified_partial_evidence": 14,
     "still_not_verified": 46,
-    "reason": "SR-04 modules 43–56 now have a dedicated FastAPI workflow router, explicit no-false-success boundaries, and dedicated tests. CI execution and all non-backend acceptance gates remain pending."
+    "reason": "SR-04 modules 43–56 now have a dedicated FastAPI workflow router, explicit no-false-success boundaries, and dedicated tests. CI execution and all non-backend acceptance gates remain pending.",
+    "latest_engineering_batch": {
+      "items": [
+        "mod_87",
+        "mod_88",
+        "mod_89",
+        "mod_90",
+        "mod_91",
+        "mod_92",
+        "mod_93",
+        "mod_94",
+        "mod_95",
+        "mod_96",
+        "mod_97",
+        "mod_98",
+        "mod_99",
+        "mod_100",
+        "mod_101",
+        "mod_102"
+      ],
+      "pull_request": "pending",
+      "status": "partial_evidence_only",
+      "formal_acceptance": "none"
+    }
   },
   "status_counts": {
     "sr04": {
-      "partial_evidence_only": 86,
-      "not_verified": 16,
+      "partial_evidence_only": 102,
+      "not_verified": 0,
       "accepted": 0
     }
   }
