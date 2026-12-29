@@ -1,16 +1,9 @@
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 from decimal import Decimal
 import pytest
 
 from dainik_sahayak_api.modules.cash_memo_draft import router
 
 
-@pytest.fixture
-def client():
-    app = FastAPI()
-    app.include_router(router)
-    return TestClient(app)
 
 
 def test_cash_memo_calculates_decimal_totals_without_claiming_gst_compliance(client):
