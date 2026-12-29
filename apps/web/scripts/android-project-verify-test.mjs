@@ -27,6 +27,7 @@ async function runCase(name, { configuredAppId = appId, applicationId = appId, n
 }
 
 await runCase("matching application identity");
+await runCase("matching but unapproved application identity", { configuredAppId: "in.example.unapproved", applicationId: "in.example.unapproved", namespace: "in.example.unapproved" }, 1, "does not match approved application ID");
 await runCase("Capacitor app ID drift", { configuredAppId: "in.example.wrong" }, 1, "does not match Android applicationId");
 await runCase("application ID drift", { applicationId: "in.example.wrong" }, 1, "does not match Android applicationId");
 await runCase("namespace drift", { namespace: "in.example.wrong" }, 1, "does not match Android namespace");
@@ -34,4 +35,4 @@ await runCase("missing namespace", { namespace: "" }, 1, "Could not identify nam
 await runCase("unsupported minimum SDK", { minSdk: 30 }, 1, "below API 31");
 await runCase("high-risk permission", { extraPermission: '<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />' }, 1, "high-risk");
 
-console.log("PASS: Android project verifier integration fixtures (7/7), including Capacitor and Gradle identity drift, missing declarations, SDK floor and high-risk permission.");
+console.log("PASS: Android project verifier integration fixtures (8/8), including Capacitor and Gradle identity drift, missing declarations, SDK floor and high-risk permission.");

@@ -5,6 +5,7 @@ const root = process.cwd();
 const androidDir = join(root, "android");
 const failures = [];
 const notes = [];
+const approvedApplicationId = "in.dainiksahayak.supremeultra";
 const required = [
   "gradlew",
   "gradle/wrapper/gradle-wrapper.properties",
@@ -52,6 +53,9 @@ if (existsSync(capacitorConfigPath) && existsSync(appGradlePath)) {
   const gradleApplicationId = appGradle.match(/\bapplicationId\s+["']([^"']+)["']/)?.[1];
   const gradleNamespace = appGradle.match(/\bnamespace\s*=\s*["']([^"']+)["']/)?.[1];
   if (!configuredAppId) failures.push("Could not identify appId in capacitor.config.ts.");
+  if (configuredAppId && configuredAppId !== approvedApplicationId) {
+    failures.push(`Capacitor appId (${configuredAppId}) does not match approved application ID (${approvedApplicationId}).`);
+  }
   if (!gradleApplicationId) failures.push("Could not identify applicationId in android/app/build.gradle.");
   if (!gradleNamespace) failures.push("Could not identify namespace in android/app/build.gradle.");
   if (configuredAppId && gradleApplicationId && configuredAppId !== gradleApplicationId) {
