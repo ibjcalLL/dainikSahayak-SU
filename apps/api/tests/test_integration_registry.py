@@ -87,3 +87,21 @@ def test_registry_readiness_counts_are_derived_from_registry_records():
     assert payload["externally_enabled_count"] == sum(item["external_calls_enabled"] is True for item in payload["integrations"])
     assert payload["external_calls_enabled"] is False
     assert payload["overall_status"] == "not_ready"
+
+
+def test_upi_capability_11_has_no_provider_or_money_movement_enabled():
+    """Capability 11 remains safely unavailable until provider approval exists."""
+    upi = get_integration_readiness("INT-01")
+
+    assert upi is not None
+    assert upi["family"] == "UPI payments and merchant collection"
+    assert upi["provider"] is None
+    assert upi["status"] == "unidentified"
+    assert upi["external_calls_enabled"] is False
+    assert upi["safe_fallback"] == (
+        "No in-app payment; use clearly labelled external/manual instructions."
+    )
+
+    readiness = list_integration_readiness()
+    assert readiness["external_calls_enabled"] is False
+    assert readiness["externally_enabled_count"] == 0
