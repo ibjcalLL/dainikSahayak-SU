@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from apps.api.scripts.audit_duplicate_python_implementations import find_duplicate_implementations
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.audit_duplicate_python_implementations import find_duplicate_implementations
 
 
 class DuplicatePythonImplementationAuditTests(unittest.TestCase):
