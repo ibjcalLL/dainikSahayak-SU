@@ -1,8 +1,8 @@
 # Master acceptance matrix freshness audit — 2026-12-29
 
-- Audited main commit: `c8243e9a660880a4ff0f0b9aba38fa303a962314`
-- Matrix source commit and baseline main SHA: `c8243e9a660880a4ff0f0b9aba38fa303a962314`
-- Recursive tree: 809 blobs; main push workflows: 5/5 successful
+- Audited main commit: `9d74a75bb01d2db27d6310e649c27756cb1dd370`
+- Matrix source commit and baseline main SHA: `9d74a75bb01d2db27d6310e649c27756cb1dd370`
+- Recursive tree: 809 blobs; main push workflows at audit time: 2 successful, 1 failed, 1 in progress; Web verification failure traced to stale audit assertions
 
 **Disposition: refreshed against the exact audited main commit.**
 
