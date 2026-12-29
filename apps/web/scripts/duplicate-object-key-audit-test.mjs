@@ -33,7 +33,9 @@ try {
   runFixture("dynamic-computed-keys", { "src/app.ts": "const value = { [keyA]: 1, [keyB]: 2 };" }, 0, /PASS no duplicate static object keys/);
   runFixture("nested-objects", { "src/app.ts": "const value = { left: { same: 1 }, right: { same: 2 } };" }, 0, /PASS no duplicate static object keys/);
   runFixture("jsx-source", { "src/App.jsx": "const props = { title: 'one', title: 'two' };" }, 1, /duplicate object key "title"/);
-  console.log("PASS duplicate object-key audit fixtures: 10/10");
+  runFixture("mts-source", { "src/app.mts": "const config = { mode: 'one', mode: 'two' };" }, 1, /duplicate object key "mode"/);
+  runFixture("cts-source", { "src/app.cts": "const config = { mode: 'one', mode: 'two' };" }, 1, /duplicate object key "mode"/);
+  console.log("PASS duplicate object-key audit fixtures: 12/12");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
