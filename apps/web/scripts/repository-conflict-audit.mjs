@@ -54,7 +54,8 @@ function inspectFile(path) {
   if (duplicateCheckExtensions.has(extension)) {
     for (let index = 0; index < lines.length; index += 1) {
       const normalized = lines[index].trim();
-      if (/^(?:import\s.+|from\s+.+\s+import\s+.+)$/.test(normalized)) {
+      const importDeclaration = /^(?:import\s.+|from\s+.+\s+import\s+.+|using\s+[\w.]+;?|use\s+[\w:*{}, ]+;|require\s*\(.+\))$/;
+      if (importDeclaration.test(normalized)) {
         const previous = imports.get(normalized);
         if (previous !== undefined) {
           duplicateImportFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} duplicate import declaration`);
