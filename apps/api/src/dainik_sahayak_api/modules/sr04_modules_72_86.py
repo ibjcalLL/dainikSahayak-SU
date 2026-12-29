@@ -6,6 +6,8 @@ make tax/clinical/insurance decisions, or perform external actions.
 """
 from datetime import date
 from decimal import Decimal, InvalidOperation
+import math
+import re
 from typing import Any
 import unicodedata
 
@@ -84,7 +86,10 @@ def prepare(module: str, payload: PreparationInput) -> dict[str, Any]:
     for key, value in fields.items():
         if key in DATE_FIELDS and value is not None:
             try:
-                date.fromisoformat(str(value))
+                text_value = str(value)
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text_value):
+                    raise ValueError
+                date.fromisoformat(text_value)
             except (ValueError, TypeError):
                 raise ValueError(f"{key} must be an ISO date (YYYY-MM-DD).")
     for key in {"amount", "metric_value", "target_score"}:
@@ -98,8 +103,14 @@ def prepare(module: str, payload: PreparationInput) -> dict[str, Any]:
     for key in {"quantity", "reorder_threshold", "progress_percent", "duration_minutes", "water_ml"}:
         if key in fields:
             value = fields[key]
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0 or value > 1000000:
-                raise ValueError(f"{key} must be a bounded non-negative number.")
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or value < 0
+                or value > 1000000
+            ):
+                raise ValueError(f"{key} must be a finite, bounded non-negative number.")
     if module == "mod_75" and fields.get("consent_to_contact") is not True:
         raise ValueError("Explicit contact consent is required.")
     if module == "mod_81" and fields["attendance_status"] not in {"present", "absent", "excused", "unknown"}:

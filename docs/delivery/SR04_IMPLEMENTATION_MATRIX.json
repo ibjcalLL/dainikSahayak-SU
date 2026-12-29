@@ -5922,18 +5922,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -5977,13 +5977,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6005,18 +6005,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6058,13 +6058,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6086,18 +6086,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6139,13 +6139,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6167,18 +6167,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6220,13 +6220,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6248,18 +6248,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6301,13 +6301,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6329,18 +6329,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6373,13 +6373,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6401,18 +6401,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6445,13 +6445,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6473,18 +6473,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6517,13 +6517,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6545,18 +6545,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6589,13 +6589,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6617,18 +6617,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6661,13 +6661,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6689,18 +6689,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6733,13 +6733,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6761,18 +6761,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6805,13 +6805,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6833,18 +6833,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6877,13 +6877,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6905,18 +6905,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6949,13 +6949,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6977,18 +6977,18 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_72_86.py",
-          "exists_on_baseline": false
+          "exists_on_baseline": true
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "test_source_added_ci_execution_pending",
-      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
+      "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7021,13 +7021,13 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Only bounded metadata preview endpoints exist; no durable authenticated persistence or complete module workflow is implemented.",
+          "Existing routes provide bounded metadata previews only; no durable authenticated storage or complete module workflow.",
           "No dedicated module UI, permissions enforcement, audit history, offline sync or recovery workflow is implemented.",
-          "Financial, education, health and insurance provider integrations are not connected or authorised; no tax, clinical or insurance decision is made.",
-          "Tests are added but execution is pending CI; security/privacy/accessibility and independent domain review remain outstanding.",
+          "Financial, educational, health, vaccination and insurance provider integrations are not connected or authorised; no tax, clinical, insurance or academic decision is made.",
+          "The focused test suite is extended in this batch but execution is pending CI; independent security/privacy/accessibility and domain reviews remain outstanding.",
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance."
         ],
-        "mapping_note": "Partial API metadata preview evidence only. No test execution, durable persistence, full integration, provider authorisation, security/privacy/domain approval or formal acceptance is claimed."
+        "mapping_note": "Pre-existing bounded metadata preview routes were confirmed on main and are now mapped accurately. This batch hardens finite numeric and strict ISO-date validation and adds regression tests for non-finite measurements, date formats and prohibited sensitive fields. No durable persistence, dedicated UI, provider integration, security/privacy/domain approval or formal acceptance is claimed."
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
