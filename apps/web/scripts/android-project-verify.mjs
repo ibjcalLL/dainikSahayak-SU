@@ -45,7 +45,9 @@ if (minSdkMatches.length === 0) {
 
 
 const capacitorConfigPath = join(root, "capacitor.config.ts");
-const appGradlePath = [join(androidDir, "app/build.gradle"), join(androidDir, "app/build.gradle.kts")].find(existsSync);
+const appGradlePaths = [join(androidDir, "app/build.gradle"), join(androidDir, "app/build.gradle.kts")].filter(existsSync);
+if (appGradlePaths.length > 1) failures.push("Multiple Android app Gradle build files exist; keep exactly one of build.gradle or build.gradle.kts.");
+const appGradlePath = appGradlePaths[0];
 if (existsSync(capacitorConfigPath) && appGradlePath) {
   const capacitorConfig = readFileSync(capacitorConfigPath, "utf8");
   const appGradle = readFileSync(appGradlePath, "utf8");
