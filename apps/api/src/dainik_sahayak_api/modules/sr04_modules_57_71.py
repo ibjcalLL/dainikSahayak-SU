@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 import unicodedata
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 router = APIRouter(tags=["sr04-modules-57-71"])
@@ -139,6 +139,75 @@ def prepare(module: str, payload: WorkflowInput) -> dict[str, Any]:
         "notification_status": "not_scheduled",
         "formal_acceptance": "not_accepted",
         "notice": "Validated preview only. No durable save, provider verification, external submission, payment, dispatch or notification occurred.",
+    }
+
+
+class SeedFertilizerQuote(BaseModel):
+    """One user-entered market quote; it is not a verified seller or product listing."""
+    model_config = ConfigDict(extra="forbid")
+    product: str = Field(min_length=2, max_length=120)
+    market: str = Field(min_length=2, max_length=120)
+    location: str = Field(min_length=2, max_length=120)
+    seller_label: str = Field(min_length=2, max_length=120)
+    price: Decimal = Field(gt=0, max_digits=14, decimal_places=2)
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+    quantity: Decimal = Field(gt=0, max_digits=12, decimal_places=3)
+    unit: str = Field(min_length=1, max_length=24)
+    quote_date: date
+
+    @field_validator("product", "market", "location", "seller_label", "unit")
+    @classmethod
+    def clean_quote_text(cls, value: str) -> str:
+        cleaned = unicodedata.normalize("NFC", value).strip()
+        if not cleaned or any(unicodedata.category(c) in {"Cc", "Cs", "Cf"} for c in cleaned):
+            raise ValueError("Quote labels must be bounded plain text.")
+        return cleaned
+
+class SeedFertilizerComparisonRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    quotes: list[SeedFertilizerQuote] = Field(min_length=2, max_length=30)
+
+    @field_validator("quotes")
+    @classmethod
+    def compatible_quotes(cls, quotes: list[SeedFertilizerQuote]) -> list[SeedFertilizerQuote]:
+        for attribute in ("product", "market", "location", "currency", "unit"):
+            values = {getattr(q, attribute).casefold() for q in quotes}
+            if len(values) != 1:
+                raise ValueError(f"All quotes must use the same {attribute} to be comparable.")
+        if len({(q.seller_label.casefold(), q.quote_date) for q in quotes}) != len(quotes):
+            raise ValueError("Duplicate seller/date quotes are not allowed.")
+        return quotes
+
+@router.post("/api/v1/modules/mod_57/compare-quotes")
+def compare_seed_fertilizer_quotes(payload: SeedFertilizerComparisonRequest) -> dict:
+    """Compare only user-entered price-per-unit values without seller endorsement."""
+    today = date.today()
+    ranked = []
+    for quote in payload.quotes:
+        if quote.quote_date > today:
+            raise HTTPException(status_code=422, detail="quote_date cannot be in the future.")
+        per_unit = quote.price / quote.quantity
+        age_days = (today - quote.quote_date).days
+        ranked.append({
+            "product": quote.product, "market": quote.market, "location": quote.location,
+            "seller_label": quote.seller_label, "quoted_price": str(quote.price),
+            "currency": quote.currency, "quantity": str(quote.quantity), "unit": quote.unit,
+            "price_per_unit": str(per_unit.quantize(Decimal("0.0001"))),
+            "quote_date": quote.quote_date.isoformat(), "quote_age_days": age_days,
+            "freshness": "fresh_within_30_days" if age_days <= 30 else "stale_over_30_days",
+            "seller_verified": False, "product_quality_verified": False,
+        })
+    ranked.sort(key=lambda item: Decimal(item["price_per_unit"]))
+    for rank, item in enumerate(ranked, start=1):
+        item["price_rank"] = rank
+    return {
+        "module_code": "mod_57", "comparison_basis": "user_supplied_price_per_unit_only",
+        "quotes": ranked, "lowest_quoted_price_per_unit": ranked[0]["price_per_unit"],
+        "currency": ranked[0]["currency"], "unit": ranked[0]["unit"],
+        "market_data_fetched": False, "seller_verified": False,
+        "quality_or_registration_verified": False, "purchase_recommended": False,
+        "persisted": False, "formal_acceptance": "not_accepted",
+        "notice": "Price comparison of user-entered quotes only. Check current local rates, seller identity, product label, quality and registration independently before purchase.",
     }
 
 def _endpoint(module: str):
