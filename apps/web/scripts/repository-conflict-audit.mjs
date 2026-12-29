@@ -21,6 +21,7 @@ const conflictBase = /^\|{7}(?: .*)?$/;
 const conflictFindings = [];
 const duplicateImportFindings = [];
 const duplicateRouteFindings = [];
+const duplicateTopLevelPythonDeclarationFindings = [];
 const duplicateCandidates = new Map();
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 let scannedFiles = 0;
@@ -50,6 +51,21 @@ function inspectFile(path) {
   const lines = content.split(/\r?\n/);
   const imports = new Map();
   const registrations = new Map();
+  const topLevelPythonDeclarations = new Map();
+
+  if (extension === ".py") {
+    for (let index = 0; index < lines.length; index += 1) {
+const declaration = lines[index].match(/^(?:async\s+)?(?:def|class)\s+([A-Za-z_][A-Za-z0-9_]*)\b/);
+      if (!declaration) continue;
+      const name = declaration[1];
+      const previous = topLevelPythonDeclarations.get(name);
+      if (previous !== undefined) {
+        duplicateTopLevelPythonDeclarationFindings.push(`${relative(targetRoot, path)}:${previous}/${index + 1} repeated top-level Python declaration ${name}`);
+      } else {
+        topLevelPythonDeclarations.set(name, index + 1);
+      }
+    }
+  }
 
   if (duplicateCheckExtensions.has(extension)) {
     for (let index = 0; index < lines.length; index += 1) {
@@ -173,6 +189,13 @@ if (duplicateRouteFindings.length) {
   for (const finding of duplicateRouteFindings) console.error(`  ${finding}`);
 } else {
   console.log("PASS no exact duplicate route registrations detected.");
+}
+
+if (duplicateTopLevelPythonDeclarationFindings.length) {
+  console.warn("WARN repeated top-level Python declarations (review scope/conditional definitions before removal):");
+  for (const finding of duplicateTopLevelPythonDeclarationFindings) console.warn(`  ${finding}`);
+} else {
+  console.log("PASS no repeated top-level Python declarations detected.");
 }
 
 if (conflictFindings.length || duplicateImportFindings.length || duplicateRouteFindings.length) {
