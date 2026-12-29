@@ -206,3 +206,20 @@ def test_crop_input_estimator_exposes_exact_money_strings():
     assert result["estimated_fertilizer_cost_exact_inr"] == "0.00"
     assert result["estimated_total_input_cost_exact_inr"] == "0.02"
     assert result["estimated_cost_per_acre_exact_inr"] == "0.20"
+
+
+def test_crop_input_estimator_reports_exact_paise_for_fractional_area_and_unit_prices():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_14/estimate", json={
+            "land_area_acres": "0.1",
+            "seed_rate_kg_per_acre": "1",
+            "seed_price_per_kg": "0.15",
+            "fertilizer_rate_kg_per_acre": "0",
+            "fertilizer_price_per_kg": "0",
+            "other_cost_per_acre": "0.05",
+        })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["estimated_seed_cost_exact_inr"] == "0.02"
+    assert result["estimated_total_input_cost_exact_inr"] == "0.02"
+    assert result["estimated_cost_per_acre_exact_inr"] == "0.20"
