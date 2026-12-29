@@ -1,15 +1,8 @@
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 import pytest
 
 from dainik_sahayak_api.modules.lost_cheque_atm_incident import router
 
 
-@pytest.fixture
-def client():
-    app = FastAPI()
-    app.include_router(router)
-    return TestClient(app)
 
 
 def test_lost_card_preparation_uses_masked_reference_and_disclaims_bank_action(client):
