@@ -4,7 +4,7 @@ These endpoints validate and prepare user-controlled workflows. They deliberatel
 not claim durable persistence, notification delivery, official submission, OCR,
 speech recognition, crop diagnosis, or live weather data.
 """
-from datetime import date, datetime, timezone
+from datetime import date
 from typing import Literal
 from urllib.parse import urlsplit
 import re
@@ -61,6 +61,8 @@ class DocumentExpiryRequest(BaseModel):
             raise ValueError("Expiry date must be after issue date.")
         if any(day < 0 or day > 365 for day in self.reminder_offsets_days):
             raise ValueError("Reminder offsets must be between 0 and 365 days.")
+        if any(self.expiry_date.toordinal() - day < 1 for day in self.reminder_offsets_days):
+            raise ValueError("Reminder date cannot precede the supported calendar range.")
         if len(set(self.reminder_offsets_days)) != len(self.reminder_offsets_days):
             raise ValueError("Reminder offsets must be unique.")
         return self
@@ -455,7 +457,7 @@ def record_crop_observation(payload: CropObservationRequest) -> dict:
     return {"module_code": "mod_55", "crop": payload.crop,
             "growth_stage": payload.growth_stage, "coarse_location": payload.coarse_location,
             "observed_date": payload.observed_date.isoformat(), "symptoms": payload.symptoms,
-            "image_upload_authorised": payload.image_consent,
+            "image_upload_consent_recorded": payload.image_consent,
             "candidate_diagnoses": [], "diagnostic_model_invoked": False,
             "treatment_recommendation": None, "expert_referral_required": True,
             "persisted": False,

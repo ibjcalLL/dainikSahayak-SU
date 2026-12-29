@@ -3463,15 +3463,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_43 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_43 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_43. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_43. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -3497,15 +3499,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_43 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_43 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_43. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_43. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -3517,8 +3521,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_evidence_paths": [
@@ -3550,15 +3555,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_44 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_44 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_44. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_44. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -3584,15 +3591,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_44 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_44 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_44. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_44. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -3604,8 +3613,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_evidence_paths": [
@@ -3637,15 +3647,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_45 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_45 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_45. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_45. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -3671,15 +3683,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_45 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_45 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_45. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_45. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -3691,8 +3705,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_evidence_paths": [
@@ -3724,15 +3739,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_46 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_46 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_46. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_46. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -3758,15 +3775,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_46 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_46 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_46. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_46. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -3778,8 +3797,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_evidence_paths": [
@@ -3811,15 +3831,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_47 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_47 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_47. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_47. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -3846,15 +3868,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_47 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_47 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_47. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_47. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -3866,8 +3890,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -3901,15 +3926,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_48 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_48 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_48. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_48. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -3936,15 +3963,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_48 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_48 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_48. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_48. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -3956,8 +3985,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -3991,15 +4021,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_49 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_49 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_49. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_49. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -4026,15 +4058,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_49 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_49 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_49. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_49. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -4046,8 +4080,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -4086,15 +4121,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_50 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_50 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_50. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_50. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -4121,15 +4158,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_50 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_50 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_50. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_50. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -4141,8 +4180,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -4176,15 +4216,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_51 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_51 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_51. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_51. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -4211,15 +4253,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_51 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_51 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_51. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_51. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -4231,8 +4275,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -4266,15 +4311,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_52 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_52 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_52. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_52. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -4301,15 +4348,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_52 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_52 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_52. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_52. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -4321,8 +4370,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -4356,15 +4406,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_53 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_53 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_53. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_53. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -4391,15 +4443,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_53 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_53 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_53. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_53. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -4411,8 +4465,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -4446,15 +4501,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_54 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_54 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_54. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_54. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -4481,15 +4538,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_54 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_54 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_54. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_54. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -4501,8 +4560,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -4536,15 +4596,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_55 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_55 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_55. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_55. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -4571,15 +4633,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_55 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_55 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_55. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_55. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -4591,8 +4655,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
@@ -4626,15 +4691,17 @@
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Module-specific mod_56 validation and preparation endpoint; see explicit capability limitations in API response."
+          "exists_on_baseline": false,
+          "scope": "Module-specific mod_56 validation and preparation endpoint; see explicit capability limitations in API response.",
+          "exists_on_branch": true
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_sr04_modules_43_56.py",
-          "exists_on_baseline": true,
-          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_56. CI execution pending."
+          "exists_on_baseline": false,
+          "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_56. CI execution pending.",
+          "exists_on_branch": true
         }
       ],
       "ui_paths": [],
@@ -4661,15 +4728,17 @@
         "source_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Module-specific mod_56 validation and preparation endpoint; see explicit capability limitations in API response."
+            "exists_on_baseline": false,
+            "scope": "Module-specific mod_56 validation and preparation endpoint; see explicit capability limitations in API response.",
+            "exists_on_branch": true
           }
         ],
         "test_paths": [
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_56. CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Dedicated route, validation, safety-boundary and no-false-success tests for mod_56. CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "ui_paths": [],
@@ -4681,8 +4750,9 @@
           },
           {
             "path": "apps/api/tests/test_sr04_modules_43_56.py",
-            "exists_on_baseline": true,
-            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending."
+            "exists_on_baseline": false,
+            "scope": "Route registration, workflow outputs, input validation and safety boundaries tested; CI execution pending.",
+            "exists_on_branch": true
           }
         ],
         "dependency_audit": {
