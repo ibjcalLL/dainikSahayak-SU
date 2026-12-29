@@ -54,7 +54,6 @@ const android = {
   ci_build_tools: workflow.match(/build-tools;([0-9.]+)/)?.[1] || null,
   app_id: appGradle.match(/applicationId\s+"([^"]+)"/)?.[1] || null,
   namespace: appGradle.match(/namespace\s*=\s*"([^"]+)"/)?.[1] || null,
-  manifest_permissions: [...manifest.matchAll(/<uses-permission android:name="([^"]+)"/g)].map((match) => match[1]),
   signed_release: "not_configured_or_verified_by_debug_workflow", device_acceptance: "not_verified"
 };
 android.checks = {
