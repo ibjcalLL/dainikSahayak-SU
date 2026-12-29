@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const audit=JSON.parse(readFileSync("../../docs/delivery/50-master-acceptance-matrix-freshness-audit-2026-12-29.json","utf8"));
 const master=JSON.parse(readFileSync("../../docs/delivery/29-stable-release-master-acceptance-matrix.json","utf8"));
-assert.equal(audit.audited_main_commit,"394696a329b3ef45590516994158e7021afff2c2");
+assert.equal(audit.audited_main_commit,"ee2ecfcde4d12ffd1fb7593aef64a1de9817411e");
 assert.equal(audit.matrix_source_commit,master.source_commit);
 assert.equal(audit.matrix_baseline_main_sha,master.baseline.main_sha);
 assert.equal(audit.staleness.is_stale,true);
