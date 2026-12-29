@@ -3,6 +3,7 @@ from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 router = APIRouter(prefix="/api/v1/modules/mod_23", tags=["mod_23-fee-concession-application"])
 
@@ -12,7 +13,6 @@ Circumstance = Literal["financial_hardship", "single_income_household", "multipl
 
 
 
-from dainik_sahayak_api.text_safety import normalise_safe_text as _normalise_safe_text
 
 class FeeConcessionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
