@@ -190,3 +190,16 @@ def test_mandi_estimator_rejects_boolean_decimal_assumptions():
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
         assert response.status_code == 422, field
+
+
+def test_mandi_estimator_reports_negative_total_and_per_acre_loss_without_clamping():
+    payload = _payload()
+    payload["sale_price_per_quintal"] = 500
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["profit_status"] == "loss"
+    assert result["estimated_net_profit"] == "-3800.00"
+    assert result["estimated_profit_per_acre"] == "-1900.00"
+    assert result["persistence"] == "not_saved"
