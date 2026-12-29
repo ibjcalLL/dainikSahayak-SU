@@ -5,20 +5,20 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
+    "reconciled_main_commit": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
+    "source_matrix_baseline_commit": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
     "baseline_mismatch": null,
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main ad51fc65b6a9b47da984e601d23e125b7e84dd0c. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses unchanged; path presence is not functional verification.",
-    "latest_tracker_reconciliation_pr": 464,
+    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main c8243e9a660880a4ff0f0b9aba38fa303a962314. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses unchanged; path presence is not functional verification.",
+    "latest_tracker_reconciliation_pr": 474,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
     "evidence_audit_note": "Current authoritative matrices retain SR-03 37 partial_evidence_only + 1 not_verified; SR-04 31 partial_evidence_only + 71 not_verified; 0/140 formally accepted. Path presence is not functional verification.",
     "current_main_path_audit": {
-      "audited_main_commit": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
+      "audited_main_commit": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
       "capability_unique_paths": 78,
       "capability_paths_present": 78,
       "capability_paths_missing": 0,
@@ -219,6 +219,12 @@
         "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/473",
         "scope": "mod_15 exact break-even paise reconciliation",
         "disposition": "merged; relevant PR checks passed; regression/evidence increment only; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 474,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/474",
+        "scope": "Final n4 merged work and refresh 140-item evidence",
+        "disposition": "merged; current main provenance refreshed; no item-level formal acceptance inferred"
       }
     ]
   },
