@@ -100,11 +100,11 @@ def test_udyam_prepare_rejects_control_characters_and_blank_fields():
     assert "Bengal" not in unsafe.text
 
 
-def test_udyam_prepare_rejects_unapproved_language():
+def test_udyam_prepare_rejects_unsupported_language():
     with TestClient(app) as client:
         response = client.post(
             "/api/v1/modules/mod_33/prepare",
-            json=_payload(language="bn"),
+            json=_payload(language="ta"),
         )
 
     assert response.status_code == 422
