@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const css = await readFile(new URL("../src/indic-fonts.css", import.meta.url), "utf8");
+const main = await readFile(new URL("../src/main.tsx", import.meta.url), "utf8");
+const families = ["Noto+Sans+Bengali","Noto+Sans+Devanagari","Noto+Sans+Gujarati","Noto+Sans+Gurmukhi","Noto+Sans+Oriya","Noto+Sans+Tamil","Noto+Sans+Telugu","Noto+Sans+Kannada","Noto+Sans+Malayalam","Noto+Sans+Sinhala","Noto+Sans+Meetei+Mayek","Noto+Sans+Ol+Chiki","Noto+Nastaliq+Urdu","Noto+Sans+Arabic","Noto+Sans+Symbols+2"];
+for (const family of families) assert.ok(html.includes(family), `missing Google font family: ${family}`);
+for (const lang of ["bn","hi","gu","pa","or","ta","te","kn","ml","si","mni","sat","ur","ar"]) assert.ok(css.includes(`:lang(${lang})`), `missing script fallback: ${lang}`);
+assert.ok(css.includes("system-ui, sans-serif"), "offline system fallback is required");
+assert.ok(main.includes('import "./indic-fonts.css"'), "font stylesheet must be loaded");
+console.log(`PASS Unicode font configuration: ${families.length} Google font families and 14 language selectors.`);
+console.log("NOTE: Configuration test only; visual glyph shaping still requires device/browser QA.");
