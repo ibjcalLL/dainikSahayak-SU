@@ -6,6 +6,7 @@ import { readBoundedResponseText } from "./boundedResponse";
 import { detectSensitiveDisclosure, normalizeAssistantQuery } from "./assistantQuery";
 import { getNetworkProfile, lowDataRequestInit } from "./networkProfile";
 import { resolveOfflineAssistantReply } from "./offlineAssistant";
+import { hasNativeSystemSpeech, nativeListen, nativeSpeak, nativeStopListening, nativeStopSpeaking } from "./systemSpeech";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
 type Result = ServiceSearchResult;
@@ -49,6 +50,8 @@ export default function AiMitra({ language }: { language: Language }) {
     requestSequence.current += 1;
     activeRequest.current?.abort();
     recognition.current?.stop();
+    void nativeStopListening().catch(() => undefined);
+    void nativeStopSpeaking().catch(() => undefined);
     window.speechSynthesis?.cancel();
   }, []);
 
@@ -57,9 +60,11 @@ export default function AiMitra({ language }: { language: Language }) {
     activeRequest.current = null;
     requestSequence.current += 1;
     recognition.current?.stop();
+    void nativeStopListening().catch(() => undefined);
     setListening(false);
     setVoicePreview("");
     window.speechSynthesis?.cancel();
+    void nativeStopSpeaking().catch(() => undefined);
     setBusy(false);
     setError("");
     setResults([]);
@@ -78,8 +83,30 @@ export default function AiMitra({ language }: { language: Language }) {
     setPhonemeInput("");
   }
 
-  function toggleVoiceInput() {
-    if (listening) { recognition.current?.stop(); setListening(false); setVoicePreview(""); return; }
+  async function toggleVoiceInput() {
+    if (listening) {
+      recognition.current?.stop();
+      if (hasNativeSystemSpeech()) void nativeStopListening().catch(() => undefined);
+      setListening(false);
+      setVoicePreview("");
+      return;
+    }
+    setError("");
+    if (hasNativeSystemSpeech()) {
+      setListening(true);
+      setVoicePreview(messages[language].listening);
+      try {
+        const transcript = await nativeListen(recognitionLocale[language]);
+        if (transcript.trim()) updateQuery(collectSpeechTranscript([{ 0: { transcript }, isFinal: true }]).final ?? transcript.trim());
+        else setError(messages[language].voiceError);
+      } catch {
+        setError(messages[language].voiceError);
+      } finally {
+        setListening(false);
+        setVoicePreview("");
+      }
+      return;
+    }
     const speechWindow = window as SpeechWindow;
     const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
     if (!Recognition) { setError(messages[language].voiceUnavailable); return; }
@@ -97,7 +124,6 @@ export default function AiMitra({ language }: { language: Language }) {
       instance.onerror = () => { setListening(false); setVoicePreview(""); recognition.current = null; setError(messages[language].voiceError); };
       instance.onend = () => { setListening(false); setVoicePreview(""); recognition.current = null; };
       recognition.current = instance;
-      setError("");
       instance.start();
       setListening(true);
     } catch {
@@ -107,7 +133,15 @@ export default function AiMitra({ language }: { language: Language }) {
     }
   }
 
-  function speakReply() {
+  async function speakReply() {
+    if (hasNativeSystemSpeech()) {
+      try {
+        const spoken = await nativeSpeak(reply, recognitionLocale[language]);
+        if (spoken) return;
+      } catch {
+        // Fall through to the browser speech engine when Android has no voice data.
+      }
+    }
     if (!("speechSynthesis" in window)) { setError(messages[language].voiceUnavailable); return; }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(reply);
