@@ -5,7 +5,7 @@ const audit = read("../../docs/delivery/50-master-acceptance-matrix-freshness-au
 const master = read("../../docs/delivery/29-stable-release-master-acceptance-matrix.json");
 const capability = read("../../docs/delivery/stable-release-capability-evidence-matrix.json");
 const moduleMatrix = read("../../docs/delivery/stable-release-module-acceptance-matrix.json");
-assert.equal(audit.audited_main_commit, "ad51fc65b6a9b47da984e601d23e125b7e84dd0c");
+assert.equal(audit.audited_main_commit, "9d74a75bb01d2db27d6310e649c27756cb1dd370");
 assert.equal(audit.matrix_source_commit, master.source_commit);
 assert.equal(audit.matrix_baseline_main_sha, master.baseline.main_sha);
 assert.equal(audit.staleness.is_stale, false);
@@ -24,7 +24,7 @@ assert.equal(master.baseline.module_inventory.module_artifact_evidence.modules_w
 assert.equal(master.baseline.capability_inventory.capabilities_with_source_and_test_paths,38);
 assert.deepEqual(master.baseline.android.manifest_permissions,["android.permission.INTERNET","android.permission.RECORD_AUDIO"]);
 assert.equal(master.baseline.android.allow_backup, false);
-assert.deepEqual(master.baseline.pull_requests,{created:473,merged:444,closed_unmerged:29,open:0});
+assert.deepEqual(master.baseline.pull_requests,{created:475,merged:446,closed_unmerged:29,open:0});
 assert.equal(master.modules.filter(item=>item.formal_acceptance==="accepted").length,0);
 assert.equal(master.capabilities.filter(item=>item.formal_acceptance==="accepted").length,0);
 console.log("master acceptance matrix freshness and 140-item authoritative parity: passed");
