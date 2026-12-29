@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const tracker=JSON.parse(readFileSync("../../docs/delivery/43-140-item-reconciliation-and-cross-workstream-tracker.json","utf8"));
+const item=tracker.workstreams.find(x=>x.id==="WS-INTL");
+assert.ok(item);
+assert.equal(item.status,"planned_not_implemented_or_verified");
+assert.ok(item.scope.some(x=>x.includes("Country-by-country rollout criteria")));
+assert.ok(item.scope.some(x=>x.includes("RTL and language QA")));
+assert.ok(item.scope.some(x=>x.includes("Currency, number, date, timezone and calendar conventions")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("country readiness dossier")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("RTL test corpus")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("tax, timezones and formats")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("Legal/privacy/data transfer/payment/provider approvals")));
+assert.ok(item.evidence_required.some(x=>x.includes("Country tax/payment/legal assessments")));
+console.log("WS-INTL country-by-country readiness gates: passed");
