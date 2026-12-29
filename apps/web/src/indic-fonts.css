@@ -1,5 +1,5 @@
-/* Indic coverage: prefer the platform's installed Noto families so shaping works offline.
-   Android's Noto fallback covers the major Indic Unicode blocks; fonts are not downloaded at runtime. */
+/* Script-aware Noto fallbacks. Google Fonts provides web-optimized WOFF2 online;
+   installed platform Noto families keep text readable offline. */
 :lang(bn), :lang(as) { font-family: "Noto Sans Bengali", "Noto Sans", "Nirmala UI", system-ui, sans-serif; }
 :lang(hi), :lang(mr), :lang(ne), :lang(sa), :lang(kok) { font-family: "Noto Sans Devanagari", "Noto Sans", "Nirmala UI", system-ui, sans-serif; }
 :lang(gu) { font-family: "Noto Sans Gujarati", "Noto Sans", system-ui, sans-serif; }
@@ -12,7 +12,10 @@
 :lang(si) { font-family: "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif; }
 :lang(mni) { font-family: "Noto Sans Meetei Mayek", "Noto Sans", system-ui, sans-serif; }
 :lang(sat) { font-family: "Noto Sans Ol Chiki", "Noto Sans", system-ui, sans-serif; }
-:lang(ur), :lang(ar) { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Noto Sans Arabic", system-ui, sans-serif; }
+:lang(ur) { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Noto Sans Arabic", "Noto Sans", system-ui, sans-serif; }
+:lang(ar) { font-family: "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif; }
+:lang(en), :lang(bn-Latn), :lang(hi-Latn) { font-family: "Noto Sans", Inter, system-ui, sans-serif; }
+:lang(bn), :lang(as), :lang(hi), :lang(mr), :lang(ne), :lang(sa), :lang(kok), :lang(gu), :lang(pa), :lang(or), :lang(od), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(si), :lang(mni), :lang(sat) { font-feature-settings: "kern" 1, "liga" 1; }
 .indic-text, .ai-mitra-reply, .service-search-results { unicode-bidi: plaintext; overflow-wrap: anywhere; }
 .voice-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
 .voice-controls button { min-height: 42px; border: 1px solid #c9d9d1; border-radius: 11px; padding: 0 13px; background: #f4faf6; color: #175b47; font-weight: 700; cursor: pointer; }
