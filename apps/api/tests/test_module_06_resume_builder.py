@@ -99,9 +99,9 @@ def test_resume_draft_omits_absent_optional_experience():
  
 def test_resume_draft_rejects_null_and_bidi_override_characters():
     for field, value in (
-        ("full_name", "Asha\\u0000Das"),
-        ("professional_summary", "Reliable\\u202e assistant"),
-        ("skills", "Hindi\\u2066; English\\u2069"),
+        ("full_name", "Asha\u0000Das"),
+        ("professional_summary", "Reliable\u202e assistant"),
+        ("skills", "Hindi\u2066; English\u2069"),
     ):
         with TestClient(app) as client:
             response = client.post("/api/v1/modules/mod_06/draft", json=_valid_resume(**{field: value}))
@@ -111,11 +111,11 @@ def test_resume_draft_rejects_null_and_bidi_override_characters():
 def test_resume_draft_normalizes_unicode_and_preserves_indic_joiners():
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_06/draft", json=_valid_resume(
-            full_name="Cafe\\u0301 Das",
-            skills="বাংলা\\u200d ভাষা; हिंदी\\u200c पाठ",
+            full_name="Cafe\u0301 Das",
+            skills="বাংলা\u200d भाषा; हिंदी\u200c पाठ",
         ))
     assert response.status_code == 200
     result = response.json()["editable_resume"]
     assert "Café Das" in result
-    assert "বাংলা\\u200d ভাষা" in result
-    assert "हिंदी\\u200c पाठ" in result
+    assert "বাংলা\u200d भाषा" in result
+    assert "हिंदी\u200c पाठ" in result

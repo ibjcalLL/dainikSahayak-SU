@@ -10,8 +10,8 @@ def _clean_resume_text(value: str) -> str:
     cleaned = unicodedata.normalize("NFC", value).strip()
     if any(
         unicodedata.category(character) == "Cs"
-        or (unicodedata.category(character) == "Cc" and character not in "\\n\\r\\t")
-        or (unicodedata.category(character) == "Cf" and character not in {"\\u200c", "\\u200d"})
+        or (unicodedata.category(character) == "Cc" and character not in "\n\r\t")
+        or (unicodedata.category(character) == "Cf" and character not in {"\u200c", "\u200d"})
         for character in cleaned
     ):
         raise ValueError("Resume text contains unsupported control or invisible formatting characters")
