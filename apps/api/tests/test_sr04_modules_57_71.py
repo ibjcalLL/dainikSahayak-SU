@@ -99,3 +99,43 @@ def test_module_57_ranks_with_full_precision_before_rounding_display():
     assert [item["seller_label"] for item in quotes] == ["Seller B", "Seller A"]
     assert [item["price_per_unit"] for item in quotes] == ["0.0100", "0.0100"]
     assert [item["price_rank"] for item in quotes] == [1, 2]
+
+def test_module_57_marks_quotes_stale_after_thirty_days():
+    from datetime import date, timedelta
+
+    today = date.today()
+    base = {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller A","price":"300","currency":"INR","quantity":"1","unit":"bag"}
+    recent = {**base, "quote_date":(today - timedelta(days=30)).isoformat()}
+    stale = {**base, "seller_label":"Seller B", "quote_date":(today - timedelta(days=31)).isoformat()}
+    response = client.post("/api/v1/modules/mod_57/compare-quotes", json={"quotes":[recent, stale]})
+
+    assert response.status_code == 200
+    quotes = {item["seller_label"]: item for item in response.json()["quotes"]}
+    assert quotes["Seller A"]["quote_age_days"] == 30
+    assert quotes["Seller A"]["freshness"] == "fresh_within_30_days"
+    assert quotes["Seller B"]["quote_age_days"] == 31
+    assert quotes["Seller B"]["freshness"] == "stale_over_30_days"
+
+
+def test_module_57_rejects_duplicate_seller_quotes_for_same_date():
+    from datetime import date
+
+    quote = {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller A","price":"300","currency":"INR","quantity":"1","unit":"bag","quote_date":date.today().isoformat()}
+    duplicate = {**quote, "price":"310"}
+    response = client.post("/api/v1/modules/mod_57/compare-quotes", json={"quotes":[quote, duplicate]})
+    assert response.status_code == 422
+
+
+def test_module_57_comparison_is_explicitly_non_persistent_and_unverified():
+    response = client.post("/api/v1/modules/mod_57/compare-quotes", json={"quotes": [
+        {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller A","price":"300","currency":"INR","quantity":"1","unit":"bag","quote_date":"2026-12-29"},
+        {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller B","price":"310","currency":"INR","quantity":"1","unit":"bag","quote_date":"2026-12-29"}
+    ]})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["persisted"] is False
+    assert body["market_data_fetched"] is False
+    assert body["seller_verified"] is False
+    assert body["quality_or_registration_verified"] is False
+    assert body["purchase_recommended"] is False
+    assert body["formal_acceptance"] == "not_accepted"
