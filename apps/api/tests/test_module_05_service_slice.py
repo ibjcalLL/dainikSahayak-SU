@@ -1,15 +1,8 @@
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 import pytest
 
 from dainik_sahayak_api.modules.lost_property_complaint_draft import router
 
 
-@pytest.fixture
-def client():
-    app = FastAPI()
-    app.include_router(router)
-    return TestClient(app)
 
 
 def test_lost_property_draft_uses_only_user_facts_and_never_claims_filing(client):
