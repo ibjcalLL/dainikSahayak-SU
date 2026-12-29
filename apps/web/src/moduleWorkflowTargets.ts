@@ -26,6 +26,10 @@ const MODULE_WORKFLOW_TARGETS: Readonly<Record<string, string>> = Object.freeze(
   mod_29: "#mod_29-title",
   mod_23: "#fee-concession-title",
   mod_24: "#medical-leave-title",
+  mod_30: "#mod_30-title",
+  mod_31: "#mod_31-title",
+  mod_32: "#mod_32-title",
+  mod_33: "#mod_33-title",
   mod_34: "#offer-title",
 });
 
