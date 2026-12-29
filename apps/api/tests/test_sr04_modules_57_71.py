@@ -139,3 +139,10 @@ def test_module_57_comparison_is_explicitly_non_persistent_and_unverified():
     assert body["quality_or_registration_verified"] is False
     assert body["purchase_recommended"] is False
     assert body["formal_acceptance"] == "not_accepted"
+
+def test_module_57_routes_are_mounted_in_the_production_fastapi_app():
+    from dainik_sahayak_api.main import app as production_app
+
+    route_paths = {route.path for route in production_app.routes}
+    assert "/api/v1/modules/mod_57/compare-quotes" in route_paths
+    assert "/api/v1/modules/mod_57/prepare" in route_paths
