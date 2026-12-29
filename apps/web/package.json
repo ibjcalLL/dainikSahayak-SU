@@ -71,7 +71,8 @@
     "test:language-contract": "node --experimental-strip-types scripts/language-contract-test.mjs",
     "test:android-project-verify": "node scripts/android-project-verify-test.mjs",
     "audit:duplicate-object-keys": "node scripts/duplicate-object-key-audit.mjs",
-    "test:duplicate-object-keys": "node scripts/duplicate-object-key-audit-test.mjs"
+    "test:duplicate-object-keys": "node scripts/duplicate-object-key-audit-test.mjs",
+    "test:integration-readiness": "node --experimental-strip-types scripts/integration-readiness-test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
