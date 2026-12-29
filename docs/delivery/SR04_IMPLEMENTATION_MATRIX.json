@@ -4,19 +4,20 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
+    "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
     "audit_date": "2026-12-29",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
+    "main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
     "path_revalidation": {
-      "audited_main_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
-      "method": "Git tree exact-path existence check for every path reference nested under all 38/102 item records, including specification, source, test, UI, integration and mapping evidence paths",
-      "unique_referenced_paths": 193,
+      "audited_main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+      "method": "Exact Git tree blob-path existence check for all nested path references in all item records, including specification, source, test, UI, integration and related evidence paths.",
+      "unique_referenced_paths": 207,
       "missing_paths": 0,
-      "implementation_statuses_changed": 0,
+      "missing_path_list": [],
+      "implementation_statuses_changed": 11,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path existence only; no content, execution, runtime, integration, security, privacy, domain review or formal acceptance is inferred."
+      "limitation": "Path existence and evidence mapping only; no test execution, runtime, functionality, integration, security/privacy or formal acceptance is inferred."
     }
   },
   "scope": {
@@ -126,33 +127,68 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/bank_kyc_update.py",
+          "exists_on_baseline": true,
+          "scope": "Bank KYC/mobile-change preparation checklist and editable draft only; no bank identity verification, account update, persistence or submission."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_02_bank_kyc_update.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_02-bank-kyc-update-mobile-number-change.md",
         "specification_review": "Reviewed the complete detailed specification blob 1c85a17e767563c38bcc64b2dd1fd611d7a72d91 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
         "specification_commit_blob": "1c85a17e767563c38bcc64b2dd1fd611d7a72d91",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/bank_kyc_update.py",
+            "exists_on_baseline": true,
+            "scope": "Bank KYC/mobile-change preparation checklist and editable draft only; no bank identity verification, account update, persistence or submission."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_02_bank_kyc_update.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_module_02_bank_kyc_update.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -160,16 +196,14 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No module-specific backend source, test or UI component found; no API router or web registration.",
-          "No bank-specific current checklist source or authorised bank channel integration; no identity verification/account change capability.",
-          "Critical-risk banking/privacy/domain review and provider authorisation remain pending; secrets/OTP must remain excluded.",
-          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
-          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
-          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
-          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+          "Bank KYC/mobile-change preparation checklist and editable draft only; no bank identity verification, account update, persistence or submission.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+      },
+      "notes": "partial_evidence_only: Bank KYC/mobile-change preparation checklist and editable draft only; no bank identity verification, account update, persistence or submission."
     },
     {
       "module_id": "mod_03",
@@ -181,43 +215,68 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/lost_cheque_atm_incident.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation."
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_module_03_service_slice.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_03-lost-cheque-atm-card-block-request.md",
         "specification_review": "Reviewed the complete detailed specification blob 821b6330aebd55b0b439e1415eccc851a4a813b0 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
         "specification_commit_blob": "821b6330aebd55b0b439e1415eccc851a4a813b0",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/lost_cheque_atm_incident.py",
+            "exists_on_baseline": true,
+            "scope": "Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_03_service_slice.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_initial_module_router_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -225,16 +284,14 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No module-specific backend source, test or UI component found; no API router or web registration.",
-          "No verified issuer emergency directory or card-block workflow/handoff; no provider confirmation or transaction/status evidence.",
-          "Critical-risk banking/security review, incident-response tests and provider authorisation remain pending.",
-          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
-          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
-          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
-          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+          "Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+      },
+      "notes": "partial_evidence_only: Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation."
     },
     {
       "module_id": "mod_04",
@@ -246,43 +303,68 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/rent_agreement_draft.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration."
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_module_04_service_slice.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_04-house-shop-rent-agreement-draft.md",
         "specification_review": "Reviewed the complete detailed specification blob 3eecce5c9b0aa4fb901dfad7135f53140e59b03c and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
         "specification_commit_blob": "3eecce5c9b0aa4fb901dfad7135f53140e59b03c",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/rent_agreement_draft.py",
+            "exists_on_baseline": true,
+            "scope": "Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_04_service_slice.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_initial_module_router_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -290,16 +372,14 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No module-specific backend source, test or UI component found; no API router or web registration.",
-          "No jurisdiction-reviewed rental agreement templates/clauses, legal source governance or legal review.",
-          "No draft lifecycle/export workflow, privacy review or legal-specialist acceptance evidence.",
-          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
-          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
-          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
-          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+          "Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+      },
+      "notes": "partial_evidence_only: Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration."
     },
     {
       "module_id": "mod_05",
@@ -311,43 +391,68 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/lost_property_complaint_draft.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Police complaint draft slice only; no police submission, acknowledgement or case tracking."
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_module_05_service_slice.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_05-lost-mobile-document-police-complaint-draft.md",
         "specification_review": "Reviewed the complete detailed specification blob 82438fde2576b25005c7cf4e4852379d18f3c024 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
         "specification_commit_blob": "82438fde2576b25005c7cf4e4852379d18f3c024",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/lost_property_complaint_draft.py",
+            "exists_on_baseline": true,
+            "scope": "Police complaint draft slice only; no police submission, acknowledgement or case tracking."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_05_service_slice.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_initial_module_router_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -355,16 +460,14 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No module-specific backend source, test or UI component found; no API router or web registration.",
-          "No verified police/public-safety source directory, jurisdiction-specific guidance or official-channel handoff.",
-          "No public-safety/legal review, privacy controls, draft lifecycle or end-to-end evidence.",
-          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
-          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
-          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
-          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+          "Police complaint draft slice only; no police submission, acknowledgement or case tracking.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+      },
+      "notes": "partial_evidence_only: Police complaint draft slice only; no police submission, acknowledgement or case tracking."
     },
     {
       "module_id": "mod_06",
@@ -455,43 +558,68 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/cash_memo_draft.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing."
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_module_07_service_slice.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_07-cash-memo-gst-ready-retail-bill.md",
         "specification_review": "Reviewed the complete detailed specification blob 9c74b765915e4579eb5cff78544008df21945d64 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
         "specification_commit_blob": "9c74b765915e4579eb5cff78544008df21945d64",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/cash_memo_draft.py",
+            "exists_on_baseline": true,
+            "scope": "Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_07_service_slice.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_initial_module_router_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -499,16 +627,14 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No module-specific backend source, test or UI component found; no API router or web registration.",
-          "No GST-ready invoice/cash-memo engine, compliant numbering/records or verified tax-rule source.",
-          "No tax/accounting specialist review, persistence, export/reconciliation or legal compliance evidence.",
-          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
-          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
-          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
-          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+          "Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+      },
+      "notes": "partial_evidence_only: Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing."
     },
     {
       "module_id": "mod_08",
@@ -520,43 +646,68 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
       "source_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/modules/customer_credit_ledger_preview.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation."
         }
       ],
       "test_paths": [
         {
           "path": "apps/api/tests/test_module_08_service_slice.py",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_08-customer-udhaar-credit-ledger-reminder.md",
         "specification_review": "Reviewed the complete detailed specification blob 28da117de8a6f98e2e21a493ce2b202fd516a00c and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
         "specification_commit_blob": "28da117de8a6f98e2e21a493ce2b202fd516a00c",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/customer_credit_ledger_preview.py",
+            "exists_on_baseline": true,
+            "scope": "Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_08_service_slice.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_initial_module_router_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -564,16 +715,14 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No module-specific backend source, test or UI component found; no API router or web registration.",
-          "No durable customer ledger, balance reconciliation, payment recording or customer-level access controls.",
-          "No compliant reminder delivery, dispute/consumer-rights workflow or accounting review.",
-          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
-          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
-          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
-          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+          "Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+      },
+      "notes": "partial_evidence_only: Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation."
     },
     {
       "module_id": "mod_09",
@@ -585,33 +734,68 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/salary_slip_preview.py",
+          "exists_on_baseline": true,
+          "scope": "Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_09_salary_slip_preview.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_09-staff-worker-monthly-salary-slip.md",
         "specification_review": "Reviewed the complete detailed specification blob a56b5c13f704875398cf24fbb359b3ce663e07e8 and all numbered sections 1–17: purpose/outcomes, scope/exclusions, functional requirements, workflow/state model, inputs/validation/outputs, data classification/lifecycle, roles/permissions/consent, offline/sync/recovery, external sources/integrations, shared-platform dependencies, AI Mitra boundaries, UX/accessibility/localisation, safety/threat controls, observability, acceptance criteria, dependencies/open decisions and release readiness. Specification remains Drafting; independent domain/security/privacy approval is pending.",
         "specification_commit_blob": "a56b5c13f704875398cf24fbb359b3ce663e07e8",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/salary_slip_preview.py",
+            "exists_on_baseline": true,
+            "scope": "Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_09_salary_slip_preview.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_modules_09_39_40_41_42_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_audit": {
           "path": "docs/delivery/30-module-dependency-evidence-audit.json",
           "status": "no_explicit_cross_module_reference_found_in_sections_10_and_16",
@@ -619,16 +803,14 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "No module-specific backend source, test or UI component found; no API router or web registration.",
-          "No payroll calculation, statutory deduction/benefit rules, payslip persistence or employee access controls.",
-          "No payroll/legal/accounting validation, source-date governance or export/approval evidence.",
-          "No module-specific API router registration or App.tsx component import/render was found in the audited source.",
-          "No explicit cross-module reference was found in dependency-audit sections 10 and 16; conceptual dependencies outside those sections remain possible.",
-          "Draft specification acceptance criteria are not evidence of executed tests; test execution, security/privacy/accessibility/localisation/performance review and formal acceptance remain unverified.",
-          "Shared capability IDs/statuses in the specification remain proposals pending WP-03 owner and architecture reconciliation."
+          "Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval fields and formal_acceptance are preserved; mapping does not establish implementation, test execution, integration, acceptance or release readiness."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+      },
+      "notes": "partial_evidence_only: Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence."
     },
     {
       "module_id": "mod_10",
@@ -2935,45 +3117,80 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R2 — Elevated (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/grocery_shopping_manager.py",
+          "exists_on_baseline": true,
+          "scope": "Shopping-list and user-estimated subtotal preview only; no verified retailer pricing, orders, payment or persistence."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_39_shopping_manager.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_39-grocery-household-shopping-manager.md",
         "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/grocery_shopping_manager.py",
+            "exists_on_baseline": true,
+            "scope": "Shopping-list and user-estimated subtotal preview only; no verified retailer pricing, orders, payment or persistence."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_39_shopping_manager.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_modules_09_39_40_41_42_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_evidence_paths": [
           "docs/architecture/03-module-dependency-and-integration-matrix.md",
           "docs/delivery/30-module-dependency-evidence-audit.json"
         ],
         "evidence_gaps": [
-          "No dedicated module-specific API source artifact found in repository tree.",
-          "No dedicated module-specific API test artifact found in repository tree.",
-          "No dedicated module-specific web UI component found in repository tree.",
-          "No module-specific API router registration found in main.py.",
-          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
-          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+          "Shopping-list and user-estimated subtotal preview only; no verified retailer pricing, orders, payment or persistence.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "notes": "partial_evidence_only: Shopping-list and user-estimated subtotal preview only; no verified retailer pricing, orders, payment or persistence."
     },
     {
       "module_id": "mod_40",
@@ -2985,45 +3202,80 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R2 — Elevated (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/family_calendar.py",
+          "exists_on_baseline": true,
+          "scope": "Timezone-aware event preview only; no calendar persistence/sync, invitation or notification scheduling."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_40_family_calendar.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_40-family-calendar-reminder-centre.md",
         "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/family_calendar.py",
+            "exists_on_baseline": true,
+            "scope": "Timezone-aware event preview only; no calendar persistence/sync, invitation or notification scheduling."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_40_family_calendar.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_modules_09_39_40_41_42_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_evidence_paths": [
           "docs/architecture/03-module-dependency-and-integration-matrix.md",
           "docs/delivery/30-module-dependency-evidence-audit.json"
         ],
         "evidence_gaps": [
-          "No dedicated module-specific API source artifact found in repository tree.",
-          "No dedicated module-specific API test artifact found in repository tree.",
-          "No dedicated module-specific web UI component found in repository tree.",
-          "No module-specific API router registration found in main.py.",
-          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
-          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+          "Timezone-aware event preview only; no calendar persistence/sync, invitation or notification scheduling.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "notes": "partial_evidence_only: Timezone-aware event preview only; no calendar persistence/sync, invitation or notification scheduling."
     },
     {
       "module_id": "mod_41",
@@ -3035,45 +3287,80 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R2 — Elevated (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/bill_reminder.py",
+          "exists_on_baseline": true,
+          "scope": "Bill reminder preparation only; no durable scheduler, biller lookup, payment or notification delivery."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_41_bill_reminder.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_41-all-in-one-bill-reminder.md",
         "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/bill_reminder.py",
+            "exists_on_baseline": true,
+            "scope": "Bill reminder preparation only; no durable scheduler, biller lookup, payment or notification delivery."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_41_bill_reminder.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_modules_09_39_40_41_42_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_evidence_paths": [
           "docs/architecture/03-module-dependency-and-integration-matrix.md",
           "docs/delivery/30-module-dependency-evidence-audit.json"
         ],
         "evidence_gaps": [
-          "No dedicated module-specific API source artifact found in repository tree.",
-          "No dedicated module-specific API test artifact found in repository tree.",
-          "No dedicated module-specific web UI component found in repository tree.",
-          "No module-specific API router registration found in main.py.",
-          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
-          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+          "Bill reminder preparation only; no durable scheduler, biller lookup, payment or notification delivery.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "notes": "partial_evidence_only: Bill reminder preparation only; no durable scheduler, biller lookup, payment or notification delivery."
     },
     {
       "module_id": "mod_42",
@@ -3085,45 +3372,80 @@
       },
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R3 — High (provisional)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/modules/scheme_discovery.py",
+          "exists_on_baseline": true,
+          "scope": "Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_module_42_scheme_discovery.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
       "ui_paths": [],
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-29",
+        "mapping_status": "mapped_partial_implementation",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_42-government-scheme-discovery-assistant.md",
         "specification_review": "Reviewed against catalogue identity, purpose/scope, requirements, workflow, data handling, safety boundaries and dependency sections; detailed specialist approval remains pending.",
-        "source_paths": [],
-        "test_paths": [],
+        "source_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/modules/scheme_discovery.py",
+            "exists_on_baseline": true,
+            "scope": "Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission."
+          }
+        ],
+        "test_paths": [
+          {
+            "path": "apps/api/tests/test_module_42_scheme_discovery.py",
+            "exists_on_baseline": true,
+            "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
+          }
+        ],
         "ui_paths": [],
-        "integration_paths": [],
+        "integration_paths": [
+          {
+            "path": "apps/api/src/dainik_sahayak_api/main.py",
+            "exists_on_baseline": true,
+            "scope": "main.py imports and mounts the module router; registration only, not end-to-end UI/service acceptance."
+          },
+          {
+            "path": "apps/api/tests/test_sr04_modules_09_39_40_41_42_integration.py",
+            "exists_on_baseline": true,
+            "scope": "Integration test source checks mounted route reachability and/or workflow response boundaries; execution not independently confirmed in this audit."
+          }
+        ],
         "dependency_evidence_paths": [
           "docs/architecture/03-module-dependency-and-integration-matrix.md",
           "docs/delivery/30-module-dependency-evidence-audit.json"
         ],
         "evidence_gaps": [
-          "No dedicated module-specific API source artifact found in repository tree.",
-          "No dedicated module-specific API test artifact found in repository tree.",
-          "No dedicated module-specific web UI component found in repository tree.",
-          "No module-specific API router registration found in main.py.",
-          "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
-          "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
+          "Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission.",
+          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
+          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
+          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
-      }
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "notes": "partial_evidence_only: Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission."
     },
     {
       "module_id": "mod_43",
@@ -6533,5 +6855,13 @@
       "scope": "Mapped artifact path existence only; does not verify runtime behaviour, test execution, integration completeness, security, domain correctness or acceptance."
     }
   },
-  "current_main_sha": "11523b32233f7cae64693c8122097de8f5d2f4fc"
+  "current_main_sha": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+  "evidence_reconciliation": {
+    "audit_date": "2026-12-29",
+    "audited_main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+    "previously_not_verified": 71,
+    "reclassified_partial_evidence": 11,
+    "still_not_verified": 60,
+    "reason": "Direct source/test evidence was present in the current Git tree but missing from or not reconciled into the previous item mapping. All reclassifications are partial evidence only; integration and acceptance remain separate."
+  }
 }
