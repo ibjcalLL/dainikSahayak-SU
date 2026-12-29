@@ -3,7 +3,7 @@
 - Programme: Dainik Sahayak Supreme Ultra
 - Capability: SR-03 / 01
 - Status: Draft engineering specification; owner and specialist review pending
-- Baseline: `main` at `8a992c8815388243e5d9fc6cd179ea848e341c1f` (matrix blob SHA)
+- Baseline: `main` commit `2a3b3364e7b8e99e29d7e9f78857b4b1b12e486d`
 - Scope boundary: shared voice interaction only; this document does not claim a speech provider, production AI service, or completed module workflow.
 
 ## 1. Purpose
