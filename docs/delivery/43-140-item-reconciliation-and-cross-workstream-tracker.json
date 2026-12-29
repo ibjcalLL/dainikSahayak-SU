@@ -5,28 +5,90 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "34779129ead7c19b5c907503df2dce070ae08721",
+    "reconciled_main_commit": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "34779129ead7c19b5c907503df2dce070ae08721",
+    "source_matrix_baseline_commit": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
     "baseline_mismatch": null,
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main 34779129ead7c19b5c907503df2dce070ae08721. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses unchanged; path presence is not functional verification.",
+    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main cfdb4ffa86c109579ca18136eaef3a0b4687bad5. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses unchanged; path presence is not functional verification.",
     "latest_tracker_reconciliation_pr": 422,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
     "evidence_audit_note": "Current authoritative SR-03 and SR-04 matrices were re-read at the audited main baseline. Statuses preserved: SR-03 37 partial_evidence_only and 1 not_verified; SR-04 31 partial_evidence_only and 71 not_verified. No item formally accepted. Path presence does not promote implementation status.",
     "current_main_path_audit": {
-      "audited_main_commit": "34779129ead7c19b5c907503df2dce070ae08721",
+      "audited_main_commit": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
       "capability_unique_paths": 78,
       "capability_paths_present": 78,
       "capability_paths_missing": 0,
       "module_unique_paths": 180,
       "module_paths_present": 180,
       "module_paths_missing": 0,
-      "audit_boundary": "Exact repository tree path presence only; no status promotion or acceptance."
-    }
+      "audit_boundary": "Exact mapped source/test/specification/UI path presence only; no functional verification or acceptance."
+    },
+    "merged_pr_reconciliation": [
+      {
+        "pr": 441,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/441",
+        "scope": "140-item master matrix provenance refresh",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 442,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/442",
+        "scope": "Eight-track scope and cross-workstream reconciliation",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 443,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/443",
+        "scope": "Android application-data backup disabled pending approved recovery design",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 444,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/444",
+        "scope": "Argon2 fresh-salt regression test",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 445,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/445",
+        "scope": "AI Mitra credential-disclosure pattern coverage",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 446,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/446",
+        "scope": "Catalogue pagination boundary tests",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 447,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/447",
+        "scope": "Dashboard text scaling raised to 200 percent",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 448,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/448",
+        "scope": "Offline task local-storage privacy disclosure",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 449,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/449",
+        "scope": "Provider register secret-hygiene tests",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      },
+      {
+        "pr": 450,
+        "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/450",
+        "scope": "Customer credit-ledger preview safety tests",
+        "disposition": "merged; bounded change and CI verified; no item-level formal acceptance inferred"
+      }
+    ]
   },
   "scope": {
     "sr03": 38,

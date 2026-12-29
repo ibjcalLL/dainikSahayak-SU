@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
-  "generated_from_ref": "34779129ead7c19b5c907503df2dce070ae08721",
-  "source_commit": "34779129ead7c19b5c907503df2dce070ae08721",
+  "generated_from_ref": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
+  "source_commit": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
   "generated_at_utc": "2026-12-29T13:52:40.283Z",
   "scope": {
     "service_modules": 102,
@@ -19,18 +19,18 @@
     ]
   },
   "baseline": {
-    "main_sha": "34779129ead7c19b5c907503df2dce070ae08721",
+    "main_sha": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
     "pull_requests": {
-      "created": 440,
-      "merged": 411,
+      "created": 450,
+      "merged": 421,
       "closed_unmerged": 29,
       "open": 0
     },
     "latest_main_push_workflows": {
-      "completed_success": 6,
+      "completed_success": 5,
       "failed": 0,
       "pending": 0,
-      "status": "6 of 6 main push workflows completed successfully at the audited main commit."
+      "status": "All 5 configured main-commit workflows completed successfully at the audited main commit."
     },
     "android_reconciliation": {
       "passed": 9,
@@ -99,12 +99,12 @@
       }
     },
     "refreshed_at_utc": "2026-12-29",
-    "reconciliation_note": "Rebuilt from authoritative SR-03/SR-04 matrices and exact current-main evidence at 34779129ead7c19b5c907503df2dce070ae08721; all 140 item records synchronized. No item promoted to accepted.",
-    "audited_main_sha": "34779129ead7c19b5c907503df2dce070ae08721",
-    "latest_main_sha_at_reconciliation": "34779129ead7c19b5c907503df2dce070ae08721",
+    "reconciliation_note": "Reconciled from authoritative SR-03/SR-04 matrices and exact current-main evidence at cfdb4ffa86c109579ca18136eaef3a0b4687bad5; all 140 item records synchronized. No item promoted to accepted.",
+    "audited_main_sha": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
+    "latest_main_sha_at_reconciliation": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
     "reconciliation_date": "2026-12-29",
-    "full_tree_audit_sha": "34779129ead7c19b5c907503df2dce070ae08721",
-    "full_tree_audit_note": "Exact recursive Git tree audit at 34779129ead7c19b5c907503df2dce070ae08721: 808 blobs; SR-03 78/78 mapped paths present; SR-04 180/180 mapped paths present. Path presence is not functional verification."
+    "full_tree_audit_sha": "cfdb4ffa86c109579ca18136eaef3a0b4687bad5",
+    "full_tree_audit_note": "Exact recursive Git tree audit at cfdb4ffa86c109579ca18136eaef3a0b4687bad5: 809 blobs; SR-03 78/78 mapped paths present; SR-04 180/180 mapped paths present. Path presence is not functional verification."
   },
   "dependency_mapping": {
     "group_level_mapping": "present",
