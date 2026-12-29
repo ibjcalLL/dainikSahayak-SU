@@ -77,3 +77,11 @@ def test_malformed_principal_types_fail_closed(principal):
 ])
 def test_malformed_resource_identity_types_fail_closed(resource):
     assert not authorize_resource_action(OWNER, resource, "read", now=NOW)
+
+ 
+def test_delegated_resource_grant_expires_at_exact_instant_and_not_before():
+    expiry = NOW + timedelta(seconds=1)
+    candidate = grant(expires_at=expiry)
+    assert authorize_resource_action(DELEGATE, RESOURCE, "read", now=NOW, grant=candidate, purpose_code="family_assistance")
+    assert not authorize_resource_action(DELEGATE, RESOURCE, "read", now=expiry, grant=candidate, purpose_code="family_assistance")
+    assert not authorize_resource_action(DELEGATE, RESOURCE, "read", now=expiry + timedelta(microseconds=1), grant=candidate, purpose_code="family_assistance")
