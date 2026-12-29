@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "generated_from_ref": "main",
-  "source_commit": "28b66ce21dc91fe44b8b5c3218a5be6f77ef7217",
-  "generated_at_utc": "2026-12-27",
+  "source_commit": "d97dd6e287630107ee803a8c71b384977b97924a",
+  "generated_at_utc": "2026-12-29",
   "scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38
@@ -2906,5 +2906,14 @@
       "total_items": 140
     },
     "effect": "Application/programme owner sign-off only. This does not constitute formal technical acceptance, waive evidence gates, change implementation or integration status, or authorise provider access or release."
+  },
+  "path_audit": {
+    "audited_main_sha": "d97dd6e287630107ee803a8c71b384977b97924a",
+    "method": "Exact recursive Git tree blob-path membership check for each module specification path and each mapped API source, dedicated API test and UI component path.",
+    "unique_mapped_paths": 180,
+    "present_paths": 180,
+    "missing_paths": [],
+    "modules_checked": 102,
+    "interpretation": "Repository path presence only; it does not prove runtime behaviour, test execution, complete module implementation, integration or formal acceptance."
   }
 }
