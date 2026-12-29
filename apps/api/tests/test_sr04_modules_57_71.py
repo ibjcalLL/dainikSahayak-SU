@@ -1,0 +1,65 @@
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from dainik_sahayak_api.modules.sr04_modules_57_71 import router
+
+app = FastAPI()
+app.include_router(router)
+client = TestClient(app)
+
+CASES = {
+    "mod_57": {"product":"urea","market":"local market","location":"Nadia","quoted_price":300,"unit":"bag","quote_date":"2026-12-29"},
+    "mod_58": {"equipment":"tractor","rental_start":"2027-01-01","rental_end":"2027-01-02","location":"Nadia"},
+    "mod_59": {"species":"cattle","animal_count":2,"record_date":"2026-12-29"},
+    "mod_60": {"item":"rice","seller_label":"Seller A","price":20,"location":"Nadia"},
+    "mod_61": {"activity":"poultry","species":"chicken","stock_count":10,"record_date":"2026-12-29"},
+    "mod_62": {"contact_label":"Trusted contact","relationship_label":"family","sharing_opt_in":True},
+    "mod_63": {"document_label":"Insurance paper","document_category":"insurance","owner_label":"Self","sharing_scope":"private"},
+    "mod_64": {"asset_label":"Water pump","maintenance_task":"Inspect filter","due_date":"2027-01-01"},
+    "mod_65": {"item":"Refrigerator","category":"appliance","owner_label":"Self"},
+    "mod_66": {"task":"Clean room","assignee_label":"Member A","due_date":"2027-01-01","priority":"normal"},
+    "mod_67": {"origin":"Kolkata","destination":"Nadia","travel_date":"2027-01-01","travel_mode":"rail","traveller_count":2},
+    "mod_68": {"goal":"Read regularly","habit":"Read","frequency":"daily","start_date":"2027-01-01"},
+    "mod_69": {"occasion_label":"Birthday","occasion_date":"2027-01-01","calendar_system":"gregorian"},
+    "mod_70": {"obligation_label":"Personal loan","principal":10000,"annual_rate_percent":8,"start_date":"2026-12-01"},
+    "mod_71": {"account_label":"Savings","transaction_date":"2026-12-29","description":"Groceries","direction":"debit","amount":250,"source_type":"manual"},
+}
+
+def test_all_fifteen_module_previews_are_registered_and_fail_closed():
+    for module, fields in CASES.items():
+        response = client.post(f"/api/v1/modules/{module}/prepare", json={"fields":fields})
+        assert response.status_code == 200, (module, response.text)
+        body = response.json()
+        assert body["module_code"] == module
+        assert body["persisted"] is False
+        assert body["provider_connected"] is False
+        assert body["external_action_performed"] is False
+        assert body["formal_acceptance"] == "not_accepted"
+
+def test_unknown_fields_are_rejected():
+    response = client.post("/api/v1/modules/mod_57/prepare", json={"fields":{**CASES["mod_57"],"bank_account_number":"123"}})
+    assert response.status_code == 422
+
+def test_trusted_contact_requires_explicit_opt_in():
+    response = client.post("/api/v1/modules/mod_62/prepare", json={"fields":{**CASES["mod_62"],"sharing_opt_in":False}})
+    assert response.status_code == 422
+
+def test_document_vault_rejects_implicit_public_sharing():
+    response = client.post("/api/v1/modules/mod_63/prepare", json={"fields":{**CASES["mod_63"],"sharing_scope":"public"}})
+    assert response.status_code == 422
+
+def test_travel_mode_and_occasion_offsets_are_bounded():
+    travel = client.post("/api/v1/modules/mod_67/prepare", json={"fields":{**CASES["mod_67"],"travel_mode":"teleport"}})
+    occasion = client.post("/api/v1/modules/mod_69/prepare", json={"fields":{**CASES["mod_69"],"reminder_offsets_days":[999]}})
+    assert travel.status_code == 422
+    assert occasion.status_code == 422
+
+def test_rental_dates_and_financial_values_are_validated():
+    rental = client.post("/api/v1/modules/mod_58/prepare", json={"fields":{**CASES["mod_58"],"rental_end":"2026-12-31"}})
+    debt = client.post("/api/v1/modules/mod_70/prepare", json={"fields":{**CASES["mod_70"],"annual_rate_percent":101}})
+    assert rental.status_code == 422
+    assert debt.status_code == 422
+
+def test_account_book_direction_is_constrained():
+    response = client.post("/api/v1/modules/mod_71/prepare", json={"fields":{**CASES["mod_71"],"direction":"unknown"}})
+    assert response.status_code == 422
