@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "programme": "Dainik Sahayak Supreme Ultra",
+  "audit_date": "2026-12-29",
+  "audited_main_commit": "d97dd6e287630107ee803a8c71b384977b97924a",
+  "audit_boundary": "Track-definition and cross-workstream evidence reconciliation only. This is not a full item-level implementation, path, test-execution, integration, security, or acceptance audit.",
+  "authoritative_track_ids": [
+    "SR-01",
+    "SR-02",
+    "SR-03",
+    "SR-04",
+    "SR-05",
+    "SR-06",
+    "SR-07",
+    "SR-08"
+  ],
+  "tracks": [
+    {
+      "id": "SR-01",
+      "name": "Catalogue/API foundation",
+      "definition_status": "documented_in_programme_baseline",
+      "scope": "Complete catalogue/API foundation and CI proof, including exact module/capability catalogue names and API responses.",
+      "evidence": [
+        "docs/delivery/26-first-stable-release-program-baseline.md"
+      ],
+      "delivery_status": "historical_initial_increment; current implementation and acceptance require re-audit",
+      "v1_item_count": null,
+      "formal_acceptance": "not_established_by_this_audit"
+    },
+    {
+      "id": "SR-02",
+      "name": "Identity and session security foundation",
+      "definition_status": "documented_in_programme_baseline",
+      "scope": "Identity, account lifecycle, authentication, sessions and resource-level authorization foundation.",
+      "evidence": [
+        "docs/delivery/26-first-stable-release-program-baseline.md",
+        "apps/api/db/migrations/0004_identity_session_security.sql"
+      ],
+      "delivery_status": "infrastructure increment documented; public registration/login/recovery routes remain intentionally unavailable pending provider and independent security review",
+      "v1_item_count": null,
+      "formal_acceptance": "not_established_by_this_audit"
+    },
+    {
+      "id": "SR-03",
+      "name": "Shared platform capabilities",
+      "definition_status": "authoritative_item_matrix_and_release_scope",
+      "scope": "38 individually tracked shared platform capabilities, IDs 01–38.",
+      "evidence": [
+        "docs/delivery/37-v1-0-0-all-140-item-release-scope.md",
+        "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
+        "docs/delivery/stable-release-capability-evidence-matrix.json"
+      ],
+      "delivery_status": "37 partial-evidence-only; 1 not verified; 0 formally accepted per current reconciliation tracker",
+      "v1_item_count": 38,
+      "formal_acceptance": "0/38"
+    },
+    {
+      "id": "SR-04",
+      "name": "Service modules",
+      "definition_status": "authoritative_item_matrix_and_release_scope",
+      "scope": "102 individually tracked service modules, mod_01–mod_102.",
+      "evidence": [
+        "docs/delivery/37-v1-0-0-all-140-item-release-scope.md",
+        "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json",
+        "docs/delivery/stable-release-module-acceptance-matrix.json"
+      ],
+      "delivery_status": "102 partial-evidence-only; 0 formally accepted per current reconciliation tracker",
+      "v1_item_count": 102,
+      "formal_acceptance": "0/102"
+    },
+    {
+      "id": "SR-05",
+      "name": "Dainik Sahayak AI Mitra",
+      "definition_status": "documented_in_programme_baseline",
+      "scope": "Deterministic multilingual assistant guide and catalogue navigation/search foundation.",
+      "evidence": [
+        "docs/delivery/26-first-stable-release-program-baseline.md",
+        "apps/web/src/AiMitra.tsx"
+      ],
+      "delivery_status": "initial deterministic guide only; LLM inference, full contextual tool execution and broad cross-module action orchestration are not established",
+      "v1_item_count": null,
+      "formal_acceptance": "not_established_by_this_audit"
+    },
+    {
+      "id": "SR-06",
+      "name": "Offline-first capability",
+      "definition_status": "documented_in_programme_baseline",
+      "scope": "Offline-first capability beginning with local task persistence and requiring secure storage, sync, conflict handling, replay, backup and recovery for broader acceptance.",
+      "evidence": [
+        "docs/delivery/26-first-stable-release-program-baseline.md",
+        "apps/web/src/taskStore.ts"
+      ],
+      "delivery_status": "local browser persistence only; encryption, cross-device sync, durable server queue, conflict resolution, idempotent replay, backup and recovery remain open",
+      "v1_item_count": null,
+      "formal_acceptance": "not_established_by_this_audit"
+    },
+    {
+      "id": "SR-07",
+      "name": null,
+      "definition_status": "unresolved_in_retrieved_authoritative_records",
+      "scope": null,
+      "evidence": [
+        "docs/delivery/29-stable-release-master-acceptance-matrix.json"
+      ],
+      "delivery_status": "do not infer name, scope, implementation or completion; requires authoritative owner-approved definition recovery",
+      "v1_item_count": null,
+      "formal_acceptance": "unknown"
+    },
+    {
+      "id": "SR-08",
+      "name": "Client hardening",
+      "definition_status": "documented_by_increment_heading_and_scope",
+      "scope": "Client hardening work; recorded increment includes capability catalogue search in the dashboard and removal of a hardcoded prototype admin username.",
+      "evidence": [
+        "docs/delivery/26-first-stable-release-program-baseline.md"
+      ],
+      "delivery_status": "bounded client-hardening increments only; broader hardening and acceptance remain open",
+      "v1_item_count": null,
+      "formal_acceptance": "not_established_by_this_audit"
+    }
+  ],
+  "v1_release_item_scope": {
+    "sr03": 38,
+    "sr04": 102,
+    "total": 140,
+    "formal_acceptance": 0
+  },
+  "cross_workstreams": [
+    {
+      "id": "WS-PKG",
+      "name": "Freemium, Premium and Family package model",
+      "status": "planned_not_implemented_or_verified"
+    },
+    {
+      "id": "WS-SEG",
+      "name": "General, senior-citizen and family-inclusive experience",
+      "status": "partial_foundations_not_accepted"
+    },
+    {
+      "id": "WS-BIZ",
+      "name": "Small-business and professional business model",
+      "status": "partial_module_foundations_not_accepted"
+    },
+    {
+      "id": "WS-INTL",
+      "name": "International exposure and country readiness",
+      "status": "planned_not_implemented_or_verified"
+    }
+  ],
+  "governance_rules": [
+    "The eight track IDs are present in the master acceptance matrix; do not assume that each is an independently defined v1.0.0 item inventory.",
+    "The approved 140-item v1.0.0 feature scope is specifically SR-03 plus SR-04.",
+    "Do not invent SR-07 scope or status; recover an authoritative approved definition.",
+    "Do not infer track completion from a historical increment, documentation, source-path presence, CI, or merged PR.",
+    "Keep the existing React/TypeScript/Vite/Capacitor Android architecture; no wholesale Kotlin/Jetpack Compose rewrite."
+  ]
+}
