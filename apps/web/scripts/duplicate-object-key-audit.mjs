@@ -3,10 +3,12 @@ import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const ts = require("typescript");
-// TypeScript 7 no longer exposes ScriptKind in every CommonJS entry point.
-// These numeric values are the compiler API ScriptKind enum values.
+const loadedTypeScript = require("typescript");
+const ts = loadedTypeScript.default ?? loadedTypeScript;
+// TypeScript 7 package entry points may expose the compiler API under default.
+// Keep explicit fallbacks for script kinds and latest target for compatible parsers.
 const scriptKinds = ts.ScriptKind ?? { JS: 1, JSX: 2, TS: 3, TSX: 4 };
+const latestScriptTarget = ts.ScriptTarget?.Latest ?? 99;
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const targetRoot = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
@@ -71,7 +73,7 @@ function inspectFile(filePath) {
   if (scriptKind === undefined) return;
   const source = readFileSync(filePath, "utf8");
   scannedFiles += 1;
-  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, scriptKind);
+  const sourceFile = ts.createSourceFile(filePath, source, latestScriptTarget, true, scriptKind);
 
   function visit(node) {
     if (ts.isObjectLiteralExpression(node)) inspectObjectLiteral(sourceFile, filePath, node);
