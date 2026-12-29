@@ -16,7 +16,7 @@
     "tracker_reconciliation_note": "Refreshed against exact recursive Git tree at main d97dd6e287630107ee803a8c71b384977b97924a. SR-03 mapped source/test paths: 78 unique, all present. SR-04 mapped specification/source/test/UI paths: 180 unique, all present. No item status promoted; path presence is not functional verification.",
     "latest_tracker_reconciliation_pr": 422,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
-    "evidence_audit_note": "The 88 previously not_verified entries were reconciled against the current Git tree. 27 have direct partial source/test evidence (16 SR-03, 11 SR-04) and are reclassified partial_evidence_only; 61 remain not_verified. No formal acceptance was granted. See the item-level audit for exact paths and limitations.",
+    "evidence_audit_note": "Current authoritative SR-03 and SR-04 matrices were re-read at the audited main baseline. Statuses preserved: SR-03 37 partial_evidence_only and 1 not_verified; SR-04 31 partial_evidence_only and 71 not_verified. No item formally accepted. Path presence does not promote implementation status.",
     "current_main_path_audit": {
       "audited_main_commit": "d97dd6e287630107ee803a8c71b384977b97924a",
       "capability_unique_paths": 78,
@@ -40,7 +40,8 @@
       "not_verified": 1
     },
     "sr04": {
-      "partial_evidence_only": 102
+      "partial_evidence_only": 31,
+      "not_verified": 71
     }
   },
   "merged_pr_reconciliation": [
