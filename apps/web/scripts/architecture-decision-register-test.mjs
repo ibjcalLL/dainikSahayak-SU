@@ -37,5 +37,9 @@ for (let index = 0; index < entries.length; index += 1) {
 }
 assert.match(source, /ADR-008 — Candidate technology stack/);
 assert.match(source, /ADR-013 — Evidence-gated technical stack approval/);
-assert.match(source, /ADR-014 — Bounded technical POC scope and execution authorisation/);\nassert.match(source, /ADR-015 — Trust-first Android experience, compatibility and least-privilege permissions/);\nconst policyPath = fileURLToPath(new URL("../../../docs/architecture/18-trust-first-android-experience-and-permission-policy.md", import.meta.url));\nconst policy = await readFile(policyPath, "utf8");\nfor (const invariant of ["Android 12 (API 31)", "RECORD_AUDIO", "POST_NOTIFICATIONS", "CAMERA", "READ_MEDIA_IMAGES", "Android Photo Picker", "No ambient or always-on recording by default", "Capacitor-based Android client"]) assert.ok(policy.includes(invariant), "Missing trust-first Android policy invariant: " + invariant);
+assert.match(source, /ADR-014 — Bounded technical POC scope and execution authorisation/);
+assert.match(source, /ADR-015 — Trust-first Android experience, compatibility and least-privilege permissions/);
+const policyPath = fileURLToPath(new URL("../../../docs/architecture/18-trust-first-android-experience-and-permission-policy.md", import.meta.url));
+const policy = await readFile(policyPath, "utf8");
+for (const invariant of ["Android 12 (API 31)", "RECORD_AUDIO", "POST_NOTIFICATIONS", "CAMERA", "READ_MEDIA_IMAGES", "Android Photo Picker", "No ambient or always-on recording by default", "Capacitor-based Android client"]) assert.ok(policy.includes(invariant), "Missing trust-first Android policy invariant: " + invariant);
 console.log("Architecture decision register test passed: 15 ordered, uniquely identified ADRs with explicit status and decision rationale fields.");
