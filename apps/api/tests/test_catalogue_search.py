@@ -41,3 +41,17 @@ def test_search_is_deterministic_for_equal_scores():
 @pytest.mark.parametrize("query", ["", "   "])
 def test_empty_queries_return_no_results(query):
     assert rank_catalogue_items([{"code": "x", "name": "Example"}], query, code_key="code", name_key="name") == []
+
+ 
+def test_search_preserves_indic_joiners_while_normalizing_canonical_unicode():
+    records = [
+        {"module_code": "mod_81", "display_name": "বাংলা\u200d সহায়তা"},
+        {"module_code": "mod_82", "display_name": "हिंदी\u200c सहायता"},
+    ]
+    assert normalize_search_text("বাংলা\u200d   সহায়তা") == "বাংলা\u200d সহায়তা"
+    assert [item["module_code"] for item in rank_catalogue_items(
+        records, "বাংলা\u200d সহায়তা", code_key="module_code", name_key="display_name"
+    )] == ["mod_81"]
+    assert [item["module_code"] for item in rank_catalogue_items(
+        records, "हिंदी\u200c सहायता", code_key="module_code", name_key="display_name"
+    )] == ["mod_82"]
