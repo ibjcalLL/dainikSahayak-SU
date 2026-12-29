@@ -155,7 +155,26 @@ class SupportRequest(BaseModel):
 def prepare_support_request(payload: SupportRequest) -> dict[str, object]:
     # Never collect contact details or imply that a ticket was created.
     safe_description = re.sub(r"(?i)\b(?:\d{12}|\d{10})\b", "[REDACTED_NUMBER]", payload.description)
-    safe_description = re.sub(r"(?i)\b(?:otp|pin|password)\s*[:=]?\s*\S+", "[REDACTED_SECRET]", safe_description)
+    # Token scanning is linear and avoids a backtracking regex over user input.
+    tokens = safe_description.split()
+    redacted_tokens: list[str] = []
+    redact_next = False
+    for token in tokens:
+        if redact_next:
+            redacted_tokens.append("[REDACTED_SECRET]")
+            redact_next = False
+            continue
+        marker, separator, inline_value = token.partition(":")
+        if not separator:
+            marker, separator, inline_value = token.partition("=")
+        if marker.casefold() in {"otp", "pin", "password"}:
+            redacted_tokens.append("[REDACTED_SECRET]")
+            redact_next = not bool(separator and inline_value)
+        else:
+            redacted_tokens.append(token)
+    if redact_next:
+        redacted_tokens.append("[REDACTED_SECRET]")
+    safe_description = " ".join(redacted_tokens)
     return {"request_prepared": True, "ticket_created": False, "contact_collected": False,
             "topic": payload.topic, "language": payload.preferred_language,
             "description_preview": safe_description, "persistence": "not_saved",
