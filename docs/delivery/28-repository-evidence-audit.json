@@ -3561,10 +3561,6 @@
     "ci_build_tools": "36.0.0",
     "app_id": "in.dainiksahayak.supremeultra",
     "namespace": "in.dainiksahayak.supremeultra",
-    "manifest_permissions": [
-      "android.permission.INTERNET",
-      "android.permission.RECORD_AUDIO"
-    ],
     "signed_release": "not_configured_or_verified_by_debug_workflow",
     "device_acceptance": "not_verified",
     "checks": {
