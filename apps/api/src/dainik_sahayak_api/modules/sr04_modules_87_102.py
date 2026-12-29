@@ -8,7 +8,7 @@ from datetime import date
 from typing import Any
 import unicodedata
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from ..preparation_http import make_preparation_handler
