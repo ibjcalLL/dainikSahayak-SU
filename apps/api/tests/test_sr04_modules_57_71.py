@@ -143,6 +143,8 @@ def test_module_57_comparison_is_explicitly_non_persistent_and_unverified():
 def test_module_57_routes_are_mounted_in_the_production_fastapi_app():
     from dainik_sahayak_api.main import app as production_app
 
-    route_paths = {route.path for route in production_app.routes}
-    assert "/api/v1/modules/mod_57/compare-quotes" in route_paths
-    assert "/api/v1/modules/mod_57/prepare" in route_paths
+    # FastAPI's OpenAPI schema resolves included routers without depending on
+    # internal route wrapper attributes that vary across FastAPI versions.
+    documented_paths = production_app.openapi()["paths"]
+    assert "/api/v1/modules/mod_57/compare-quotes" in documented_paths
+    assert "/api/v1/modules/mod_57/prepare" in documented_paths
