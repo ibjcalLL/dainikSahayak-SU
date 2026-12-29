@@ -50,3 +50,35 @@ def test_attendance_and_progress_bounds_are_enforced():
     progress = client.post("/api/v1/modules/mod_80/prepare", json={"fields": {**CASES["mod_80"], "progress_percent":120}})
     assert attendance.status_code == 422
     assert progress.status_code == 422
+
+
+def test_non_finite_measurements_and_quantities_are_rejected():
+    cases = [
+        ("mod_73", {**CASES["mod_73"], "quantity": float("inf")}),
+        ("mod_86", {**CASES["mod_86"], "water_ml": float("nan")}),
+        ("mod_86", {**CASES["mod_86"], "duration_minutes": float("inf")}),
+    ]
+    for module, fields in cases:
+        response = client.post(f"/api/v1/modules/{module}/prepare", json={"fields": fields})
+        assert response.status_code == 422
+
+
+def test_date_fields_require_exact_iso_calendar_format():
+    response = client.post(
+        "/api/v1/modules/mod_82/prepare",
+        json={"fields": {**CASES["mod_82"], "appointment_date": "20261229"}},
+    )
+    assert response.status_code == 422
+
+
+def test_sensitive_tax_and_health_payloads_are_not_accepted():
+    tax = client.post(
+        "/api/v1/modules/mod_72/prepare",
+        json={"fields": {**CASES["mod_72"], "pan_number": "ABCDE1234F"}},
+    )
+    health = client.post(
+        "/api/v1/modules/mod_85/prepare",
+        json={"fields": {**CASES["mod_85"], "diagnosis": "example"}},
+    )
+    assert tax.status_code == 422
+    assert health.status_code == 422
