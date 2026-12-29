@@ -106,3 +106,14 @@ def test_issued_session_tokens_have_384_bits_of_urlsafe_entropy():
         digest = hash_session_token(token)
         assert re.fullmatch(r"[0-9a-f]{64}", digest)
         assert digest != token
+
+
+def test_password_hash_uses_a_fresh_salt_for_identical_passwords():
+    password = "Correct-Horse-Battery-42!"
+    first_hash = hash_password(password)
+    second_hash = hash_password(password)
+
+    assert first_hash != second_hash, "identical passwords must not produce reusable deterministic hashes"
+    assert verify_password(password, first_hash)
+    assert verify_password(password, second_hash)
+    assert not verify_password("different-password-value", first_hash)
