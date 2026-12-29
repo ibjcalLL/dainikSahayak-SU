@@ -37,14 +37,14 @@ function staticPropertyName(name) {
     return name.text;
   }
   if (isNumericLiteral(name)) return normalizeNumericPropertyName(name.text);
-  if (isBigIntLiteral(name)) return normalizeNumericPropertyName(`${name.text}n`);
+  if (isBigIntLiteral(name)) return normalizeNumericPropertyName(name.getText());
   if (isComputedPropertyName(name)) {
     const expression = name.expression;
     if (isStringLiteral(expression) || isNoSubstitutionTemplateLiteral(expression)) {
       return expression.text;
     }
     if (isNumericLiteral(expression)) return normalizeNumericPropertyName(expression.text);
-    if (isBigIntLiteral(expression)) return normalizeNumericPropertyName(`${expression.text}n`);
+    if (isBigIntLiteral(expression)) return normalizeNumericPropertyName(expression.getText());
   }
   return null;
 }
