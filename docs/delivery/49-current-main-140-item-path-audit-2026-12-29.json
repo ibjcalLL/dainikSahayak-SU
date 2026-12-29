@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_main_commit": "9d74a75bb01d2db27d6310e649c27756cb1dd370",
+  "audited_main_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
   "tree_blob_count": 809,
   "scope": {
     "sr03_capabilities": 38,
@@ -16,8 +16,8 @@
     "test_path_references": 62
   },
   "sr04": {
-    "unique_mapped_spec_source_test_ui_paths": 180,
-    "present": 180,
+    "unique_mapped_spec_source_test_ui_paths": 182,
+    "present": 182,
     "missing": 0,
     "modules_checked": 102
   },
@@ -28,8 +28,8 @@
       "not_verified": 1
     },
     "sr04": {
-      "partial_evidence_only": 31,
-      "not_verified": 71
+      "partial_evidence_only": 32,
+      "not_verified": 70
     },
     "formally_accepted": 0
   }
