@@ -60,7 +60,7 @@ export default function PrivacyControls({ tasks, onClear, onImport }: {
     <p className="leave-description">Export, restore or delete this browser's dashboard task list. Import adds tasks without replacing existing tasks. These controls do not export or delete account, server, uploaded-document or other module records.</p>
     <div className="privacy-actions">
       <button type="button" onClick={exportTasks} disabled={tasks.length === 0}>Export local tasks</button>
-      <label className="privacy-import">Import local tasks <input type="file" accept="application/json,.json" onChange={event => void importTasks(event)} /></label>
+      <label className="privacy-import">Import local tasks <input type="file" accept="application/json,.json" aria-label="Import local task export file" onChange={event => void importTasks(event)} /></label>
       <button type="button" className="privacy-delete" onClick={clearTasks} disabled={tasks.length === 0}>Delete local tasks</button>
     </div>
     <p className="demo-note" role="status" aria-live="polite">{message || "Local-only controls · no server account or cloud records are affected."}</p>

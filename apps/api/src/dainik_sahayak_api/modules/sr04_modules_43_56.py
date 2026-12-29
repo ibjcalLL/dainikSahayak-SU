@@ -11,14 +11,18 @@ import re
 import unicodedata
 
 from fastapi import APIRouter
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
 
 router = APIRouter(tags=["sr04-modules-43-56"])
 
 
 def _clean(value: str, limit: int = 500) -> str:
     value = unicodedata.normalize("NFC", value).strip()
-    if not value or len(value) > limit or any(unicodedata.category(c) in {"Cc", "Cs"} for c in value):
+    if not value or len(value) > limit or any(
+        unicodedata.category(c) in {"Cc", "Cs"}
+        or (unicodedata.category(c) == "Cf" and ord(c) not in {0x200C, 0x200D})
+        for c in value
+    ):
         raise ValueError("Enter bounded text without control characters.")
     return value
 
@@ -38,7 +42,7 @@ class DocumentExpiryRequest(BaseModel):
     masked_reference: str | None = Field(default=None, max_length=32)
     issue_date: date | None = None
     expiry_date: date
-    reminder_offsets_days: list[int] = Field(default_factory=lambda: [30, 7, 1], max_length=6)
+    reminder_offsets_days: list[StrictInt] = Field(default_factory=lambda: [30, 7, 1], max_length=6)
 
     @field_validator("document_type", "owner_label")
     @classmethod
@@ -94,6 +98,21 @@ class GrievanceRequest(BaseModel):
     reference_masked: str | None = Field(default=None, max_length=40)
     evidence_checklist: list[str] = Field(default_factory=list, max_length=20)
 
+    @field_validator("reference_masked")
+    @classmethod
+    def grievance_reference_must_be_masked(cls, value):
+        if value and not re.fullmatch(r"(?:[*Xx•-]{2,}[0-9]{2,4}|[0-9]{2,4}[*Xx•-]{2,})", value.strip()):
+            raise ValueError("Reference must be masked; do not submit a full identifier.")
+        return value.strip() if value else value
+
+    @field_validator("evidence_checklist")
+    @classmethod
+    def clean_evidence_checklist(cls, values):
+        cleaned = [_clean(value, 200) for value in values]
+        if len(set(cleaned)) != len(cleaned):
+            raise ValueError("Evidence checklist entries must be unique.")
+        return cleaned
+
     @field_validator("department", "jurisdiction", "facts", "desired_remedy")
     @classmethod
     def clean_text(cls, value): return _clean(value, 5000)
@@ -129,6 +148,10 @@ class SeniorSupportRequest(BaseModel):
 
     @model_validator(mode="after")
     def contact_requires_consent(self):
+        if len(set(self.accessibility_preferences)) != len(self.accessibility_preferences):
+            raise ValueError("Accessibility preferences must be unique.")
+        if len(set(self.assistance_topics)) != len(self.assistance_topics):
+            raise ValueError("Assistance topics must be unique.")
         if self.trusted_contact_opt_in and (not self.trusted_contact_label or not self.trusted_contact_relationship):
             raise ValueError("A contact label and relationship are required after explicit opt-in.")
         if not self.trusted_contact_opt_in and (self.trusted_contact_label or self.trusted_contact_relationship):
@@ -160,7 +183,7 @@ class JobListing(BaseModel):
     source_url: str = Field(min_length=12, max_length=500)
     published_date: date | None = None
     closing_date: date | None = None
-    asks_for_fee: bool = False
+    asks_for_fee: bool = Field(default=False, strict=True)
 
     @field_validator("title", "employer", "location")
     @classmethod
@@ -225,6 +248,13 @@ class ExamMilestoneRequest(BaseModel):
     @field_validator("source_url")
     @classmethod
     def secure_source(cls, value): return _https_url(value) if value else value
+
+    @field_validator("candidate_reference_masked")
+    @classmethod
+    def candidate_reference_must_be_masked(cls, value):
+        if value and not re.fullmatch(r"(?:[*Xx•-]{2,}[0-9]{2,4}|[0-9]{2,4}[*Xx•-]{2,})", value.strip()):
+            raise ValueError("Candidate reference must be masked; do not submit a full identifier.")
+        return value.strip() if value else value
 
     @model_validator(mode="after")
     def ordered_dates(self):

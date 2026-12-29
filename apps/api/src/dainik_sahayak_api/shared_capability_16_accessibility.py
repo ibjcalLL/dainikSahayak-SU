@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from math import isfinite
 
 
 @dataclass(frozen=True)
@@ -16,6 +17,8 @@ def validate_accessibility_preferences(preferences: AccessibilityPreferences) ->
         raise ValueError("Use the typed accessibility preference contract.")
     if isinstance(preferences.text_scale, bool) or not isinstance(preferences.text_scale, (int, float)):
         raise ValueError("Text scale must be numeric.")
+    if not isfinite(preferences.text_scale):
+        raise ValueError("Text scale must be finite.")
     if not 0.8 <= preferences.text_scale <= 2.0:
         raise ValueError("Text scale must be between 0.8 and 2.0.")
     for value in (preferences.high_contrast, preferences.reduce_motion, preferences.screen_reader_optimised,

@@ -30,3 +30,15 @@ def test_explicit_confirmation_is_recorded_but_does_not_execute():
     )
     assert result["steps"][0]["confirmation_valid"] is True
     assert result["execution_started"] is False
+
+
+def test_workflow_rejects_unknown_confirmation_and_non_string_step_identifiers():
+    with pytest.raises(ValueError, match="unknown workflow step"):
+        plan_multi_service_workflow([WorkflowStep("review", "docs", "read")], authorised_services={"docs"}, confirmed_step_ids={"ghost"})
+    with pytest.raises(ValueError, match="valid identifiers"):
+        plan_multi_service_workflow([WorkflowStep(7, "docs", "read")], authorised_services={"docs"})
+
+
+def test_workflow_rejects_empty_non_set_confirmation_container():
+    with pytest.raises(ValueError, match="set of strings"):
+        plan_multi_service_workflow([WorkflowStep("review", "docs", "read")], authorised_services={"docs"}, confirmed_step_ids=[])

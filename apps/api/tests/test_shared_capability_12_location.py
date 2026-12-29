@@ -25,3 +25,9 @@ def test_location_rejects_no_consent_invalid_coordinates_and_boolean_values():
 def test_fine_precision_is_explicit():
     result = prepare_location_query(latitude=22.5726, longitude=88.3639, user_consent=True, precision="fine")
     assert result["latitude"] == 22.5726
+
+
+def test_location_rejects_nan_and_infinite_coordinates():
+    for latitude, longitude in [(float("nan"), 88.3), (22.5, float("inf")), (float("-inf"), 88.3)]:
+        with pytest.raises(ValueError, match="finite"):
+            prepare_location_query(latitude=latitude, longitude=longitude, user_consent=True)

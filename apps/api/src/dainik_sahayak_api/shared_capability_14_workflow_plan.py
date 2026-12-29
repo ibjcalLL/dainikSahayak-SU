@@ -15,17 +15,29 @@ def plan_multi_service_workflow(steps: list[WorkflowStep], *, authorised_service
     """Validate and plan a workflow; never executes steps or treats AI intent as consent."""
     if not isinstance(steps, list) or not 1 <= len(steps) <= 50:
         raise ValueError("Workflow must contain 1 to 50 steps.")
-    confirmed = confirmed_step_ids or set()
+    confirmed = set() if confirmed_step_ids is None else confirmed_step_ids
     by_id = {}
     for step in steps:
-        if not isinstance(step, WorkflowStep) or not step.step_id or not step.service_id or not step.action:
+        if (not isinstance(step, WorkflowStep)
+                or not isinstance(step.step_id, str) or not step.step_id.strip()
+                or not isinstance(step.service_id, str) or not step.service_id.strip()
+                or not isinstance(step.action, str) or not step.action.strip()
+                or not isinstance(step.depends_on, tuple)
+                or not isinstance(step.consequential, bool)):
+
             raise ValueError("Every workflow step must have valid identifiers and an action.")
         if step.step_id in by_id:
             raise ValueError("Workflow step identifiers must be unique.")
         if step.service_id not in authorised_services:
             raise PermissionError("Workflow includes a service without current authorisation.")
         by_id[step.step_id] = step
+    if not isinstance(confirmed, set) or any(not isinstance(item, str) for item in confirmed):
+        raise ValueError("Confirmed step identifiers must be a set of strings.")
+    if confirmed - set(by_id):
+        raise ValueError("Confirmation references an unknown workflow step.")
     for step in steps:
+        if any(not isinstance(dep, str) for dep in step.depends_on):
+            raise ValueError("Workflow dependencies must be string identifiers.")
         if len(set(step.depends_on)) != len(step.depends_on):
             raise ValueError("A step cannot repeat dependencies.")
         if step.step_id in step.depends_on or any(dep not in by_id for dep in step.depends_on):
