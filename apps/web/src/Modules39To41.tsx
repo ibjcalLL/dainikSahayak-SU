@@ -2,6 +2,29 @@ import { useState, type FormEvent } from "react";
 
 type ApiResult = Record<string, unknown>;
 
+function toZonedDateTime(value: string, zone: string): string {
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})$/.exec(value);
+  if (!match) throw new Error("Enter a valid local date and time.");
+  const [, year, month, day, hour, minute] = match;
+  const wall = Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute));
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  });
+  const parts = Object.fromEntries(formatter.formatToParts(new Date(wall)).map(part => [part.type, part.value]));
+  const represented = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute), Number(parts.second));
+  const offsetMinutes = Math.round((represented - wall) / 60000);
+  const utc = new Date(wall - offsetMinutes * 60000);
+  const check = Object.fromEntries(formatter.formatToParts(utc).map(part => [part.type, part.value]));
+  if (check.year !== year || check.month !== month || check.day !== day || check.hour !== hour || check.minute !== minute) {
+    throw new Error("This local time is ambiguous or does not exist in the selected timezone.");
+  }
+  const sign = offsetMinutes >= 0 ? "+" : "-";
+  const absolute = Math.abs(offsetMinutes);
+  const offset = `${sign}${String(Math.floor(absolute / 60)).padStart(2, "0")}:${String(absolute % 60).padStart(2, "0")}`;
+  return `${year}-${month}-${day}T${hour}:${minute}:00${offset}`;
+}
+
 async function postPreview(path: string, body: unknown): Promise<ApiResult> {
   const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
   const response = await fetch(`${baseUrl}${path}`, {
@@ -78,7 +101,7 @@ export default function Modules39To41() {
     <section id="mod-40-title" className="panel" aria-labelledby="mod-40-heading">
       <div className="panel-heading"><div><p className="eyebrow">SERVICE MODULE · MOD_40</p><h2 id="mod-40-heading">Family Calendar &amp; Reminder Centre</h2></div></div>
       <p className="leave-description">Prepare a private event preview with an explicit timezone. This does not create a calendar entry or schedule/deliver a notification.</p>
-      <form className="leave-form" onSubmit={event => submit(event, "/api/v1/modules/mod_40/event/preview", { title, starts_at: new Date(startsAt).toISOString(), ends_at: new Date(endsAt).toISOString(), timezone_name: timezone, recurrence, visibility: "private" }, setCalendarResult)}>
+      <form className="leave-form" onSubmit={event => submit(event, "/api/v1/modules/mod_40/event/preview", { title, starts_at: toZonedDateTime(startsAt, timezone), ends_at: toZonedDateTime(endsAt, timezone), timezone_name: timezone, recurrence, visibility: "private" }, setCalendarResult)}>
         <label>Event title<input required maxLength={160} value={title} onChange={e => setTitle(e.target.value)} /></label>
         <label>Starts at (local time)<input required type="datetime-local" value={startsAt} onChange={e => setStartsAt(e.target.value)} /></label>
         <label>Ends at (local time)<input required type="datetime-local" value={endsAt} onChange={e => setEndsAt(e.target.value)} /></label>
