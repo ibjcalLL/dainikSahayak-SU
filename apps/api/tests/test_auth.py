@@ -93,3 +93,16 @@ def test_password_hash_rejects_invisible_formatting_characters(password):
 def test_session_token_hash_rejects_values_outside_issued_urlsafe_alphabet(token):
     with pytest.raises(ValueError, match="Invalid session token"):
         hash_session_token(token)
+
+
+def test_issued_session_tokens_have_384_bits_of_urlsafe_entropy():
+    import re
+
+    tokens = [issue_session_token() for _ in range(100)]
+    assert len(set(tokens)) == 100
+    for token in tokens:
+        assert len(token) == 64
+        assert re.fullmatch(r"[A-Za-z0-9_-]{64}", token)
+        digest = hash_session_token(token)
+        assert re.fullmatch(r"[0-9a-f]{64}", digest)
+        assert digest != token
