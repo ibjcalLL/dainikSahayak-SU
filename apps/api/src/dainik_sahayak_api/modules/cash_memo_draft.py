@@ -6,12 +6,12 @@ from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 router = APIRouter(prefix="/api/v1/modules/mod_07", tags=["mod_07-cash-memo"])
 CENT = Decimal("0.01")
 
 
-from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 def _money(value: Decimal) -> Decimal:
     return value.quantize(CENT, rounding=ROUND_HALF_UP)
