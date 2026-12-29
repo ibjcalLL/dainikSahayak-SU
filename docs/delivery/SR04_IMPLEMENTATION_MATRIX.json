@@ -3156,7 +3156,12 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules39To41.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -3241,7 +3246,12 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules39To41.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -3326,7 +3336,12 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules39To41.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -3498,7 +3513,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules43To46.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -3590,7 +3610,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules43To46.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -3682,7 +3707,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules43To46.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -3774,7 +3804,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules43To46.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -3866,7 +3901,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -3961,7 +4001,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4056,7 +4101,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4156,7 +4206,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4251,7 +4306,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4346,7 +4406,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4441,7 +4506,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4536,7 +4606,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4631,7 +4706,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4726,7 +4806,12 @@
           "exists_on_branch": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules47To56.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -4817,7 +4902,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -4885,7 +4975,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -4953,7 +5048,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5021,7 +5121,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5089,7 +5194,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5157,7 +5267,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5235,7 +5350,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5317,7 +5437,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5395,7 +5520,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5473,7 +5603,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5551,7 +5686,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5631,7 +5771,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5711,7 +5856,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5791,7 +5941,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5871,7 +6026,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "passed_ci_unit_tests_and_compile",
       "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
       "security_privacy_status": "not_verified",
@@ -5953,7 +6113,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6036,7 +6201,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6117,7 +6287,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6198,7 +6373,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6279,7 +6459,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6360,7 +6545,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6432,7 +6622,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6504,7 +6699,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6576,7 +6776,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6648,7 +6853,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6720,7 +6930,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6792,7 +7007,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6864,7 +7084,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -6936,7 +7161,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7008,7 +7238,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "integration_status": "existing_router_registration_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7080,7 +7315,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7153,7 +7393,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7226,7 +7471,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7299,7 +7549,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7372,7 +7627,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7445,7 +7705,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7519,7 +7784,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7593,7 +7863,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7667,7 +7942,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7745,7 +8025,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7819,7 +8104,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7893,7 +8183,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -7967,7 +8262,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -8041,7 +8341,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -8115,7 +8420,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
@@ -8189,7 +8499,12 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules57To102.tsx",
+          "exists_on_baseline": true
+        }
+      ],
       "test_execution_status": "test_source_added_ci_execution_pending",
       "integration_status": "router_registration_added_ci_verification_pending",
       "security_privacy_status": "not_verified",
