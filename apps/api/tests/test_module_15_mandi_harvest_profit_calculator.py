@@ -203,3 +203,18 @@ def test_mandi_estimator_reports_negative_total_and_per_acre_loss_without_clampi
     assert result["estimated_net_profit"] == "-3800.00"
     assert result["estimated_profit_per_acre"] == "-1900.00"
     assert result["persistence"] == "not_saved"
+
+ 
+def test_mandi_estimator_reports_exact_break_even_revenue_and_cost_reconciliation():
+    payload = _payload()
+    payload["sale_price_per_quintal"] = "690.00"
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_15/estimate", json=payload)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["estimated_gross_revenue"] == "13800.00"
+    assert result["estimated_total_cost"] == "13800.00"
+    assert result["estimated_net_profit"] == "0.00"
+    assert result["estimated_profit_per_acre"] == "0.00"
+    assert result["profit_status"] == "break_even"
+    assert result["persistence"] == "not_saved"
