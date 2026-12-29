@@ -1105,8 +1105,13 @@
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
-      "blockers": [],
-      "notes": "not_verified",
+      "blockers": [
+        "Programme owner must select an eligible UPI payment provider and establish documented merchant/legal onboarding.",
+        "Authorised provider sandbox and production credentials are not available in repository evidence.",
+        "Payment intent/session adapter, signed webhook verification, idempotency, reconciliation, refunds/disputes and operational support are not implemented.",
+        "Explicit user confirmation, transaction audit, UPI security review and provider-specific tests are required."
+      ],
+      "notes": "Still not_verified. Existing INT-01 readiness registry is fail-closed (provider=null; external_calls_enabled=false). No payment adapter, credentials or provider authorisation were found. This batch deliberately does not create a simulated payment flow.",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
@@ -4301,10 +4306,11 @@
   "current_main_sha": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
   "evidence_reconciliation": {
     "audit_date": "2026-12-29",
-    "audited_main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+    "audited_main_commit": "572cb4216100151e9fdd57a99295fb90d68967ac",
     "previously_not_verified": 17,
     "reclassified_partial_evidence": 17,
     "still_not_verified": 1,
-    "reason": "Direct source/test evidence was present in the current Git tree but missing from or not reconciled into the previous item mapping. All reclassifications are partial evidence only; integration and acceptance remain separate."
+    "reason": "Direct source/test evidence was present in the current Git tree but missing from or not reconciled into the previous item mapping. All reclassifications are partial evidence only; integration and acceptance remain separate.",
+    "capability_11_blocker_refresh": "Provider/merchant onboarding and authorised credentials remain prerequisites; no payment adapter or money movement implemented."
   }
 }
