@@ -5,18 +5,28 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "reconciled_main_commit": "03f7746732345b28df987ff6b40f12ac7aad2bec",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "source_matrix_baseline_commit": "03f7746732345b28df987ff6b40f12ac7aad2bec",
     "baseline_mismatch": null,
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Refreshed against the current authoritative SR-03 and SR-04 matrices and exact recursive Git tree at main 5bc4862316ca2cd5f7de771338a3bbea4bc3fdad. All 140 item-level status, acceptance, integration, test-execution, security/privacy, provider/domain review and mapped source/test path fields are synchronized. Path presence is not functional verification; no item was promoted to accepted. This tracker refresh is proposed in PR #422; merge SHA will be recorded after merge.",
+    "tracker_reconciliation_note": "Refreshed against the current authoritative SR-03 and SR-04 matrices and exact recursive Git tree at main 03f7746732345b28df987ff6b40f12ac7aad2bec. All 140 item-level status, acceptance, integration, test-execution, security/privacy, provider/domain review and mapped source/test path fields are synchronized. Path presence is not functional verification; no item was promoted to accepted.",
     "latest_tracker_reconciliation_pr": 422,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
-    "evidence_audit_note": "The 88 previously not_verified entries were reconciled against the current Git tree. 27 have direct partial source/test evidence (16 SR-03, 11 SR-04) and are reclassified partial_evidence_only; 61 remain not_verified. No formal acceptance was granted. See the item-level audit for exact paths and limitations."
+    "evidence_audit_note": "Current authoritative SR-03 and SR-04 matrices were re-read at the audited main baseline. Statuses preserved: SR-03 37 partial_evidence_only and 1 not_verified; SR-04 31 partial_evidence_only and 71 not_verified. No item formally accepted. Path presence does not promote implementation status.",
+    "current_main_path_audit": {
+      "audited_main_commit": "d97dd6e287630107ee803a8c71b384977b97924a",
+      "capability_unique_paths": 78,
+      "capability_paths_present": 78,
+      "capability_paths_missing": 0,
+      "module_unique_paths": 180,
+      "module_paths_present": 180,
+      "module_paths_missing": 0,
+      "audit_boundary": "Exact repository tree path presence only; no status promotion or acceptance."
+    }
   },
   "scope": {
     "sr03": 38,
@@ -30,7 +40,8 @@
       "not_verified": 1
     },
     "sr04": {
-      "partial_evidence_only": 102
+      "partial_evidence_only": 31,
+      "not_verified": 71
     }
   },
   "merged_pr_reconciliation": [

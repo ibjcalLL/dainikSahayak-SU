@@ -73,7 +73,12 @@
     "audit:duplicate-object-keys": "node scripts/duplicate-object-key-audit.mjs",
     "test:duplicate-object-keys": "node scripts/duplicate-object-key-audit-test.mjs",
     "test:integration-readiness": "node --experimental-strip-types scripts/integration-readiness-test.mjs",
-    "test:central-command-mode": "node --experimental-strip-types scripts/central-command-mode-test.mjs"
+    "test:central-command-mode": "node --experimental-strip-types scripts/central-command-mode-test.mjs",
+    "test:eight-track-scope": "node scripts/eight-track-scope-reconciliation-test.mjs",
+    "test:current-main-140-path-audit": "node scripts/current-main-140-path-audit-test.mjs",
+    "test:master-acceptance-freshness": "node scripts/master-acceptance-freshness-test.mjs",
+    "test:workstream-acceptance-gates": "node scripts/workstream-acceptance-gates-test.mjs",
+    "test:android-permission-baseline": "node scripts/android-permission-baseline-test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
