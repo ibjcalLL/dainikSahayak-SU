@@ -1,7 +1,6 @@
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 import re
-import unicodedata
 from typing import Literal
 from uuid import UUID
 
@@ -13,18 +12,7 @@ router = APIRouter(prefix="/api/v1/modules/mod_37", tags=["mod_37-family-budget-
 Money = Decimal
 
 
-def _clean_label(value: str) -> str:
-    cleaned = unicodedata.normalize("NFC", value).strip()
-    if not cleaned:
-        raise ValueError("Enter non-blank text.")
-    if any(
-        unicodedata.category(char) in {"Cc", "Cs"}
-        or (unicodedata.category(char) == "Cf" and char not in {"\u200c", "\u200d"})
-        for char in cleaned
-    ):
-        raise ValueError("Control characters are not allowed.")
-    return cleaned
-
+from dainik_sahayak_api.text_safety import clean_user_label as _clean_label
 
 def _money_text(value: Money) -> str:
     return format(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), ".2f")
