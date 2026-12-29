@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { parseCapabilityDirectoryPayload, parseModuleDirectoryPayload, type DirectoryCapability, type DirectoryModule } from "./directoryPayload";
 import { readDirectoryCache, writeDirectoryCache } from "./directoryCache";
 import { getModuleWorkflowTarget } from "./moduleWorkflowTargets";
+import IntegrationReadinessPanel from "./IntegrationReadinessPanel";
 
 type DirectoryTab = "all" | "modules" | "capabilities";
 type LifecycleFilter = "all" | "planned" | "in_development" | "implemented" | "deprecated";
@@ -151,5 +152,6 @@ export default function ModuleDirectory() {
       </section>}
     </>}
     <p className="demo-note">One unified directory and selection model covers both catalogues. A linked UI entry point is not proof of backend integration or formal acceptance; unavailable workflows remain non-actionable.</p>
+    <IntegrationReadinessPanel />
   </section>;
 }
