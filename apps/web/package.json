@@ -68,6 +68,7 @@
     "test:system-speech": "node scripts/system-speech-engine-test.mjs",
     "test:unicode-fonts": "node scripts/unicode-font-stack-test.mjs",
     "test:regional-experience": "node scripts/regional-experience-test.mjs",
+    "test:language-contract": "node --experimental-strip-types scripts/language-contract-test.mjs",
     "test:android-project-verify": "node scripts/android-project-verify-test.mjs",
     "audit:duplicate-object-keys": "node scripts/duplicate-object-key-audit.mjs",
     "test:duplicate-object-keys": "node scripts/duplicate-object-key-audit-test.mjs"
