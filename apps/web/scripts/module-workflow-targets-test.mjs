@@ -49,12 +49,58 @@ const expectedEntries = [
   ["mod_54", "#mod-54-title"],
   ["mod_55", "#mod-55-title"],
   ["mod_56", "#mod-56-title"],
+  ["mod_57", "#mod-57-title"],
+  ["mod_58", "#mod-58-title"],
+  ["mod_59", "#mod-59-title"],
+  ["mod_60", "#mod-60-title"],
+  ["mod_61", "#mod-61-title"],
+  ["mod_62", "#mod-62-title"],
+  ["mod_63", "#mod-63-title"],
+  ["mod_64", "#mod-64-title"],
+  ["mod_65", "#mod-65-title"],
+  ["mod_66", "#mod-66-title"],
+  ["mod_67", "#mod-67-title"],
+  ["mod_68", "#mod-68-title"],
+  ["mod_69", "#mod-69-title"],
+  ["mod_70", "#mod-70-title"],
+  ["mod_71", "#mod-71-title"],
+  ["mod_72", "#mod-72-title"],
+  ["mod_73", "#mod-73-title"],
+  ["mod_74", "#mod-74-title"],
+  ["mod_75", "#mod-75-title"],
+  ["mod_76", "#mod-76-title"],
+  ["mod_77", "#mod-77-title"],
+  ["mod_78", "#mod-78-title"],
+  ["mod_79", "#mod-79-title"],
+  ["mod_80", "#mod-80-title"],
+  ["mod_81", "#mod-81-title"],
+  ["mod_82", "#mod-82-title"],
+  ["mod_83", "#mod-83-title"],
+  ["mod_84", "#mod-84-title"],
+  ["mod_85", "#mod-85-title"],
+  ["mod_86", "#mod-86-title"],
+  ["mod_87", "#mod-87-title"],
+  ["mod_88", "#mod-88-title"],
+  ["mod_89", "#mod-89-title"],
+  ["mod_90", "#mod-90-title"],
+  ["mod_91", "#mod-91-title"],
+  ["mod_92", "#mod-92-title"],
+  ["mod_93", "#mod-93-title"],
+  ["mod_94", "#mod-94-title"],
+  ["mod_95", "#mod-95-title"],
+  ["mod_96", "#mod-96-title"],
+  ["mod_97", "#mod-97-title"],
+  ["mod_98", "#mod-98-title"],
+  ["mod_99", "#mod-99-title"],
+  ["mod_100", "#mod-100-title"],
+  ["mod_101", "#mod-101-title"],
+  ["mod_102", "#mod-102-title"],
 ];
 
 const moduleCodes = expectedEntries.map(([moduleCode]) => moduleCode);
 assert.equal(new Set(moduleCodes).size, moduleCodes.length,
   "expected workflow fixture must not contain duplicate module codes");
-assert.equal(expectedEntries.length, 45);
+assert.equal(expectedEntries.length, 91);
 assert.equal(getMountedModuleWorkflowCount(), expectedEntries.length,
   "mounted workflow count must match the explicit fixture");
 
@@ -66,4 +112,4 @@ for (const moduleCode of ["mod_05", "mod_35", "mod_102", "unknown"]) {
   assert.equal(getModuleWorkflowTarget(moduleCode), null,
     `unmounted workflow must not be exposed: ${moduleCode}`);
 }
-console.log("PASS: 45 unique mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
+console.log("PASS: 91 unique mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
