@@ -4,19 +4,19 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "457a8b28639e337964b71d741d7739ef2a3a5a1f",
+    "commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
     "audit_date": "2026-12-29",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "457a8b28639e337964b71d741d7739ef2a3a5a1f",
+    "main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
     "path_revalidation": {
-      "audited_main_commit": "457a8b28639e337964b71d741d7739ef2a3a5a1f",
-      "method": "Exact recursive Git tree blob-path existence check for all nested path references in every item record, including specification, source, test, UI, integration and related evidence paths.",
-      "unique_referenced_paths": 103,
+      "audited_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+      "method": "Exact recursive Git tree blob-path existence check across every nested path reference in every item record and evidence object.",
+      "unique_referenced_paths": 100,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path presence and evidence mapping only; no test execution, runtime, functionality, integration, security/privacy or formal acceptance is inferred."
+      "limitation": "Path presence and evidence mapping only; no test execution, runtime behaviour, functional completeness, integration, security/privacy or formal acceptance is inferred."
     }
   },
   "scope": {
@@ -82,7 +82,7 @@
         },
         {
           "path": "docs/specifications/shared-capabilities/SC-01-multilingual-voice-assistant.md",
-          "exists_on_baseline": false,
+          "exists_on_baseline": true,
           "scope": "new draft capability-level functional, privacy, runtime and acceptance specification present on this PR branch; pending merge and owner/specialist review"
         }
       ],
@@ -1120,7 +1120,7 @@
       "test_paths": [
         "apps/api/tests/test_integration_registry.py"
       ],
-      "tests_execution_status": "dedicated_fail_closed_test_added_ci_execution_pending",
+      "tests_execution_status": "passed_in_pr_421_fastapi_postgresql_verification",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -1192,7 +1192,7 @@
             }
           ],
           "paths_verified_against_repository_tree": true,
-          "test_execution_status": "CI_execution_pending_for_commit_5de586744f0fcfb26afb47868895c909485274d8"
+          "test_execution_status": "passed_in_pr_421_fastapi_postgresql_verification"
         },
         "integration_evidence": {
           "integration_id": "INT-01",
@@ -4332,7 +4332,7 @@
     "reconciliation_note": "All 38 capability records now have mapping status, mapping note and explicit requirements/gaps. The 14 mapped_with_gaps records (23–32, 35–38) have now been enriched with related-artifact inventory, negative implementation evidence, integration/provider boundaries and explicit missing requirements. The other 24 records retain their earlier mapping details; the 14 originally unmapped capabilities were mapped across the two commands."
   },
   "reconciliation": {
-    "audited_against_main_sha": "351792d72f2e9e29d5458bc07e69f07de359bae3",
+    "audited_against_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
     "audited_at_utc": "2026-12-29",
     "inventory_items": 38,
     "formal_acceptance_count": 0,
@@ -4364,27 +4364,27 @@
       "not_verified": 18
     },
     "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted.",
-    "latest_main_sha": "11523b32233f7cae64693c8122097de8f5d2f4fc",
-    "full_tree_audit_sha": "11523b32233f7cae64693c8122097de8f5d2f4fc",
+    "latest_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "full_tree_audit_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
     "full_tree_revalidation": "complete_path_presence_only",
     "current_tree_audit": {
       "audited_at_utc": "2026-12-29",
-      "audited_main_sha": "11523b32233f7cae64693c8122097de8f5d2f4fc",
-      "unique_mapped_paths": 89,
-      "present_paths": 89,
+      "audited_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+      "unique_mapped_paths": 100,
+      "present_paths": 100,
       "missing_paths": [],
       "scope": "Mapped artifact path existence only; does not verify runtime behaviour, test execution, integration completeness, security, domain correctness or acceptance."
     }
   },
-  "current_main_sha": "dd0e09aafc1e8cb9fb996436bfac378d9b5deafb",
+  "current_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
   "evidence_reconciliation": {
     "audit_date": "2026-12-29",
-    "audited_main_commit": "dd0e09aafc1e8cb9fb996436bfac378d9b5deafb",
+    "audited_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
     "previously_not_verified": 17,
     "reclassified_partial_evidence": 17,
     "still_not_verified": 1,
     "reason": "Direct source/test evidence was present in the current Git tree but missing from or not reconciled into the previous item mapping. All reclassifications are partial evidence only; integration and acceptance remain separate.",
     "capability_11_blocker_refresh": "Provider/merchant onboarding and authorised credentials remain prerequisites; no payment adapter or money movement implemented.",
-    "capability_11_evidence_refresh": "Dedicated fail-closed test and item-level evidence record added on feat/upi-capability-11-evidence-20261229; CI execution pending. No change to implementation, provider authorization, integration or acceptance status."
+    "capability_11_evidence_refresh": "PR #421 merged at 5bc4862316ca2cd5f7de771338a3bbea4bc3fdad. Dedicated fail-closed assertion passed in the post-merge FastAPI/PostgreSQL verification workflow. Provider authorization, payment adapter, money movement, runtime and acceptance remain absent."
   }
 }

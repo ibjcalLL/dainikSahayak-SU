@@ -5,16 +5,16 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "e9686d0015357cc9d1437682949173822bf8c2ca",
+    "reconciled_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
-    "baseline_mismatch": "The 88-item evidence audit PR #407 was followed by PR #408 (SR-04 modules 43–56) and PR #410 (SR-04 modules 57–71). The authoritative SR-04 matrix now records 71 partial_evidence_only and 31 not_verified; SR-03 remains 37 partial_evidence_only and 1 not_verified. PR #408 and #410 deliver bounded API preview slices only; neither establishes full module completion, individual test execution, end-to-end integration, specialist/security/privacy approval or formal acceptance. The tracker is reconciled to main commit e9686d0015357cc9d1437682949173822bf8c2ca.",
+    "source_matrix_baseline_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "baseline_mismatch": null,
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Tracker reconciled after PR #408 and PR #410 merged. PR #408 added bounded API preview routes for SR-04 modules 43–56; PR #410 added bounded API preview routes for modules 57–71. Focused CI tests and Python compile checks passed for PR #410's merge commit; production API image build, PostgreSQL smoke check and some static-analysis checks were still running at last poll. The matrices classify these as partial_evidence_only, not accepted. No formal acceptance changed.",
-    "latest_tracker_reconciliation_pr": 411,
+    "tracker_reconciliation_note": "Refreshed against the current authoritative SR-03 and SR-04 matrices and exact recursive Git tree at main 5bc4862316ca2cd5f7de771338a3bbea4bc3fdad. All 140 item-level status, acceptance, integration, test-execution, security/privacy, provider/domain review and mapped source/test path fields are synchronized. Path presence is not functional verification; no item was promoted to accepted. This tracker refresh is proposed in PR #422; merge SHA will be recorded after merge.",
+    "latest_tracker_reconciliation_pr": 422,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
     "evidence_audit_note": "The 88 previously not_verified entries were reconciled against the current Git tree. 27 have direct partial source/test evidence (16 SR-03, 11 SR-04) and are reclassified partial_evidence_only; 61 remain not_verified. No formal acceptance was granted. See the item-level audit for exact paths and limitations."
   },
@@ -30,8 +30,7 @@
       "not_verified": 1
     },
     "sr04": {
-      "partial_evidence_only": 71,
-      "not_verified": 31
+      "partial_evidence_only": 102
     }
   },
   "merged_pr_reconciliation": [
@@ -82,6 +81,18 @@
       "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/410",
       "scope": "SR-04 modules mod_57–mod_71; bounded API preview slices",
       "disposition": "merged; validated user-input previews only; dedicated UI, persistence, provider integrations, CI/runtime and full item acceptance remain outstanding"
+    },
+    {
+      "pr": 420,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/420",
+      "scope": "SR-04 mod_33 Udyam MSME Hindi/Bengali localization",
+      "disposition": "merged; checklist and missing-PAN guidance localized; preparation-only workflow; no registration submission or formal acceptance"
+    },
+    {
+      "pr": 421,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/421",
+      "scope": "SR-03 capability 11 UPI fail-closed readiness evidence",
+      "disposition": "merged; dedicated safety assertion passed post-merge API verification; provider unidentified, external calls disabled, payment execution not implemented"
     }
   ],
   "items": [
@@ -91,7 +102,7 @@
       "group": "SR-03 shared capability",
       "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
-      "acceptance_criteria_status": "pending_capability_specification_review",
+      "acceptance_criteria_status": "draft_specification_pending_owner_and_specialist_review",
       "integration_status": "not_verified",
       "test_execution_status": "not_individually_verified_by_inventory",
       "security_privacy_status": "not_verified",
@@ -103,7 +114,8 @@
         "apps/web/scripts/indic-speech-test.mjs",
         "apps/web/scripts/speech-transcript-test.mjs"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-02",
@@ -129,7 +141,8 @@
           373
         ],
         "note": "Indic OCR language/script contract and Unicode font coverage merged; complete locale coverage and visual/device QA remain unverified."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-03",
@@ -155,7 +168,8 @@
         "apps/web/scripts/local-task-export-test.mjs",
         "apps/web/scripts/offline-assistant-test.mjs"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-04",
@@ -179,7 +193,8 @@
         "apps/web/scripts/assistant-privacy-test.mjs",
         "apps/web/scripts/offline-assistant-test.mjs"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-05",
@@ -201,7 +216,8 @@
         "apps/web/scripts/leave-draft-print-test.mjs",
         "apps/web/scripts/leave-draft-print-ui-test.mjs"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-06",
@@ -211,7 +227,7 @@
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "test_source_present_execution_not_individually_verified",
+      "test_execution_status": "test_file_present_execution_not_verified_in_this_mapping_update",
       "security_privacy_status": "not_verified",
       "source_paths": [
         "apps/api/src/dainik_sahayak_api/shared_capability_06_ocr.py"
@@ -225,7 +241,8 @@
           404
         ],
         "note": "PR #370 added Indic OCR language/script metadata contract. PR #404 records existing untrusted OCR-result validator and OCR-specific pytest source; it does not invoke an OCR engine or implement image/PDF ingestion or text extraction. End-to-end OCR remains unverified."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-07",
@@ -250,7 +267,8 @@
           371
         ],
         "note": "Native Android STT/TTS bridge merged; provider/device availability and end-to-end voice acceptance remain unverified."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-08",
@@ -268,7 +286,8 @@
       "test_paths": [
         "apps/api/tests/test_authorization.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-09",
@@ -288,7 +307,8 @@
         "apps/api/tests/test_module_38_medicine_health_reminder.py",
         "apps/api/tests/test_module_28_payment_reminder.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-10",
@@ -310,7 +330,8 @@
         "apps/web/scripts/local-task-import-test.mjs",
         "apps/web/scripts/local-task-export-test.mjs"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-11",
@@ -320,11 +341,21 @@
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
-      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_execution_status": "passed_in_pr_421_fastapi_postgresql_verification",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/integration_registry.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_integration_registry.py"
+      ],
+      "post_baseline_evidence": {
+        "prs": [
+          421
+        ],
+        "note": "PR #421 merged; dedicated fail-closed UPI readiness test passed post-merge API verification. No provider/payment execution; capability remains not_verified and not_accepted."
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-12",
@@ -346,7 +377,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-13",
@@ -369,7 +401,8 @@
         "apps/web/scripts/catalogue-payload-test.mjs",
         "apps/api/tests/test_catalog.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-14",
@@ -391,7 +424,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-15",
@@ -413,7 +447,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-16",
@@ -432,7 +467,8 @@
       "test_paths": [
         "apps/web/scripts/accessibility-source-contract-test.mjs"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-17",
@@ -454,7 +490,8 @@
         "apps/web/scripts/local-task-export-test.mjs",
         "apps/web/scripts/local-task-import-test.mjs"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-18",
@@ -476,7 +513,8 @@
         "apps/api/tests/test_catalog.py",
         "apps/api/tests/test_platform_contracts.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-19",
@@ -496,7 +534,8 @@
         "apps/web/scripts/dashboard-preferences-test.mjs",
         "apps/api/tests/test_sr03_19_dashboard_personalization.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-20",
@@ -516,7 +555,8 @@
         "apps/web/scripts/task-automation-test.mjs",
         "apps/api/tests/test_sr03_20_task_automation.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-21",
@@ -534,7 +574,8 @@
       "test_paths": [
         "apps/api/tests/test_sr03_21_form_autofill_preview.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-22",
@@ -552,7 +593,8 @@
       "test_paths": [
         "apps/api/tests/test_sr03_22_document_verification_readiness.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-23",
@@ -570,7 +612,8 @@
       "test_paths": [
         "apps/api/tests/test_sr03_23_esign_readiness.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-24",
@@ -592,7 +635,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Government gateway readiness and consented request preview only; no authorised agency API or submission."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-25",
@@ -614,7 +658,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-26",
@@ -636,7 +681,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-27",
@@ -658,7 +704,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-28",
@@ -680,7 +727,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-29",
@@ -702,7 +750,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-30",
@@ -724,7 +773,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-31",
@@ -746,7 +796,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Feedback schema validation only; no persistence, moderation, owner response or publication."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-32",
@@ -768,7 +819,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-33",
@@ -790,7 +842,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Versioned data-export preview validation only; no file creation, import, persistence or sync."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-34",
@@ -815,7 +868,8 @@
           369
         ],
         "note": "Low-bandwidth payload budget recommendation only; live network measurement/adaptation not established."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-35",
@@ -837,7 +891,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-36",
@@ -859,7 +914,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-37",
@@ -881,7 +937,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR03-38",
@@ -903,7 +960,8 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console."
-      }
+      },
+      "provider_authorisation_status": "not_verified"
     },
     {
       "id": "SR04-mod_01",
@@ -921,7 +979,9 @@
       "test_paths": [
         "apps/api/tests/test_module_01_leave_application.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_02",
@@ -943,7 +1003,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Bank KYC/mobile-change preparation checklist and editable draft only; no bank identity verification, account update, persistence or submission."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_03",
@@ -965,7 +1027,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_04",
@@ -987,7 +1051,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_05",
@@ -1009,7 +1075,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Police complaint draft slice only; no police submission, acknowledgement or case tracking."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_06",
@@ -1027,7 +1095,9 @@
       "test_paths": [
         "apps/api/tests/test_module_06_resume_builder.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_07",
@@ -1049,7 +1119,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_08",
@@ -1071,7 +1143,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_09",
@@ -1093,7 +1167,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_10",
@@ -1111,7 +1187,9 @@
       "test_paths": [
         "apps/api/tests/test_module_10_loan_emi_calculator.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_11",
@@ -1129,7 +1207,9 @@
       "test_paths": [
         "apps/api/tests/test_module_11_savings_estimator.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_12",
@@ -1147,7 +1227,9 @@
       "test_paths": [
         "apps/api/tests/test_module_12_gst_profit_calculator.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_13",
@@ -1165,7 +1247,9 @@
       "test_paths": [
         "apps/api/tests/test_module_13_gold_loan_estimator.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_14",
@@ -1183,7 +1267,9 @@
       "test_paths": [
         "apps/api/tests/test_module_14_crop_input_cost_calculator.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_15",
@@ -1201,7 +1287,9 @@
       "test_paths": [
         "apps/api/tests/test_module_15_mandi_harvest_profit_calculator.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_16",
@@ -1219,7 +1307,9 @@
       "test_paths": [
         "apps/api/tests/test_module_16_kcc_application_draft.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_17",
@@ -1237,7 +1327,9 @@
       "test_paths": [
         "apps/api/tests/test_module_17_electricity_bill_complaint_draft.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_18",
@@ -1255,7 +1347,9 @@
       "test_paths": [
         "apps/api/tests/test_module_18_ration_card_member_change_draft.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_19",
@@ -1273,7 +1367,9 @@
       "test_paths": [
         "apps/api/tests/test_module_19_civil_registration_late_request.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_20",
@@ -1291,7 +1387,9 @@
       "test_paths": [
         "apps/api/tests/test_module_20_character_domicile_draft.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_21",
@@ -1309,7 +1407,9 @@
       "test_paths": [
         "apps/api/tests/test_module_21_name_spelling_correction_draft.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_22",
@@ -1327,7 +1427,9 @@
       "test_paths": [
         "apps/api/tests/test_module_22_school_transfer_request.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_23",
@@ -1345,7 +1447,9 @@
       "test_paths": [
         "apps/api/tests/test_module_23_fee_concession_application.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_24",
@@ -1363,7 +1467,9 @@
       "test_paths": [
         "apps/api/tests/test_module_24_medical_leave_application.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_25",
@@ -1381,7 +1487,9 @@
       "test_paths": [
         "apps/api/tests/test_module_25_employer_noc_draft.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_26",
@@ -1399,7 +1507,9 @@
       "test_paths": [
         "apps/api/tests/test_module_26_resignation_letter.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_27",
@@ -1417,7 +1527,9 @@
       "test_paths": [
         "apps/api/tests/test_module_27_marriage_biodata_formatter.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_28",
@@ -1435,7 +1547,9 @@
       "test_paths": [
         "apps/api/tests/test_module_28_payment_reminder.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_29",
@@ -1453,7 +1567,9 @@
       "test_paths": [
         "apps/api/tests/test_module_29_identity_document_helper.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_30",
@@ -1476,7 +1592,9 @@
           369
         ],
         "note": "Land unit conversion and mutation draft bounded implementation merged; verify complete module workflow independently."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_31",
@@ -1499,7 +1617,9 @@
           369
         ],
         "note": "Vehicle sale NOC/RC helper bounded implementation merged; verify complete module workflow independently."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_32",
@@ -1522,7 +1642,9 @@
           369
         ],
         "note": "Pension application preparation bounded implementation merged; verify complete module workflow independently."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_33",
@@ -1542,10 +1664,13 @@
       ],
       "post_baseline_evidence": {
         "prs": [
-          369
+          369,
+          420
         ],
-        "note": "Udyam/MSME helper bounded implementation merged; verify complete module workflow independently."
-      }
+        "note": "PR #420 adds Hindi/Bengali localization; PR #369 bounded preparation implementation. End-to-end module acceptance remains open."
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_34",
@@ -1568,7 +1693,9 @@
           369
         ],
         "note": "Shop offer banner bounded implementation merged; verify complete module workflow independently."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_35",
@@ -1586,7 +1713,9 @@
       "test_paths": [
         "apps/api/tests/test_module_35_utility_connection_helper.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_36",
@@ -1604,7 +1733,9 @@
       "test_paths": [
         "apps/api/tests/test_module_36_income_scholarship_certificate.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_37",
@@ -1622,7 +1753,9 @@
       "test_paths": [
         "apps/api/tests/test_module_37_family_budget_expense_manager.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_38",
@@ -1640,7 +1773,9 @@
       "test_paths": [
         "apps/api/tests/test_module_38_medicine_health_reminder.py"
       ],
-      "post_baseline_evidence": null
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_39",
@@ -1662,7 +1797,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Shopping-list and user-estimated subtotal preview only; no verified retailer pricing, orders, payment or persistence."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_40",
@@ -1684,7 +1821,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Timezone-aware event preview only; no calendar persistence/sync, invitation or notification scheduling."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_41",
@@ -1706,7 +1845,9 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Bill reminder preparation only; no durable scheduler, biller lookup, payment or notification delivery."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_42",
@@ -1728,847 +1869,1209 @@
         "audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
         "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
         "note": "Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission."
-      }
+      },
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_43",
       "name": "Document Expiry & Renewal Reminder",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_44",
       "name": "Public Grievance & Complaint Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_45",
       "name": "Senior Citizen Assistance",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_46",
       "name": "Job Vacancy Finder",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_47",
       "name": "Exam & Admit Card Reminder",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_48",
       "name": "Student Study Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_49",
       "name": "Online Application Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_50",
       "name": "Translation & Letter Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_51",
       "name": "OCR Document Reader",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_52",
       "name": "Voice Typing & Dictation",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_53",
       "name": "Digital Safety Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_54",
       "name": "Phone & Internet Troubleshooter",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_55",
       "name": "Crop Disease Identification Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_56",
       "name": "Weather & Rainfall Alert",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_43_56.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_57",
       "name": "Seed & Fertilizer Market Comparison",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_58",
       "name": "Farm Equipment Rental Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_59",
       "name": "Dairy & Livestock Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_60",
       "name": "Farmer Marketplace",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_61",
       "name": "Fisheries & Poultry Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_62",
       "name": "Family Emergency Contact Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_63",
       "name": "Family Document Vault",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_64",
       "name": "Household Maintenance Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_65",
       "name": "Home Inventory Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_66",
       "name": "Family Task & Responsibility Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_67",
       "name": "Travel & Journey Planner",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_68",
       "name": "Personal Goal & Habit Tracker",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_69",
       "name": "Birthday, Anniversary & Occasion Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_70",
       "name": "Personal Loan & Debt Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_71",
       "name": "Bank Transaction & Account Book",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_and_route_tests_passed_end_to_end_pending",
+      "test_execution_status": "passed_ci_unit_tests_and_compile",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_57_71.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_72",
       "name": "Personal Income & Tax Record Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_73",
       "name": "Small Business Stock & Inventory Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_74",
       "name": "Supplier & Vendor Management",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_75",
       "name": "Business Customer CRM",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_76",
       "name": "Business Sales & Performance Dashboard",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_77",
       "name": "Online Learning & Course Tracker",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_78",
       "name": "Competitive Exam Preparation Centre",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_79",
       "name": "Interview Preparation Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_80",
       "name": "Skill Development & Career Planner",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_81",
       "name": "Student Attendance & Academic Record Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_82",
       "name": "Doctor Appointment & Visit Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_83",
       "name": "Health Record & Medical Report Vault",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_84",
       "name": "Family Health & Vaccination Tracker",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_85",
       "name": "Health Insurance & Claim Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_86",
       "name": "Fitness, Water & Wellness Tracker",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "existing_router_registration_ci_verification_pending",
+      "test_execution_status": "existing_tests_extended_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_72_86.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_87",
       "name": "Farm Land & Crop Planning Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_88",
       "name": "Irrigation & Water Management Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_89",
       "name": "Farm Labour & Work Management",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_90",
       "name": "Agricultural Insurance & Claim Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_91",
       "name": "Farmer Cooperative & Group Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_92",
       "name": "Government Application Status Tracker",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_93",
       "name": "RTI Application Drafting Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_94",
       "name": "Consumer Rights & Complaint Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_95",
       "name": "Legal Notice & Reply Draft Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_96",
       "name": "Public Service Directory",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_97",
       "name": "Email & Message Drafting Assistant",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_98",
       "name": "Image & Document Editing Studio",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_99",
       "name": "QR Code & Barcode Utility",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_100",
       "name": "Password & Digital Account Safety Manager",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_101",
       "name": "Digital File Converter & Compressor",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     },
     {
       "id": "SR04-mod_102",
       "name": "Village-Specific Products & Artisan Marketplace",
       "group": "SR-04 module",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_specification_review",
-      "integration_status": "not_verified",
-      "test_execution_status": "no_dedicated_module_test_artifact_mapped",
+      "integration_status": "router_registration_added_ci_verification_pending",
+      "test_execution_status": "test_source_added_ci_execution_pending",
       "security_privacy_status": "not_verified",
-      "source_paths": [],
-      "test_paths": [],
-      "post_baseline_evidence": null
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_sr04_modules_87_102.py"
+      ],
+      "post_baseline_evidence": null,
+      "provider_authorisation_status": "not_verified",
+      "domain_review_status": "pending"
     }
   ],
   "workstreams": [
