@@ -4,6 +4,7 @@ const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../src/indic-fonts.css", import.meta.url), "utf8");
 const main = await readFile(new URL("../src/main.tsx", import.meta.url), "utf8");
 const fonts = [
+ ["NotoSansSymbols2","NotoSansSymbols2-Regular.ttf","Noto Sans Symbols 2"],
  ["NotoSansBengali","NotoSansBengali[wdth,wght].ttf","Noto Sans Bengali"],
  ["NotoSansDevanagari","NotoSansDevanagari[wdth,wght].ttf","Noto Sans Devanagari"],
  ["NotoSansGujarati","NotoSansGujarati[wdth,wght].ttf","Noto Sans Gujarati"],
@@ -28,7 +29,7 @@ for (const [folder,file,family] of fonts) {
   assert.ok(css.includes(`font-family: "${family} Local"`), `@font-face missing: ${family}`);
   assert.ok(css.includes(`url("/fonts/${folder}/${file}")`), `font URL missing: ${file}`);
 }
-for (const family of ["Noto+Sans+Symbols+2","Noto+Sans"]) assert.ok(html.includes(family), `Google Fonts fallback missing: ${family}`);
+for (const family of ["Noto+Sans"]) assert.ok(html.includes(family), `Google Fonts fallback missing: ${family}`);
 for (const lang of ["bn","hi","gu","pa","or","ta","te","kn","ml","si","mni","sat","ur","ar"]) assert.ok(css.includes(`:lang(${lang})`), `missing script fallback: ${lang}`);
 assert.ok(css.includes("font-display: swap"), "font-display swap required");
 assert.ok(css.includes("system-ui, sans-serif"), "system fallback required");
