@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const registry = JSON.parse(readFileSync("../../docs/delivery/48-eight-track-scope-reconciliation-2026-12-29.json", "utf8"));
-assert.equal(registry.audited_main_commit, "abf3f3e424f8244a1c8220dd969a50a68b1e0dca");
+assert.equal(registry.audited_main_commit, "ad51fc65b6a9b47da984e601d23e125b7e84dd0c");
 assert.deepEqual(registry.authoritative_track_ids, ["SR-01", "SR-02", "SR-03", "SR-04", "SR-05", "SR-06", "SR-07", "SR-08"]);
 assert.deepEqual(registry.tracks.map(track => track.id), registry.authoritative_track_ids);
 assert.equal(registry.v1_release_item_scope.sr03, 38);

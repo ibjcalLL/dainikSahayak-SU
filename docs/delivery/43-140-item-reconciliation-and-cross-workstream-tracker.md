@@ -1,7 +1,7 @@
 # 140-item reconciliation and cross-cutting delivery tracker
 
-- Reconciled main commit: `abf3f3e424f8244a1c8220dd969a50a68b1e0dca`
-- Current-main audit commit: `abf3f3e424f8244a1c8220dd969a50a68b1e0dca` (78/78 unique SR-03 paths and 180/180 unique SR-04 paths present)
+- Reconciled main commit: `ad51fc65b6a9b47da984e601d23e125b7e84dd0c`
+- Current-main audit commit: `ad51fc65b6a9b47da984e601d23e125b7e84dd0c` (78/78 unique SR-03 paths and 180/180 unique SR-04 paths present)
 - Scope: 38 SR-03 + 102 SR-04 = 140 items
 - Formal acceptance: **0 / 140**
 
@@ -35,7 +35,7 @@ Merged PRs are linked as post-baseline evidence. They do not automatically upgra
 | SR-04 | 102 | 31 | 71 | 0 |
 | **Total** | **140** | **68** | **72** | **0** |
 
-Current-main provenance and mapped-path membership were revalidated against main `abf3f3e424f8244a1c8220dd969a50a68b1e0dca`. The current recursive tree contains 78 unique mapped SR-03 source/test paths and 180 unique mapped SR-04 specification/source/test/UI paths; all were present. The JSON companion preserves all 140 item rows and statuses. This is a path-presence audit only; no implementation, integration, test execution or acceptance status was promoted.
+Current-main provenance and mapped-path membership were revalidated against main `ad51fc65b6a9b47da984e601d23e125b7e84dd0c`. The current recursive tree contains 78 unique mapped SR-03 source/test paths and 180 unique mapped SR-04 specification/source/test/UI paths; all were present. The JSON companion preserves all 140 item rows and statuses. This is a path-presence audit only; no implementation, integration, test execution or acceptance status was promoted.
 
 ## Governance
 
