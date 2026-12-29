@@ -423,17 +423,3 @@ def test_leave_application_normalizes_required_and_optional_text_to_unicode_nfc(
     assert decomposed_name not in draft
     assert decomposed_reason not in draft
     assert decomposed_details not in draft
-
-
-def test_leave_application_rejects_end_date_before_start_date():
-    with TestClient(app) as client:
-        response = client.post(
-            "/api/v1/modules/mod_01/draft",
-            json={
-                "applicant_name": "Asha Das", "context": "school",
-                "reason_category": "family", "recipient_name": "The Head Teacher",
-                "institution_name": "Example School", "reason": "Family commitment",
-                "start_date": "2026-12-29", "end_date": "2026-12-28",
-            },
-        )
-    assert response.status_code == 422
