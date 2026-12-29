@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import * as ts from "typescript";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const targetRoot = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
@@ -14,6 +14,8 @@ const sourceExtensions = new Map([
   [".mjs", ts.ScriptKind.JS],
   [".cjs", ts.ScriptKind.JS],
   [".ts", ts.ScriptKind.TS],
+  [".mts", ts.ScriptKind.TS],
+  [".cts", ts.ScriptKind.TS],
   [".tsx", ts.ScriptKind.TSX]
 ]);
 const findings = [];
