@@ -653,19 +653,31 @@
     {
       "capability_id": "06",
       "name": "OCR and document scanning",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capability_06_ocr.py",
+          "exists_on_baseline": true,
+          "scope": "untrusted OCR-result validation, Unicode NFC normalisation, confidence/source-kind validation, explicit language/script metadata; no OCR engine invocation or file ingestion"
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capability_06_ocr.py",
+          "exists_on_baseline": true,
+          "scope": "pytest cases for output trust boundaries, confidence/source validation, Indic language/script metadata, mixed-script preservation and conflicting hints; execution not claimed by this mapping update"
+        }
+      ],
+      "tests_execution_status": "test_file_present_execution_not_verified_in_this_mapping_update",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified",
+      "notes": "partial_evidence_only: validator and test artifacts are present; end-to-end OCR capability remains not verified.",
       "related_specification_paths": [
         {
           "path": "docs/modules/specifications/mod_51-ocr-document-reader.md",
@@ -685,18 +697,25 @@
           "scope": "document rendering/export only; not OCR"
         }
       ],
-      "mapping_status": "mapped_no_ocr_implementation_found",
+      "mapping_status": "mapped_partial_implementation",
       "mapping_confidence": "high",
       "missing_requirements": [
-        "OCR engine or provider adapter",
-        "Image/document capture and safe file ingestion pipeline",
-        "Text extraction with page and confidence metadata",
-        "Language/script handling and correction workflow",
-        "OCR-specific unit, integration and end-to-end tests",
-        "Processing-mode disclosure, retention and deletion integration"
+        "Approved local OCR engine or authorised provider adapter with supported Indic language packs and accuracy/quality evidence",
+        "Camera/image/PDF selection, secure file ingestion, format/size/page validation, rotation/crop and malware-safe parsing pipeline",
+        "Actual text extraction with page/region/confidence metadata and traceability to source image/document",
+        "User review/correction UI, retry/cancel/failure states and safe export/save workflow",
+        "Processing-mode disclosure, consent, temporary-file retention and deletion integration",
+        "OCR-specific integration and end-to-end tests across supported devices, scripts, low-quality images, offline/online and permission-denied cases",
+        "Independent domain, security/privacy, accessibility and specialist language review"
       ],
-      "mapping_note": "Repository search found no direct OCR source or OCR-specific tests. mod_51 specification exists but is Draft; printable HTML rendering is not OCR.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Partial OCR contract implementation exists: shared_capability_06_ocr.py validates untrusted provider-returned OCR text and metadata; OCR-specific pytest coverage exists. It does not capture or ingest files, invoke an OCR engine/provider, extract text from images/PDFs, or persist results. The module specification remains Draft.",
+      "owner": "Dr. Patitpaban Pal",
+      "mapping_audit": {
+        "evidence_reconciled_against_main": "af758d1675c48dacd0062d80b35bedeb015f76fd",
+        "audit_date": "2026-12-29",
+        "classification": "partial_validator_and_tests_only",
+        "limitations": "Path presence and test source presence do not prove test execution, OCR engine availability, extraction quality, runtime integration, privacy approval or acceptance."
+      }
     },
     {
       "capability_id": "07",
