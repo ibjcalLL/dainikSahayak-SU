@@ -9,6 +9,6 @@ assert.equal(audit.staleness.is_stale,true);
 assert.notEqual(master.source_commit,audit.audited_main_commit);
 assert.deepEqual(audit.matrix_scope.tracks,["SR-01","SR-02","SR-03","SR-04","SR-05","SR-06","SR-07","SR-08"]);
 assert.deepEqual(audit.current_authoritative_status_counts,{sr03:{partial_evidence_only:37,not_verified:1},sr04:{partial_evidence_only:31,not_verified:71},formally_accepted:0});
-assert.equal(master.baseline.formal_module_acceptance_count,0);
-assert.equal(master.baseline.formal_capability_acceptance_count,0);
+assert.equal(master.baseline.module_inventory.formal_module_acceptance_count,0);
+assert.equal(master.baseline.capability_inventory.formal_capability_acceptance_count,0);
 console.log("master acceptance matrix freshness audit: passed");
