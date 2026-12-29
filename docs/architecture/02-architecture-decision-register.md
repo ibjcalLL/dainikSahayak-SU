@@ -104,3 +104,11 @@ This register records decisions and proposals for Dainik Sahayak Supreme Ultra. 
 - **Rationale:** Keep the first experiment bounded, reproducible and independently testable while preventing optional device capabilities or AI write behaviour from expanding the core scope.
 - **Consequences:** Task lifecycle, tombstone/retention, conflict resolution, account-switch/logout, API/idempotency/cursor semantics, target matrix, thresholds, owners and evidence controls must be decided before execution. The execution authorisation record must be completed and signed before implementation begins. ADR-008 remains Proposed until POC evidence is reviewed.
 - **Related documents:** `docs/governance/15-wp-04-technical-poc-architecture-review.md`, `docs/governance/16-wp-04-poc-architecture-decision-checklist.md`, `docs/governance/17-poc-execution-authorisation-template.md`
+
+
+## ADR-015 — Trust-first Android experience, compatibility and least-privilege permissions
+
+- **Status:** Approved as an architecture and product requirement
+- **Decision:** Retain the existing React + TypeScript + Vite + Capacitor Android client rather than requiring a wholesale Kotlin/Jetpack Compose rewrite. Set Android 12 (API 31) as the minimum supported OS. Adopt a clarity-first, accessible, multilingual unified experience and contextual least-privilege permission policy. Keep `INTERNET` and the already-declared `RECORD_AUDIO` permission; add `POST_NOTIFICATIONS` and `CAMERA` only with their implemented feature flows; prefer Android Photo Picker/Storage Access Framework over broad `READ_MEDIA_IMAGES` access.
+- **Rationale:** Preserve the existing shared client and 140-capability delivery investment while meeting Android platform needs and reducing unnecessary access, user friction and privacy risk.
+- **Consequences:** Native Kotlin components remain selective, evidence-backed adapters rather than a mandatory rewrite. Permission denial/revocation, Android 12+ compatibility, offline/error states, accessibility, secure local data, user-controlled notifications and explicit voice activation require implementation and tests. This decision does not claim those flows are complete. The detailed policy and adoption gates are in `docs/architecture/18-trust-first-android-experience-and-permission-policy.md`.
