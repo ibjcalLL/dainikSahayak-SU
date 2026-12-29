@@ -7,12 +7,12 @@ from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 router = APIRouter(prefix="/api/v1/modules/mod_08", tags=["mod_08-customer-credit-ledger"])
 CENT = Decimal("0.01")
 
 
-from dainik_sahayak_api.text_safety import clean_plain_text as _clean
 
 class LedgerEntry(BaseModel):
     model_config = ConfigDict(extra="forbid")
