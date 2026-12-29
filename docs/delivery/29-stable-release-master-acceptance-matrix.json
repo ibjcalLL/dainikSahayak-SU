@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
-  "generated_from_ref": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
-  "source_commit": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
+  "generated_from_ref": "9b3b05c0b319ec248ea151291f89ff1b1da5b23f",
+  "source_commit": "9b3b05c0b319ec248ea151291f89ff1b1da5b23f",
   "generated_at_utc": "2026-12-29T13:52:40.283Z",
   "scope": {
     "service_modules": 102,
@@ -19,7 +19,7 @@
     ]
   },
   "baseline": {
-    "main_sha": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
+    "main_sha": "9b3b05c0b319ec248ea151291f89ff1b1da5b23f",
     "pull_requests": {
       "created": 462,
       "merged": 433,
@@ -101,12 +101,12 @@
       "application_data_backup": "disabled_pending_encrypted_backup_restore_design"
     },
     "refreshed_at_utc": "2026-12-29",
-    "reconciliation_note": "Reconciled from authoritative SR-03/SR-04 matrices and exact current-main evidence at abf3f3e424f8244a1c8220dd969a50a68b1e0dca; all 140 item records synchronized. No item promoted to accepted.",
-    "audited_main_sha": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
-    "latest_main_sha_at_reconciliation": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
+    "reconciliation_note": "Reconciled against authoritative SR-03/SR-04 matrices and exact current-main evidence at 9b3b05c0b319ec248ea151291f89ff1b1da5b23f; all 140 item records synchronized. No item promoted to accepted.",
+    "audited_main_sha": "9b3b05c0b319ec248ea151291f89ff1b1da5b23f",
+    "latest_main_sha_at_reconciliation": "9b3b05c0b319ec248ea151291f89ff1b1da5b23f",
     "reconciliation_date": "2026-12-29",
-    "full_tree_audit_sha": "abf3f3e424f8244a1c8220dd969a50a68b1e0dca",
-    "full_tree_audit_note": "Exact recursive Git tree audit at abf3f3e424f8244a1c8220dd969a50a68b1e0dca: 809 blobs; SR-03 78/78 mapped paths present; SR-04 180/180 mapped paths present. Path presence is not functional verification."
+    "full_tree_audit_sha": "9b3b05c0b319ec248ea151291f89ff1b1da5b23f",
+    "full_tree_audit_note": "Exact recursive Git tree audit at 9b3b05c0b319ec248ea151291f89ff1b1da5b23f: 809 blobs; SR-03 78/78 mapped paths present; SR-04 180/180 mapped paths present. Path presence is not functional verification."
   },
   "dependency_mapping": {
     "group_level_mapping": "present",
