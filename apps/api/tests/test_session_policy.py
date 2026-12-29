@@ -77,3 +77,17 @@ def test_session_helpers_fail_closed_for_invalid_policy_objects():
         now=NOW,
         policy=None,
     )
+
+
+def test_session_is_rejected_at_exact_idle_lifetime_boundary():
+    assert not active(last_seen_at=NOW - timedelta(minutes=30))
+
+
+def test_session_is_rejected_at_exact_absolute_expiry_boundary():
+    created = NOW - timedelta(hours=12)
+    assert not active(created_at=created, expires_at=NOW, last_seen_at=NOW)
+
+
+def test_session_expiry_is_exactly_twelve_hours_after_creation():
+    created = NOW - timedelta(minutes=1)
+    assert session_expiry(created) == created + timedelta(hours=12)
