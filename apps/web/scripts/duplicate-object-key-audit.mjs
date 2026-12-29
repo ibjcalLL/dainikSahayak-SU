@@ -32,15 +32,31 @@ let scannedFiles = 0;
 
 function staticPropertyName(name) {
   if (isIdentifier(name) || isStringLiteral(name) ||
-      isNumericLiteral(name) || isNoSubstitutionTemplateLiteral(name)) {
+      isNoSubstitutionTemplateLiteral(name)) {
     return name.text;
   }
+  if (isNumericLiteral(name)) return normalizeNumericPropertyName(name.text);
   if (isComputedPropertyName(name)) {
     const expression = name.expression;
-    if (isStringLiteral(expression) || isNumericLiteral(expression) ||
-        isNoSubstitutionTemplateLiteral(expression)) return expression.text;
+    if (isStringLiteral(expression) || isNoSubstitutionTemplateLiteral(expression)) {
+      return expression.text;
+    }
+    if (isNumericLiteral(expression)) return normalizeNumericPropertyName(expression.text);
   }
   return null;
+}
+
+function normalizeNumericPropertyName(text) {
+  const normalized = text.replaceAll("_", "");
+  try {
+    // JavaScript coerces numeric property names to their canonical string form.
+    // BigInt literals are also converted to decimal strings when used as keys.
+    return normalized.endsWith("n")
+      ? String(BigInt(normalized.slice(0, -1)))
+      : String(Number(normalized));
+  } catch {
+    return text;
+  }
 }
 
 function inspectObjectLiteral(sourceFile, filePath, node) {
