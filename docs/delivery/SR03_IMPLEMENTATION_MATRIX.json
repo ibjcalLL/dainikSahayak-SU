@@ -1114,9 +1114,13 @@
       "implementation_status": "not_verified",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        "apps/api/src/dainik_sahayak_api/integration_registry.py"
+      ],
+      "test_paths": [
+        "apps/api/tests/test_integration_registry.py"
+      ],
+      "tests_execution_status": "dedicated_fail_closed_test_added_ci_execution_pending",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -1144,9 +1148,14 @@
           "path": "docs/platform/04-external-provider-eligibility-and-integration-register.md",
           "exists_on_baseline": true,
           "scope": "fail-closed provider eligibility/readiness register only; no UPI payment execution"
+        },
+        {
+          "path": "docs/delivery/47-upi-capability-11-evidence-record-2026-12-29.md",
+          "exists_on_baseline": true,
+          "scope": "item-level evidence record; fail-closed readiness and remaining external gates only"
         }
       ],
-      "mapping_status": "mapped_no_payment_adapter_found",
+      "mapping_status": "mapped_fail_closed_readiness_only_payment_adapter_absent",
       "mapping_confidence": "high",
       "missing_requirements": [
         "Selected eligible payment provider and documented legal/merchant eligibility",
@@ -1158,7 +1167,7 @@
         "Explicit consent/confirmation and transaction audit",
         "UPI-specific security and integration tests"
       ],
-      "mapping_note": "Verified against apps/api/src/dainik_sahayak_api/integration_registry.py, apps/api/tests/test_integration_registry.py and docs/platform/04-external-provider-eligibility-and-integration-register.md. INT-01 remains unidentified with external calls disabled. No simulated payment flow, credentials, adapter or live transaction is claimed. Status remains not_verified pending owner/provider/legal/security gates.",
+      "mapping_note": "Capability 11 evidence refresh: source and dedicated test now explicitly map the INT-01 fail-closed readiness record. The test asserts provider=null, status=unidentified, external_calls_enabled=false, safe fallback, and zero externally enabled integrations. This is negative/safety evidence only; it does not verify UPI payment execution, provider authorisation, runtime, webhook, settlement, reconciliation or formal acceptance. See docs/delivery/47-upi-capability-11-evidence-record-2026-12-29.md.",
       "owner": "Dr. Patitpaban Pal",
       "mapping_evidence": {
         "specification_review": {
@@ -1172,18 +1181,18 @@
             {
               "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
               "exists_on_baseline": true,
-              "scope": "fail-closed readiness registry only; no payment adapter"
+              "scope": "read-only fail-closed provider readiness registry; no payment adapter"
             }
           ],
           "test_paths": [
             {
               "path": "apps/api/tests/test_integration_registry.py",
               "exists_on_baseline": true,
-              "scope": "registry/status endpoint behavior only; no payment execution tests"
+              "scope": "registry endpoint tests plus dedicated capability 11 fail-closed assertion; no payment execution tests"
             }
           ],
           "paths_verified_against_repository_tree": true,
-          "test_execution_status": "existing_test_sources_mapped_execution_not_claimed_in_this_audit"
+          "test_execution_status": "CI_execution_pending_for_commit_5de586744f0fcfb26afb47868895c909485274d8"
         },
         "integration_evidence": {
           "integration_id": "INT-01",
@@ -1191,7 +1200,8 @@
           "status": "unidentified",
           "external_calls_enabled": false,
           "api_or_provider_integration": "none",
-          "payment_execution": "not_implemented"
+          "payment_execution": "not_implemented",
+          "evidence_class": "fail_closed_safety_only"
         },
         "dependency_evidence": {
           "status": "provider_and_merchant_onboarding_required_before_implementation",
@@ -4366,14 +4376,15 @@
       "scope": "Mapped artifact path existence only; does not verify runtime behaviour, test execution, integration completeness, security, domain correctness or acceptance."
     }
   },
-  "current_main_sha": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+  "current_main_sha": "dd0e09aafc1e8cb9fb996436bfac378d9b5deafb",
   "evidence_reconciliation": {
     "audit_date": "2026-12-29",
-    "audited_main_commit": "572cb4216100151e9fdd57a99295fb90d68967ac",
+    "audited_main_commit": "dd0e09aafc1e8cb9fb996436bfac378d9b5deafb",
     "previously_not_verified": 17,
     "reclassified_partial_evidence": 17,
     "still_not_verified": 1,
     "reason": "Direct source/test evidence was present in the current Git tree but missing from or not reconciled into the previous item mapping. All reclassifications are partial evidence only; integration and acceptance remain separate.",
-    "capability_11_blocker_refresh": "Provider/merchant onboarding and authorised credentials remain prerequisites; no payment adapter or money movement implemented."
+    "capability_11_blocker_refresh": "Provider/merchant onboarding and authorised credentials remain prerequisites; no payment adapter or money movement implemented.",
+    "capability_11_evidence_refresh": "Dedicated fail-closed test and item-level evidence record added on feat/upi-capability-11-evidence-20261229; CI execution pending. No change to implementation, provider authorization, integration or acceptance status."
   }
 }
