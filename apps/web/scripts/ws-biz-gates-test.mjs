@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const tracker=JSON.parse(readFileSync("../../docs/delivery/43-140-item-reconciliation-and-cross-workstream-tracker.json","utf8"));
+const item=tracker.workstreams.find(x=>x.id==="WS-BIZ");
+assert.ok(item);
+assert.equal(item.status,"planned_partial_module_foundations_not_accepted");
+assert.ok(item.scope.some(x=>x.includes("Billing/invoice, customer credit ledger and reminders")));
+assert.ok(item.scope.some(x=>x.includes("Stock, supplier/vendor and customer CRM")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("estimates or drafts unless verified")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("persistence, concurrency and audit tests")));
+assert.ok(item.acceptance_gates.some(x=>x.includes("Pilot businesses validate workflows")));
+assert.ok(item.evidence_required.some(x=>x.includes("Ledger reconciliation and inventory consistency tests")));
+assert.ok(item.dependencies.some(x=>x.includes("mod_07,08,09,12,33,34,73,74,75,76")));
+console.log("WS-BIZ persistence, reconciliation and domain gates: passed");
