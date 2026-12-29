@@ -1041,7 +1041,7 @@
       }
     }
   ],
-  "source_commit": "ee2ecfcde4d12ffd1fb7593aef64a1de9817411e",
+  "source_commit": "34779129ead7c19b5c907503df2dce070ae08721",
   "application_owner_sign_off": {
     "status": "approved",
     "owner": "Dr. Patitpaban Pal",
@@ -1054,7 +1054,7 @@
     "effect": "Application/programme owner sign-off only. This does not constitute formal technical acceptance, waive evidence gates, change implementation or integration status, or authorise provider access or release."
   },
   "path_audit": {
-    "audited_main_sha": "ee2ecfcde4d12ffd1fb7593aef64a1de9817411e",
+    "audited_main_sha": "34779129ead7c19b5c907503df2dce070ae08721",
     "method": "Exact recursive Git tree blob-path membership check for every source_files and test_files entry in the authoritative SR-03 capability matrix.",
     "source_path_references": 64,
     "test_path_references": 62,

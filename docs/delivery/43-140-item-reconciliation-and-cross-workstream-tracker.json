@@ -5,20 +5,20 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "ee2ecfcde4d12ffd1fb7593aef64a1de9817411e",
+    "reconciled_main_commit": "34779129ead7c19b5c907503df2dce070ae08721",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "ee2ecfcde4d12ffd1fb7593aef64a1de9817411e",
+    "source_matrix_baseline_commit": "34779129ead7c19b5c907503df2dce070ae08721",
     "baseline_mismatch": null,
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main ee2ecfcde4d12ffd1fb7593aef64a1de9817411e. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses are unchanged; path presence is not functional verification.",
+    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at main 34779129ead7c19b5c907503df2dce070ae08721. SR-03: 78/78 unique mapped source/test paths present. SR-04: 180/180 unique mapped specification/source/test/UI paths present. Item statuses unchanged; path presence is not functional verification.",
     "latest_tracker_reconciliation_pr": 422,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
     "evidence_audit_note": "Current authoritative SR-03 and SR-04 matrices were re-read at the audited main baseline. Statuses preserved: SR-03 37 partial_evidence_only and 1 not_verified; SR-04 31 partial_evidence_only and 71 not_verified. No item formally accepted. Path presence does not promote implementation status.",
     "current_main_path_audit": {
-      "audited_main_commit": "394696a329b3ef45590516994158e7021afff2c2",
+      "audited_main_commit": "34779129ead7c19b5c907503df2dce070ae08721",
       "capability_unique_paths": 78,
       "capability_paths_present": 78,
       "capability_paths_missing": 0,

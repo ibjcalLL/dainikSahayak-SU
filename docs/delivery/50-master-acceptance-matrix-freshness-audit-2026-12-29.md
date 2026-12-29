@@ -1,37 +1,17 @@
 # Master acceptance matrix freshness audit — 2026-12-29
 
-- Audited main commit: `ee2ecfcde4d12ffd1fb7593aef64a1de9817411e`
-- Matrix: `docs/delivery/29-stable-release-master-acceptance-matrix.json`
-- Matrix source commit: `bcaeaba92c801ea464ee2e4a0c5144460b3fdffd`
-- Matrix baseline main SHA: `bcaeaba92c801ea464ee2e4a0c5144460b3fdffd`
+- Audited main commit: `34779129ead7c19b5c907503df2dce070ae08721`
+- Matrix source commit and baseline main SHA: `34779129ead7c19b5c907503df2dce070ae08721`
+- Recursive tree: 808 blobs; main push workflows: 6/6 successful
 
-**Disposition: historical snapshot — not current-main evidence.**
+**Disposition: refreshed against the exact audited main commit.**
 
-## Finding
+| Inventory | Scope | Partial evidence only | Not verified | Formally accepted | Mapped paths present |
+|---|---:|---:|---:|---:|---:|
+| SR-03 capabilities | 38 | 37 | 1 | 0 | 78/78 |
+| SR-04 modules | 102 | 31 | 71 | 0 | 180/180 |
+| **Total** | **140** | **68** | **72** | **0** | — |
 
-The master acceptance matrix is stale: its recorded source commit and baseline main SHA do not match the audited main commit. Its embedded repository inventory, Android facts, mapped paths, PR counts and status summaries must not be used as current evidence without a full rebuild.
+The 140 master records are synchronized field-by-field from the authoritative SR-03/SR-04 matrices. Current evidence includes 31/102 module API source/test pairs, 16/102 mapped UI components and 38/38 capability source/test path pairs. Android manifest permissions: `android.permission.INTERNET`, `android.permission.RECORD_AUDIO`.
 
-The matrix still records the eight track IDs SR-01 through SR-08. That list is a scope index, not proof that all eight tracks have approved, complete item-level definitions. The separate eight-track reconciliation report records the evidence-supported definitions and unresolved SR-07.
-
-## Current authoritative item matrices
-
-| Inventory | Scope | Partial evidence only | Not verified | Formally accepted |
-|---|---:|---:|---:|---:|
-| SR-03 capabilities | 38 | 37 | 1 | 0 |
-| SR-04 modules | 102 | 31 | 71 | 0 |
-| **Total** | **140** | **68** | **72** | **0** |
-
-The counts above are sourced from the current authoritative SR-03 and SR-04 implementation matrices, not from the stale master snapshot. Mapped path presence is recorded separately and does not imply feature completion.
-
-## Required remediation
-
-1. Rebuild the master matrix's provenance and embedded module/capability records from the current authoritative SR-03/SR-04 matrices.
-2. Revalidate all repository evidence paths against the exact current main tree.
-3. Preserve per-item implementation, integration, test-execution, security/privacy, domain-review, provider and formal-acceptance fields.
-4. Keep all 140 items unaccepted unless every mandatory item-level gate has passing evidence and independent review.
-5. Retain all eight track IDs and the four cross-cutting workstreams without fabricating missing SR-07 scope.
-6. Add a generated-at commit SHA and reproducible validation so future snapshots cannot silently appear current.
-
-## Non-inference
-
-This report does not rebuild the master matrix, verify feature behaviour, execute tests, or grant formal acceptance. It identifies a stale source artifact and defines the required corrective work.
+SR-07 remains unresolved in recovered authoritative scope records. The 14 provider families remain unidentified and fail closed. Path presence and CI success do not prove feature behaviour, test execution, integration, security approval or formal acceptance. No item status was promoted; formal acceptance remains 0/140.

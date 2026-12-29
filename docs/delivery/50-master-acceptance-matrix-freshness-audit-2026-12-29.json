@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "audited_main_commit": "ee2ecfcde4d12ffd1fb7593aef64a1de9817411e",
+  "audited_main_commit": "34779129ead7c19b5c907503df2dce070ae08721",
   "matrix_path": "docs/delivery/29-stable-release-master-acceptance-matrix.json",
-  "matrix_source_commit": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
-  "matrix_baseline_main_sha": "bcaeaba92c801ea464ee2e4a0c5144460b3fdffd",
+  "matrix_source_commit": "34779129ead7c19b5c907503df2dce070ae08721",
+  "matrix_baseline_main_sha": "34779129ead7c19b5c907503df2dce070ae08721",
   "matrix_scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38,
@@ -19,9 +19,9 @@
     ]
   },
   "staleness": {
-    "is_stale": true,
-    "source_commit_matches_audited_main": false,
-    "baseline_sha_matches_audited_main": false
+    "is_stale": false,
+    "source_commit_matches_audited_main": true,
+    "baseline_sha_matches_audited_main": true
   },
   "authoritative_item_matrices": {
     "sr03": "docs/delivery/stable-release-capability-evidence-matrix.json",
@@ -38,6 +38,6 @@
     },
     "formally_accepted": 0
   },
-  "required_action": "Rebuild the master acceptance matrix from current authoritative SR-03/SR-04 matrices and current-main evidence in a separately reviewed change. Do not treat this historical snapshot as current acceptance evidence.",
+  "required_action": "No freshness remediation remains at this audited baseline. Re-run reconciliation whenever main advances.",
   "interpretation": "Staleness audit only; it does not alter or promote item implementation, integration, verification, or acceptance status."
 }
