@@ -411,3 +411,20 @@ body { color:var(--ink); background:radial-gradient(ellipse at 12% 0%,#e7f5ff 0,
   .footer { align-items:flex-start;flex-direction:column; }
   .footer-meta { justify-content:flex-start; }
 }
+
+ 
+/* Domestic and international experience selector: a context switch, not a claim of country launch. */
+.region-selector { display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:16px 24px;align-items:center;margin:18px 0;padding:20px 22px;border:1px solid #d8e6fa;border-radius:20px;background:linear-gradient(115deg,#fff 0%,#f2f7ff 58%,#f5fbf8 100%);box-shadow:0 8px 22px #193e740c; }
+.region-selector-copy h2 { margin:2px 0 6px;color:#142c56;font-size:19px;letter-spacing:-.025em; }
+.region-selector-copy p:not(.eyebrow) { margin:0;color:#637695;font-size:11px;line-height:1.55; }
+.region-options { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+.region-option { display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;column-gap:10px;min-width:0;min-height:76px;padding:12px;border:1px solid #dce7f5;border-radius:14px;background:#fff;color:#18365f;text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease; }
+.region-option>span { grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#edf4ff;font-size:20px; }
+.region-option strong { font-size:12px;line-height:1.35; }
+.region-option small { color:#71829c;font-size:10px;line-height:1.4; }
+.region-option.is-selected { border-color:#1769d2;background:linear-gradient(145deg,#edf5ff,#fff);box-shadow:0 0 0 2px #1769d21c; }
+.region-option:focus-visible { outline:3px solid #3985e6;outline-offset:3px; }
+.region-disclaimer { grid-column:1/-1;margin:0;padding:9px 12px;border-radius:10px;background:#f1f7ff;color:#526987;font-size:10px;line-height:1.5; }
+@media (max-width:700px) { .region-selector { grid-template-columns:1fr;padding:16px; }.region-options { grid-template-columns:1fr 1fr; } }
+@media (max-width:440px) { .region-options { grid-template-columns:1fr; }.region-option { min-height:64px; } }
+@media (prefers-reduced-motion:reduce) { .region-option { transition:none; } }
