@@ -436,3 +436,48 @@ body { color:var(--ink); background:radial-gradient(ellipse at 12% 0%,#e7f5ff 0,
 @media (max-width: 680px) {
   .content-grid > .ai-mitra-panel { height: auto; }
 }
+
+
+/* Live integration readiness workspace: keyboard-operable, responsive and fail-closed. */
+.integration-readiness { margin-top:24px; padding:20px; }
+.integration-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:16px; }
+.integration-heading h2 { margin:3px 0 6px;color:#17345e;font-size:20px; }
+.integration-heading p:not(.eyebrow) { margin:0;color:#657895;font-size:12px;line-height:1.55; }
+.integration-metrics { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 12px; }
+.integration-metrics article { display:grid;gap:7px;min-height:72px;padding:12px;border:1px solid #e1e9f3;border-radius:12px;background:#f8fafd; }
+.integration-metrics span { color:#667995;font-size:10px; }
+.integration-metrics strong { color:#17345e;font-size:23px;font-variant-numeric:tabular-nums; }
+.integration-safety-note { margin:0 0 14px;padding:10px 12px;border-left:3px solid #c18a27;background:#fff9ec;color:#75551e;font-size:11px;line-height:1.5; }
+.integration-controls { display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);gap:12px;align-items:end;margin:12px 0 16px; }
+.integration-controls label { display:grid;gap:6px;color:#526784;font-size:11px;font-weight:650; }
+.integration-controls input { min-height:40px;padding:9px 11px;border:1px solid #d7e1ef;border-radius:9px;background:#fff;color:#18365f;font:inherit; }
+.integration-filter-group { display:flex;flex-wrap:wrap;gap:7px; }
+.integration-filter-group button { min-height:36px;padding:7px 11px;border:1px solid #d8e2ef;border-radius:999px;background:#fff;color:#49617f;font-size:10px;cursor:pointer; }
+.integration-filter-group button[aria-pressed="true"] { border-color:#2769c6;background:#edf5ff;color:#164d99; }
+.integration-record-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+.integration-record { display:grid;gap:8px;min-width:0;padding:13px;border:1px solid #e0e8f2;border-radius:12px;background:#fff;color:#203b61;text-align:left;cursor:pointer; }
+.integration-record:hover,.integration-record.is-selected { border-color:#5c91d4;background:#f6faff; }
+.integration-record:focus-visible,.integration-filter-group button:focus-visible { outline:3px solid #3985e6;outline-offset:2px; }
+.integration-record-top { display:flex;justify-content:space-between;align-items:center;gap:8px; }
+.integration-record-top small { color:#71839d;font-size:10px;font-weight:700; }
+.integration-status { padding:4px 7px;border-radius:999px;background:#fff4df;color:#81591c;font-size:9px;font-weight:700; }
+.integration-status.is-enabled { background:#e8f7ee;color:#176b3b; }
+.integration-record strong { font-size:12px;line-height:1.4; }
+.integration-provider { color:#75849b;font-size:10px; }
+.integration-record-action { color:#2865ad;font-size:10px;font-weight:650; }
+.integration-detail { display:grid;gap:12px;margin-top:14px;padding:16px;border:1px solid #d8e5f4;border-radius:13px;background:#f8fbff; }
+.integration-detail h3 { margin:2px 0;color:#1a365f;font-size:15px; }
+.integration-detail dl { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0; }
+.integration-detail dl div { display:grid;gap:5px; }
+.integration-detail dt { color:#71819a;font-size:10px; }
+.integration-detail dd { margin:0;color:#294464;font-size:11px;font-weight:650;overflow-wrap:anywhere; }
+.integration-fallback { padding:11px;border-radius:9px;background:#fff4e5;color:#75551e; }
+.integration-fallback strong { font-size:11px; }
+.integration-fallback p { margin:5px 0 0;font-size:11px;line-height:1.5; }
+@media(max-width:700px) {
+ .integration-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .integration-controls { grid-template-columns:1fr; }
+ .integration-detail dl { grid-template-columns:1fr; }
+ .integration-heading { align-items:stretch;flex-direction:column; }
+}
+@media(max-width:440px) { .integration-record-grid { grid-template-columns:1fr; }.integration-readiness { padding:14px; } }
