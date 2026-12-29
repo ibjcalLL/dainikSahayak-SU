@@ -119,8 +119,8 @@ jobs:
           test -s "$APK_PATH"
           test -x "$AAPT"
           BADGING="$("$AAPT" dump badging "$APK_PATH")"
-          printf '%s\\n' "$BADGING" | grep -F "package: name='in.dainiksahayak.supremeultra'"
-          printf '%s\\n' "$BADGING" | grep -F "sdkVersion:'31'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='in.dainiksahayak.supremeultra'"
+          printf '%s\n' "$BADGING" | grep -F "sdkVersion:'31'"
           echo "PASS: APK embeds the approved application ID and Android 12 minimum SDK."
 
       - name: Generate APK SHA-256 manifest
