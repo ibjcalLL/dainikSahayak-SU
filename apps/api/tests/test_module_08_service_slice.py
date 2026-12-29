@@ -1,16 +1,9 @@
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 from decimal import Decimal
 import pytest
 
 from dainik_sahayak_api.modules.customer_credit_ledger_preview import router
 
 
-@pytest.fixture
-def client():
-    app = FastAPI()
-    app.include_router(router)
-    return TestClient(app)
 
 
 def test_credit_ledger_preview_calculates_balance_and_never_persists(client):
