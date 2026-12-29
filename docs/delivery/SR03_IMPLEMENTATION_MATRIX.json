@@ -41,7 +41,7 @@
       "capability_id": "01",
       "name": "Multilingual voice assistant",
       "implementation_status": "partial_evidence_only",
-      "acceptance_criteria_status": "pending_capability_specification_review",
+      "acceptance_criteria_status": "draft_specification_pending_owner_and_specialist_review",
       "technical_design_status": "pending",
       "source_paths": [
         {
@@ -70,7 +70,7 @@
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only",
+      "notes": "Draft capability-level acceptance specification added in command 1/10. This does not change implementation, integration, runtime, security/privacy or formal acceptance status.",
       "owner": "Dr. Patitpaban Pal",
       "mapping_status": "mapped_partial_implementation",
       "mapping_confidence": "high",
@@ -79,6 +79,11 @@
           "path": "docs/platform/01-shared-platform-capability-register.md",
           "exists_on_baseline": true,
           "scope": "authoritative shared-capability identity and governance; no separate approved capability-level specification located"
+        },
+        {
+          "path": "docs/specifications/shared-capabilities/SC-01-multilingual-voice-assistant.md",
+          "exists_on_baseline": false,
+          "scope": "new draft capability-level functional, privacy, runtime and acceptance specification present on this PR branch; pending merge and owner/specialist review"
         }
       ],
       "ui_paths": [
@@ -147,7 +152,19 @@
           "Browser/device-dependent speech recognition and synthesis; no supported-browser/device matrix or provider SLA evidence.",
           "No provider authorisation, server-side speech adapter, durable voice-session lifecycle or runtime/device evidence.",
           "Language coverage, voice quality, accessibility and error-recovery acceptance remain unverified."
-        ]
+        ],
+        "capability_specification_draft": {
+          "path": "docs/specifications/shared-capabilities/SC-01-multilingual-voice-assistant.md",
+          "status": "draft_pending_owner_and_specialist_review",
+          "covers": [
+            "functional requirements",
+            "privacy and security requirements",
+            "web and Android runtime verification",
+            "integration gates",
+            "language/accessibility review",
+            "formal acceptance evidence"
+          ]
+        }
       }
     },
     {
