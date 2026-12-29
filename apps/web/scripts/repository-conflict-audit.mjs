@@ -91,11 +91,15 @@ function inspectFile(path) {
       }
     }
 
-    const digest = createHash("sha256").update(content).digest("hex");
-    const entries = duplicateCandidates.get(digest) ?? [];
-    entries.push(relative(targetRoot, path));
-    duplicateCandidates.set(digest, entries);
   }
+
+  // Compare exact bytes for every UTF-8 text file, independent of extension.
+  // Identical files are advisory: Android resource names and legal notices can
+  // require separate paths even when their contents are intentionally equal.
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  const entries = duplicateCandidates.get(digest) ?? [];
+  entries.push(relative(targetRoot, path));
+  duplicateCandidates.set(digest, entries);
 
   let inConflict = false;
   let startLine = 0;
@@ -171,10 +175,10 @@ if (conflictFindings.length) {
 
 const exactDuplicates = [...duplicateCandidates.values()].filter((paths) => paths.length > 1);
 if (exactDuplicates.length) {
-  console.warn("WARN byte-identical source/configuration files (review; not automatically errors):");
+  console.warn("WARN byte-identical UTF-8 text files (review; not automatically errors):");
   for (const paths of exactDuplicates) console.warn(`  ${paths.join(" = ")}`);
 } else {
-  console.log("PASS no byte-identical source/configuration files detected.");
+  console.log("PASS no byte-identical UTF-8 text files detected.");
 }
 
 if (duplicateImportFindings.length) {
