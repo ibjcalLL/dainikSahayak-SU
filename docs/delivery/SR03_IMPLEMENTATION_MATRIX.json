@@ -4,18 +4,19 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
+    "commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
     "audit_date": "2026-12-29",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
+    "main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
     "path_revalidation": {
-      "audited_main_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
-      "method": "Git tree exact-path existence check for every path reference nested under all 38/102 item records, including specification, source, test, UI, integration and mapping evidence paths",
-      "unique_referenced_paths": 89,
+      "audited_main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+      "method": "Exact Git tree blob-path existence check for all nested path references in all item records, including specification, source, test, UI, integration and related evidence paths.",
+      "unique_referenced_paths": 103,
       "missing_paths": 0,
-      "implementation_statuses_changed": 0,
+      "missing_path_list": [],
+      "implementation_statuses_changed": 17,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path existence only; no content, execution, runtime, integration, security, privacy, domain review or formal acceptance is inferred."
+      "limitation": "Path existence and evidence mapping only; no test execution, runtime, functionality, integration, security/privacy or formal acceptance is inferred."
     }
   },
   "scope": {
@@ -1141,19 +1142,31 @@
     {
       "capability_id": "12",
       "name": "Location-aware service discovery",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capability_12_location.py",
+          "exists_on_baseline": true,
+          "scope": "Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capability_12_location.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified",
+      "notes": "partial_evidence_only: Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI.",
       "related_artifacts": [
         {
           "path": "apps/web/src/ServiceSearch.tsx",
@@ -1181,7 +1194,7 @@
           "scope": "INT-08 maps/geocoding/routing remains Unidentified with manual-location fallback."
         }
       ],
-      "mapping_status": "mapped_no_geospatial_implementation_found",
+      "mapping_status": "mapped_partial_implementation",
       "mapping_confidence": "high",
       "missing_requirements": [
         "Location permission and purpose-specific consent UX",
@@ -1191,8 +1204,44 @@
         "Location precision minimisation, retention and cache freshness",
         "Location-specific unit, integration and device tests"
       ],
-      "mapping_note": "The existing ServiceSearch and catalogue search are text-only. They are not evidence of geospatial discovery. INT-08 provider remains unidentified.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Direct source/test paths reconciled against current main. Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "owner": "Dr. Patitpaban Pal",
+      "ui_paths": [],
+      "integration_paths": [],
+      "mapping_evidence": {
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/shared_capability_12_location.py",
+              "exists_on_baseline": true,
+              "scope": "Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI."
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_shared_capability_12_location.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+            }
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
+        },
+        "integration_evidence": {
+          "main_router_registered": false,
+          "main_router_path": null,
+          "full_end_to_end_integration": "not_verified",
+          "runtime_device_validation": "not_verified"
+        },
+        "explicit_gaps": [
+          "Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ]
+      }
     },
     {
       "capability_id": "13",
@@ -1334,19 +1383,31 @@
     {
       "capability_id": "14",
       "name": "One-command workflows across multiple services",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capability_14_workflow_plan.py",
+          "exists_on_baseline": true,
+          "scope": "Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capability_14_workflow_plan.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified",
+      "notes": "partial_evidence_only: Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation.",
       "related_artifacts": [
         {
           "path": "apps/web/src/taskAutomation.ts",
@@ -1369,7 +1430,7 @@
           "scope": "Proposed typed workflow/tool contracts, confirmation, idempotency and compensation rules."
         }
       ],
-      "mapping_status": "mapped_no_cross_service_orchestrator_found",
+      "mapping_status": "mapped_partial_implementation",
       "mapping_confidence": "high",
       "missing_requirements": [
         "Workflow definition/registry and typed multi-step plans",
@@ -1379,25 +1440,73 @@
         "Compensation/rollback and partial-failure handling",
         "Cross-module audit trail and end-to-end tests"
       ],
-      "mapping_note": "A bounded client-side task reminder proposal exists, but it does not call multiple service modules or execute multi-step workflows. No orchestration engine or cross-module workflow tests found.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Direct source/test paths reconciled against current main. Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "owner": "Dr. Patitpaban Pal",
+      "ui_paths": [],
+      "integration_paths": [],
+      "mapping_evidence": {
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/shared_capability_14_workflow_plan.py",
+              "exists_on_baseline": true,
+              "scope": "Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation."
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_shared_capability_14_workflow_plan.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+            }
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
+        },
+        "integration_evidence": {
+          "main_router_registered": false,
+          "main_router_path": null,
+          "full_end_to_end_integration": "not_verified",
+          "runtime_device_validation": "not_verified"
+        },
+        "explicit_gaps": [
+          "Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ]
+      }
     },
     {
       "capability_id": "15",
       "name": "Plugin architecture for future expansion",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capability_15_plugin_manifest.py",
+          "exists_on_baseline": true,
+          "scope": "Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capability_15_plugin_manifest.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "not_verified",
+      "notes": "partial_evidence_only: Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions.",
       "related_artifacts": [
         {
           "path": "docs/platform/03-shared-api-and-event-contract-standards.md",
@@ -1420,7 +1529,7 @@
           "scope": "Tests provider-readiness inventory only."
         }
       ],
-      "mapping_status": "mapped_no_plugin_framework_found",
+      "mapping_status": "mapped_partial_implementation",
       "mapping_confidence": "high",
       "missing_requirements": [
         "Plugin/extension manifest schema and registry",
@@ -1430,8 +1539,44 @@
         "Install, enable, disable, revoke and update lifecycle",
         "Resource limits, audit and plugin security test suite"
       ],
-      "mapping_note": "Existing integration registry is a static provider eligibility inventory and explicitly disables external calls. It is not a plugin architecture; no plugin loader, manifest, sandbox or plugin-specific tests found.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Direct source/test paths reconciled against current main. Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "owner": "Dr. Patitpaban Pal",
+      "ui_paths": [],
+      "integration_paths": [],
+      "mapping_evidence": {
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+        "source_and_test_inventory": {
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/shared_capability_15_plugin_manifest.py",
+              "exists_on_baseline": true,
+              "scope": "Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions."
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_shared_capability_15_plugin_manifest.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+            }
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
+        },
+        "integration_evidence": {
+          "main_router_registered": false,
+          "main_router_path": null,
+          "full_end_to_end_integration": "not_verified",
+          "runtime_device_validation": "not_verified"
+        },
+        "explicit_gaps": [
+          "Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ]
+      }
     },
     {
       "capability_id": "16",
@@ -2294,12 +2439,24 @@
     {
       "capability_id": "24",
       "name": "Government Integration Gateway",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "Government gateway readiness and consented request preview only; no authorised agency API or submission."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -2309,8 +2466,8 @@
         "No authorised agency API, agency registry, consented gateway, request/receipt tracking or provider sandbox is implemented.",
         "Government provider eligibility and legal authorisation remain unverified."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Government gateway readiness and consented request preview only; no authorised agency API or submission.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
@@ -2342,7 +2499,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 24 (Government Integration Gateway). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Government gateway readiness and consented request preview only; no authorised agency API or submission. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No authorised agency API, agency registry, consented gateway, request/receipt tracking or provider sandbox is implemented.",
         "Government provider eligibility and legal authorisation remain unverified.",
@@ -2357,57 +2514,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "limitation": "INT-02 government portals/status APIs are unidentified and external calls are disabled; registry is not a gateway."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
-              "limitation": "Provides issuer-channel guidance; explicitly does not check issuer status, submit applications or verify documents."
+              "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "Government gateway readiness and consented request preview only; no authorised agency API or submission."
             }
           ],
-          "related_test_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "limitation": "Tests only that unknown integrations remain unavailable and status is reported accurately."
-            },
-            {
-              "path": "apps/api/tests/test_module_29_identity_document_helper.py",
-              "limitation": "Tests guidance-only behaviour, not authorised government API routing."
+              "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "related_artifacts": [
-            {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "role": "related_provider_readiness_inventory",
-              "limitation": "INT-02 government portals/status APIs are unidentified and external calls are disabled; registry is not a gateway."
-            },
-            {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "role": "related_safety_test",
-              "limitation": "Tests only that unknown integrations remain unavailable and status is reported accurately."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
-              "role": "adjacent_manual_guidance",
-              "limitation": "Provides issuer-channel guidance; explicitly does not check issuer status, submit applications or verify documents."
-            },
-            {
-              "path": "apps/api/tests/test_module_29_identity_document_helper.py",
-              "role": "adjacent_guidance_test",
-              "limitation": "Tests guidance-only behaviour, not authorised government API routing."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -2415,22 +2543,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No authorised agency API, agency registry, consented gateway, request/receipt tracking or provider sandbox is implemented.",
-          "Government provider eligibility and legal authorisation remain unverified.",
-          "No authorised agency API gateway, agency registry with approved contracts, consent/token handling, request/receipt tracking, provider sandbox or service-level monitoring.",
-          "No dedicated gateway source, gateway tests or UI; adjacent identity-document checklist is manual guidance only."
-        ]
-      }
+          "Government gateway readiness and consented request preview only; no authorised agency API or submission.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "25",
       "name": "DigiLocker Integration Adapter",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -2440,8 +2589,8 @@
         "No DigiLocker API client, OAuth/consent flow, document metadata retrieval or token lifecycle found.",
         "Provider eligibility and API terms are unverified."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
@@ -2473,7 +2622,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 25 (DigiLocker Integration Adapter). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No DigiLocker API client, OAuth/consent flow, document metadata retrieval or token lifecycle found.",
         "Provider eligibility and API terms are unverified.",
@@ -2488,57 +2637,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "limitation": "INT-03 DigiLocker/document access provider is unidentified and external calls are disabled."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
-              "limitation": "Manual official-channel checklist only; it collects no identifiers and does not connect to DigiLocker."
+              "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access."
             }
           ],
-          "related_test_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "limitation": "Tests fail-closed readiness only; no DigiLocker authorisation, token, document retrieval or revocation flow."
-            },
-            {
-              "path": "apps/api/tests/test_module_29_identity_document_helper.py",
-              "limitation": "Tests safe guidance boundaries, not DigiLocker connectivity."
+              "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "related_artifacts": [
-            {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "role": "related_provider_readiness_inventory",
-              "limitation": "INT-03 DigiLocker/document access provider is unidentified and external calls are disabled."
-            },
-            {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "role": "related_safety_test",
-              "limitation": "Tests fail-closed readiness only; no DigiLocker authorisation, token, document retrieval or revocation flow."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
-              "role": "adjacent_manual_guidance",
-              "limitation": "Manual official-channel checklist only; it collects no identifiers and does not connect to DigiLocker."
-            },
-            {
-              "path": "apps/api/tests/test_module_29_identity_document_helper.py",
-              "role": "adjacent_guidance_test",
-              "limitation": "Tests safe guidance boundaries, not DigiLocker connectivity."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -2546,22 +2666,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No DigiLocker API client, OAuth/consent flow, document metadata retrieval or token lifecycle found.",
-          "Provider eligibility and API terms are unverified.",
-          "No DigiLocker OAuth/consent/token lifecycle, document metadata/retrieval adapter, revocation handling or provider approval.",
-          "No dedicated adapter source, adapter tests or UI; manual identity-document guidance does not connect to DigiLocker."
-        ]
-      }
+          "DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "26",
       "name": "UPI Payment Gateway Adapter",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -2571,8 +2712,8 @@
         "No UPI gateway adapter, merchant onboarding, signed callback, idempotent payment execution, refund or settlement reconciliation found.",
         "Payment provider eligibility and approval remain unverified."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
@@ -2604,7 +2745,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 26 (UPI Payment Gateway Adapter). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No UPI gateway adapter, merchant onboarding, signed callback, idempotent payment execution, refund or settlement reconciliation found.",
         "Payment provider eligibility and approval remain unverified.",
@@ -2619,57 +2760,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "limitation": "INT-01 UPI provider is unidentified and external calls are disabled."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
-              "limitation": "Creates an unsent reminder from user-reported data; response states payment_status=not_verified and no payment is collected."
+              "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement."
             }
           ],
-          "related_test_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "limitation": "Tests provider absence and fail-closed status only; no payment intent, callback signature, refund or reconciliation."
-            },
-            {
-              "path": "apps/api/tests/test_module_28_payment_reminder.py",
-              "limitation": "Tests reminder drafting and explicit non-payment/non-verification disclosures only."
+              "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "related_artifacts": [
-            {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "role": "related_provider_readiness_inventory",
-              "limitation": "INT-01 UPI provider is unidentified and external calls are disabled."
-            },
-            {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "role": "related_safety_test",
-              "limitation": "Tests provider absence and fail-closed status only; no payment intent, callback signature, refund or reconciliation."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
-              "role": "adjacent_payment_related_draft",
-              "limitation": "Creates an unsent reminder from user-reported data; response states payment_status=not_verified and no payment is collected."
-            },
-            {
-              "path": "apps/api/tests/test_module_28_payment_reminder.py",
-              "role": "adjacent_draft_test",
-              "limitation": "Tests reminder drafting and explicit non-payment/non-verification disclosures only."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -2677,22 +2789,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No UPI gateway adapter, merchant onboarding, signed callback, idempotent payment execution, refund or settlement reconciliation found.",
-          "Payment provider eligibility and approval remain unverified.",
-          "No payment intent/collection adapter, merchant onboarding, signed webhook/callback, idempotency, refund, settlement/reconciliation or ledger integration.",
-          "No dedicated payment adapter source, payment execution tests or UI; payment reminder draft is unsent and not a payment."
-        ]
-      }
+          "UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "27",
       "name": "Smart Notification Delivery (push, SMS, email)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -2702,8 +2835,8 @@
         "No shared push/SMS/email delivery router, scheduler, provider adapter, receipt tracking, retry policy or channel opt-out service found.",
         "Remote notification provider is unidentified and disabled."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
@@ -2735,7 +2868,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 27 (Smart Notification Delivery (push, SMS, email)). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No shared push/SMS/email delivery router, scheduler, provider adapter, receipt tracking, retry policy or channel opt-out service found.",
         "Remote notification provider is unidentified and disabled.",
@@ -2750,57 +2883,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "limitation": "INT-09 push/SMS/email provider is unidentified and external calls are disabled; safe fallback is described but not implemented as a delivery engine."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
-              "limitation": "Generates copyable reminder text; it does not schedule or send notifications."
+              "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry."
             }
           ],
-          "related_test_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "limitation": "Tests provider unavailability only; no scheduler, channel router, delivery receipt, retry or opt-out implementation."
-            },
-            {
-              "path": "apps/api/tests/test_module_28_payment_reminder.py",
-              "limitation": "Tests draft generation only; no delivery behaviour."
+              "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "related_artifacts": [
-            {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "role": "related_provider_readiness_inventory",
-              "limitation": "INT-09 push/SMS/email provider is unidentified and external calls are disabled; safe fallback is described but not implemented as a delivery engine."
-            },
-            {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "role": "related_safety_test",
-              "limitation": "Tests provider unavailability only; no scheduler, channel router, delivery receipt, retry or opt-out implementation."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
-              "role": "adjacent_reminder_content_only",
-              "limitation": "Generates copyable reminder text; it does not schedule or send notifications."
-            },
-            {
-              "path": "apps/api/tests/test_module_28_payment_reminder.py",
-              "role": "adjacent_content_test",
-              "limitation": "Tests draft generation only; no delivery behaviour."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -2808,22 +2912,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No shared push/SMS/email delivery router, scheduler, provider adapter, receipt tracking, retry policy or channel opt-out service found.",
-          "Remote notification provider is unidentified and disabled.",
-          "No push/SMS/email provider, channel routing, durable scheduler, delivery receipt, retry/dead-letter, preference/opt-out or quiet-hours engine.",
-          "No dedicated notification delivery source/tests/UI; reminder copy generation is not delivery."
-        ]
-      }
+          "Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "28",
       "name": "Family Emergency Alert Engine",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -2833,8 +2958,8 @@
         "No emergency alert engine, trigger evaluation, recipient consent workflow, dispatch, delivery receipt or escalation implementation found.",
         "No reliable emergency response provider is approved; the specification explicitly disclaims guaranteed dispatch."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "docs/modules/specifications/mod_62-family-emergency-contact-manager.md",
@@ -2866,7 +2991,7 @@
           "scope": "Draft specification describes user-controlled emergency contacts and alert states; no alert engine source or executable tests are present."
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 28 (Family Emergency Alert Engine). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No emergency alert engine, trigger evaluation, recipient consent workflow, dispatch, delivery receipt or escalation implementation found.",
         "No reliable emergency response provider is approved; the specification explicitly disclaims guaranteed dispatch.",
@@ -2881,44 +3006,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "limitation": "INT-09 is unidentified and external calls are disabled; registry is not an emergency alert engine."
+              "path": "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation."
             }
           ],
-          "related_test_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "limitation": "Tests fail-closed provider inventory only; no emergency alert triggers, consent, delivery or escalation are exercised."
+              "path": "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "related_artifacts": [
-            {
-              "path": "docs/modules/specifications/mod_62-family-emergency-contact-manager.md",
-              "role": "related_domain_specification",
-              "limitation": "Draft specification describes user-controlled emergency contacts and alert states; no alert engine source or executable tests are present."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
-              "role": "related_notification_provider_inventory",
-              "limitation": "INT-09 is unidentified and external calls are disabled; registry is not an emergency alert engine."
-            },
-            {
-              "path": "apps/api/tests/test_integration_registry.py",
-              "role": "related_provider_gate_test",
-              "limitation": "Tests fail-closed provider inventory only; no emergency alert triggers, consent, delivery or escalation are exercised."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -2926,22 +3035,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No emergency alert engine, trigger evaluation, recipient consent workflow, dispatch, delivery receipt or escalation implementation found.",
-          "No reliable emergency response provider is approved; the specification explicitly disclaims guaranteed dispatch.",
-          "No emergency trigger/recipient policy, verified contact lifecycle, explicit recipient consent, delivery provider, receipt, escalation or cancellation engine.",
-          "No dedicated emergency alert source/tests/UI; family emergency-contact module specification and fail-closed provider inventory are design/adjacent evidence only."
-        ]
-      }
+          "Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "29",
       "name": "Voice Command Workflow Engine",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -2951,8 +3081,8 @@
         "No voice intent classifier/router, typed action contract, permission re-check, preview/confirmation, cancellation or execution receipt found.",
         "Speech transcript collection and local reminder proposals are adjacent primitives, not a command workflow engine."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "docs/ux/05-ai-mitra-conversational-and-voice-ux.md",
@@ -2994,7 +3124,7 @@
           "scope": "Proposes voice interaction, intent confirmation and guided workflows; it is a UX specification, not an executable workflow engine."
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 29 (Voice Command Workflow Engine). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No voice intent classifier/router, typed action contract, permission re-check, preview/confirmation, cancellation or execution receipt found.",
         "Speech transcript collection and local reminder proposals are adjacent primitives, not a command workflow engine.",
@@ -3009,53 +3139,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/web/src/speechTranscript.ts",
-              "limitation": "Collects and bounds browser speech transcripts; it does not classify intents, resolve module actions or execute workflows."
-            },
-            {
-              "path": "apps/web/src/taskAutomation.ts",
-              "limitation": "Evaluates bounded local task rules and emits reminder proposals only; no voice intent routing or multi-module execution."
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine."
             }
           ],
-          "related_test_artifacts": [],
-          "related_artifacts": [
+          "test_paths": [
             {
-              "path": "docs/ux/05-ai-mitra-conversational-and-voice-ux.md",
-              "role": "related_interaction_specification",
-              "limitation": "Proposes voice interaction, intent confirmation and guided workflows; it is a UX specification, not an executable workflow engine."
-            },
-            {
-              "path": "apps/web/src/speechTranscript.ts",
-              "role": "adjacent_speech_input",
-              "limitation": "Collects and bounds browser speech transcripts; it does not classify intents, resolve module actions or execute workflows."
-            },
-            {
-              "path": "apps/web/scripts/speech-transcript-test.mjs",
-              "role": "adjacent_speech_input_test",
-              "limitation": "Tests transcript accumulation and grapheme-safe truncation only; no command routing or workflow execution."
-            },
-            {
-              "path": "apps/web/src/taskAutomation.ts",
-              "role": "adjacent_local_task_rule_evaluator",
-              "limitation": "Evaluates bounded local task rules and emits reminder proposals only; no voice intent routing or multi-module execution."
-            },
-            {
-              "path": "apps/web/scripts/task-automation-test.mjs",
-              "role": "adjacent_rule_evaluator_test",
-              "limitation": "Tests deterministic reminder proposals and hostile inputs only; no voice command workflow."
+              "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -3063,22 +3168,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No voice intent classifier/router, typed action contract, permission re-check, preview/confirmation, cancellation or execution receipt found.",
-          "Speech transcript collection and local reminder proposals are adjacent primitives, not a command workflow engine.",
-          "No intent classification, typed command plan, authenticated module tool router, permission re-check, preview/confirmation, cancellation, idempotency or execution receipt.",
-          "No dedicated voice workflow engine/tests/UI; transcript accumulation and local reminder proposals are adjacent primitives only."
-        ]
-      }
+          "Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "30",
       "name": "Intelligent Recommendation Engine",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -3088,8 +3214,8 @@
         "No recommendation service, user preference/signal model, opt-out, explanation, fairness evaluation or recommendation-specific tests found.",
         "Catalogue query ranking is search relevance only and must not be counted as recommendation implementation."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/catalogue_search.py",
@@ -3116,7 +3242,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 30 (Intelligent Recommendation Engine). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No recommendation service, user preference/signal model, opt-out, explanation, fairness evaluation or recommendation-specific tests found.",
         "Catalogue query ranking is search relevance only and must not be counted as recommendation implementation.",
@@ -3131,48 +3257,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/catalogue_search.py",
-              "limitation": "Ranks catalogue name/code matches for a user-entered query; it does not personalise recommendations or use consented preference signals."
-            },
-            {
-              "path": "apps/web/src/ServiceSearch.tsx",
-              "limitation": "Searches approved service and capability catalogue entries; it is not a recommendation feed or personalisation engine."
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop."
             }
           ],
-          "related_test_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/tests/test_catalogue_search.py",
-              "limitation": "Tests Unicode search normalisation, token matching and deterministic ranking, not recommendation quality or personalisation."
+              "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "related_artifacts": [
-            {
-              "path": "apps/api/src/dainik_sahayak_api/catalogue_search.py",
-              "role": "adjacent_deterministic_catalogue_ranking",
-              "limitation": "Ranks catalogue name/code matches for a user-entered query; it does not personalise recommendations or use consented preference signals."
-            },
-            {
-              "path": "apps/api/tests/test_catalogue_search.py",
-              "role": "adjacent_search_ranking_test",
-              "limitation": "Tests Unicode search normalisation, token matching and deterministic ranking, not recommendation quality or personalisation."
-            },
-            {
-              "path": "apps/web/src/ServiceSearch.tsx",
-              "role": "adjacent_catalogue_search_ui",
-              "limitation": "Searches approved service and capability catalogue entries; it is not a recommendation feed or personalisation engine."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -3180,22 +3286,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No recommendation service, user preference/signal model, opt-out, explanation, fairness evaluation or recommendation-specific tests found.",
-          "Catalogue query ranking is search relevance only and must not be counted as recommendation implementation.",
-          "No consented preference/signal model, recommendation ranking/service, explanation, fairness/bias evaluation, user opt-out or recommendation feedback loop.",
-          "No recommendation-specific source/tests/UI; deterministic catalogue search ranking is not personal recommendation."
-        ]
-      }
+          "Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "31",
       "name": "User Feedback & Rating Engine",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Feedback schema validation only; no persistence, moderation, owner response or publication."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -3205,8 +3332,8 @@
         "No in-product feedback/rating API, submission UI, consent model, moderation, abuse handling, retention policy or feedback-specific tests found.",
         "No feedback ownership, response state or rating publication controls are implemented."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Feedback schema validation only; no persistence, moderation, owner response or publication.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [],
       "owner": "Dr. Patitpaban Pal",
       "mapping_confidence": "high",
@@ -3217,7 +3344,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 31 (User Feedback & Rating Engine). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Feedback schema validation only; no persistence, moderation, owner response or publication. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No in-product feedback/rating API, submission UI, consent model, moderation, abuse handling, retention policy or feedback-specific tests found.",
         "No feedback ownership, response state or rating publication controls are implemented.",
@@ -3232,18 +3359,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [],
-          "related_test_artifacts": [],
-          "related_artifacts": [],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "source_paths": [
+            {
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Feedback schema validation only; no persistence, moderation, owner response or publication."
+            }
+          ],
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+            }
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -3251,22 +3388,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No in-product feedback/rating API, submission UI, consent model, moderation, abuse handling, retention policy or feedback-specific tests found.",
-          "No feedback ownership, response state or rating publication controls are implemented.",
-          "No feedback submission API/UI, rating schema, consent, abuse/moderation controls, retention/deletion policy, owner response workflow or publication controls.",
-          "No dedicated feedback/rating source, tests, UI or operational ownership evidence."
-        ]
-      }
+          "Feedback schema validation only; no persistence, moderation, owner response or publication.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "32",
       "name": "Helpdesk & Support Engine",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -3276,8 +3434,8 @@
         "No in-product support intake, case ID/state model, staff access controls, consented diagnostic attachments, escalation or closure workflow found.",
         "Repository-level issue guidance is not an operational helpdesk engine; no helpdesk-specific source or tests were found."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "SUPPORT.md",
@@ -3294,7 +3452,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 32 (Helpdesk & Support Engine). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No in-product support intake, case ID/state model, staff access controls, consented diagnostic attachments, escalation or closure workflow found.",
         "Repository-level issue guidance is not an operational helpdesk engine; no helpdesk-specific source or tests were found.",
@@ -3309,24 +3467,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [],
-          "related_test_artifacts": [],
-          "related_artifacts": [
+          "source_paths": [
             {
-              "path": "SUPPORT.md",
-              "role": "repository_project_support_guidance",
-              "limitation": "Documents how repository users can file project issues and redact secrets; it is not an in-product user helpdesk, case-management or support workflow."
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations."
             }
           ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+            }
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -3334,12 +3496,21 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No in-product support intake, case ID/state model, staff access controls, consented diagnostic attachments, escalation or closure workflow found.",
-          "Repository-level issue guidance is not an operational helpdesk engine; no helpdesk-specific source or tests were found.",
-          "No in-product support intake, case/ticket state machine, customer/staff access controls, attachment consent/redaction, escalation, response SLA or closure workflow.",
-          "SUPPORT.md only documents repository issue reporting; no helpdesk source/tests/UI or operational support evidence."
-        ]
-      }
+          "Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "33",
@@ -3349,32 +3520,26 @@
       "technical_design_status": "pending",
       "source_paths": [
         {
-          "path": "apps/web/src/localTaskImport.ts",
-          "exists_on_baseline": true
-        },
-        {
-          "path": "apps/web/src/localTaskExport.ts",
-          "exists_on_baseline": true
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Versioned data-export preview validation only; no file creation, import, persistence or sync."
         }
       ],
       "test_paths": [
         {
-          "path": "apps/web/scripts/local-task-import-test.mjs",
-          "exists_on_baseline": true
-        },
-        {
-          "path": "apps/web/scripts/local-task-export-test.mjs",
-          "exists_on_baseline": true
+          "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "tests_execution_status": "not_individually_verified_by_inventory",
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
       "security_privacy_status": "not_verified",
       "formal_acceptance": "not_accepted",
       "blockers": [],
-      "notes": "partial_evidence_only",
+      "notes": "partial_evidence_only: Versioned data-export preview validation only; no file creation, import, persistence or sync.",
       "owner": "Dr. Patitpaban Pal",
       "mapping_status": "mapped_partial_implementation",
       "mapping_confidence": "high",
@@ -3397,7 +3562,7 @@
           "scope": "bounded UI integration only; not evidence of full capability completion"
         }
       ],
-      "mapping_note": "localTaskImport/localTaskExport and PrivacyControls implement a bounded, versioned import/export format for this browser's dashboard tasks. This is not a platform-wide data import/export engine.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Versioned data-export preview validation only; no file creation, import, persistence or sync. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No schema adapters and validation/migration for service-specific records, account data, documents or external providers.",
         "No bulk export/import orchestration, integrity manifest, encryption, resumable processing or cross-module transactional rollback.",
@@ -3412,12 +3577,18 @@
         },
         "source_and_test_inventory": {
           "source_paths": [
-            "apps/web/src/localTaskImport.ts",
-            "apps/web/src/localTaskExport.ts"
+            {
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Versioned data-export preview validation only; no file creation, import, persistence or sync."
+            }
           ],
           "test_paths": [
-            "apps/web/scripts/local-task-import-test.mjs",
-            "apps/web/scripts/local-task-export-test.mjs"
+            {
+              "path": "apps/api/tests/test_shared_capabilities_29_33.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+            }
           ],
           "ui_paths": [
             {
@@ -3432,27 +3603,33 @@
             }
           ],
           "paths_verified_against_repository_tree": true,
-          "test_execution_status": "not_individually_verified_by_inventory"
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "ui_components": [
-            "apps/web/src/PrivacyControls.tsx",
-            "apps/web/src/App.tsx"
-          ],
-          "app_shell_integration": "apps/web/src/App.tsx",
-          "api_or_platform_integration": "bounded_local_or_catalogue_integration_only",
-          "runtime_and_device_validation": "not_verified"
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
+          "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
           "status": "candidate_shared-platform_dependencies_require_owner_validation",
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No schema adapters and validation/migration for service-specific records, account data, documents or external providers.",
-          "No bulk export/import orchestration, integrity manifest, encryption, resumable processing or cross-module transactional rollback.",
-          "No full data portability/deletion propagation, Android parity, audit trail or end-to-end verification."
-        ]
-      }
+          "Versioned data-export preview validation only; no file creation, import, persistence or sync.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "34",
@@ -3570,12 +3747,24 @@
     {
       "capability_id": "35",
       "name": "Advanced Fraud & Risk Detection",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py",
+          "exists_on_baseline": true,
+          "scope": "Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capabilities_34_38.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -3585,8 +3774,8 @@
         "No fraud/risk signal collection, feature/provenance model, anomaly scoring, explainability, human review queue, appeal workflow or dedicated risk tests found.",
         "Audit metadata sanitisation and access control are security foundations, not an advanced fraud/risk detector."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_complete_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/audit_safety.py",
@@ -3618,7 +3807,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 35 (Advanced Fraud & Risk Detection). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No fraud/risk signal collection, feature/provenance model, anomaly scoring, explainability, human review queue, appeal workflow or dedicated risk tests found.",
         "Audit metadata sanitisation and access control are security foundations, not an advanced fraud/risk detector.",
@@ -3633,57 +3822,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/audit_safety.py",
-              "limitation": "Allow-lists and redacts sensitive audit metadata; it does not score fraud/risk signals, detect anomalies, explain risk decisions or support appeals."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/authorization.py",
-              "limitation": "Enforces exact resource grants and deny-by-default access; it is not a fraud detection or risk scoring engine."
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py",
+              "exists_on_baseline": true,
+              "scope": "Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals."
             }
           ],
-          "related_test_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/tests/test_audit_safety.py",
-              "limitation": "Tests metadata allow-listing, secret rejection and bounded Unicode-safe values only; no fraud/risk detection behaviour is tested."
-            },
-            {
-              "path": "apps/api/tests/test_authorization.py",
-              "limitation": "Tests access-control decisions and malformed grants; not fraud detection."
+              "path": "apps/api/tests/test_shared_capabilities_34_38.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "related_artifacts": [
-            {
-              "path": "apps/api/src/dainik_sahayak_api/audit_safety.py",
-              "role": "adjacent_audit_metadata_sanitisation",
-              "limitation": "Allow-lists and redacts sensitive audit metadata; it does not score fraud/risk signals, detect anomalies, explain risk decisions or support appeals."
-            },
-            {
-              "path": "apps/api/tests/test_audit_safety.py",
-              "role": "adjacent_audit_metadata_sanitisation_test",
-              "limitation": "Tests metadata allow-listing, secret rejection and bounded Unicode-safe values only; no fraud/risk detection behaviour is tested."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/authorization.py",
-              "role": "adjacent_deny_by_default_authorization",
-              "limitation": "Enforces exact resource grants and deny-by-default access; it is not a fraud detection or risk scoring engine."
-            },
-            {
-              "path": "apps/api/tests/test_authorization.py",
-              "role": "adjacent_authorization_test",
-              "limitation": "Tests access-control decisions and malformed grants; not fraud detection."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -3691,22 +3851,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No fraud/risk signal collection, feature/provenance model, anomaly scoring, explainability, human review queue, appeal workflow or dedicated risk tests found.",
-          "Audit metadata sanitisation and access control are security foundations, not an advanced fraud/risk detector.",
-          "No fraud signal/feature provenance model, anomaly detection/scoring, explanation, human review/appeal, model governance or dedicated evaluation tests.",
-          "Audit metadata sanitisation and resource authorisation are security foundations, not a fraud/risk detection engine."
-        ]
-      }
+          "Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "36",
       "name": "Automated Backup & Disaster Recovery",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py",
+          "exists_on_baseline": true,
+          "scope": "Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capabilities_34_38.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -3716,8 +3897,8 @@
         "No automated backup orchestration, encrypted snapshot job, immutable backup store, key recovery mechanism, restore validator or disaster-recovery drill implementation found.",
         "RPO/RTO, retention, cadence, recovery region and provider choices remain open; no execution evidence."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_complete_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "docs/security/07-backup-disaster-recovery-and-continuity.md",
@@ -3749,7 +3930,7 @@
           "scope": "Defines future evidence discipline and planned security tests; does not evidence backup execution or a restore drill."
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 36 (Automated Backup & Disaster Recovery). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No automated backup orchestration, encrypted snapshot job, immutable backup store, key recovery mechanism, restore validator or disaster-recovery drill implementation found.",
         "RPO/RTO, retention, cadence, recovery region and provider choices remain open; no execution evidence.",
@@ -3764,29 +3945,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [],
-          "related_test_artifacts": [],
-          "related_artifacts": [
+          "source_paths": [
             {
-              "path": "docs/security/07-backup-disaster-recovery-and-continuity.md",
-              "role": "backup_disaster_recovery_design",
-              "limitation": "Proposes backup controls, recovery sequence and restore drills; explicitly leaves provider, cadence, retention, key recovery and RPO/RTO undecided."
-            },
-            {
-              "path": "docs/security/14-security-verification-test-catalog-and-release-gates.md",
-              "role": "planned_security_verification_catalog",
-              "limitation": "Defines future evidence discipline and planned security tests; does not evidence backup execution or a restore drill."
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py",
+              "exists_on_baseline": true,
+              "scope": "Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill."
             }
           ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "test_paths": [
+            {
+              "path": "apps/api/tests/test_shared_capabilities_34_38.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+            }
+          ],
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -3794,24 +3974,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No automated backup orchestration, encrypted snapshot job, immutable backup store, key recovery mechanism, restore validator or disaster-recovery drill implementation found.",
-          "RPO/RTO, retention, cadence, recovery region and provider choices remain open; no execution evidence.",
-          "No automated snapshot scheduling/orchestration, immutable encrypted backup storage, key recovery, restore verification, disaster-region failover or executed recovery drills.",
-          "Design document leaves provider, cadence, retention, key recovery and RPO/RTO undecided; no executable backup/restore source or tests."
-        ]
-      }
+          "Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "37",
       "name": "Service Quality & Availability Monitoring",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
       "source_paths": [
-        "apps/api/src/dainik_sahayak_api/main.py"
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py",
+          "exists_on_baseline": true,
+          "scope": "Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification."
+        }
       ],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capabilities_34_38.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -3821,8 +4020,8 @@
         "Only basic liveness and database-readiness endpoints are present; no service-level indicators/objectives, error taxonomy, metrics export, alert routing, trace redaction or incident management found.",
         "No dedicated health/monitoring tests or operational SLO evidence found."
       ],
-      "notes": "mapping_complete_partial_liveness_readiness_source_only_no_dedicated_monitoring_tests_or_full_slo_telemetry_alerting",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -3849,7 +4048,7 @@
           "scope": "Describes future security/release evidence requirements, not monitoring/availability acceptance or executed monitoring tests."
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 37 (Service Quality & Availability Monitoring). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "Only basic liveness and database-readiness endpoints are present; no service-level indicators/objectives, error taxonomy, metrics export, alert routing, trace redaction or incident management found.",
         "No dedicated health/monitoring tests or operational SLO evidence found.",
@@ -3864,36 +4063,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [
-            null
-          ],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/main.py",
-              "limitation": "Implements /health/live and /health/ready; readiness checks database reachability only. No SLO metrics, telemetry pipeline, alerting, distributed traces, incident links or privacy-redaction verification."
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py",
+              "exists_on_baseline": true,
+              "scope": "Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification."
             }
           ],
-          "related_test_artifacts": [],
-          "related_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/main.py",
-              "role": "partial_liveness_readiness_endpoints",
-              "limitation": "Implements /health/live and /health/ready; readiness checks database reachability only. No SLO metrics, telemetry pipeline, alerting, distributed traces, incident links or privacy-redaction verification."
-            },
-            {
-              "path": "docs/security/14-security-verification-test-catalog-and-release-gates.md",
-              "role": "related_release_verification_plan",
-              "limitation": "Describes future security/release evidence requirements, not monitoring/availability acceptance or executed monitoring tests."
+              "path": "apps/api/tests/test_shared_capabilities_34_38.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -3901,22 +4092,43 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "Only basic liveness and database-readiness endpoints are present; no service-level indicators/objectives, error taxonomy, metrics export, alert routing, trace redaction or incident management found.",
-          "No dedicated health/monitoring tests or operational SLO evidence found.",
-          "Only /health/live and database-backed /health/ready are present; no service-level indicators/objectives, metrics export, tracing, alert routing, incident workflow or privacy-redaction validation.",
-          "No dedicated monitoring/telemetry test suite or operational SLO evidence; liveness/readiness alone is not service quality monitoring."
-        ]
-      }
+          "Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     },
     {
       "capability_id": "38",
       "name": "Admin & Platform Management Console",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
-      "source_paths": [],
-      "test_paths": [],
-      "tests_execution_status": "not_individually_run_in_this_mapping_command",
+      "source_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py",
+          "exists_on_baseline": true,
+          "scope": "Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console."
+        }
+      ],
+      "test_paths": [
+        {
+          "path": "apps/api/tests/test_shared_capabilities_34_38.py",
+          "exists_on_baseline": true,
+          "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
+        }
+      ],
+      "tests_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "runtime_device_status": "not_verified",
       "provider_authorisation_status": "not_verified",
@@ -3926,8 +4138,8 @@
         "No active admin console, administrator authentication/MFA, privileged RBAC, approval separation, break-glass process, audited admin actions or dedicated admin tests found.",
         "Admin profile is expressly inactive; identity and resource-authorization primitives must not be represented as admin-console implementation."
       ],
-      "notes": "mapping_complete_related_artifacts_only_no_direct_complete_capability_implementation_or_dedicated_tests_verified",
-      "mapping_status": "mapped_with_gaps",
+      "notes": "partial_evidence_only: Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console.",
+      "mapping_status": "mapped_partial_implementation",
       "related_artifacts": [
         {
           "path": "docs/security/11-wp-08-inactive-admin-profile-and-activation-security-boundary.md",
@@ -3969,7 +4181,7 @@
           "scope": "Explicitly states the admin profile is inactive and no admin login, admin API, RBAC or privileged operations exist."
         }
       ],
-      "mapping_note": "Repository audit found no complete implementation of capability 38 (Admin & Platform Management Console). Existing related artifacts are bounded readiness/design/adjacent primitives only; they are explicitly not the capability itself.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
       "missing_requirements": [
         "No active admin console, administrator authentication/MFA, privileged RBAC, approval separation, break-glass process, audited admin actions or dedicated admin tests found.",
         "Admin profile is expressly inactive; identity and resource-authorization primitives must not be represented as admin-console implementation.",
@@ -3984,62 +4196,28 @@
           "approval_status": "register_and_related_artifacts_reviewed_detailed_capability_specification_and_formal_acceptance_review_not_found"
         },
         "source_and_test_inventory": {
-          "direct_source_paths": [],
-          "direct_test_paths": [],
-          "direct_ui_paths": [],
-          "related_source_artifacts": [
+          "source_paths": [
             {
-              "path": "apps/api/src/dainik_sahayak_api/auth.py",
-              "limitation": "Provides password hashing and opaque session-token primitives; public authentication routes remain disabled and this is not an admin console."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/authorization.py",
-              "limitation": "Provides deny-by-default resource authorization; does not implement privileged admin roles, approvals, break-glass or admin UI."
+              "path": "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py",
+              "exists_on_baseline": true,
+              "scope": "Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console."
             }
           ],
-          "related_test_artifacts": [
+          "test_paths": [
             {
-              "path": "apps/api/tests/test_auth.py",
-              "limitation": "Tests password/token primitives only; no administrator login, MFA, role management or console workflow."
-            },
-            {
-              "path": "apps/api/tests/test_authorization.py",
-              "limitation": "Tests resource grants and denial boundaries; no admin control-plane tests."
+              "path": "apps/api/tests/test_shared_capabilities_34_38.py",
+              "exists_on_baseline": true,
+              "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "related_artifacts": [
-            {
-              "path": "docs/security/11-wp-08-inactive-admin-profile-and-activation-security-boundary.md",
-              "role": "admin_console_inactive_placeholder_specification",
-              "limitation": "Explicitly states the admin profile is inactive and no admin login, admin API, RBAC or privileged operations exist."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/auth.py",
-              "role": "adjacent_identity_security_primitives",
-              "limitation": "Provides password hashing and opaque session-token primitives; public authentication routes remain disabled and this is not an admin console."
-            },
-            {
-              "path": "apps/api/tests/test_auth.py",
-              "role": "adjacent_identity_primitive_tests",
-              "limitation": "Tests password/token primitives only; no administrator login, MFA, role management or console workflow."
-            },
-            {
-              "path": "apps/api/src/dainik_sahayak_api/authorization.py",
-              "role": "adjacent_resource_authorization_primitives",
-              "limitation": "Provides deny-by-default resource authorization; does not implement privileged admin roles, approvals, break-glass or admin UI."
-            },
-            {
-              "path": "apps/api/tests/test_authorization.py",
-              "role": "adjacent_resource_authorization_tests",
-              "limitation": "Tests resource grants and denial boundaries; no admin control-plane tests."
-            }
-          ],
-          "paths_verified_against_repository": true,
-          "test_execution_status": "not_individually_run_in_this_mapping_command"
+          "ui_paths": [],
+          "paths_verified_against_repository_tree": true,
+          "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
         "integration_evidence": {
-          "direct_capability_integration": "not_found_or_not_verified",
-          "provider_registry": "apps/api/src/dainik_sahayak_api/integration_registry.py is read-only and fail-closed; provider selection count 0 and external calls disabled",
+          "main_router_registered": true,
+          "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
+          "full_end_to_end_integration": "not_verified",
           "runtime_device_validation": "not_verified"
         },
         "dependency_evidence": {
@@ -4047,12 +4225,21 @@
           "verified_cross_module_edges": 0
         },
         "explicit_gaps": [
-          "No active admin console, administrator authentication/MFA, privileged RBAC, approval separation, break-glass process, audited admin actions or dedicated admin tests found.",
-          "Admin profile is expressly inactive; identity and resource-authorization primitives must not be represented as admin-console implementation.",
-          "No active admin console, admin authentication/MFA, privileged RBAC, approval separation, break-glass workflow, audited privileged actions or admin UI.",
-          "Admin profile is explicitly inactive; authentication/session and resource-authorization primitives do not establish an admin control plane."
-        ]
-      }
+          "Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console.",
+          "No dedicated module-specific web UI evidence was identified in this audit.",
+          "Test source presence does not prove that the tests executed or passed.",
+          "Security/privacy, runtime/device and independent specialist acceptance remain outstanding."
+        ],
+        "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
+      },
+      "ui_paths": [],
+      "integration_paths": [
+        {
+          "path": "apps/api/src/dainik_sahayak_api/main.py",
+          "exists_on_baseline": true,
+          "scope": "main.py imports and mounts the shared router; this is registration evidence, not end-to-end acceptance."
+        }
+      ]
     }
   ],
   "mapping_progress": {
@@ -4111,5 +4298,13 @@
       "scope": "Mapped artifact path existence only; does not verify runtime behaviour, test execution, integration completeness, security, domain correctness or acceptance."
     }
   },
-  "current_main_sha": "11523b32233f7cae64693c8122097de8f5d2f4fc"
+  "current_main_sha": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+  "evidence_reconciliation": {
+    "audit_date": "2026-12-29",
+    "audited_main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+    "previously_not_verified": 17,
+    "reclassified_partial_evidence": 17,
+    "still_not_verified": 1,
+    "reason": "Direct source/test evidence was present in the current Git tree but missing from or not reconciled into the previous item mapping. All reclassifications are partial evidence only; integration and acceptance remain separate."
+  }
 }
