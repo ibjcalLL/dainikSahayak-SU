@@ -136,3 +136,41 @@ def test_udyam_prepare_rejects_coerced_boolean_declarations(field, value):
     with TestClient(app) as client:
         response = client.post("/api/v1/modules/mod_33/prepare", json=_payload(**{field: value}))
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize(
+    ("language", "expected_fragment"),
+    [
+        ("en", "Review the enterprise name"),
+        ("hi", "उद्यम का नाम"),
+        ("bn", "উদ্যোগের নাম"),
+    ],
+)
+def test_udyam_checklist_is_localized_for_supported_languages(language, expected_fragment):
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_33/prepare", json=_payload(language=language))
+
+    assert response.status_code == 200
+    result = response.json()
+    assert expected_fragment in result["checklist"][0]["label"]
+    assert result["enterprise_summary"]["enterprise_name"] == "Bengal Handloom Works"
+
+
+@pytest.mark.parametrize(
+    ("language", "expected_fragment"),
+    [
+        ("hi", "PAN की आवश्यकता"),
+        ("bn", "PAN-এর প্রয়োজনীয়তা"),
+    ],
+)
+def test_missing_pan_attention_is_localized(language, expected_fragment):
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/modules/mod_33/prepare",
+            json=_payload(language=language, proprietor_or_authorised_person_has_pan=False),
+        )
+
+    assert response.status_code == 200
+    item = next(x for x in response.json()["checklist"] if x["id"] == "resolve_pan_requirement")
+    assert expected_fragment in item["label"]
+    assert item["status"] == "attention_required"
