@@ -5,16 +5,16 @@
   "generated_at": "2026-12-29",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
+    "reconciled_main_commit": "e9686d0015357cc9d1437682949173822bf8c2ca",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
     "source_matrix_baseline_commit": "a631f1b5909f070532ef48777829ce299d9e56b5",
-    "baseline_mismatch": "PR #403 refreshed both authoritative matrices to main a631f1b5909f070532ef48777829ce299d9e56b5 after exact-path revalidation (SR-03 89/89; SR-04 193/193; 282/282 total). PR #404 then corrected SR-03 capability 06 evidence: an OCR-result validator and OCR-specific test source exist, but no OCR engine/file ingestion/extraction workflow is verified. Tracker reconciled to merged main 026d486e8add36a1e402353f7d14f6b64cc2b7d4. No formal acceptance inferred.",
+    "baseline_mismatch": "The 88-item evidence audit PR #407 was followed by PR #408 (SR-04 modules 43–56) and PR #410 (SR-04 modules 57–71). The authoritative SR-04 matrix now records 71 partial_evidence_only and 31 not_verified; SR-03 remains 37 partial_evidence_only and 1 not_verified. PR #408 and #410 deliver bounded API preview slices only; neither establishes full module completion, individual test execution, end-to-end integration, specialist/security/privacy approval or formal acceptance. The tracker is reconciled to main commit e9686d0015357cc9d1437682949173822bf8c2ca.",
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Tracker reconciliation commit updated after PR #405 merged. Current authoritative matrices remain based on audited main a631f1b5909f070532ef48777829ce299d9e56b5; PR #404's OCR correction is reflected in the SR-03 matrix and tracker. PR #405 changed only this tracker, not the two matrices or their item-level implementation evidence. This record does not claim new implementation or acceptance.",
-    "latest_tracker_reconciliation_pr": 405,
+    "tracker_reconciliation_note": "Tracker reconciled after PR #408 and PR #410 merged. PR #408 added bounded API preview routes for SR-04 modules 43–56; PR #410 added bounded API preview routes for modules 57–71. Focused CI tests and Python compile checks passed for PR #410's merge commit; production API image build, PostgreSQL smoke check and some static-analysis checks were still running at last poll. The matrices classify these as partial_evidence_only, not accepted. No formal acceptance changed.",
+    "latest_tracker_reconciliation_pr": 411,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
     "evidence_audit_note": "The 88 previously not_verified entries were reconciled against the current Git tree. 27 have direct partial source/test evidence (16 SR-03, 11 SR-04) and are reclassified partial_evidence_only; 61 remain not_verified. No formal acceptance was granted. See the item-level audit for exact paths and limitations."
   },
@@ -30,8 +30,8 @@
       "not_verified": 1
     },
     "sr04": {
-      "partial_evidence_only": 42,
-      "not_verified": 60
+      "partial_evidence_only": 71,
+      "not_verified": 31
     }
   },
   "merged_pr_reconciliation": [
@@ -70,6 +70,18 @@
       "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/404",
       "scope": "SR-03 capability 06 OCR validator/test evidence correction",
       "disposition": "merged; capability reclassified partial evidence only; OCR engine, ingestion, extraction and acceptance remain open"
+    },
+    {
+      "pr": 408,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/408",
+      "scope": "SR-04 modules mod_43–mod_56; first operational API preview slices",
+      "disposition": "merged; bounded preview workflows only; CI/runtime and full item acceptance remain outstanding"
+    },
+    {
+      "pr": 410,
+      "url": "https://github.com/ibjcalLL/dainikSahayak-SU/pull/410",
+      "scope": "SR-04 modules mod_57–mod_71; bounded API preview slices",
+      "disposition": "merged; validated user-input previews only; dedicated UI, persistence, provider integrations, CI/runtime and full item acceptance remain outstanding"
     }
   ],
   "items": [
