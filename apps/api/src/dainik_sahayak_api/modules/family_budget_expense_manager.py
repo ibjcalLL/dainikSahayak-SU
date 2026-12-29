@@ -6,13 +6,13 @@ from uuid import UUID
 
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from dainik_sahayak_api.text_safety import clean_user_label as _clean_label
 
 router = APIRouter(prefix="/api/v1/modules/mod_37", tags=["mod_37-family-budget-expense-manager"])
 
 Money = Decimal
 
 
-from dainik_sahayak_api.text_safety import clean_user_label as _clean_label
 
 def _money_text(value: Money) -> str:
     return format(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), ".2f")
