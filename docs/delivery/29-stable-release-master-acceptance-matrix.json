@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
-  "generated_from_ref": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
-  "source_commit": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
-  "generated_at_utc": "2026-12-29T13:52:40.283Z",
+  "generated_from_ref": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
+  "source_commit": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
+  "generated_at_utc": "2026-12-29T15:58:54.000Z",
   "scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38,
@@ -19,18 +19,18 @@
     ]
   },
   "baseline": {
-    "main_sha": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
+    "main_sha": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
     "pull_requests": {
-      "created": 473,
-      "merged": 444,
+      "created": 474,
+      "merged": 445,
       "closed_unmerged": 29,
       "open": 0
     },
     "latest_main_push_workflows": {
       "completed_success": 5,
       "failed": 0,
-      "pending": 1,
-      "status": "Five of six observed main-commit workflows completed successfully; the bootstrap dependency-lock workflow remained in progress at audit time."
+      "pending": 0,
+      "status": "All five observed main-commit workflows completed successfully."
     },
     "android_reconciliation": {
       "passed": 9,
@@ -101,12 +101,12 @@
       "application_data_backup": "disabled_pending_encrypted_backup_restore_design"
     },
     "refreshed_at_utc": "2026-12-29",
-    "reconciliation_note": "Reconciled against authoritative SR-03/SR-04 matrices and exact current-main evidence at ad51fc65b6a9b47da984e601d23e125b7e84dd0c; all 140 item records synchronized. No item promoted to accepted.",
-    "audited_main_sha": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
-    "latest_main_sha_at_reconciliation": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
+    "reconciliation_note": "Reconciled against authoritative SR-03/SR-04 matrices and exact current-main evidence at c8243e9a660880a4ff0f0b9aba38fa303a962314; all 140 item records synchronized. No item promoted to accepted.",
+    "audited_main_sha": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
+    "latest_main_sha_at_reconciliation": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
     "reconciliation_date": "2026-12-29",
-    "full_tree_audit_sha": "ad51fc65b6a9b47da984e601d23e125b7e84dd0c",
-    "full_tree_audit_note": "Exact recursive Git tree audit at ad51fc65b6a9b47da984e601d23e125b7e84dd0c: 809 blobs; SR-03 78/78 mapped paths present; SR-04 180/180 mapped paths present. Path presence is not functional verification."
+    "full_tree_audit_sha": "c8243e9a660880a4ff0f0b9aba38fa303a962314",
+    "full_tree_audit_note": "Exact recursive Git tree audit at c8243e9a660880a4ff0f0b9aba38fa303a962314: 809 blobs; SR-03 78/78 mapped paths present; SR-04 180/180 mapped paths present. Path presence is not functional verification."
   },
   "dependency_mapping": {
     "group_level_mapping": "present",
