@@ -39,12 +39,22 @@ const expectedEntries = [
   ["mod_44", "#mod-44-title"],
   ["mod_45", "#mod-45-title"],
   ["mod_46", "#mod-46-title"],
+  ["mod_47", "#mod-47-title"],
+  ["mod_48", "#mod-48-title"],
+  ["mod_49", "#mod-49-title"],
+  ["mod_50", "#mod-50-title"],
+  ["mod_51", "#mod-51-title"],
+  ["mod_52", "#mod-52-title"],
+  ["mod_53", "#mod-53-title"],
+  ["mod_54", "#mod-54-title"],
+  ["mod_55", "#mod-55-title"],
+  ["mod_56", "#mod-56-title"],
 ];
 
 const moduleCodes = expectedEntries.map(([moduleCode]) => moduleCode);
 assert.equal(new Set(moduleCodes).size, moduleCodes.length,
   "expected workflow fixture must not contain duplicate module codes");
-assert.equal(expectedEntries.length, 35);
+assert.equal(expectedEntries.length, 45);
 assert.equal(getMountedModuleWorkflowCount(), expectedEntries.length,
   "mounted workflow count must match the explicit fixture");
 
@@ -56,4 +66,4 @@ for (const moduleCode of ["mod_05", "mod_35", "mod_102", "unknown"]) {
   assert.equal(getModuleWorkflowTarget(moduleCode), null,
     `unmounted workflow must not be exposed: ${moduleCode}`);
 }
-console.log("PASS: 35 unique mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
+console.log("PASS: 45 unique mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
