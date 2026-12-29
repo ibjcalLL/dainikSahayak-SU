@@ -1,47 +1,52 @@
 import assert from "node:assert/strict";
 import { getModuleWorkflowTarget, getMountedModuleWorkflowCount } from "../src/moduleWorkflowTargets.ts";
 
-const expected = {
-  mod_01: "#leave-title",
-  mod_02: "#bank-kyc-title",
-  mod_06: "#resume-title",
-  mod_10: "#loan-title",
-  mod_11: "#savings-title",
-  mod_12: "#gst-profit-title",
-  mod_13: "#gold-loan-title",
-  mod_14: "#crop-input-title",
-  mod_15: "#mandi-profit-title",
-  mod_16: "#kcc-title",
-  mod_17: "#electricity-title",
-  mod_18: "#ration-change-title",
-  mod_19: "#civil-registration-title",
-  mod_20: "#character-domicile-title",
-  mod_21: "#name-spelling-title",
-  mod_22: "#school-transfer-title",
-  mod_25: "#mod_25-title",
-  mod_26: "#mod_26-title",
-  mod_27: "#mod_27-title",
-  mod_28: "#mod_28-title",
-  mod_29: "#mod_29-title",
-  mod_23: "#fee-concession-title",
-  mod_24: "#medical-leave-title",
-  mod_30: "#mod_30-title",
-  mod_31: "#mod_31-title",
-  mod_32: "#mod_32-title",
-  mod_33: "#mod_33-title",
-  mod_30: "#mod_30-title",
-  mod_31: "#mod_31-title",
-  mod_32: "#mod_32-title",
-  mod_33: "#mod_33-title",
-  mod_34: "#offer-title",
-};
+// Keep this as entry pairs rather than an object literal: duplicate object keys
+// are silently overwritten before assertions can detect them.
+const expectedEntries = [
+  ["mod_01", "#leave-title"],
+  ["mod_02", "#bank-kyc-title"],
+  ["mod_06", "#resume-title"],
+  ["mod_10", "#loan-title"],
+  ["mod_11", "#savings-title"],
+  ["mod_12", "#gst-profit-title"],
+  ["mod_13", "#gold-loan-title"],
+  ["mod_14", "#crop-input-title"],
+  ["mod_15", "#mandi-profit-title"],
+  ["mod_16", "#kcc-title"],
+  ["mod_17", "#electricity-title"],
+  ["mod_18", "#ration-change-title"],
+  ["mod_19", "#civil-registration-title"],
+  ["mod_20", "#character-domicile-title"],
+  ["mod_21", "#name-spelling-title"],
+  ["mod_22", "#school-transfer-title"],
+  ["mod_23", "#fee-concession-title"],
+  ["mod_24", "#medical-leave-title"],
+  ["mod_25", "#mod_25-title"],
+  ["mod_26", "#mod_26-title"],
+  ["mod_27", "#mod_27-title"],
+  ["mod_28", "#mod_28-title"],
+  ["mod_29", "#mod_29-title"],
+  ["mod_30", "#mod_30-title"],
+  ["mod_31", "#mod_31-title"],
+  ["mod_32", "#mod_32-title"],
+  ["mod_33", "#mod_33-title"],
+  ["mod_34", "#offer-title"],
+];
 
-assert.equal(getMountedModuleWorkflowCount(), 28);
-for (const [moduleCode, target] of Object.entries(expected)) {
+const moduleCodes = expectedEntries.map(([moduleCode]) => moduleCode);
+assert.equal(new Set(moduleCodes).size, moduleCodes.length,
+  "expected workflow fixture must not contain duplicate module codes");
+assert.equal(expectedEntries.length, 28);
+assert.equal(getMountedModuleWorkflowCount(), expectedEntries.length,
+  "mounted workflow count must match the explicit fixture");
+
+for (const [moduleCode, target] of expectedEntries) {
   assert.equal(getModuleWorkflowTarget(moduleCode), target, `wrong target for ${moduleCode}`);
   assert.match(target, /^#[a-z][a-z0-9_-]*$/);
 }
 for (const moduleCode of ["mod_05", "mod_35", "mod_102", "unknown"]) {
-  assert.equal(getModuleWorkflowTarget(moduleCode), null, `unmounted workflow must not be exposed: ${moduleCode}`);
+  assert.equal(getModuleWorkflowTarget(moduleCode), null,
+    `unmounted workflow must not be exposed: ${moduleCode}`);
 }
-console.log("PASS: 28 mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
+console.log("PASS: 28 unique mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
