@@ -120,3 +120,20 @@ def test_sip_scenario_exposes_exact_paise_strings_and_disclaims_guarantee():
     assert result["illustrative_scenarios"]["assumed_return_exact_inr"] == f'{result["illustrative_scenarios"]["assumed_return"]:.2f}'
     assert result["illustrative_scenarios"]["zero_return_exact_inr"] == "12001.20"
     assert "not investment advice" in result["notice"] and "guaranteed return" in result["notice"]
+
+
+def test_sip_scenario_handles_lowest_permitted_negative_return_without_non_finite_values():
+    with TestClient(app) as client:
+        response = client.post("/api/v1/modules/mod_11/sip-scenario", json={
+            "monthly_contribution": "1000.00",
+            "annual_assumed_return_percent": "-100.0000",
+            "tenure_months": 600,
+        })
+    assert response.status_code == 200
+    result = response.json()
+    projected = result["illustrative_scenarios"]["assumed_return"]
+    assert result["total_contributions"] == 600000
+    assert 0 < projected < result["total_contributions"]
+    assert result["illustrative_gain_or_loss"] < 0
+    assert result["illustrative_scenarios"]["zero_return"] == 600000
+    assert result["persistence"] == "not_saved"
