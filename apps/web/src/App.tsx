@@ -30,6 +30,7 @@ import { readDashboardPreferences, writeDashboardPreferences } from "./dashboard
 import { mergeImportedTasks } from "./localTaskMerge";
 
 type Language = "English" | "বাংলা" | "Banglish" | "हिन्दी" | "Hinglish";
+type ServiceRegion = "domestic" | "international";
 type Task = { id: number; title: string; completed: boolean };
 type Copy = {
   greeting: string; subtitle: string; tasks: string; placeholder: string; add: string;
@@ -142,6 +143,7 @@ export default function App() {
   const [draft, setDraft] = useState("");
   const [online, setOnline] = useState(navigator.onLine);
   const [networkProfile, setNetworkProfile] = useState<NetworkProfile>(() => getNetworkProfile());
+  const [serviceRegion, setServiceRegion] = useState<ServiceRegion>("domestic");
   const text = copy[language];
   const completedCount = useMemo(() => tasks.filter((task) => task.completed).length, [tasks]);
 
@@ -291,6 +293,23 @@ export default function App() {
           <span className="float-chip chip-india">🇮🇳 India</span><span className="float-chip chip-world">🌍 Global</span>
           <span className="float-chip chip-spark">✧</span>
         </div>
+      </section>
+
+      <section className="region-selector" aria-labelledby="region-selector-title">
+        <div className="region-selector-copy">
+          <p className="eyebrow">SERVICE EXPERIENCE</p>
+          <h2 id="region-selector-title">Choose your service region</h2>
+          <p>Switch the experience context. Availability, providers, laws and supported services are confirmed separately for each country.</p>
+        </div>
+        <div className="region-options" role="group" aria-label="Service region">
+          <button type="button" className={serviceRegion === "domestic" ? "region-option is-selected" : "region-option"} aria-pressed={serviceRegion === "domestic"} onClick={() => setServiceRegion("domestic")}>
+            <span aria-hidden="true">🇮🇳</span><strong>India · Domestic</strong><small>India-first services and local workflows</small>
+          </button>
+          <button type="button" className={serviceRegion === "international" ? "region-option is-selected" : "region-option"} aria-pressed={serviceRegion === "international"} onClick={() => setServiceRegion("international")}>
+            <span aria-hidden="true">🌐</span><strong>International</strong><small>Country-ready experience; availability varies</small>
+          </button>
+        </div>
+        <p className="region-disclaimer" role="status">{serviceRegion === "domestic" ? "India domestic experience selected. Government, payment and live-provider integrations remain subject to verified availability." : "International experience selected. This changes the experience context only; it does not enable country services, payments or legal coverage."}</p>
       </section>
 
       <section className="global-trust-strip" aria-label="Platform principles">
