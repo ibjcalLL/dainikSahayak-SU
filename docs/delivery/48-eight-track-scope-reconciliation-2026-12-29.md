@@ -16,8 +16,8 @@ The binding v1.0.0 feature scope remains **38 SR-03 shared capabilities + 102 SR
 |---|---|---|
 | SR-01 | Catalogue/API foundation: catalogue integrity, API responses and CI proof. | Historical baseline describes the initial work package; re-audit current implementation and acceptance. |
 | SR-02 | Identity/session foundation: account lifecycle, authentication, sessions and resource-level authorization. | Migration and security foundation documented; public registration/login/recovery routes remain gated pending provider and independent security review. |
-| SR-03 | 38 shared platform capabilities, IDs 01–38. | 37 partial-evidence-only, 1 not verified, 0 accepted in the current cross-workstream tracker. |
-| SR-04 | 102 service modules, mod_01–mod_102. | 102 partial-evidence-only, 0 accepted in the current cross-workstream tracker. |
+| SR-03 | 38 shared platform capabilities, IDs 01–38. | 37 partial-evidence-only, 1 not verified, 0 accepted in the authoritative SR-03 implementation matrix. |
+| SR-04 | 102 service modules, mod_01–mod_102. | 31 partial-evidence-only, 71 not verified, 0 accepted in the authoritative SR-04 implementation matrix. |
 | SR-05 | Dainik Sahayak AI Mitra deterministic multilingual guide and catalogue navigation/search. | Initial guide only; not a complete LLM/action-execution platform. |
 | SR-06 | Offline-first capability, beginning with local task persistence. | Browser-local persistence only; encryption, cross-device sync, server queue, conflict resolution, replay, backup and recovery remain open. |
 | SR-07 | **Unresolved.** The master matrix lists the ID, but the retrieved programme baseline and release-scope records do not provide an approved definition. | Blocked on authoritative scope recovery. No inferred status. |
