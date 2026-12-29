@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const audit=JSON.parse(readFileSync("../../docs/delivery/50-master-acceptance-matrix-freshness-audit-2026-12-29.json","utf8"));
+const master=JSON.parse(readFileSync("../../docs/delivery/29-stable-release-master-acceptance-matrix.json","utf8"));
+assert.equal(audit.audited_main_commit,"394696a329b3ef45590516994158e7021afff2c2");
+assert.equal(audit.matrix_source_commit,master.source_commit);
+assert.equal(audit.matrix_baseline_main_sha,master.baseline.main_sha);
+assert.equal(audit.staleness.is_stale,true);
+assert.notEqual(master.source_commit,audit.audited_main_commit);
+assert.deepEqual(audit.matrix_scope.tracks,["SR-01","SR-02","SR-03","SR-04","SR-05","SR-06","SR-07","SR-08"]);
+assert.deepEqual(audit.current_authoritative_status_counts,{sr03:{partial_evidence_only:37,not_verified:1},sr04:{partial_evidence_only:31,not_verified:71},formally_accepted:0});
+assert.equal(master.baseline.module_inventory.formal_module_acceptance_count,0);
+assert.equal(master.baseline.capability_inventory.formally_accepted,0);
+console.log("master acceptance matrix freshness audit: passed");
