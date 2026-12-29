@@ -50,7 +50,7 @@
         "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
         "docs/delivery/stable-release-capability-evidence-matrix.json"
       ],
-      "delivery_status": "37 partial-evidence-only; 1 not verified; 0 formally accepted per current reconciliation tracker",
+      "delivery_status": "37 partial-evidence-only; 1 not verified; 0 formally accepted per the current authoritative SR-03 implementation matrix.",
       "v1_item_count": 38,
       "formal_acceptance": "0/38"
     },
@@ -64,7 +64,7 @@
         "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json",
         "docs/delivery/stable-release-module-acceptance-matrix.json"
       ],
-      "delivery_status": "102 partial-evidence-only; 0 formally accepted per current reconciliation tracker",
+      "delivery_status": "31 partial-evidence-only; 71 not verified; 0 formally accepted per the current authoritative SR-04 implementation matrix.",
       "v1_item_count": 102,
       "formal_acceptance": "0/102"
     },
@@ -123,7 +123,17 @@
     "sr03": 38,
     "sr04": 102,
     "total": 140,
-    "formal_acceptance": 0
+    "formally_accepted": 0,
+    "status_counts": {
+      "sr03": {
+        "partial_evidence_only": 37,
+        "not_verified": 1
+      },
+      "sr04": {
+        "partial_evidence_only": 31,
+        "not_verified": 71
+      }
+    }
   },
   "cross_workstreams": [
     {
