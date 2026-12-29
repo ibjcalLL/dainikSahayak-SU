@@ -12,7 +12,7 @@ def test_password_hash_verifies_without_storing_plaintext():
     password = "Correct-Horse-Battery-42!"
     password_hash = hash_password(password)
     assert password_hash != password
-    assert password_hash.startswith("$argon2")
+    assert password_hash.startswith("$argon2id$")
     assert verify_password(password, password_hash)
     assert not verify_password("wrong-password", password_hash)
 
