@@ -63,3 +63,28 @@ def test_rental_dates_and_financial_values_are_validated():
 def test_account_book_direction_is_constrained():
     response = client.post("/api/v1/modules/mod_71/prepare", json={"fields":{**CASES["mod_71"],"direction":"unknown"}})
     assert response.status_code == 422
+
+
+def test_module_57_compares_user_quotes_by_price_per_unit_without_endorsement():
+    response = client.post("/api/v1/modules/mod_57/compare-quotes", json={"quotes": [
+        {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller A","price":"600.00","currency":"INR","quantity":"2","unit":"bag","quote_date":"2026-12-29"},
+        {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller B","price":"250.00","currency":"INR","quantity":"1","unit":"bag","quote_date":"2026-12-28"}
+    ]})
+    assert response.status_code == 200
+    body = response.json()
+    assert [item["seller_label"] for item in body["quotes"]] == ["Seller B", "Seller A"]
+    assert body["quotes"][0]["price_per_unit"] == "250.0000"
+    assert body["quotes"][1]["price_per_unit"] == "300.0000"
+    assert body["seller_verified"] is False
+    assert body["purchase_recommended"] is False
+    assert body["market_data_fetched"] is False
+
+
+def test_module_57_rejects_incomparable_quotes_and_future_dates():
+    base = {"product":"Urea","market":"Local market","location":"Nadia","seller_label":"Seller A","price":"300","currency":"INR","quantity":"1","unit":"bag","quote_date":"2026-12-29"}
+    mismatch = {**base, "seller_label":"Seller B", "currency":"USD"}
+    response = client.post("/api/v1/modules/mod_57/compare-quotes", json={"quotes":[base,mismatch]})
+    future = {**base, "quote_date":"2099-01-01"}
+    future_response = client.post("/api/v1/modules/mod_57/compare-quotes", json={"quotes":[base,{**future,"seller_label":"Seller B"}]})
+    assert response.status_code == 422
+    assert future_response.status_code == 422
