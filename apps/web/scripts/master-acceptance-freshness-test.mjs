@@ -5,7 +5,7 @@ const audit = read("../../docs/delivery/50-master-acceptance-matrix-freshness-au
 const master = read("../../docs/delivery/29-stable-release-master-acceptance-matrix.json");
 const capability = read("../../docs/delivery/stable-release-capability-evidence-matrix.json");
 const moduleMatrix = read("../../docs/delivery/stable-release-module-acceptance-matrix.json");
-assert.equal(audit.audited_main_commit, "abf3f3e424f8244a1c8220dd969a50a68b1e0dca");
+assert.equal(audit.audited_main_commit, "9b3b05c0b319ec248ea151291f89ff1b1da5b23f");
 assert.equal(audit.matrix_source_commit, master.source_commit);
 assert.equal(audit.matrix_baseline_main_sha, master.baseline.main_sha);
 assert.equal(audit.staleness.is_stale, false);
