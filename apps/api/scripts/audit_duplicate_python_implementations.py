@@ -20,7 +20,8 @@ IGNORED_DIRS = {".git", ".venv", "venv", "__pycache__", "node_modules", "dist", 
 def canonical_function(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
     normalized = copy.deepcopy(node)
     normalized.name = "__duplicate_candidate__"
-    normalized.decorator_list = []
+    # Decorators change runtime behavior (routes, auth, caching, validation),
+    # so they must remain part of the structural fingerprint.
     return ast.dump(normalized, annotate_fields=True, include_attributes=False)
 
 
