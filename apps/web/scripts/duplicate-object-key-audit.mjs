@@ -1,7 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as ts from "typescript";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const ts = require("typescript");
+// TypeScript 7 no longer exposes ScriptKind in every CommonJS entry point.
+// These numeric values are the compiler API ScriptKind enum values.
+const scriptKinds = ts.ScriptKind ?? { JS: 1, JSX: 2, TS: 3, TSX: 4 };
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const targetRoot = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
@@ -9,14 +14,14 @@ const ignoredDirectories = new Set([
   ".git", "node_modules", "dist", "coverage", ".gradle", "build", ".next", ".vite"
 ]);
 const sourceExtensions = new Map([
-  [".js", ts.ScriptKind.JS],
-  [".jsx", ts.ScriptKind.JSX],
-  [".mjs", ts.ScriptKind.JS],
-  [".cjs", ts.ScriptKind.JS],
-  [".ts", ts.ScriptKind.TS],
-  [".mts", ts.ScriptKind.TS],
-  [".cts", ts.ScriptKind.TS],
-  [".tsx", ts.ScriptKind.TSX]
+  [".js", scriptKinds.JS],
+  [".jsx", scriptKinds.JSX],
+  [".mjs", scriptKinds.JS],
+  [".cjs", scriptKinds.JS],
+  [".ts", scriptKinds.TS],
+  [".mts", scriptKinds.TS],
+  [".cts", scriptKinds.TS],
+  [".tsx", scriptKinds.TSX]
 ]);
 const findings = [];
 let scannedFiles = 0;
