@@ -24,6 +24,7 @@ import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
 import BankKycUpdate from "./BankKycUpdate";
 import Modules25To29 from "./Modules25To29";
+import Modules30To34 from "./Modules30To34";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
 import { readDashboardPreferences, writeDashboardPreferences } from "./dashboardPreferences";
 import { mergeImportedTasks } from "./localTaskMerge";
@@ -425,6 +426,7 @@ export default function App() {
       <NameSpellingCorrectionDraft />
       <SchoolTransferRequest />
       <Modules25To29 />
+          <Modules30To34 />
       <FeeConcessionApplication />
       <MedicalLeaveApplication />
       <ServiceSearch networkProfile={networkProfile} language={languageTag[language] as "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn"} />
