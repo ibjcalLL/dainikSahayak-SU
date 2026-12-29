@@ -9,9 +9,9 @@
   "source_of_mapping": "apps/web/scripts/repository-evidence-audit.mjs capabilityEvidence map on main; reconciled with docs/platform/01-shared-platform-capability-register.md and docs/delivery/28-repository-evidence-audit.json",
   "interpretation": "This inventory is synchronized from the authoritative SR-03 matrix. Mapped paths and status fields are evidence pointers, not proof of working end-to-end capability. Partial evidence and not_verified remain distinct. No formal acceptance is inferred.",
   "counts": {
-    "capabilities_with_source_and_test_paths": 14,
+    "capabilities_with_source_and_test_paths": 38,
     "capabilities_with_source_paths_only": 0,
-    "capabilities_with_no_mapped_source_or_test_paths": 24,
+    "capabilities_with_no_mapped_source_or_test_paths": 0,
     "formally_accepted": 0
   },
   "shared_contract_surface": {
@@ -51,12 +51,20 @@
         "apps/web/scripts/speech-transcript-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "draft_specification_pending_owner_and_specialist_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 2,
+        "test_paths": 2,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "02",
@@ -70,12 +78,20 @@
         "apps/web/scripts/indic-phonetics-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 2,
+        "test_paths": 2,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "03",
@@ -95,12 +111,20 @@
         "apps/web/scripts/offline-assistant-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 5,
+        "test_paths": 5,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "04",
@@ -118,38 +142,74 @@
         "apps/web/scripts/offline-assistant-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 4,
+        "test_paths": 4,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "05",
       "name": "Document creation, editing and PDF export",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/web/src/printableDocument.ts",
+        "apps/web/src/leaveDraftPrint.ts",
+        "apps/web/src/LeaveApplication.tsx"
+      ],
+      "test_files": [
+        "apps/web/scripts/printable-document-test.mjs",
+        "apps/web/scripts/leave-draft-print-test.mjs",
+        "apps/web/scripts/leave-draft-print-ui-test.mjs"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "not_individually_run_in_this_mapping_command",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 3,
+        "test_paths": 3,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "06",
       "name": "OCR and document scanning",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capability_06_ocr.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capability_06_ocr.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_file_present_execution_not_verified_in_this_mapping_update",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "07",
@@ -163,38 +223,72 @@
         "apps/web/scripts/speech-transcript-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 2,
+        "test_paths": 2,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "08",
       "name": "Family profiles and controlled sharing",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/authorization.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_authorization.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "not_individually_run_in_this_mapping_command",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "09",
       "name": "Daily reminders and intelligent notifications",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py",
+        "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_module_38_medicine_health_reminder.py",
+        "apps/api/tests/test_module_28_payment_reminder.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "not_individually_run_in_this_mapping_command",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 2,
+        "test_paths": 2,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "10",
@@ -210,38 +304,71 @@
         "apps/web/scripts/local-task-export-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 3,
+        "test_paths": 3,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "11",
       "name": "Verified UPI payment integration",
-      "source_files": [],
-      "test_files": [],
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/integration_registry.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_integration_registry.py"
+      ],
       "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "passed_in_pr_421_fastapi_postgresql_verification",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      },
+      "evidence_note": "PR #421 merged; fail-closed provider readiness assertion passed post-merge FastAPI/PostgreSQL CI. No provider selected, external calls disabled, payment execution absent."
     },
     {
       "capability_id": "12",
       "name": "Location-aware service discovery",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capability_12_location.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capability_12_location.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "13",
@@ -258,38 +385,70 @@
         "apps/api/tests/test_catalog.py"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 4,
+        "test_paths": 3,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "14",
       "name": "One-command workflows across multiple services",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capability_14_workflow_plan.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capability_14_workflow_plan.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "15",
       "name": "Plugin architecture for future expansion",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capability_15_plugin_manifest.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capability_15_plugin_manifest.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "16",
@@ -302,12 +461,20 @@
         "apps/web/scripts/accessibility-source-contract-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 2,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "17",
@@ -323,12 +490,20 @@
         "apps/web/scripts/local-task-import-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 3,
+        "test_paths": 3,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "18",
@@ -344,221 +519,399 @@
         "apps/api/tests/test_platform_contracts.py"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 3,
+        "test_paths": 3,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "19",
       "name": "Personalised Smart Dashboard",
       "source_files": [
-        "apps/web/src/dashboardPreferences.ts"
+        "apps/web/src/dashboardPreferences.ts",
+        "apps/api/src/dainik_sahayak_api/dashboard_personalization.py"
       ],
       "test_files": [
-        "apps/web/scripts/dashboard-preferences-test.mjs"
+        "apps/web/scripts/dashboard-preferences-test.mjs",
+        "apps/api/tests/test_sr03_19_dashboard_personalization.py"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "focused_regression_tests_passed_in_pull_request_ci",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
+      "end_to_end_integration": "partial_api_route_mounted_full_capability_workflow_not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 2,
+        "test_paths": 2,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "20",
       "name": "Intelligent Task Automation",
       "source_files": [
-        "apps/web/src/taskAutomation.ts"
+        "apps/web/src/taskAutomation.ts",
+        "apps/api/src/dainik_sahayak_api/task_automation.py"
       ],
       "test_files": [
-        "apps/web/scripts/task-automation-test.mjs"
+        "apps/web/scripts/task-automation-test.mjs",
+        "apps/api/tests/test_sr03_20_task_automation.py"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "focused_regression_tests_passed_in_pull_request_ci",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
+      "end_to_end_integration": "partial_api_route_mounted_full_capability_workflow_not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 2,
+        "test_paths": 2,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "21",
       "name": "Universal Form Autofill Engine",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/form_autofill_preview.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_21_form_autofill_preview.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "focused_regression_tests_passed_in_pull_request_ci",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
+      "end_to_end_integration": "bounded_api_route_mounted; full_form_workflow_not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "22",
       "name": "Document Authenticity & Verification Adapter",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/document_verification_readiness.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_22_document_verification_readiness.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "focused_regression_tests_passed_in_pull_request_ci",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
+      "end_to_end_integration": "fail_closed_readiness_route_mounted; provider_unavailable",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "23",
       "name": "Digital Signature & eSign Integration",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/esign_readiness.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_23_esign_readiness.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "focused_regression_tests_passed_in_pull_request_ci",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
-      "end_to_end_integration": "not_verified",
+      "end_to_end_integration": "fail_closed_readiness_route_mounted; provider_unavailable",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "24",
       "name": "Government Integration Gateway",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "25",
       "name": "DigiLocker Integration Adapter",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "26",
       "name": "UPI Payment Gateway Adapter",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "27",
       "name": "Smart Notification Delivery (push, SMS, email)",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "28",
       "name": "Family Emergency Alert Engine",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_integration_adapters.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_sr03_24_28_shared_integration_adapters.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "29",
       "name": "Voice Command Workflow Engine",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capabilities_29_33.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "30",
       "name": "Intelligent Recommendation Engine",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capabilities_29_33.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "31",
       "name": "User Feedback & Rating Engine",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capabilities_29_33.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "32",
       "name": "Helpdesk & Support Engine",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capabilities_29_33.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "33",
       "name": "Data Import & Export Engine",
       "source_files": [
-        "apps/web/src/localTaskImport.ts",
-        "apps/web/src/localTaskExport.ts"
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_29_33.py"
       ],
       "test_files": [
-        "apps/web/scripts/local-task-import-test.mjs",
-        "apps/web/scripts/local-task-export-test.mjs"
+        "apps/api/tests/test_shared_capabilities_29_33.py"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "34",
@@ -572,64 +925,120 @@
         "apps/web/scripts/bounded-response-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_and_test_execution": "not_individually_verified_by_inventory",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 2,
+        "test_paths": 2,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "35",
       "name": "Advanced Fraud & Risk Detection",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capabilities_34_38.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "36",
       "name": "Automated Backup & Disaster Recovery",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capabilities_34_38.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "37",
       "name": "Service Quality & Availability Monitoring",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capabilities_34_38.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     },
     {
       "capability_id": "38",
       "name": "Admin & Platform Management Console",
-      "source_files": [],
-      "test_files": [],
-      "evidence_assessment": "not_verified",
-      "source_and_test_execution": "not_individually_verified_by_this_inventory",
+      "source_files": [
+        "apps/api/src/dainik_sahayak_api/shared_capabilities_34_38.py"
+      ],
+      "test_files": [
+        "apps/api/tests/test_shared_capabilities_34_38.py"
+      ],
+      "evidence_assessment": "partial_evidence_only",
+      "source_and_test_execution": "test_source_present_execution_not_individually_verified_in_this_audit",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
       "end_to_end_integration": "not_verified",
       "formal_acceptance": "not_accepted",
-      "owner": "Dr. Patitpaban Pal"
+      "owner": "Dr. Patitpaban Pal",
+      "acceptance_criteria_status": "pending_capability_specification_review",
+      "security_privacy_status": "not_verified",
+      "mapping_path_audit": {
+        "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
+        "source_paths": 1,
+        "test_paths": 1,
+        "missing_paths": 0
+      }
     }
   ],
   "source_commit": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
@@ -647,8 +1056,8 @@
   "path_audit": {
     "audited_main_sha": "d0ec0d4afaf2adedc9d4adf0f99367278cab8fbc",
     "method": "Exact recursive Git tree blob-path membership check for every source and test file mapped from the authoritative SR-03 matrix.",
-    "source_path_references": 0,
-    "test_path_references": 0,
+    "source_path_references": 64,
+    "test_path_references": 62,
     "missing_paths": [],
     "interpretation": "Repository path presence only; it does not prove implementation completeness, focused test execution, runtime/device operation, provider authorization, end-to-end integration or formal acceptance."
   }
