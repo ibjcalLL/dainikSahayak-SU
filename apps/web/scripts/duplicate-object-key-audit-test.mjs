@@ -32,6 +32,7 @@ try {
   runFixture("equivalent-computed-numeric-keys", { "src/app.ts": "const config = { [1]: 'one', [0x1]: 'again' };" }, 1, /duplicate object key "1"/);
   runFixture("numeric-separator-key", { "src/app.ts": "const config = { 1000: 'one', 1_000: 'again' };" }, 1, /duplicate object key "1000"/);
   runFixture("bigint-equivalent-keys", { "src/app.ts": "const config = { 1n: 'one', 0x1n: 'again' };" }, 1, /duplicate object key "1"/);
+  runFixture("computed-bigint-equivalent-keys", { "src/app.ts": "const config = { [1n]: 'one', [\"1\"]: 'again' };" }, 1, /duplicate object key \"1\"/);
   runFixture("getter-setter-pair", { "src/app.ts": "const value = { get item() { return 1; }, set item(next) {} };" }, 0, /PASS no duplicate static object keys/);
   runFixture("duplicate-getter", { "src/app.ts": "const value = { get item() { return 1; }, get item() { return 2; } };" }, 1, /duplicate object key "item"/);
   runFixture("dynamic-computed-keys", { "src/app.ts": "const value = { [keyA]: 1, [keyB]: 2 };" }, 0, /PASS no duplicate static object keys/);
@@ -39,7 +40,7 @@ try {
   runFixture("jsx-source", { "src/App.jsx": "const props = { title: 'one', title: 'two' };" }, 1, /duplicate object key "title"/);
   runFixture("mts-source", { "src/app.mts": "const config = { mode: 'one', mode: 'two' };" }, 1, /duplicate object key "mode"/);
   runFixture("cts-source", { "src/app.cts": "const config = { mode: 'one', mode: 'two' };" }, 1, /duplicate object key "mode"/);
-  console.log("PASS duplicate object-key audit fixtures: 16/16");
+  console.log("PASS duplicate object-key audit fixtures: 17/17");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
