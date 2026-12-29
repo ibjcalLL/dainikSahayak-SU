@@ -23,6 +23,7 @@ import { createUniqueTaskId, commitLocalTasksWithSync, readLocalTasks, readPendi
 import PrivacyControls from "./PrivacyControls";
 import ModuleDirectory from "./ModuleDirectory";
 import BankKycUpdate from "./BankKycUpdate";
+import Modules25To29 from "./Modules25To29";
 import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
 import { readDashboardPreferences, writeDashboardPreferences } from "./dashboardPreferences";
 import { mergeImportedTasks } from "./localTaskMerge";
@@ -423,6 +424,7 @@ export default function App() {
       <CharacterDomicileDraft />
       <NameSpellingCorrectionDraft />
       <SchoolTransferRequest />
+      <Modules25To29 />
       <FeeConcessionApplication />
       <MedicalLeaveApplication />
       <ServiceSearch networkProfile={networkProfile} language={languageTag[language] as "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn"} />
