@@ -481,3 +481,18 @@ body { color:var(--ink); background:radial-gradient(ellipse at 12% 0%,#e7f5ff 0,
  .integration-heading { align-items:stretch;flex-direction:column; }
 }
 @media(max-width:440px) { .integration-record-grid { grid-template-columns:1fr; }.integration-readiness { padding:14px; } }
+
+
+/* Central command modes: one workspace, three mutually exclusive input paths. */
+.central-command-panel, .manual-mode-panel { margin: 18px 0; padding: 22px; border: 1px solid #dce8e1; border-radius: 18px; background: #fff; }
+.central-command-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.central-command-heading h2, .manual-mode-panel h2 { margin: 0 0 8px; color: #203b33; font-size: 21px; }
+.central-command-heading p:not(.eyebrow), .manual-mode-panel p:not(.eyebrow) { max-width: 720px; color: #64766d; font-size: 13px; line-height: 1.6; }
+.primary-mode-pill { flex: 0 0 auto; border-radius: 999px; padding: 8px 12px; background: #e9f5ee; color: #176b55; font-size: 11px; font-weight: 800; }
+.command-mode-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.command-mode-option { display: grid; gap: 6px; min-height: 76px; padding: 13px; border: 1px solid #dce5e0; border-radius: 12px; background: #f9fbfa; color: #30463e; text-align: left; cursor: pointer; }
+.command-mode-option strong { font-size: 14px; }
+.command-mode-option small { color: #64766d; font-size: 11px; }
+.command-mode-option.is-selected { border: 2px solid #176b55; background: #eef7f1; }
+.command-mode-status { margin: 13px 0 0; color: #52665d; font-size: 12px; line-height: 1.5; }
+@media (max-width: 640px) { .central-command-heading { flex-direction: column; } .command-mode-options { grid-template-columns: 1fr; } .command-mode-option { min-height: 62px; } }
