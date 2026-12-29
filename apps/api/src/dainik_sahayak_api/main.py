@@ -72,6 +72,7 @@ from .modules.scheme_discovery import router as scheme_discovery_router
 from .modules.sr04_modules_43_56 import router as sr04_modules_43_56_router
 from .modules.sr04_modules_57_71 import router as sr04_modules_57_71_router
 from .modules.sr04_modules_72_86 import router as sr04_modules_72_86_router
+from .modules.sr04_modules_87_102 import router as sr04_modules_87_102_router
 
 def normalize_catalogue_term(value: str) -> str:
     """Normalise Unicode canonically and collapse whitespace for multilingual catalogue search."""
@@ -574,3 +575,4 @@ app.include_router(scheme_discovery_router)
 app.include_router(sr04_modules_43_56_router)
 app.include_router(sr04_modules_57_71_router)
 app.include_router(sr04_modules_72_86_router)
+app.include_router(sr04_modules_87_102_router)
