@@ -15,7 +15,7 @@ def plan_multi_service_workflow(steps: list[WorkflowStep], *, authorised_service
     """Validate and plan a workflow; never executes steps or treats AI intent as consent."""
     if not isinstance(steps, list) or not 1 <= len(steps) <= 50:
         raise ValueError("Workflow must contain 1 to 50 steps.")
-    confirmed = confirmed_step_ids or set()
+    confirmed = set() if confirmed_step_ids is None else confirmed_step_ids
     by_id = {}
     for step in steps:
         if (not isinstance(step, WorkflowStep)
@@ -23,7 +23,8 @@ def plan_multi_service_workflow(steps: list[WorkflowStep], *, authorised_service
                 or not isinstance(step.service_id, str) or not step.service_id.strip()
                 or not isinstance(step.action, str) or not step.action.strip()
                 or not isinstance(step.depends_on, tuple)
-                or not isinstance(step.consequential, bool):
+                or not isinstance(step.consequential, bool)):
+
             raise ValueError("Every workflow step must have valid identifiers and an action.")
         if step.step_id in by_id:
             raise ValueError("Workflow step identifiers must be unique.")
