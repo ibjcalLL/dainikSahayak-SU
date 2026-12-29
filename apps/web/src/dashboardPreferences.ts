@@ -29,7 +29,7 @@ export function validateDashboardPreferences(value: unknown): DashboardPreferenc
     ? candidate.language as DashboardLanguage : DEFAULT_DASHBOARD_PREFERENCES.language;
   const rawScale = candidate.textScale;
   const textScale = typeof rawScale === "number" && Number.isFinite(rawScale)
-    ? Math.min(1.3, Math.max(0.9, Math.round(rawScale * 10) / 10))
+    ? Math.min(2.0, Math.max(0.9, Math.round(rawScale * 10) / 10))
     : DEFAULT_DASHBOARD_PREFERENCES.textScale;
   return { language, textScale };
 }

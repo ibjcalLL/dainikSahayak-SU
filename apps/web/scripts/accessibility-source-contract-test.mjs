@@ -21,7 +21,7 @@ const checks = [
   ["mobile layout breakpoint is defined", /@media\s*\(max-width:\s*680px\)/.test(css)],
   ["minimum common control target height is at least 44px", /button,\s*(?:input,\s*select|select,\s*input)\s*\{[^}]*min-height:\s*44px/s.test(css)],
   ["reduced-motion preference disables smooth scrolling and transitions", /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?scroll-behavior:\s*auto[\s\S]*?transition:\s*none/s.test(css)],
-  ["text resize controls respect bounded minimum and maximum values", /Math\.max\(0\.9/.test(app) && /Math\.min\(1\.3/.test(app)],
+  ["text resize controls respect bounded minimum and maximum values", /Math\.max\(0\.9/.test(app) && /Math\.min\(2\.0/.test(app)],
   ["decorative brand image is hidden from assistive technology", /className="brand-mark"[^>]*alt="" aria-hidden="true"/.test(app)]
 ];
 

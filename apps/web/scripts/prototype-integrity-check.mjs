@@ -21,7 +21,7 @@ const checks = [
   ["dashboard preference validation has hostile-input and persistence regression coverage", dashboardPreferencesTest.includes("getterCalls") && dashboardPreferencesTest.includes("throwingProxy") && dashboardPreferencesTest.includes("readDashboardPreferences")],
   ["all five product language choices exist", ["English:", '"বাংলা":', "Banglish:", '"हिन्दी":', "Hinglish:"].every((token) => app.includes(token))],
   ["selected language updates document language", app.includes("document.documentElement.lang = languageTag[language]")],
-  ["accessible text scaling has bounded increase and decrease controls", app.includes("setTextScale") && app.includes("Math.max(0.9") && app.includes("Math.min(1.3")],
+  ["accessible text scaling has bounded increase and decrease controls", app.includes("setTextScale") && app.includes("Math.max(0.9") && app.includes("Math.min(2.0")],
   ["text scaling is exposed with accessible labels and live percentage", app.includes("Decrease text size") && app.includes("Increase text size") && app.includes('aria-live="polite"')],
   ["global dashboard hero and primary navigation landmarks exist", app.includes("global-hero") && app.includes("dashboard-nav")],
   ["approved lotus-and-human brand mark is used in the app header", app.includes('src="/brand/dainik-sahayak-mark.svg"') && app.includes("দৈনিক সহায়ক")],

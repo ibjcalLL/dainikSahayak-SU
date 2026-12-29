@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { DEFAULT_DASHBOARD_PREFERENCES, readDashboardPreferences, validateDashboardPreferences, writeDashboardPreferences } from "../src/dashboardPreferences.ts";
 const defaults = { ...DEFAULT_DASHBOARD_PREFERENCES };
 assert.deepEqual(validateDashboardPreferences(null), defaults);
 assert.deepEqual(validateDashboardPreferences([]), defaults);
 assert.deepEqual(validateDashboardPreferences({ language: "বাংলা", textScale: 1.26 }), { language: "বাংলা", textScale: 1.3 });
+assert.deepEqual(validateDashboardPreferences({ language: "English", textScale: 1.96 }), { language: "English", textScale: 2.0 });
+assert.deepEqual(validateDashboardPreferences({ language: "English", textScale: 2.5 }), { language: "English", textScale: 2.0 });
 assert.deepEqual(validateDashboardPreferences({ language: "unknown", textScale: 0.1 }), { language: "English", textScale: 0.9 });
 assert.deepEqual(validateDashboardPreferences({ language: "हिन्दी", textScale: Number.NaN }), { language: "हिन्दी", textScale: 1 });
 let getterCalls = 0;
@@ -32,3 +35,4 @@ console.log("Dashboard preferences: hostile-input and persistence assertions pas
 assert.equal(writeDashboardPreferences(defaults), false,
   "preference writes must report failure when browser storage is unavailable");
 console.log("PASS: dashboard preference writes report unavailable storage accurately");
+assert.match(readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8"), /Math\.min\(2\.0, Math\.round\(\(value \+ 0\.1\) \* 10\) \/ 10\)/, "accessible text-size control must allow 200 percent scaling");
