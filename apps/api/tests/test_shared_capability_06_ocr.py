@@ -21,7 +21,7 @@ def test_ocr_rejects_unknown_source_and_control_characters():
     with pytest.raises(ValueError):
         validate_ocr_result("text", 0.5, source_kind="unknown")
     with pytest.raises(ValueError):
-        validate_ocr_result("bad\\x00text", 0.5, source_kind="scanned_pdf")
+        validate_ocr_result("bad\x00text", 0.5, source_kind="scanned_pdf")
 
 
 @pytest.mark.parametrize(
