@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type ReactNode, useState } from "react";
 
 type FieldValue = string | boolean;
 type Result = Record<string, unknown>;
@@ -109,7 +109,7 @@ export default function Modules57To102(){
   const type=DATE.has(key)?"date":NUMERIC.has(key)?"number":"text";
   return <label key={key}>{titleCase(key)}{ARRAY_FIELDS.has(key)?<input type="text" placeholder="Comma-separated values" value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/>:<input required={SPECS[n].required.split(" ").includes(key)} type={type} min={type==="number"?"0":undefined} step={type==="number"?"any":undefined} value={String(val(n,key))} onChange={e=>update(n,key,e.target.value)}/>}</label>;
  }
- function panel(n:number,title:string,fields:React.ReactNode){
+ function panel(n:number,title:string,fields:ReactNode){
   return <section className="panel" id={`mod-${n}-title`} aria-labelledby={`mod-${n}-heading`} key={n}>
    <div className="panel-heading"><div><p className="eyebrow">SERVICE MODULE · MOD_{n}</p><h2 id={`mod-${n}-heading`}>{title}</h2></div></div>
    <p className="leave-description">Enter only the requested planning or record metadata. This endpoint is a non-persistent preview and does not connect external providers.</p>
