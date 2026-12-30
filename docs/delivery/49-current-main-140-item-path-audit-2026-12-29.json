@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "audited_main_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
-  "tree_blob_count": 809,
+  "audited_main_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+  "tree_blob_count": 822,
   "scope": {
     "sr03_capabilities": 38,
     "sr04_modules": 102,
@@ -9,27 +9,27 @@
     "formal_acceptance": 0
   },
   "sr03": {
-    "unique_mapped_source_test_paths": 78,
-    "present": 78,
+    "unique_mapped_source_test_paths": 80,
+    "present": 80,
     "missing": 0,
-    "source_path_references": 64,
-    "test_path_references": 62
+    "source_path_references": 65,
+    "test_path_references": 63
   },
   "sr04": {
-    "unique_mapped_spec_source_test_ui_paths": 182,
-    "present": 182,
+    "unique_mapped_spec_source_test_ui_paths": 221,
+    "present": 221,
     "missing": 0,
     "modules_checked": 102
   },
   "interpretation": "Exact path presence only; no functional, test-execution, integration, security, device or formal acceptance is implied.",
   "status_counts": {
     "sr03": {
-      "partial_evidence_only": 37,
-      "not_verified": 1
+      "partial_evidence_only": 38,
+      "not_verified": 0
     },
     "sr04": {
-      "partial_evidence_only": 32,
-      "not_verified": 70
+      "partial_evidence_only": 102,
+      "not_verified": 0
     },
     "formally_accepted": 0
   }
