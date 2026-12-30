@@ -661,3 +661,7 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .reference-category { transition:none; }
 }
+
+.hero-actions { display:flex;flex-wrap:wrap;gap:10px;align-items:center; }
+.hero-cta-secondary { border:1px solid #075be4;background:#fff;color:#0751c6;box-shadow:0 6px 18px #075be41c; }
+@media(max-width:760px) { .hero-actions { gap:8px; }.hero-cta { margin:8px 0 0;padding:11px 15px;font-size:12px; } }
