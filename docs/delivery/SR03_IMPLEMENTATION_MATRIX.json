@@ -4334,8 +4334,8 @@
     "reconciliation_note": "All 38 capability records now have mapping status, mapping note and explicit requirements/gaps. The 14 mapped_with_gaps records (23–32, 35–38) have now been enriched with related-artifact inventory, negative implementation evidence, integration/provider boundaries and explicit missing requirements. The other 24 records retain their earlier mapping details; the 14 originally unmapped capabilities were mapped across the two commands."
   },
   "reconciliation": {
-    "audited_against_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-    "audited_at_utc": "2026-12-29",
+    "audited_against_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "audited_at_utc": "2026-12-30T10:05:00.000Z",
     "inventory_items": 38,
     "formal_acceptance_count": 0,
     "mapped_artifact_path_entries": 243,
@@ -4364,7 +4364,7 @@
     "implementation_status_counts": {
       "partial_evidence_only": 38
     },
-    "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted.",
+    "refresh_note": "Reconciled against current main after SR-05 AI Mitra network-failure fix; capability source/test mappings include assistant failure resolver and regression coverage. Path presence only; no implementation or acceptance promotion beyond partial evidence.",
     "latest_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
     "full_tree_audit_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
     "full_tree_revalidation": "complete_path_presence_only",
@@ -4379,14 +4379,14 @@
   },
   "current_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
   "evidence_reconciliation": {
-    "audit_date": "2026-12-29",
-    "audited_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-    "previously_not_verified": 17,
-    "reclassified_partial_evidence": 17,
-    "still_not_verified": 1,
-    "reason": "Direct source/test evidence was present in the current Git tree but missing from or not reconciled into the previous item mapping. All reclassifications are partial evidence only; integration and acceptance remain separate.",
+    "audit_date": "2026-12-30",
+    "audited_main_commit": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "previously_not_verified": 1,
+    "reclassified_partial_evidence": 1,
+    "still_not_verified": 0,
+    "reason": "Capability 11 had mapped source/test paths for the fail-closed UPI provider-readiness registry and test; it was reclassified as partial evidence only. No UPI payment execution or provider integration is verified.",
     "capability_11_blocker_refresh": "Provider/merchant onboarding and authorised credentials remain prerequisites; no payment adapter or money movement implemented.",
-    "capability_11_evidence_refresh": "PR #421 merged at 5bc4862316ca2cd5f7de771338a3bbea4bc3fdad. Dedicated fail-closed assertion passed in the post-merge FastAPI/PostgreSQL verification workflow. Provider authorization, payment adapter, money movement, runtime and acceptance remain absent.",
+    "capability_11_evidence_refresh": "Capability 11 source/test mappings are present and the fail-closed registry test passed in the earlier FastAPI/PostgreSQL verification. This is readiness/safety evidence only; provider authorization, payment adapter, money movement, runtime and acceptance remain absent.",
     "source_test_path_pairs": 38,
     "partial_evidence_only": 38,
     "not_verified": 0,
