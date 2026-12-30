@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "audited_main_commit": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "matrix_path": "docs/delivery/29-stable-release-master-acceptance-matrix.json",
+  "matrix_source_commit": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "matrix_baseline_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "matrix_scope": {
+    "service_modules": 102,
+    "shared_platform_capabilities": 38,
+    "tracks": [
+      "SR-01",
+      "SR-02",
+      "SR-03",
+      "SR-04",
+      "SR-05",
+      "SR-06",
+      "SR-07",
+      "SR-08"
+    ]
+  },
+  "staleness": {
+    "is_stale": false,
+    "source_commit_matches_audited_main": true,
+    "baseline_sha_matches_audited_main": true
+  },
+  "authoritative_item_matrices": {
+    "sr03": "docs/delivery/stable-release-capability-evidence-matrix.json",
+    "sr04": "docs/delivery/stable-release-module-acceptance-matrix.json"
+  },
+  "current_authoritative_status_counts": {
+    "sr03": {
+      "partial_evidence_only": 38
+    },
+    "sr04": {
+      "partial_evidence_only": 102,
+      "not_verified": 0
+    },
+    "formally_accepted": 0
+  },
+  "required_action": "No freshness remediation remains at this exact audited main commit. Re-run reconciliation whenever main advances.",
+  "interpretation": "Path and evidence-inventory reconciliation only. Does not infer runtime behaviour, test execution, complete integration, security/domain approval or formal acceptance.",
+  "current_tree_audit": {
+    "recursive_tree_blobs": 821,
+    "sr03": {
+      "unique_mapped_paths": 106,
+      "present_paths": 106,
+      "missing_paths": []
+    },
+    "sr04": {
+      "unique_mapped_paths": 229,
+      "present_paths": 229,
+      "missing_paths": []
+    }
+  }
+}
