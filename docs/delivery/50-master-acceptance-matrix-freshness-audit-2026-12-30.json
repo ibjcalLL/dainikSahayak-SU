@@ -29,7 +29,8 @@
   },
   "current_authoritative_status_counts": {
     "sr03": {
-      "partial_evidence_only": 38
+      "partial_evidence_only": 38,
+      "not_verified": 0
     },
     "sr04": {
       "partial_evidence_only": 102,
