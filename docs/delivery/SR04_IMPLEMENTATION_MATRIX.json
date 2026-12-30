@@ -4,20 +4,20 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "cd83924a0c003ad00a3f75e2783c28e62b155355",
+    "commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
     "audit_date": "2026-12-30",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "cd83924a0c003ad00a3f75e2783c28e62b155355",
+    "main_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
     "path_revalidation": {
-      "audited_main_commit": "cd83924a0c003ad00a3f75e2783c28e62b155355",
-      "method": "Re-audited the matrix's 230 unique repository-relative path references against the exact recursive Git tree at main commit 37bf6132ab140b4d04cf4136e34da6765e4599f5.",
+      "audited_main_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
+      "method": "Exact recursive Git tree audit of every repository-relative string in path/file-named fields and every nested path object in all item records.",
       "unique_referenced_paths": 230,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path presence and evidence mapping only; source-level input-boundary protections are documented for modules 72–86, but test execution, runtime behaviour, full functional completeness, integration, security/privacy or formal acceptance is not inferred. All 102 module records remain partial_evidence_only."
+      "limitation": "Path existence is repository evidence mapping only; it does not prove test execution, functional completeness, runtime behaviour, security/privacy, integration or formal acceptance. All 102 module records remain partial_evidence_only and not_accepted; integration remains separately gated."
     }
   },
   "scope": {
@@ -9680,38 +9680,27 @@
       "scope": "Mapped specification/source/test/UI path presence only; not functional verification or acceptance."
     }
   },
-  "current_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+  "current_main_sha": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
   "evidence_reconciliation": {
     "audit_date": "2026-12-30",
-    "audited_main_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
-    "previously_not_verified": 60,
-    "reclassified_partial_evidence": 14,
-    "still_not_verified": 46,
-    "reason": "SR-04 modules 43–56 now have a dedicated FastAPI workflow router, explicit no-false-success boundaries, and dedicated tests. CI execution and all non-backend acceptance gates remain pending.",
-    "latest_engineering_batch": {
-      "items": [
-        "mod_87",
-        "mod_88",
-        "mod_89",
-        "mod_90",
-        "mod_91",
-        "mod_92",
-        "mod_93",
-        "mod_94",
-        "mod_95",
-        "mod_96",
-        "mod_97",
-        "mod_98",
-        "mod_99",
-        "mod_100",
-        "mod_101",
-        "mod_102"
-      ],
-      "pull_request": 414,
-      "status": "partial_evidence_only",
-      "formal_acceptance": "none"
+    "audited_main_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
+    "modules_total": 102,
+    "source_mapped": 102,
+    "test_mapped": 102,
+    "ui_mapped": 102,
+    "source_test_pairs": 102,
+    "implementation_status_counts": {
+      "partial_evidence_only": 102
     },
-    "note": "Revalidated the mapped evidence paths against exact main tree 838fbb614fdc89f6cd842fa0f8c400cfa0c8124b. mod_02 has a mounted UI artifact but it is not wired to its API; modules 03–05, 07–09 and 42 still have no dedicated mapped UI. Existing implementation and formal acceptance statuses are unchanged."
+    "integration_status_counts": {
+      "not_verified": 57,
+      "router_registration_added_ci_verification_pending": 30,
+      "router_registration_and_route_tests_passed_end_to_end_pending": 15
+    },
+    "formal_acceptance_counts": {
+      "not_accepted": 102
+    },
+    "interpretation": "All 102 module rows have source, test and UI paths mapped and present in the exact audited repository tree. All remain partial_evidence_only and not_accepted. Integration status remains split across unverified, router-registration CI pending, and route-test evidence with end-to-end pending. Path mappings do not prove executed tests, runtime, security/privacy, domain review, full functionality or formal acceptance."
   },
   "status_counts": {
     "sr04": {
