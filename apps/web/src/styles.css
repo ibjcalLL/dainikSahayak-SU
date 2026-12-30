@@ -665,3 +665,19 @@ body {
 .hero-actions { display:flex;flex-wrap:wrap;gap:10px;align-items:center; }
 .hero-cta-secondary { border:1px solid #075be4;background:#fff;color:#0751c6;box-shadow:0 6px 18px #075be41c; }
 @media(max-width:760px) { .hero-actions { gap:8px; }.hero-cta { margin:8px 0 0;padding:11px 15px;font-size:12px; } }
+
+.global-hero {
+  background-image:
+    linear-gradient(90deg,rgba(232,247,255,.98) 0%,rgba(222,243,255,.9) 43%,rgba(218,242,255,.18) 72%),
+    url('/brand/dashboard-hero-landscape.svg');
+  background-position:center,right center;
+  background-size:cover,auto 100%;
+  background-repeat:no-repeat;
+}
+.global-hero .hero-art { display:none; }
+@media(max-width:760px) {
+  .global-hero {
+    background-image:linear-gradient(90deg,rgba(232,247,255,.96),rgba(222,243,255,.72)),url('/brand/dashboard-hero-landscape.svg');
+    background-position:center,right bottom;background-size:cover,auto 72%;background-repeat:no-repeat;
+  }
+}
