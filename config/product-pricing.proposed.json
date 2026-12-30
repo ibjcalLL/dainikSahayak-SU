@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "product": "Dainik Sahayak Supreme Ultra",
+  "status": "proposed_not_live",
+  "effective_from": null,
+  "currency_policy": {
+    "domestic_region": "IN",
+    "domestic_currency": "INR",
+    "international_reference_region": "INTL",
+    "international_reference_currency": "USD",
+    "additional_currencies": "Require explicit reviewed country-pack price records; no automatic FX-derived retail price."
+  },
+  "annual_discount_policy": "For fixed-price plans, proposed annual amount equals 10 monthly payments (two months equivalent discount).",
+  "tax_policy": "Planning prices are tax-exclusive placeholders; disclose applicable taxes and final payable amount at checkout.",
+  "plans": [
+    {
+      "code": "free",
+      "name": "Free / Freemium",
+      "paid": false,
+      "prices": [
+        {
+          "region": "IN",
+          "currency": "INR",
+          "monthly_minor": 0,
+          "annual_minor": 0
+        },
+        {
+          "region": "INTL",
+          "currency": "USD",
+          "monthly_minor": 0,
+          "annual_minor": 0
+        }
+      ]
+    },
+    {
+      "code": "premium_individual",
+      "name": "Premium Individual",
+      "paid": true,
+      "prices": [
+        {
+          "region": "IN",
+          "currency": "INR",
+          "monthly_minor": 14900,
+          "annual_minor": 149000
+        },
+        {
+          "region": "INTL",
+          "currency": "USD",
+          "monthly_minor": 499,
+          "annual_minor": 4990
+        }
+      ]
+    },
+    {
+      "code": "family_premium",
+      "name": "Family Premium",
+      "paid": true,
+      "prices": [
+        {
+          "region": "IN",
+          "currency": "INR",
+          "monthly_minor": 24900,
+          "annual_minor": 249000
+        },
+        {
+          "region": "INTL",
+          "currency": "USD",
+          "monthly_minor": 899,
+          "annual_minor": 8990
+        }
+      ]
+    },
+    {
+      "code": "senior_citizen",
+      "name": "Senior Citizen",
+      "paid": true,
+      "prices": [
+        {
+          "region": "IN",
+          "currency": "INR",
+          "monthly_minor": 9900,
+          "annual_minor": 99000
+        },
+        {
+          "region": "INTL",
+          "currency": "USD",
+          "monthly_minor": 299,
+          "annual_minor": 2990
+        }
+      ]
+    },
+    {
+      "code": "business_starter",
+      "name": "Business Starter",
+      "paid": true,
+      "pricing_basis": "per_organisation",
+      "prices": [
+        {
+          "region": "IN",
+          "currency": "INR",
+          "monthly_minor": 49900,
+          "annual_minor": 499000
+        },
+        {
+          "region": "INTL",
+          "currency": "USD",
+          "monthly_minor": 1499,
+          "annual_minor": 14990
+        }
+      ]
+    },
+    {
+      "code": "business_pro",
+      "name": "Business Pro",
+      "paid": true,
+      "pricing_basis": "per_organisation",
+      "prices": [
+        {
+          "region": "IN",
+          "currency": "INR",
+          "monthly_minor": 129900,
+          "annual_minor": 1299000
+        },
+        {
+          "region": "INTL",
+          "currency": "USD",
+          "monthly_minor": 3999,
+          "annual_minor": 39990
+        }
+      ]
+    },
+    {
+      "code": "enterprise_institutional",
+      "name": "Enterprise / Institutional",
+      "paid": true,
+      "pricing_basis": "custom_quote",
+      "prices": []
+    }
+  ],
+  "constraints": [
+    "No payment collection or live subscription is implied by this proposal.",
+    "Do not enable paid entitlements until the underlying capability is implemented and server-side enforcement is verified.",
+    "Senior accessibility essentials remain available on Free.",
+    "Business seat limits and Enterprise contract terms require explicit approval.",
+    "Do not infer regional prices by live currency conversion."
+  ]
+}
