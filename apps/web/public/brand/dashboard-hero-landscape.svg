@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="Illustration of a blue globe, Indian architectural landmarks and green landscape beneath a bright sky">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#55b9f4"/><stop offset="1" stop-color="#e7f8ff"/></linearGradient>
+ <linearGradient id="globe" x2="1" y2="1"><stop stop-color="#8cf0ff"/><stop offset=".5" stop-color="#1688dc"/><stop offset="1" stop-color="#063c91"/></linearGradient>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#8dd45c"/><stop offset="1" stop-color="#278c4d"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+ <clipPath id="clip"><circle cx="690" cy="150" r="125"/></clipPath>
+</defs>
+<rect width="900" height="420" fill="url(#sky)"/>
+<g fill="#fff" opacity=".72"><ellipse cx="140" cy="74" rx="95" ry="20"/><ellipse cx="185" cy="60" rx="50" ry="26"/><ellipse cx="520" cy="55" rx="74" ry="17"/><ellipse cx="550" cy="42" rx="39" ry="22"/></g>
+<ellipse cx="680" cy="285" rx="205" ry="28" fill="#064e9c" opacity=".18" filter="url(#shadow)"/>
+<circle cx="690" cy="150" r="132" fill="#fff" opacity=".5"/>
+<circle cx="690" cy="150" r="125" fill="url(#globe)" stroke="#eaffff" stroke-width="5"/>
+<g clip-path="url(#clip)" fill="#80d5a4" stroke="#b8f2c6" stroke-width="2">
+ <path d="M580 82l28-23 34 10 12 24-20 15-8 28-26 4-12-23-22-8z"/>
+ <path d="M652 135l30-20 28 12 20 28-12 34-26 7-11 39-24-10-8-36-24-17z"/>
+ <path d="M742 72l37-15 34 24-10 28-35 5-14 26-24-17z"/>
+ <path d="M780 202l33-9 27 23-20 30-38-6-18-22z"/>
+</g>
+<g clip-path="url(#clip)" fill="none" stroke="#b9f6ff" opacity=".8"><ellipse cx="690" cy="150" rx="57" ry="125"/><ellipse cx="690" cy="150" rx="105" ry="48"/><path d="M565 150h250M585 100h210M585 200h210"/></g>
+<ellipse cx="690" cy="150" rx="176" ry="72" fill="none" stroke="#fff" stroke-width="3" opacity=".7" transform="rotate(-20 690 150)"/>
+<g fill="#fff" opacity=".8"><circle cx="560" cy="110" r="5"/><circle cx="820" cy="192" r="5"/></g>
+<path d="M0 315Q115 265 220 310T440 305T680 300T900 295V420H0Z" fill="url(#land)"/>
+<path d="M0 345Q130 295 255 342T500 330T900 330V420H0Z" fill="#3a9d55"/>
+<g fill="#f4d18a" stroke="#b77b31" stroke-width="3">
+ <!-- Taj Mahal -->
+ <path d="M300 290V205h170v85z"/><path d="M285 205h200l-18-15H303z"/><path d="M330 190q55-95 110 0z"/><path d="M373 190v-24q12-20 24 0v24z"/><path d="M390 145v-20" stroke-width="4"/><path d="M310 205v-35q12-28 24 0v35M436 205v-35q12-28 24 0v35"/>
+ <path d="M350 290v-52q35-48 70 0v52z" fill="#fff2d2"/>
+ <!-- India Gate -->
+ <path d="M90 300l12-90h75l12 90h-22v-55h-55v55z" fill="#e8b96f"/><path d="M80 210h120v-12H80zM92 198l18-18h60l18 18z" fill="#f3d18f"/>
+</g>
+<g fill="#2d8549"><circle cx="255" cy="290" r="35"/><circle cx="520" cy="292" r="40"/><circle cx="560" cy="310" r="30"/><circle cx="35" cy="310" r="36"/></g>
+<g fill="#fff" opacity=".8"><path d="M0 365q170-22 340 0t560 0v8q-240 35-460 0T0 380z"/></g>
+</svg>
