@@ -101,7 +101,7 @@
       "application_data_backup": "disabled_pending_encrypted_backup_restore_design"
     },
     "refreshed_at_utc": "2026-12-30T07:00:00.000Z",
-    "reconciliation_note": "Reconciled against authoritative SR-03/SR-04 matrices and exact current-main evidence at 9d74a75bb01d2db27d6310e649c27756cb1dd370; all 140 item records synchronized. No item promoted to accepted.",
+    "reconciliation_note": "Reconciled on 2026-12-30 against authoritative SR-03/SR-04 matrices and exact recursive main tree b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0; all 140 item records synchronized. Mapping and path presence do not establish functional completion. No item promoted to accepted.",
     "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
     "latest_main_sha_at_reconciliation": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
     "reconciliation_date": "2026-12-29",
