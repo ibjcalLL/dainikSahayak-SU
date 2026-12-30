@@ -1,5 +1,10 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
+## Product and commercial architecture
+
+- [Product tiers, regional pricing and upgrade architecture](product/01-product-tiers-regional-pricing-and-upgrade-architecture.md) — Free plus six paid options, proposed India and international reference prices, server-side entitlement and subscription lifecycle design; prices are not live.
+- [Machine-readable proposed subscription prices](../config/product-pricing.proposed.json) — versioned INR/USD monthly and annual placeholders, regional and commercial safeguards.
+
 ## Repository governance and build foundation
 
 - [Contributing guide](../CONTRIBUTING.md) — change, review, documentation and security expectations.
