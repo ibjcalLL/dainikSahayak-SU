@@ -60,11 +60,22 @@
       "acceptance_criteria_status": "draft_specification_pending_owner_and_specialist_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Indic speech helpers and AI Mitra browser voice controls are present. This is not a full multilingual voice assistant or a verified speech-provider integration.",
+      "missing_requirements": [
+        "Browser/device-dependent speech recognition and synthesis; no supported-browser/device matrix or provider SLA evidence.",
+        "No provider authorisation, server-side speech adapter, durable voice-session lifecycle or runtime/device evidence.",
+        "Language coverage, voice quality, accessibility and error-recovery acceptance remain unverified."
+      ]
     },
     {
       "capability_id": "02",
@@ -87,11 +98,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Indic font fallbacks, script detection and five-language AI Mitra/search copy exist; this does not establish complete end-to-end localisation for every screen and workflow.",
+      "missing_requirements": [
+        "No complete locale resource/catalogue proving Bengali, Banglish, Hindi, Hinglish and English coverage across all services.",
+        "No full locale switching/persistence, translated validation/error/content coverage or specialist linguistic approval evidence.",
+        "Visual shaping, screen-reader pronunciation, date/number formats and device-level localisation remain unverified."
+      ]
     },
     {
       "capability_id": "03",
@@ -120,11 +142,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 5,
         "test_paths": 5,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Network profiling, local task persistence/import/export and a deterministic offline assistant exist; this is not proof of a complete offline-first platform or reliable cross-device synchronisation.",
+      "missing_requirements": [
+        "No verified end-to-end durable sync service covering all modules, conflict resolution and recovery.",
+        "No demonstrated encrypted backup/restore, account/device isolation and retention lifecycle across all user data.",
+        "Offline/online capability declarations and runtime network-transition tests across Android/web remain incomplete."
+      ]
     },
     {
       "capability_id": "04",
@@ -151,11 +184,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 4,
         "test_paths": 4,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "AI Mitra provides bounded catalogue-oriented assistance, query validation, browser speech controls and deterministic offline responses; the component explicitly discloses that it does not call an external AI model.",
+      "missing_requirements": [
+        "No verified production AI model/provider integration, retrieval corpus, grounding/citation pipeline or model lifecycle.",
+        "No complete authenticated tool orchestration across module APIs with permission re-check, exact-payload confirmation and audit.",
+        "No capability-wide quality, hallucination, adversarial, multilingual and safety evaluation evidence."
+      ]
     },
     {
       "capability_id": "05",
@@ -180,11 +224,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct implementation is limited to a bounded, localized, script-free HTML printable text document used by the leave-application workflow. This is not a general document editor or a server-side PDF engine.",
+      "missing_requirements": [
+        "General-purpose document creation and editing across supported document types",
+        "Actual PDF byte generation/export (current flow is browser print/Save as PDF and HTML/text export)",
+        "Document template/library workflows beyond leave-draft example",
+        "Broader application integration and independent runtime/device evidence"
+      ]
     },
     {
       "capability_id": "06",
@@ -205,11 +261,26 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_file_present_execution_not_verified_in_this_mapping_update",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Partial OCR contract implementation exists: shared_capability_06_ocr.py validates untrusted provider-returned OCR text and metadata; OCR-specific pytest coverage exists. It does not capture or ingest files, invoke an OCR engine/provider, extract text from images/PDFs, or persist results. The module specification remains Draft.",
+      "missing_requirements": [
+        "Approved local OCR engine or authorised provider adapter with supported Indic language packs and accuracy/quality evidence",
+        "Camera/image/PDF selection, secure file ingestion, format/size/page validation, rotation/crop and malware-safe parsing pipeline",
+        "Actual text extraction with page/region/confidence metadata and traceability to source image/document",
+        "User review/correction UI, retry/cancel/failure states and safe export/save workflow",
+        "Processing-mode disclosure, consent, temporary-file retention and deletion integration",
+        "OCR-specific integration and end-to-end tests across supported devices, scripts, low-quality images, offline/online and permission-denied cases",
+        "Independent domain, security/privacy, accessibility and specialist language review"
+      ]
     },
     {
       "capability_id": "07",
@@ -232,11 +303,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Speech transcript accumulation, grapheme-safe truncation and browser speech recognition/synthesis hooks exist within AI Mitra; this is a browser-mediated prototype, not a provider-backed STT/TTS service.",
+      "missing_requirements": [
+        "No provider abstraction, authorisation, availability/quality monitoring or offline speech model evidence.",
+        "No complete language/accent coverage and noisy-environment/device test evidence.",
+        "No privacy-reviewed audio retention, consent and deletion lifecycle for captured audio/transcripts."
+      ]
     },
     {
       "capability_id": "08",
@@ -257,11 +339,25 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_foundation_only",
+      "mapping_confidence": "high",
+      "mapping_note": "Generic resource-grant authorization and migration primitives exist. They do not constitute complete family profiles, invitations, consent or family sharing product workflows.",
+      "missing_requirements": [
+        "Family profile and membership lifecycle",
+        "Invitation, acceptance and member removal flows",
+        "Consent capture, review and revocation UX",
+        "Family-level roles and scoped sharing workflows",
+        "Persistent grant CRUD/revocation integration with runtime authorization",
+        "Family profile web/Android screens and end-to-end tests"
+      ]
     },
     {
       "capability_id": "09",
@@ -284,11 +380,25 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_run_in_this_mapping_command",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_preparation_only",
+      "mapping_confidence": "high",
+      "mapping_note": "Existing medicine reminder API only produces a review-required preview and explicitly reports notification_scheduled=false. Payment reminder code creates a draft; neither is an intelligent reminder scheduler or delivery service.",
+      "missing_requirements": [
+        "Durable reminder scheduler and recurrence engine",
+        "Timezone-safe due-time execution and pause/resume lifecycle",
+        "Local notification scheduling and permission handling",
+        "Notification delivery receipts, retries and user-visible failure states",
+        "Reminder persistence and integration with calendar/bill/expiry modules",
+        "End-to-end tests proving scheduled and delivered states without false success claims"
+      ]
     },
     {
       "capability_id": "10",
@@ -313,20 +423,31 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "IndexedDB-backed task storage and bounded local task import/export exist; repository evidence does not establish an encrypted general-purpose local database plus backup/restore capability.",
+      "missing_requirements": [
+        "No demonstrated encryption-at-rest/key management for all local user records.",
+        "No complete backup, restore, integrity verification, disaster recovery and backup-expiry workflow.",
+        "No verified cross-module data export/deletion propagation or device-loss recovery."
+      ]
     },
     {
       "capability_id": "11",
       "name": "Verified UPI payment integration",
       "source_files": [
-        "apps/api/src/dainik_sahayak_api/integration_registry.py"
+        null
       ],
       "test_files": [
-        "apps/api/tests/test_integration_registry.py"
+        null
       ],
       "evidence_assessment": "not_verified",
       "source_and_test_execution": "passed_in_pr_421_fastapi_postgresql_verification",
@@ -338,12 +459,28 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
-        "missing_paths": 0
+        "missing_paths": 2
       },
-      "evidence_note": "PR #421 merged; fail-closed provider readiness assertion passed post-merge FastAPI/PostgreSQL CI. No provider selected, external calls disabled, payment execution absent."
+      "evidence_note": "PR #421 merged; fail-closed provider readiness assertion passed post-merge FastAPI/PostgreSQL CI. No provider selected, external calls disabled, payment execution absent.",
+      "implementation_status": "not_verified",
+      "test_execution_status": "passed_in_pr_421_fastapi_postgresql_verification",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_fail_closed_readiness_only_payment_adapter_absent",
+      "mapping_confidence": "high",
+      "mapping_note": "Capability 11 evidence refresh: source and dedicated test now explicitly map the INT-01 fail-closed readiness record. The test asserts provider=null, status=unidentified, external_calls_enabled=false, safe fallback, and zero externally enabled integrations. This is negative/safety evidence only; it does not verify UPI payment execution, provider authorisation, runtime, webhook, settlement, reconciliation or formal acceptance. See docs/delivery/47-upi-capability-11-evidence-record-2026-12-29.md.",
+      "missing_requirements": [
+        "Selected eligible payment provider and documented legal/merchant eligibility",
+        "Authorised sandbox and production credentials",
+        "Payment intent/session creation adapter",
+        "Signed callback/webhook verification",
+        "Idempotent payment state transitions and reconciliation",
+        "Refund/dispute handling and operational support",
+        "Explicit consent/confirmation and transaction audit",
+        "UPI-specific security and integration tests"
+      ]
     },
     {
       "capability_id": "12",
@@ -364,11 +501,25 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "Location permission and purpose-specific consent UX",
+        "Manual region/address selection and persistence",
+        "Geocoding or local geographic index",
+        "Distance/region-aware service query and ranking",
+        "Location precision minimisation, retention and cache freshness",
+        "Location-specific unit, integration and device tests"
+      ]
     },
     {
       "capability_id": "13",
@@ -394,11 +545,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 4,
         "test_paths": 3,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "ServiceSearch and catalogue/directory payload parsers are integrated with the API catalogue; the evidence covers approved catalogue search, not arbitrary search across all service records or actions.",
+      "missing_requirements": [
+        "Search is limited to approved catalogue names/IDs; no cross-service personal-record or transactional search.",
+        "No complete indexing, ranking, freshness, pagination and access-filter integration across every module.",
+        "No runtime scale, privacy, multilingual relevance and end-to-end search acceptance evidence."
+      ]
     },
     {
       "capability_id": "14",
@@ -419,11 +581,25 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "Workflow definition/registry and typed multi-step plans",
+        "Authenticated, versioned module API invocation and per-step permission re-check",
+        "Preview and explicit confirmation of consequential steps",
+        "Idempotency, durable execution state, retry and cancellation",
+        "Compensation/rollback and partial-failure handling",
+        "Cross-module audit trail and end-to-end tests"
+      ]
     },
     {
       "capability_id": "15",
@@ -444,11 +620,25 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "Plugin/extension manifest schema and registry",
+        "Signed package or publisher verification",
+        "Sandboxed execution and capability-scoped permissions",
+        "Version compatibility and dependency resolution",
+        "Install, enable, disable, revoke and update lifecycle",
+        "Resource limits, audit and plugin security test suite"
+      ]
     },
     {
       "capability_id": "16",
@@ -470,11 +660,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 2,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "The shared application shell includes a skip link, main/navigation landmarks, named text-size controls, live announcements and responsive CSS. The source-contract test checks selected accessibility hooks; this is not a complete senior-accessibility implementation or assistive-technology audit.",
+      "missing_requirements": [
+        "No full WCAG 2.2 AA audit, screen-reader/keyboard-only/device test evidence or senior-user usability research.",
+        "No complete per-module semantic labels, focus management, accessible error/recovery states, contrast/zoom validation or Android accessibility evidence.",
+        "The current text scale control is a bounded global preference; it does not prove all screens or embedded documents remain usable at enlarged settings."
+      ]
     },
     {
       "capability_id": "17",
@@ -499,11 +700,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "PrivacyControls offers export/import/delete for this browser's dashboard task list only, and assistant sensitive-disclosure detection. The UI explicitly states that account, server, uploaded-document and other module records are not covered.",
+      "missing_requirements": [
+        "No complete account-wide export of all personal data, module records, uploaded documents, audit data or connected-provider records.",
+        "No server-side deletion workflow, legal-retention exception handling, deletion receipts, downstream processor propagation or account closure.",
+        "No comprehensive consent ledger, data inventory/subject-access workflow or end-to-end privacy verification across modules and Android."
+      ]
     },
     {
       "capability_id": "18",
@@ -528,11 +740,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "ModuleDirectory and the API catalogue expose bounded lists of up to 102 modules and 38 capabilities with validation and lifecycle labels. This is a directory/catalogue contract, not proof of extensible modular runtime/plugin architecture.",
+      "missing_requirements": [
+        "No verified module manifest/registry, runtime discovery/activation, version compatibility or isolated extension lifecycle for 100+ services.",
+        "No complete module contract governance, dependency injection, migration/versioning and backward-compatibility evidence.",
+        "No plugin signing, sandboxing, permission model or integration/performance tests at 100+ module scale."
+      ]
     },
     {
       "capability_id": "19",
@@ -555,11 +778,20 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "partial_api_route_mounted_full_capability_workflow_not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Added a bounded FastAPI route that validates allowlisted, user-selected widget layouts. This remains a preview validator; there is no personalized recommendation/ranking, persistence, cross-device sync or dashboard widget UI.",
+      "missing_requirements": [
+        "No personalised dashboard UI, persistence, cross-device sync, ranking/recommendations or E2E."
+      ]
     },
     {
       "capability_id": "20",
@@ -582,11 +814,20 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "partial_api_route_mounted_full_capability_workflow_not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Added a deterministic FastAPI preview endpoint for due-window reminder proposals. It does not schedule or deliver notifications, persist rules, mutate tasks or execute cross-module actions.",
+      "missing_requirements": [
+        "No durable rules, scheduler, notification delivery, persistence, task mutation or cross-module execution."
+      ]
     },
     {
       "capability_id": "21",
@@ -607,11 +848,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "bounded_api_route_mounted; full_form_workflow_not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Added a consent-gated, allowlisted preview endpoint for non-sensitive profile-to-form mappings and mounted it in FastAPI. It requires per-field user confirmation and never submits or stores data; no browser-wide form injection is implemented.",
+      "missing_requirements": [
+        "No user profile storage, classification, retention or account/device synchronization.",
+        "No general form-schema registry, field compatibility/versioning, automatic browser/Android injection or conflict-resolution UX.",
+        "Sensitive identity, financial, authentication and health fields remain excluded; broader per-form domain/security review and E2E evidence are pending."
+      ]
     },
     {
       "capability_id": "22",
@@ -632,11 +884,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "fail_closed_readiness_route_mounted; provider_unavailable",
+      "mapping_status": "mapped_with_gaps",
+      "mapping_confidence": "high",
+      "mapping_note": "Added and mounted a fail-closed INT-05 readiness endpoint. The registry still identifies no issuer provider and disables external calls; this endpoint does not verify a document or its authenticity.",
+      "missing_requirements": [
+        "Issuer-authorised verification provider/API and eligibility evidence remain absent (INT-05 unidentified).",
+        "No document upload/reference submission, consented issuer lookup, cryptographic response validation or authenticity result.",
+        "No provider sandbox, false-positive/negative evaluation, provenance lifecycle or issuer-specific security/privacy tests."
+      ]
     },
     {
       "capability_id": "23",
@@ -657,11 +920,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "focused_regression_tests_passed_in_pull_request_ci",
+      "integration_status": "fail_closed_readiness_route_mounted; provider_unavailable",
+      "mapping_status": "mapped_with_gaps",
+      "mapping_confidence": "high",
+      "mapping_note": "Added and mounted a fail-closed INT-04 eSign readiness endpoint. The provider remains unidentified and disabled; the route does not sign, stamp, certify or submit documents.",
+      "missing_requirements": [
+        "No eSign provider selected or authorised (INT-04 unidentified); external calls remain disabled.",
+        "No signer identity/consent ceremony, document-hash signing, signature validation, timestamp, receipt or revocation lifecycle.",
+        "No provider sandbox, legal review, security/privacy assessment or end-to-end signature evidence."
+      ]
     },
     {
       "capability_id": "24",
@@ -682,11 +956,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Government gateway readiness and consented request preview only; no authorised agency API or submission. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No authorised agency API, agency registry, consented gateway, request/receipt tracking or provider sandbox is implemented.",
+        "Government provider eligibility and legal authorisation remain unverified.",
+        "No authorised agency API gateway, agency registry with approved contracts, consent/token handling, request/receipt tracking, provider sandbox or service-level monitoring.",
+        "No dedicated gateway source, gateway tests or UI; adjacent identity-document checklist is manual guidance only."
+      ]
     },
     {
       "capability_id": "25",
@@ -707,11 +993,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No DigiLocker API client, OAuth/consent flow, document metadata retrieval or token lifecycle found.",
+        "Provider eligibility and API terms are unverified.",
+        "No DigiLocker OAuth/consent/token lifecycle, document metadata/retrieval adapter, revocation handling or provider approval.",
+        "No dedicated adapter source, adapter tests or UI; manual identity-document guidance does not connect to DigiLocker."
+      ]
     },
     {
       "capability_id": "26",
@@ -732,11 +1030,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No UPI gateway adapter, merchant onboarding, signed callback, idempotent payment execution, refund or settlement reconciliation found.",
+        "Payment provider eligibility and approval remain unverified.",
+        "No payment intent/collection adapter, merchant onboarding, signed webhook/callback, idempotency, refund, settlement/reconciliation or ledger integration.",
+        "No dedicated payment adapter source, payment execution tests or UI; payment reminder draft is unsent and not a payment."
+      ]
     },
     {
       "capability_id": "27",
@@ -757,11 +1067,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No shared push/SMS/email delivery router, scheduler, provider adapter, receipt tracking, retry policy or channel opt-out service found.",
+        "Remote notification provider is unidentified and disabled.",
+        "No push/SMS/email provider, channel routing, durable scheduler, delivery receipt, retry/dead-letter, preference/opt-out or quiet-hours engine.",
+        "No dedicated notification delivery source/tests/UI; reminder copy generation is not delivery."
+      ]
     },
     {
       "capability_id": "28",
@@ -782,11 +1104,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No emergency alert engine, trigger evaluation, recipient consent workflow, dispatch, delivery receipt or escalation implementation found.",
+        "No reliable emergency response provider is approved; the specification explicitly disclaims guaranteed dispatch.",
+        "No emergency trigger/recipient policy, verified contact lifecycle, explicit recipient consent, delivery provider, receipt, escalation or cancellation engine.",
+        "No dedicated emergency alert source/tests/UI; family emergency-contact module specification and fail-closed provider inventory are design/adjacent evidence only."
+      ]
     },
     {
       "capability_id": "29",
@@ -807,11 +1141,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No voice intent classifier/router, typed action contract, permission re-check, preview/confirmation, cancellation or execution receipt found.",
+        "Speech transcript collection and local reminder proposals are adjacent primitives, not a command workflow engine.",
+        "No intent classification, typed command plan, authenticated module tool router, permission re-check, preview/confirmation, cancellation, idempotency or execution receipt.",
+        "No dedicated voice workflow engine/tests/UI; transcript accumulation and local reminder proposals are adjacent primitives only."
+      ]
     },
     {
       "capability_id": "30",
@@ -832,11 +1178,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No recommendation service, user preference/signal model, opt-out, explanation, fairness evaluation or recommendation-specific tests found.",
+        "Catalogue query ranking is search relevance only and must not be counted as recommendation implementation.",
+        "No consented preference/signal model, recommendation ranking/service, explanation, fairness/bias evaluation, user opt-out or recommendation feedback loop.",
+        "No recommendation-specific source/tests/UI; deterministic catalogue search ranking is not personal recommendation."
+      ]
     },
     {
       "capability_id": "31",
@@ -857,11 +1215,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Feedback schema validation only; no persistence, moderation, owner response or publication. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No in-product feedback/rating API, submission UI, consent model, moderation, abuse handling, retention policy or feedback-specific tests found.",
+        "No feedback ownership, response state or rating publication controls are implemented.",
+        "No feedback submission API/UI, rating schema, consent, abuse/moderation controls, retention/deletion policy, owner response workflow or publication controls.",
+        "No dedicated feedback/rating source, tests, UI or operational ownership evidence."
+      ]
     },
     {
       "capability_id": "32",
@@ -882,11 +1252,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No in-product support intake, case ID/state model, staff access controls, consented diagnostic attachments, escalation or closure workflow found.",
+        "Repository-level issue guidance is not an operational helpdesk engine; no helpdesk-specific source or tests were found.",
+        "No in-product support intake, case/ticket state machine, customer/staff access controls, attachment consent/redaction, escalation, response SLA or closure workflow.",
+        "SUPPORT.md only documents repository issue reporting; no helpdesk source/tests/UI or operational support evidence."
+      ]
     },
     {
       "capability_id": "33",
@@ -907,11 +1289,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Versioned data-export preview validation only; no file creation, import, persistence or sync. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No schema adapters and validation/migration for service-specific records, account data, documents or external providers.",
+        "No bulk export/import orchestration, integrity manifest, encryption, resumable processing or cross-module transactional rollback.",
+        "No full data portability/deletion propagation, Android parity, audit trail or end-to-end verification."
+      ]
     },
     {
       "capability_id": "34",
@@ -934,11 +1327,22 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "not_individually_verified_by_inventory",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "networkProfile detects browser offline/data-saver/connection hints and boundedResponse enforces a response-body byte ceiling; App.tsx surfaces network status and uses low-data request policy in selected consumers.",
+      "missing_requirements": [
+        "No comprehensive low-bandwidth mode across all API calls, images, media, background sync and every module UI.",
+        "No verified offline cache/service-worker strategy, durable sync queue policy, conflict resolution or graceful degraded workflows across the platform.",
+        "No measured bandwidth/latency budgets, real-network field tests, data-cost comparison or Android/device performance acceptance."
+      ]
     },
     {
       "capability_id": "35",
@@ -959,11 +1363,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No fraud/risk signal collection, feature/provenance model, anomaly scoring, explainability, human review queue, appeal workflow or dedicated risk tests found.",
+        "Audit metadata sanitisation and access control are security foundations, not an advanced fraud/risk detector.",
+        "No fraud signal/feature provenance model, anomaly detection/scoring, explanation, human review/appeal, model governance or dedicated evaluation tests.",
+        "Audit metadata sanitisation and resource authorisation are security foundations, not a fraud/risk detection engine."
+      ]
     },
     {
       "capability_id": "36",
@@ -984,11 +1400,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No automated backup orchestration, encrypted snapshot job, immutable backup store, key recovery mechanism, restore validator or disaster-recovery drill implementation found.",
+        "RPO/RTO, retention, cadence, recovery region and provider choices remain open; no execution evidence.",
+        "No automated snapshot scheduling/orchestration, immutable encrypted backup storage, key recovery, restore verification, disaster-region failover or executed recovery drills.",
+        "Design document leaves provider, cadence, retention, key recovery and RPO/RTO undecided; no executable backup/restore source or tests."
+      ]
     },
     {
       "capability_id": "37",
@@ -1009,11 +1437,23 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "Only basic liveness and database-readiness endpoints are present; no service-level indicators/objectives, error taxonomy, metrics export, alert routing, trace redaction or incident management found.",
+        "No dedicated health/monitoring tests or operational SLO evidence found.",
+        "Only /health/live and database-backed /health/ready are present; no service-level indicators/objectives, metrics export, tracing, alert routing, incident workflow or privacy-redaction validation.",
+        "No dedicated monitoring/telemetry test suite or operational SLO evidence; liveness/readiness alone is not service quality monitoring."
+      ]
     },
     {
       "capability_id": "38",
@@ -1034,14 +1474,26 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
-      }
+      },
+      "implementation_status": "partial_evidence_only",
+      "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
+      "integration_status": "not_verified",
+      "mapping_status": "mapped_partial_implementation",
+      "mapping_confidence": "high",
+      "mapping_note": "Direct source/test paths reconciled against current main. Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "missing_requirements": [
+        "No active admin console, administrator authentication/MFA, privileged RBAC, approval separation, break-glass process, audited admin actions or dedicated admin tests found.",
+        "Admin profile is expressly inactive; identity and resource-authorization primitives must not be represented as admin-console implementation.",
+        "No active admin console, admin authentication/MFA, privileged RBAC, approval separation, break-glass workflow, audited privileged actions or admin UI.",
+        "Admin profile is explicitly inactive; authentication/session and resource-authorization primitives do not establish an admin control plane."
+      ]
     }
   ],
-  "source_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+  "source_commit": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
   "application_owner_sign_off": {
     "status": "approved",
     "owner": "Dr. Patitpaban Pal",
@@ -1062,5 +1514,15 @@
     "present_paths": 78,
     "missing_paths": [],
     "interpretation": "Repository path presence only; it does not prove implementation completeness, focused test execution, runtime/device operation, provider authorization, end-to-end integration or formal acceptance."
+  },
+  "generated_from_ref": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+  "generated_at_utc": "2026-12-30T07:00:00.000Z",
+  "audit_summary": {
+    "partial_evidence_only": 37,
+    "not_verified": 1,
+    "formally_accepted": 0,
+    "source_and_test_paths_present": 38,
+    "missing_mapped_paths": 0,
+    "tree_audit_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0"
   }
 }
