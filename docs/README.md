@@ -1,5 +1,7 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
+- [Account access and plan entitlements](product/02-account-access-and-plan-entitlements.md) — Free-by-default account preview, inactive administrator and reviewer panels, and server-side activation requirements.
+
 ## Product and commercial architecture
 
 - [Product tiers, regional pricing and upgrade architecture](product/01-product-tiers-regional-pricing-and-upgrade-architecture.md) — Free plus six paid options, proposed India and international reference prices, server-side entitlement and subscription lifecycle design; prices are not live.
