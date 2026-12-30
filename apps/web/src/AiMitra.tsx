@@ -193,8 +193,14 @@ export default function AiMitra({ language, mode }: { language: Language; mode: 
       setReply(matches.length ? copy.matched : copy.noMatch);
     } catch (caught) {
       if (caught instanceof Error && caught.name === "AbortError") return;
-      if (caught instanceof Error && caught.name === "TimeoutError") { if (sequence === requestSequence.current) setReply(copy.timeout); return; }
       if (sequence !== requestSequence.current) return;
+      // A dropped connection or timed-out catalogue request should degrade to
+      // the same bounded, multilingual offline guidance as an explicit offline
+      // network profile. Never imply that live catalogue data was retrieved.
+      if (caught instanceof Error && (caught.name === "TimeoutError" || caught instanceof TypeError)) {
+        setReply(resolveOfflineAssistantReply(term, language));
+        return;
+      }
       setReply(copy.unavailable);
     } finally {
       if (sequence === requestSequence.current) { activeRequest.current = null; setBusy(false); }
