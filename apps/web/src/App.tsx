@@ -30,7 +30,7 @@ import ModuleDirectory from "./ModuleDirectory";
 import BankKycUpdate from "./BankKycUpdate";
 import Modules25To29 from "./Modules25To29";
 import Modules30To34 from "./Modules30To34";
-import { getNetworkProfile, type NetworkProfile } from "./networkProfile";
+import { getNetworkProfile, subscribeNetworkProfile, type NetworkProfile } from "./networkProfile";
 import { readDashboardPreferences, writeDashboardPreferences } from "./dashboardPreferences";
 import { mergeImportedTasks } from "./localTaskMerge";
 import { readCentralCommandMode, writeCentralCommandMode, type CentralCommandMode } from "./centralCommandMode";
@@ -206,21 +206,10 @@ export default function App() {
     document.documentElement.style.setProperty("--user-text-scale", String(textScale));
   }, [textScale]);
 
-  useEffect(() => {
-    const update = () => {
-      setOnline(navigator.onLine);
-      setNetworkProfile(getNetworkProfile());
-    };
-    const connection = (navigator as Navigator & { connection?: EventTarget }).connection;
-    window.addEventListener("online", update);
-    window.addEventListener("offline", update);
-    connection?.addEventListener("change", update);
-    return () => {
-      window.removeEventListener("online", update);
-      window.removeEventListener("offline", update);
-      connection?.removeEventListener("change", update);
-    };
-  }, []);
+  useEffect(() => subscribeNetworkProfile((profile) => {
+    setOnline(profile.label !== "offline");
+    setNetworkProfile(profile);
+  }), []);
 
   async function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
