@@ -30,7 +30,7 @@ const checks = [
   ["master wordmark has accessible SVG title and description", brandWordmark.includes("<title") && brandWordmark.includes("<desc")],
   ["SVG brand favicon is declared in the HTML shell", html.includes('rel="icon" type="image/svg+xml" href="/brand/dainik-sahayak-mark.svg"')],
   ["low-bandwidth helper detects offline, save-data and slow connection hints", network.includes("navigatorLike.onLine === false") && network.includes("connection?.saveData === true") && network.includes('effectiveType === "slow-2g"') && network.includes('effectiveType === "2g"') && network.includes('effectiveType === "3g"')],
-  ["dashboard reports the current network profile", app.includes("getNetworkProfile") && app.includes("networkProfile.label") && app.includes('connection?.addEventListener("change", update)')],
+  ["dashboard reports the current network profile through the shared subscription", app.includes("subscribeNetworkProfile") && app.includes("networkProfile.label")],
   ["catalogue search receives live network profile", app.includes('<ServiceSearch networkProfile={networkProfile} language={languageTag[language] as "en"')],
   ["offline catalogue search is blocked with a clear message", serviceSearch.includes('networkProfile.label === "offline"') && serviceSearch.includes("Reconnect to search the live service catalogue")],
   ["unified catalogue request respects reduced-data policy", serviceSearch.includes("lowDataRequestInit(networkProfile)") && serviceSearch.includes("/api/v1/catalog/search")],
