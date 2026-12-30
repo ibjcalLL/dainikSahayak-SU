@@ -60,7 +60,7 @@
       "acceptance_criteria_status": "draft_specification_pending_owner_and_specialist_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -98,7 +98,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -142,7 +142,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 5,
         "test_paths": 5,
         "missing_paths": 0
@@ -186,7 +186,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 5,
         "test_paths": 5,
         "missing_paths": 0
@@ -226,7 +226,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -263,7 +263,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -305,7 +305,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -341,7 +341,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -382,7 +382,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -425,7 +425,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -461,7 +461,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -503,7 +503,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -547,7 +547,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 4,
         "test_paths": 3,
         "missing_paths": 0
@@ -583,7 +583,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -622,7 +622,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -662,7 +662,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 2,
         "test_paths": 1,
         "missing_paths": 0
@@ -702,7 +702,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -742,7 +742,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -780,7 +780,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -816,7 +816,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -850,7 +850,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -886,7 +886,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -922,7 +922,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -958,7 +958,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -995,7 +995,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1032,7 +1032,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1069,7 +1069,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1106,7 +1106,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1143,7 +1143,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1180,7 +1180,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1217,7 +1217,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1254,7 +1254,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1291,7 +1291,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1329,7 +1329,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -1365,7 +1365,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1402,7 +1402,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1439,7 +1439,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1476,7 +1476,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1495,7 +1495,7 @@
       ]
     }
   ],
-  "source_commit": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "source_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
   "application_owner_sign_off": {
     "status": "approved",
     "owner": "Dr. Patitpaban Pal",
@@ -1508,7 +1508,7 @@
     "effect": "Application/programme owner sign-off only. This does not constitute formal technical acceptance, waive evidence gates, change implementation or integration status, or authorise provider access or release."
   },
   "path_audit": {
-    "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
     "method": "Exact recursive Git tree blob-path membership check against the current main tree for every source_files and test_files entry in the authoritative SR-03 capability matrix.",
     "source_path_references": 65,
     "test_path_references": 63,
@@ -1517,7 +1517,7 @@
     "missing_paths": [],
     "interpretation": "Repository path presence only; it does not prove implementation completeness, focused test execution, runtime/device operation, provider authorization, end-to-end integration or formal acceptance."
   },
-  "generated_from_ref": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "generated_from_ref": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
   "generated_at_utc": "2026-12-30T10:00:00.000Z",
   "audit_summary": {
     "partial_evidence_only": 38,
@@ -1525,6 +1525,6 @@
     "formally_accepted": 0,
     "source_and_test_paths_present": 38,
     "missing_mapped_paths": 0,
-    "tree_audit_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62"
+    "tree_audit_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84"
   }
 }
