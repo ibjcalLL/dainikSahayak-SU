@@ -1,5 +1,7 @@
 # Dainik Sahayak Supreme Ultra — Documentation Index
 
+- [Account access and plan entitlements](product/02-account-access-and-plan-entitlements.md) — Free-by-default registration experience, separate restricted admin access, candidate plan facilities and secure upgrade requirements; current UI is preview-only.
+
 ## Repository governance and build foundation
 
 - [Contributing guide](../CONTRIBUTING.md) — change, review, documentation and security expectations.
