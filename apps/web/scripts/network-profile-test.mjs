@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { getNetworkProfile, lowDataRequestInit } from "../src/networkProfile.ts";
+import { getNetworkProfile, lowDataRequestInit, subscribeNetworkProfile } from "../src/networkProfile.ts";
 
 const cases = [
   {
@@ -83,3 +83,48 @@ try {
   else delete globalThis.navigator;
 }
 console.log("PASS: network profile can be evaluated in a server-side runtime");
+
+
+const browserEvents = new EventTarget();
+const connectionEvents = new EventTarget();
+const fakeNavigator = {
+  onLine: true,
+  connection: Object.assign(connectionEvents, { effectiveType: "4g", saveData: false })
+};
+const observedProfiles = [];
+const stopObserving = subscribeNetworkProfile(
+  (profile) => observedProfiles.push(profile),
+  { window: browserEvents, navigator: fakeNavigator }
+);
+assert.equal(observedProfiles.length, 1, "subscription emits its initial network snapshot");
+assert.equal(observedProfiles[0].label, "standard");
+
+fakeNavigator.onLine = false;
+browserEvents.dispatchEvent(new Event("offline"));
+assert.equal(observedProfiles.at(-1).label, "offline", "offline event refreshes the network snapshot");
+
+fakeNavigator.onLine = true;
+browserEvents.dispatchEvent(new Event("online"));
+assert.equal(observedProfiles.at(-1).label, "standard", "online event refreshes the network snapshot");
+
+fakeNavigator.connection.saveData = true;
+connectionEvents.dispatchEvent(new Event("change"));
+assert.equal(observedProfiles.at(-1).reason, "data-saver", "connection changes refresh constrained-network hints");
+
+const countBeforeCleanup = observedProfiles.length;
+stopObserving();
+stopObserving();
+browserEvents.dispatchEvent(new Event("offline"));
+connectionEvents.dispatchEvent(new Event("change"));
+assert.equal(observedProfiles.length, countBeforeCleanup, "cleanup is idempotent and removes every listener");
+
+const serverProfiles = [];
+const stopServerSubscription = subscribeNetworkProfile(
+  (profile) => serverProfiles.push(profile),
+  { navigator: { onLine: false } }
+);
+assert.equal(serverProfiles.length, 1, "server-like environment still emits a safe initial snapshot");
+assert.equal(serverProfiles[0].label, "offline");
+stopServerSubscription();
+
+console.log("PASS: network event subscription, initial state, connection changes and cleanup");

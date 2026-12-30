@@ -173,12 +173,28 @@ if (conflictFindings.length) {
   console.log("PASS no merge-conflict markers or malformed conflict blocks detected.");
 }
 
+// Android requires both adaptive-icon resource names. Keep these distinct paths
+// even though their current XML payloads are intentionally identical.
+const intentionalDuplicateFileGroups = [
+  new Set([
+    "apps/web/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "apps/web/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"
+  ])
+];
 const exactDuplicates = [...duplicateCandidates.values()].filter((paths) => paths.length > 1);
-if (exactDuplicates.length) {
-  console.warn("WARN byte-identical UTF-8 text files (review; not automatically errors):");
-  for (const paths of exactDuplicates) console.warn(`  ${paths.join(" = ")}`);
+const unexpectedExactDuplicates = exactDuplicates.filter((paths) =>
+  !intentionalDuplicateFileGroups.some((allowed) =>
+    allowed.size === paths.length && paths.every((path) => allowed.has(path))
+  )
+);
+if (unexpectedExactDuplicates.length) {
+  console.error("FAIL byte-identical UTF-8 text files outside the intentional Android resource allowlist:");
+  for (const paths of unexpectedExactDuplicates) console.error(`  ${paths.join(" = ")}`);
 } else {
-  console.log("PASS no byte-identical UTF-8 text files detected.");
+  console.log("PASS no unexpected byte-identical UTF-8 text files detected.");
+}
+if (exactDuplicates.length !== unexpectedExactDuplicates.length) {
+  console.log("INFO preserved the two distinct Android adaptive-icon resource names (ic_launcher.xml and ic_launcher_round.xml).");
 }
 
 if (duplicateImportFindings.length) {
@@ -202,6 +218,6 @@ if (duplicateTopLevelPythonDeclarationFindings.length) {
   console.log("PASS no repeated top-level Python declarations detected.");
 }
 
-if (conflictFindings.length || duplicateImportFindings.length || duplicateRouteFindings.length) {
+if (conflictFindings.length || unexpectedExactDuplicates.length || duplicateImportFindings.length || duplicateRouteFindings.length) {
   process.exitCode = 1;
 }
