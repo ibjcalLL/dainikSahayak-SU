@@ -18,6 +18,7 @@ import MedicalLeaveApplication from "./MedicalLeaveApplication";
 import ServiceSearch from "./ServiceSearch";
 import ShopOfferBanner from "./ShopOfferBanner";
 import Modules03To42Missing from "./Modules03To42Missing";
+import LostChequeAtmIncident from "./LostChequeAtmIncident";
 import Modules39To41 from "./Modules39To41";
 import Modules43To46 from "./Modules43To46";
 import Modules47To56 from "./Modules47To56";
@@ -545,6 +546,7 @@ export default function App() {
       <MedicalLeaveApplication />
       <ServiceSearch networkProfile={networkProfile} language={languageTag[language] as "en" | "bn" | "bn-Latn" | "hi" | "hi-Latn"} />
       <ShopOfferBanner />
+      <LostChequeAtmIncident />
       <Modules03To42Missing />
       <Modules39To41 />
       <Modules43To46 />
