@@ -108,7 +108,7 @@ for (const [moduleCode, target] of expectedEntries) {
   assert.equal(getModuleWorkflowTarget(moduleCode), target, `wrong target for ${moduleCode}`);
   assert.match(target, /^#[a-z][a-z0-9_-]*$/);
 }
-for (const moduleCode of ["mod_05", "mod_35", "mod_102", "unknown"]) {
+for (const moduleCode of ["mod_03", "mod_05", "mod_35", "unknown"]) {
   assert.equal(getModuleWorkflowTarget(moduleCode), null,
     `unmounted workflow must not be exposed: ${moduleCode}`);
 }
