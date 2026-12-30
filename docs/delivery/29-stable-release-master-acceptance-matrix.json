@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "programme": "Dainik Sahayak Supreme Ultra",
-  "generated_from_ref": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-  "source_commit": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-  "generated_at_utc": "2026-12-30T07:00:00.000Z",
+  "generated_from_ref": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "source_commit": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "generated_at_utc": "2026-12-30T10:00:00.000Z",
   "scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38,
@@ -19,7 +19,7 @@
     ]
   },
   "baseline": {
-    "main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+    "main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
     "pull_requests": {
       "created": 475,
       "merged": 446,
@@ -101,12 +101,12 @@
       "application_data_backup": "disabled_pending_encrypted_backup_restore_design"
     },
     "refreshed_at_utc": "2026-12-30T07:00:00.000Z",
-    "reconciliation_note": "Reconciled on 2026-12-30 against authoritative SR-03/SR-04 matrices and exact recursive main tree b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0; all 140 item records synchronized. Mapping and path presence do not establish functional completion. No item promoted to accepted.",
-    "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-    "latest_main_sha_at_reconciliation": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+    "reconciliation_note": "Reconciled on 2026-12-30 against authoritative SR-03/SR-04 matrices and exact recursive main tree 921dd37b6ea6b52878a6ed1a24230789b1523b62; all 140 item records synchronized. Mapping and path presence do not establish functional completion. No item promoted to accepted.",
+    "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "latest_main_sha_at_reconciliation": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
     "reconciliation_date": "2026-12-29",
-    "full_tree_audit_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-    "full_tree_audit_note": "Exact recursive Git tree audit at b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0: 819 blobs; SR-03 105/105 mapped paths present; SR-04 227/227 mapped paths present. Path presence is not functional verification."
+    "full_tree_audit_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "full_tree_audit_note": "Exact recursive Git tree audit at 921dd37b6ea6b52878a6ed1a24230789b1523b62: 821 blobs; SR-03 106/106 mapped paths present; SR-04 229/229 mapped paths present. Path presence is not functional verification."
   },
   "dependency_mapping": {
     "group_level_mapping": "present",
@@ -9927,7 +9927,7 @@
         "Language coverage, voice quality, accessibility and error-recovery acceptance remain unverified."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -10017,7 +10017,7 @@
         "Visual shaping, screen-reader pronunciation, date/number formats and device-level localisation remain unverified."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -10113,7 +10113,7 @@
         "Offline/online capability declarations and runtime network-transition tests across Android/web remain incomplete."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 5,
         "test_paths": 5,
         "missing_paths": 0
@@ -10126,13 +10126,15 @@
         "apps/web/src/AiMitra.tsx",
         "apps/web/src/assistantQuery.ts",
         "apps/web/src/boundedResponse.ts",
-        "apps/web/src/offlineAssistant.ts"
+        "apps/web/src/offlineAssistant.ts",
+        "apps/web/src/assistantFailure.ts"
       ],
       "test_files": [
         "apps/web/scripts/assistant-query-test.mjs",
         "apps/web/scripts/bounded-response-test.mjs",
         "apps/web/scripts/assistant-privacy-test.mjs",
-        "apps/web/scripts/offline-assistant-test.mjs"
+        "apps/web/scripts/offline-assistant-test.mjs",
+        "apps/web/scripts/assistant-failure-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
       "source_and_test_execution": "not_individually_verified_by_inventory",
@@ -10217,9 +10219,9 @@
         "No capability-wide quality, hallucination, adversarial, multilingual and safety evaluation evidence."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-        "source_paths": 4,
-        "test_paths": 4,
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "source_paths": 5,
+        "test_paths": 5,
         "missing_paths": 0
       }
     },
@@ -10320,7 +10322,7 @@
         "Broader application integration and independent runtime/device evidence"
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -10422,7 +10424,7 @@
         "Independent domain, security/privacy, accessibility and specialist language review"
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -10517,7 +10519,7 @@
         "No privacy-reviewed audio retention, consent and deletion lifecycle for captured audio/transcripts."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -10618,7 +10620,7 @@
         "Family profile web/Android screens and end-to-end tests"
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -10721,7 +10723,7 @@
         "End-to-end tests proving scheduled and delivered states without false success claims"
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -10823,7 +10825,7 @@
         "No verified cross-module data export/deletion propagation or device-loss recovery."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -10833,12 +10835,12 @@
       "capability_id": "11",
       "name": "Verified UPI payment integration",
       "source_files": [
-        null
+        "apps/api/src/dainik_sahayak_api/integration_registry.py"
       ],
       "test_files": [
-        null
+        "apps/api/tests/test_integration_registry.py"
       ],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "source_and_test_execution": "passed_in_pr_421_fastapi_postgresql_verification",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
@@ -10846,7 +10848,7 @@
       "formal_acceptance": "not_accepted",
       "owner": "Dr. Patitpaban Pal",
       "risk_tier": "R4 — Critical (provisional; specialist validation required)",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "test_execution_status": "passed_in_pr_421_fastapi_postgresql_verification",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -10941,11 +10943,12 @@
         "UPI-specific security and integration tests"
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
-        "missing_paths": 2
-      }
+        "missing_paths": 0
+      },
+      "evidence_note": "PR #421 merged; fail-closed provider readiness assertion passed post-merge FastAPI/PostgreSQL CI. No provider selected, external calls disabled, payment execution absent."
     },
     {
       "capability_id": "12",
@@ -11032,7 +11035,7 @@
         "Location-specific unit, integration and device tests"
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -11125,7 +11128,7 @@
         "No runtime scale, privacy, multilingual relevance and end-to-end search acceptance evidence."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 4,
         "test_paths": 3,
         "missing_paths": 0
@@ -11216,7 +11219,7 @@
         "Cross-module audit trail and end-to-end tests"
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -11307,7 +11310,7 @@
         "Resource limits, audit and plugin security test suite"
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -11401,7 +11404,7 @@
         "The current text scale control is a bounded global preference; it does not prove all screens or embedded documents remain usable at enlarged settings."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 1,
         "missing_paths": 0
@@ -11503,7 +11506,7 @@
         "No comprehensive consent ledger, data inventory/subject-access workflow or end-to-end privacy verification across modules and Android."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -11595,7 +11598,7 @@
         "No plugin signing, sandboxing, permission model or integration/performance tests at 100+ module scale."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -11695,7 +11698,7 @@
         "No personalised dashboard UI, persistence, cross-device sync, ranking/recommendations or E2E."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -11795,7 +11798,7 @@
         "No durable rules, scheduler, notification delivery, persistence, task mutation or cross-module execution."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -11895,7 +11898,7 @@
         "Sensitive identity, financial, authentication and health fields remain excluded; broader per-form domain/security review and E2E evidence are pending."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12020,7 +12023,7 @@
         "No provider sandbox, false-positive/negative evaluation, provenance lifecycle or issuer-specific security/privacy tests."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12145,7 +12148,7 @@
         "No provider sandbox, legal review, security/privacy assessment or end-to-end signature evidence."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12259,7 +12262,7 @@
         "No dedicated gateway source, gateway tests or UI; adjacent identity-document checklist is manual guidance only."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12373,7 +12376,7 @@
         "No dedicated adapter source, adapter tests or UI; manual identity-document guidance does not connect to DigiLocker."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12487,7 +12490,7 @@
         "No dedicated payment adapter source, payment execution tests or UI; payment reminder draft is unsent and not a payment."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12586,7 +12589,7 @@
         "No dedicated notification delivery source/tests/UI; reminder copy generation is not delivery."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12700,7 +12703,7 @@
         "No dedicated emergency alert source/tests/UI; family emergency-contact module specification and fail-closed provider inventory are design/adjacent evidence only."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12814,7 +12817,7 @@
         "No dedicated voice workflow engine/tests/UI; transcript accumulation and local reminder proposals are adjacent primitives only."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12903,7 +12906,7 @@
         "No recommendation-specific source/tests/UI; deterministic catalogue search ranking is not personal recommendation."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -12992,7 +12995,7 @@
         "No dedicated feedback/rating source, tests, UI or operational ownership evidence."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -13081,7 +13084,7 @@
         "SUPPORT.md only documents repository issue reporting; no helpdesk source/tests/UI or operational support evidence."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -13179,7 +13182,7 @@
         "No full data portability/deletion propagation, Android parity, audit trail or end-to-end verification."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -13269,7 +13272,7 @@
         "No measured bandwidth/latency budgets, real-network field tests, data-cost comparison or Android/device performance acceptance."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -13383,7 +13386,7 @@
         "Audit metadata sanitisation and resource authorisation are security foundations, not a fraud/risk detection engine."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -13482,7 +13485,7 @@
         "Design document leaves provider, cadence, retention, key recovery and RPO/RTO undecided; no executable backup/restore source or tests."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -13571,7 +13574,7 @@
         "No dedicated monitoring/telemetry test suite or operational SLO evidence; liveness/readiness alone is not service quality monitoring."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -13685,7 +13688,7 @@
         "Admin profile is explicitly inactive; authentication/session and resource-authorization primitives do not establish an admin control plane."
       ],
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
