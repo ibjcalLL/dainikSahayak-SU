@@ -333,6 +333,82 @@ export default function App() {
         <p className="command-mode-status" role="status">{commandMode === "voice" ? "Voice mode selected · use the central microphone below to speak. Review results before any sensitive action." : commandMode === "text" ? "Text mode selected · type requests in the central command box below." : "Manual mode selected · use the service directory, dashboards and on-screen controls directly. Voice and text command input are paused."}</p>
       </section>
 
+      <section className="account-access-section" aria-labelledby="account-access-title">
+        <div className="account-access-heading">
+          <p className="eyebrow">ACCOUNT ACCESS · FREE BY DEFAULT</p>
+          <h2 id="account-access-title">Create your account or access administration</h2>
+          <p>Every new normal user starts on Free. You can compare paid plans before choosing an upgrade. Account services remain inactive until secure server authentication is connected.</p>
+        </div>
+        <div className="account-access-grid">
+          <article className="account-access-card" aria-labelledby="user-signup-title">
+            <span className="account-card-kicker">NORMAL USER</span>
+            <h3 id="user-signup-title">Create your free account</h3>
+            <p>Free / Freemium is selected by default. No payment details are required to view this plan.</p>
+            <label>Full name<input type="text" autoComplete="name" disabled placeholder="Available when registration is activated" /></label>
+            <label>Email or mobile number<input type="text" autoComplete="username" disabled placeholder="Secure account registration pending" /></label>
+            <label>Password<input type="password" autoComplete="new-password" disabled placeholder="Secure registration pending" /></label>
+            <div className="default-plan-banner"><strong>✓ Free / Freemium · Default</strong><span>₹0 / $0 · No subscription payment</span></div>
+            <button type="button" className="account-disabled-button" disabled aria-disabled="true">Sign-up unavailable until backend activation</button>
+            <p className="account-safety-note">This is a non-submitting interface preview. It does not collect, store or transmit registration details.</p>
+          </article>
+          <article className="account-access-card admin-login-card" aria-labelledby="admin-login-title">
+            <span className="account-card-kicker">RESTRICTED ACCESS</span>
+            <h3 id="admin-login-title">Administrator login</h3>
+            <p>Primary administrator account reserved for the product owner. This panel is intentionally inactive until the stable release is verified and the owner explicitly requests activation.</p>
+            <label>Administrator username<input type="text" autoComplete="username" value="DainikSahayak-SU_DrPPal" readOnly /></label>
+            <div className="admin-otp-destinations" aria-label="Configured OTP destination plan">
+              <strong>Email OTP · primary</strong><span>p***@gmail.com</span>
+              <strong>Mobile OTP · optional fallback order</strong>
+              <ol><li>+91 9749****51 · first choice</li><li>+91 9477****66 · second choice</li><li>+91 9477****95 · third choice</li></ol>
+            </div>
+            <label>Password<input type="password" autoComplete="current-password" disabled placeholder="Authentication inactive" /></label>
+            <label>Email OTP<input type="text" inputMode="numeric" disabled placeholder="Email OTP delivery inactive" /></label>
+            <label>Optional mobile OTP<input type="text" inputMode="numeric" disabled placeholder="Mobile OTP fallback inactive" /></label>
+            <button type="button" className="account-disabled-button" disabled aria-disabled="true">INACTIVE · Awaiting owner activation instruction</button>
+            <p className="account-safety-note">No password or OTP is configured here. Contact destinations are masked in the UI and must be stored in secure server-side configuration, never in source code. All administrator privileges must be enforced server-side, protected by MFA and recorded in an audit log. No access is granted by this preview.</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="reviewer-registration-section" aria-labelledby="reviewer-registration-title">
+        <div className="account-access-heading">
+          <p className="eyebrow">FORMAL ACCEPTANCE · INDEPENDENT REVIEW</p>
+          <h2 id="reviewer-registration-title">Independent reviewer registration</h2>
+          <p>Qualified users may request reviewer consideration for SR-03 capability and SR-04 module acceptance. Registration is a request only; it does not grant reviewer authority or mark any item accepted.</p>
+        </div>
+        <article className="account-access-card reviewer-registration-card">
+          <span className="account-card-kicker">REVIEWER APPLICATION · INACTIVE</span>
+          <h3>Apply to become an independent reviewer</h3>
+          <label>Full name<input type="text" disabled placeholder="Registration awaiting owner approval" /></label>
+          <label>Verified email<input type="email" disabled placeholder="Unavailable until activation" /></label>
+          <label>GitHub username or professional identity<input type="text" disabled placeholder="Unavailable until activation" /></label>
+          <label>Relevant technical or domain expertise<input type="text" disabled placeholder="Describe expertise after activation" /></label>
+          <label>Relevant experience and credentials<textarea disabled rows={3} placeholder="Evidence and credentials upload will be available after activation" /></label>
+          <label>Conflict-of-interest declaration<textarea disabled rows={2} placeholder="Declare implementation, ownership or other conflicts after activation" /></label>
+          <label>Review scope requested<input type="text" disabled placeholder="SR-03 / SR-04 items and specialist domains" /></label>
+          <button type="button" className="account-disabled-button" disabled aria-disabled="true">Reviewer registration inactive · Owner approval required</button>
+          <p className="account-safety-note">Applicants must be identifiable, competent for the assigned scope, independent of the implementation and accountable for evidence-backed decisions. The owner/governance process must verify qualifications, conflicts and authorization. Dr. Patitpaban Pal remains the accountable programme owner; the owner cannot independently review their own delivery decisions. No application is currently collected or transmitted.</p>
+        </article>
+      </section>
+
+      <section className="plan-comparison-section" aria-labelledby="plan-comparison-title">
+        <div className="account-access-heading">
+          <p className="eyebrow">SUBSCRIPTION OPTIONS</p>
+          <h2 id="plan-comparison-title">Choose the facilities that fit your needs</h2>
+          <p>Free is the default. The following paid-plan facilities are proposed product entitlements, not currently guaranteed live services. Final limits and availability require approval.</p>
+        </div>
+        <div className="plan-comparison-grid">
+          <article className="plan-card plan-card-free"><span className="plan-label">DEFAULT</span><h3>Free / Freemium</h3><strong>₹0 <small>/ $0</small></strong><ul><li>Basic account and profile</li><li>Essential daily-helper workflows</li><li>Core service directory and available tools</li><li>Essential accessibility and safety controls</li></ul><span className="plan-status">Selected by default · No payment</span></article>
+          <article className="plan-card"><h3>Premium Individual</h3><strong>₹149 <small>/ $4.99 monthly</small></strong><ul><li>Higher AI assistance usage allowance</li><li>Expanded personal document and voice tools</li><li>Personal automation and storage allowance</li></ul><span className="plan-status">Proposed · Not live</span></article>
+          <article className="plan-card"><h3>Family Premium</h3><strong>₹249 <small>/ $8.99 monthly</small></strong><ul><li>Multiple household profiles</li><li>Permission-controlled family sharing</li><li>Shared lists and family reminders</li></ul><span className="plan-status">Proposed · Not live</span></article>
+          <article className="plan-card"><h3>Senior Citizen</h3><strong>₹99 <small>/ $2.99 monthly</small></strong><ul><li>Simplified senior-focused experience</li><li>Voice-first assistance options</li><li>Optional trusted-contact workflows</li><li>Essential accessibility remains free</li></ul><span className="plan-status">Proposed · Not live</span></article>
+          <article className="plan-card"><h3>Business Starter</h3><strong>₹499 <small>/ $14.99 monthly</small></strong><ul><li>Basic cash-memo and billing workflows</li><li>Customer records and shop offers</li><li>Basic business summaries</li></ul><span className="plan-status">Proposed · Not live</span></article>
+          <article className="plan-card"><h3>Business Pro</h3><strong>₹1,299 <small>/ $39.99 monthly</small></strong><ul><li>Expanded business workflows</li><li>Staff and supplier role concepts</li><li>Analytics and data exports</li></ul><span className="plan-status">Proposed · Not live</span></article>
+          <article className="plan-card"><h3>Enterprise / Institutional</h3><strong>Custom quote</strong><ul><li>Organisation administration and roles</li><li>Auditability and approved integrations</li><li>Deployment controls and negotiated support</li></ul><span className="plan-status">Quote-based · Not live</span></article>
+        </div>
+        <p className="plan-disclaimer">International amounts are USD reference prices. Annual options and applicable taxes must be confirmed in a secure server-generated quote. Do not pay or rely on these proposed prices until checkout is activated and final terms are displayed.</p>
+      </section>
+
       <section className="global-trust-strip" aria-label="Platform principles">
         <div><span className="trust-symbol">✦</span><span><strong>India rooted</strong><small>Local-first service discovery</small></span></div>
         <div><span className="trust-symbol">◎</span><span><strong>Globally welcoming</strong><small>Designed for diverse communities</small></span></div>
