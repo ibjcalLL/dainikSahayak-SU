@@ -2,28 +2,28 @@
   "schema_version": 1,
   "programme": "Dainik Sahayak Supreme Ultra",
   "document": "140-item reconciliation and cross-cutting delivery tracker",
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-30",
   "source_of_truth": {
     "branch": "main",
-    "reconciled_main_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+    "reconciled_main_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
     "source_matrices": [
       "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json",
       "docs/delivery/SR04_IMPLEMENTATION_MATRIX.json"
     ],
-    "source_matrix_baseline_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
+    "source_matrix_baseline_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
     "baseline_mismatch": null,
     "matrix_reconciliation_pr": 403,
-    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 evidence matrices and exact recursive Git tree at audited main 15dd108ac5753051f44c1a7977ae74c0290518c9. SR-03: 78/78 unique mapped source/test paths present. SR-04: 182/182 unique mapped specification/source/test/UI paths present. Item statuses remain evidence-only; path presence is not functional verification.",
+    "tracker_reconciliation_note": "Refreshed against authoritative SR-03/SR-04 matrices and exact recursive Git tree at audited main fd1df02bbe7aea53442a6200a2659f0c2f8b4e84. SR-03: 80/80 unique mapped source/test paths present; 38 partial evidence only, 0 without mapped evidence. SR-04: 221/221 unique mapped specification/source/test/UI paths present; 102 partial evidence only. Item statuses remain evidence-only; path presence is not functional verification.",
     "latest_tracker_reconciliation_pr": 475,
     "latest_88_item_evidence_audit": "docs/delivery/44-unverified-88-item-evidence-reconciliation.json",
-    "evidence_audit_note": "Current authoritative matrices retain SR-03 37 partial_evidence_only + 1 not_verified; SR-04 32 partial_evidence_only + 70 not_verified; 0/140 formally accepted. Path presence is not functional verification.",
+    "evidence_audit_note": "Current authoritative matrices: SR-03 38 partial_evidence_only + 0 not_verified; SR-04 102 partial_evidence_only + 0 not_verified; 0/140 formally accepted. Path presence is not functional verification.",
     "current_main_path_audit": {
-      "audited_main_commit": "15dd108ac5753051f44c1a7977ae74c0290518c9",
-      "capability_unique_paths": 78,
-      "capability_paths_present": 78,
+      "audited_main_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+      "capability_unique_paths": 80,
+      "capability_paths_present": 80,
       "capability_paths_missing": 0,
-      "module_unique_paths": 182,
-      "module_paths_present": 182,
+      "module_unique_paths": 221,
+      "module_paths_present": 221,
       "module_paths_missing": 0,
       "audit_boundary": "Exact mapped source/test/specification/UI path presence only; no functional verification or acceptance."
     },
@@ -236,12 +236,12 @@
   },
   "status_counts": {
     "sr03": {
-      "partial_evidence_only": 37,
-      "not_verified": 1
+      "partial_evidence_only": 38,
+      "not_verified": 0
     },
     "sr04": {
-      "partial_evidence_only": 32,
-      "not_verified": 70
+      "partial_evidence_only": 102,
+      "not_verified": 0
     }
   },
   "merged_pr_reconciliation": [
@@ -396,13 +396,15 @@
         "apps/web/src/AiMitra.tsx",
         "apps/web/src/assistantQuery.ts",
         "apps/web/src/boundedResponse.ts",
-        "apps/web/src/offlineAssistant.ts"
+        "apps/web/src/offlineAssistant.ts",
+        "apps/web/src/assistantFailure.ts"
       ],
       "test_paths": [
         "apps/web/scripts/assistant-query-test.mjs",
         "apps/web/scripts/bounded-response-test.mjs",
         "apps/web/scripts/assistant-privacy-test.mjs",
-        "apps/web/scripts/offline-assistant-test.mjs"
+        "apps/web/scripts/offline-assistant-test.mjs",
+        "apps/web/scripts/assistant-failure-test.mjs"
       ],
       "post_baseline_evidence": null,
       "provider_authorisation_status": "not_verified"
@@ -548,7 +550,7 @@
       "id": "SR03-11",
       "name": "Verified UPI payment integration",
       "group": "SR-03 shared capability",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "formal_acceptance": "not_accepted",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "integration_status": "not_verified",
@@ -3429,5 +3431,33 @@
       "The 140-item v1.0.0 scope remains unchanged; cross-cutting workstreams are additional release gates, not replacements for item acceptance."
     ],
     "release_gate": "Do not sign or publish v1.0.0 until all 140 items are individually formally accepted and all applicable cross-cutting workstream gates pass."
+  },
+  "audit": {
+    "audited_main_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+    "tree_blob_count": 822,
+    "sr03": {
+      "unique_mapped_source_test_paths": 80,
+      "present": 80,
+      "missing": 0,
+      "source_path_references": 65,
+      "test_path_references": 63
+    },
+    "sr04": {
+      "unique_mapped_spec_source_test_ui_paths": 221,
+      "present": 221,
+      "missing": 0,
+      "modules_checked": 102
+    },
+    "status_counts": {
+      "sr03": {
+        "partial_evidence_only": 38,
+        "not_verified": 0
+      },
+      "sr04": {
+        "partial_evidence_only": 102,
+        "not_verified": 0
+      },
+      "formally_accepted": 0
+    }
   }
 }
