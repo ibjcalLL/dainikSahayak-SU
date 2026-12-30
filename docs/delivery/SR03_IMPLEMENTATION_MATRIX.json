@@ -4364,19 +4364,19 @@
       "not_verified": 18
     },
     "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted.",
-    "latest_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-    "full_tree_audit_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "latest_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+    "full_tree_audit_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
     "full_tree_revalidation": "complete_path_presence_only",
     "current_tree_audit": {
-      "audited_at_utc": "2026-12-29",
-      "audited_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-      "unique_mapped_paths": 100,
-      "present_paths": 100,
+      "audited_at_utc": "2026-12-30T07:00:00.000Z",
+      "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+      "unique_mapped_paths": 105,
+      "present_paths": 105,
       "missing_paths": [],
-      "scope": "Mapped artifact path existence only; does not verify runtime behaviour, test execution, integration completeness, security, domain correctness or acceptance."
+      "scope": "Mapped artifact path presence only; not functional verification or acceptance."
     }
   },
-  "current_main_sha": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+  "current_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
   "evidence_reconciliation": {
     "audit_date": "2026-12-29",
     "audited_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
