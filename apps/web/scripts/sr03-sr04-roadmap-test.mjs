@@ -5,10 +5,22 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const ledgerPath = resolve(root, "docs/delivery/33-sr03-sr04-implementation-dependency-roadmap.json");
+const sr03Path = resolve(root, "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json");
+const sr03 = JSON.parse(readFileSync(sr03Path, "utf8"));
 const ledger = JSON.parse(readFileSync(ledgerPath, "utf8"));
 const exists = (path) => existsSync(resolve(root, path));
 
 assert.equal(ledger.capability_mapping.length, 38, "SR-03 must contain exactly 38 capability rows");
+assert.equal(sr03.capabilities.length, 38, "SR-03 implementation matrix must contain 38 capabilities");
+for (const capability of sr03.capabilities) {
+  assert.ok(Array.isArray(capability.ui_paths) && capability.ui_paths.length > 0, `missing SR-03 UI mapping: ${capability.capability_id}`);
+  for (const item of capability.ui_paths) {
+    assert.ok(typeof item.scope === "string" && item.scope.length > 0, `missing UI mapping scope: ${capability.capability_id}`);
+    assert.ok(exists(item.path), `stale SR-03 UI mapping path ${capability.capability_id}: ${item.path}`);
+  }
+}
+assert.equal(sr03.capabilities.filter((x) => x.ui_paths.length > 0).length, 38);
+assert.equal(sr03.scope.formally_accepted, 0, "UI mapping must not alter formal acceptance");
 assert.equal(ledger.module_mapping.length, 102, "SR-04 must contain exactly 102 module rows");
 assert.deepEqual(ledger.capability_mapping.map((x) => x.id), Array.from({ length: 38 }, (_, i) => String(i + 1).padStart(2, "0")));
 assert.deepEqual(ledger.module_mapping.map((x) => x.id), Array.from({ length: 102 }, (_, i) => `mod_${String(i + 1).padStart(2, "0")}`));
@@ -44,4 +56,4 @@ const moduleIds = ledger.module_backlog_groups.flatMap((group) => {
 assert.equal(new Set(moduleIds).size, 102, "module backlog must cover every module exactly once");
 assert.deepEqual([...moduleIds].sort(), ledger.module_mapping.map((x) => x.id).sort());
 
-console.log("PASS SR-03/SR-04 roadmap integrity: 38 capability rows, 102 module rows, all mapped specification/evidence paths exist, 27 dependency candidates remain unverified, and both backlogs cover their full scopes.");
+console.log("PASS SR-03/SR-04 roadmap integrity: 38 capability rows, 102 module rows, all mapped specification/evidence paths exist, all 38 SR-03 capabilities have scoped UI evidence mappings, 27 dependency candidates remain unverified, and both backlogs cover their full scopes.");

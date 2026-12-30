@@ -4,19 +4,32 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-    "audit_date": "2026-12-29",
+    "commit": "eab2ce45cb9142ebffb5337244f11f44735ab90d",
+    "audit_date": "2026-12-30",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
+    "main_commit": "eab2ce45cb9142ebffb5337244f11f44735ab90d",
     "path_revalidation": {
-      "audited_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
-      "method": "Exact recursive Git tree blob-path existence check across every nested path reference in every item record and evidence object.",
-      "unique_referenced_paths": 100,
+      "audited_main_commit": "eab2ce45cb9142ebffb5337244f11f44735ab90d",
+      "method": "Exact recursive Git tree blob-path existence check across all path-valued fields in all SR-03 capability records, including UI evidence.",
+      "unique_referenced_paths": 105,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
       "limitation": "Path presence and evidence mapping only; no test execution, runtime behaviour, functional completeness, integration, security/privacy or formal acceptance is inferred."
+    },
+    "ui_mapping_audit": {
+      "audited_main_commit": "eab2ce45cb9142ebffb5337244f11f44735ab90d",
+      "capability_total": 38,
+      "previously_ui_mapped": 13,
+      "newly_ui_mapped": 25,
+      "now_ui_mapped": 38,
+      "ui_mapping_coverage_percent": 100,
+      "catalogue_only_additions": 24,
+      "dedicated_workflow_additions": [
+        "05"
+      ],
+      "mapping_rule": "Every newly mapped capability references the existing ModuleDirectory capability catalogue. Capability 05 additionally references the existing LeaveApplication workflow UI. Catalogue-only mappings are not feature implementation evidence."
     }
   },
   "scope": {
@@ -667,8 +680,20 @@
         "Document template/library workflows beyond leave-draft example",
         "Broader application integration and independent runtime/device evidence"
       ],
-      "mapping_note": "Direct implementation is limited to a bounded, localized, script-free HTML printable text document used by the leave-application workflow. This is not a general document editor or a server-side PDF engine.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Direct implementation is limited to a bounded, localized, script-free HTML printable text document used by the leave-application workflow. This is not a general document editor or a server-side PDF engine. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance. A dedicated leave-application draft form is also mapped, with scope limited to that workflow.",
+      "owner": "Dr. Patitpaban Pal",
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        },
+        {
+          "path": "apps/web/src/LeaveApplication.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated leave-application draft form and printable/export UI; this is a partial document-workflow surface, not general-purpose document editing or OCR."
+        }
+      ]
     },
     {
       "capability_id": "06",
@@ -728,14 +753,21 @@
         "OCR-specific integration and end-to-end tests across supported devices, scripts, low-quality images, offline/online and permission-denied cases",
         "Independent domain, security/privacy, accessibility and specialist language review"
       ],
-      "mapping_note": "Partial OCR contract implementation exists: shared_capability_06_ocr.py validates untrusted provider-returned OCR text and metadata; OCR-specific pytest coverage exists. It does not capture or ingest files, invoke an OCR engine/provider, extract text from images/PDFs, or persist results. The module specification remains Draft.",
+      "mapping_note": "Partial OCR contract implementation exists: shared_capability_06_ocr.py validates untrusted provider-returned OCR text and metadata; OCR-specific pytest coverage exists. It does not capture or ingest files, invoke an OCR engine/provider, extract text from images/PDFs, or persist results. The module specification remains Draft. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "owner": "Dr. Patitpaban Pal",
       "mapping_audit": {
         "evidence_reconciled_against_main": "af758d1675c48dacd0062d80b35bedeb015f76fd",
         "audit_date": "2026-12-29",
         "classification": "partial_validator_and_tests_only",
         "limitations": "Path presence and test source presence do not prove test execution, OCR engine availability, extraction quality, runtime integration, privacy approval or acceptance."
-      }
+      },
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ]
     },
     {
       "capability_id": "07",
@@ -910,8 +942,15 @@
         "Persistent grant CRUD/revocation integration with runtime authorization",
         "Family profile web/Android screens and end-to-end tests"
       ],
-      "mapping_note": "Generic resource-grant authorization and migration primitives exist. They do not constitute complete family profiles, invitations, consent or family sharing product workflows.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Generic resource-grant authorization and migration primitives exist. They do not constitute complete family profiles, invitations, consent or family sharing product workflows. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
+      "owner": "Dr. Patitpaban Pal",
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ]
     },
     {
       "capability_id": "09",
@@ -978,8 +1017,15 @@
         "Reminder persistence and integration with calendar/bill/expiry modules",
         "End-to-end tests proving scheduled and delivered states without false success claims"
       ],
-      "mapping_note": "Existing medicine reminder API only produces a review-required preview and explicitly reports notification_scheduled=false. Payment reminder code creates a draft; neither is an intelligent reminder scheduler or delivery service.",
-      "owner": "Dr. Patitpaban Pal"
+      "mapping_note": "Existing medicine reminder API only produces a review-required preview and explicitly reports notification_scheduled=false. Payment reminder code creates a draft; neither is an intelligent reminder scheduler or delivery service. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
+      "owner": "Dr. Patitpaban Pal",
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ]
     },
     {
       "capability_id": "10",
@@ -1169,7 +1215,7 @@
         "Explicit consent/confirmation and transaction audit",
         "UPI-specific security and integration tests"
       ],
-      "mapping_note": "Capability 11 evidence refresh: source and dedicated test now explicitly map the INT-01 fail-closed readiness record. The test asserts provider=null, status=unidentified, external_calls_enabled=false, safe fallback, and zero externally enabled integrations. This is negative/safety evidence only; it does not verify UPI payment execution, provider authorisation, runtime, webhook, settlement, reconciliation or formal acceptance. See docs/delivery/47-upi-capability-11-evidence-record-2026-12-29.md.",
+      "mapping_note": "Capability 11 evidence refresh: source and dedicated test now explicitly map the INT-01 fail-closed readiness record. The test asserts provider=null, status=unidentified, external_calls_enabled=false, safe fallback, and zero externally enabled integrations. This is negative/safety evidence only; it does not verify UPI payment execution, provider authorisation, runtime, webhook, settlement, reconciliation or formal acceptance. See docs/delivery/47-upi-capability-11-evidence-record-2026-12-29.md. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "owner": "Dr. Patitpaban Pal",
       "mapping_evidence": {
         "specification_review": {
@@ -1194,7 +1240,14 @@
             }
           ],
           "paths_verified_against_repository_tree": true,
-          "test_execution_status": "passed_in_pr_421_fastapi_postgresql_verification"
+          "test_execution_status": "passed_in_pr_421_fastapi_postgresql_verification",
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ]
         },
         "integration_evidence": {
           "integration_id": "INT-01",
@@ -1203,7 +1256,11 @@
           "external_calls_enabled": false,
           "api_or_provider_integration": "none",
           "payment_execution": "not_implemented",
-          "evidence_class": "fail_closed_safety_only"
+          "evidence_class": "fail_closed_safety_only",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "provider_and_merchant_onboarding_required_before_implementation",
@@ -1217,7 +1274,14 @@
           "No refunds/disputes, operational support or merchant settlement evidence.",
           "No independent UPI security/privacy/legal review or end-to-end tests."
         ]
-      }
+      },
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ]
     },
     {
       "capability_id": "12",
@@ -1284,9 +1348,15 @@
         "Location precision minimisation, retention and cache freshness",
         "Location-specific unit, integration and device tests"
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "owner": "Dr. Patitpaban Pal",
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [],
       "mapping_evidence": {
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
@@ -1305,7 +1375,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -1313,7 +1389,11 @@
           "main_router_registered": false,
           "main_router_path": null,
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "explicit_gaps": [
           "Consent-gated coordinate validation and coarse/fine rounding only; no device-location fetch, geocoding, distance search, persistence or UI.",
@@ -1520,9 +1600,15 @@
         "Compensation/rollback and partial-failure handling",
         "Cross-module audit trail and end-to-end tests"
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "owner": "Dr. Patitpaban Pal",
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [],
       "mapping_evidence": {
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
@@ -1541,7 +1627,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -1549,7 +1641,11 @@
           "main_router_registered": false,
           "main_router_path": null,
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "explicit_gaps": [
           "Deterministic multi-step workflow DAG planning, service allowlist and confirmation metadata only; no durable execution, module invocation, retry, cancellation or compensation.",
@@ -1619,9 +1715,15 @@
         "Install, enable, disable, revoke and update lifecycle",
         "Resource limits, audit and plugin security test suite"
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "owner": "Dr. Patitpaban Pal",
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [],
       "mapping_evidence": {
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656",
@@ -1640,7 +1742,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -1648,7 +1756,11 @@
           "main_router_registered": false,
           "main_router_path": null,
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "explicit_gaps": [
           "Declarative plugin manifest validation only; no signed package verification, code loading, sandbox, lifecycle or granted permissions.",
@@ -2169,8 +2281,14 @@
           "scope": "authoritative capability identity, shared-platform governance and special design requirements; no separate approved capability-level detailed specification located"
         }
       ],
-      "ui_paths": [],
-      "mapping_note": "Added a deterministic FastAPI preview endpoint for due-window reminder proposals. It does not schedule or deliver notifications, persist rules, mutate tasks or execute cross-module actions.",
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
+      "mapping_note": "Added a deterministic FastAPI preview endpoint for due-window reminder proposals. It does not schedule or deliver notifications, persist rules, mutate tasks or execute cross-module actions. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No durable rules, scheduler, notification delivery, persistence, task mutation or cross-module execution."
       ],
@@ -2190,15 +2308,24 @@
             "apps/web/scripts/task-automation-test.mjs",
             "apps/api/tests/test_sr03_20_task_automation.py"
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "passed_in_pull_request_ci_on_exact_head"
         },
         "integration_evidence": {
-          "ui_components": [],
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
           "app_shell_integration": "apps/web/src/App.tsx",
           "api_or_platform_integration": "/api/v1/platform/task-automation/preview mounted in FastAPI; bounded preview only",
-          "runtime_and_device_validation": "not_verified"
+          "runtime_and_device_validation": "not_verified",
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "candidate_shared-platform_dependencies_require_owner_validation",
@@ -2274,7 +2401,7 @@
         "No general form-schema registry, field compatibility/versioning, automatic browser/Android injection or conflict-resolution UX.",
         "Sensitive identity, financial, authentication and health fields remain excluded; broader per-form domain/security review and E2E evidence are pending."
       ],
-      "mapping_note": "Added a consent-gated, allowlisted preview endpoint for non-sensitive profile-to-form mappings and mounted it in FastAPI. It requires per-field user confirmation and never submits or stores data; no browser-wide form injection is implemented.",
+      "mapping_note": "Added a consent-gated, allowlisted preview endpoint for non-sensitive profile-to-form mappings and mounted it in FastAPI. It requires per-field user confirmation and never submits or stores data; no browser-wide form injection is implemented. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "owner": "Dr. Patitpaban Pal",
       "recent_engineering_evidence": {
         "pull_request": 354,
@@ -2289,7 +2416,13 @@
         "scope": "Consent-gated non-sensitive form mapping preview; no profile storage, automatic injection or submission.",
         "acceptance": "not_accepted"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "mapping_evidence": {
         "source_and_test_inventory": {
           "source_paths": [
@@ -2298,7 +2431,13 @@
           "test_paths": [
             "apps/api/tests/test_sr03_21_form_autofill_preview.py"
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "passed_in_pull_request_ci"
         },
@@ -2307,7 +2446,11 @@
           "application_mount": "apps/api/src/dainik_sahayak_api/main.py",
           "application_route_integration_pr": 358,
           "application_route_integration_head_sha": "9622ec6679ded45b358ca01ed88618d12af0aaa4",
-          "provider_or_browser_injection": "not_implemented"
+          "provider_or_browser_injection": "not_implemented",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "explicit_gaps": [
           "No profile storage or automatic form injection.",
@@ -2378,7 +2521,7 @@
         "No document upload/reference submission, consented issuer lookup, cryptographic response validation or authenticity result.",
         "No provider sandbox, false-positive/negative evaluation, provenance lifecycle or issuer-specific security/privacy tests."
       ],
-      "mapping_note": "Added and mounted a fail-closed INT-05 readiness endpoint. The registry still identifies no issuer provider and disables external calls; this endpoint does not verify a document or its authenticity.",
+      "mapping_note": "Added and mounted a fail-closed INT-05 readiness endpoint. The registry still identifies no issuer provider and disables external calls; this endpoint does not verify a document or its authenticity. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "owner": "Dr. Patitpaban Pal",
       "recent_engineering_evidence": {
         "pull_request": 355,
@@ -2393,7 +2536,13 @@
         "scope": "Fail-closed INT-05 readiness only; provider unidentified, external calls disabled, no document authenticity verification.",
         "acceptance": "not_accepted"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "mapping_evidence": {
         "source_and_test_inventory": {
           "source_paths": [
@@ -2402,7 +2551,13 @@
           "test_paths": [
             "apps/api/tests/test_sr03_22_document_verification_readiness.py"
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "passed_in_pull_request_ci"
         },
@@ -2412,7 +2567,11 @@
           "application_route_integration_pr": 358,
           "provider_status": "unidentified",
           "external_calls_enabled": false,
-          "verification_available": false
+          "verification_available": false,
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "explicit_gaps": [
           "No issuer API or document verification performed.",
@@ -2470,7 +2629,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Added and mounted a fail-closed INT-04 eSign readiness endpoint. The provider remains unidentified and disabled; the route does not sign, stamp, certify or submit documents.",
+      "mapping_note": "Added and mounted a fail-closed INT-04 eSign readiness endpoint. The provider remains unidentified and disabled; the route does not sign, stamp, certify or submit documents. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No eSign provider selected or authorised (INT-04 unidentified); external calls remain disabled.",
         "No signer identity/consent ceremony, document-hash signing, signature validation, timestamp, receipt or revocation lifecycle.",
@@ -2484,7 +2643,13 @@
           "test_paths": [
             "apps/api/tests/test_sr03_23_esign_readiness.py"
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "passed_in_pull_request_ci"
         },
@@ -2494,7 +2659,11 @@
           "application_route_integration_pr": 358,
           "provider_status": "unidentified",
           "external_calls_enabled": false,
-          "signing_available": false
+          "signing_available": false,
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "explicit_gaps": [
           "No eSign provider or signing operation.",
@@ -2514,7 +2683,13 @@
         "scope": "Fail-closed INT-04 readiness only; provider unidentified, external calls disabled, no signing or signature verification.",
         "acceptance": "not_accepted"
       },
-      "ui_paths": []
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ]
     },
     {
       "capability_id": "24",
@@ -2579,7 +2754,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Government gateway readiness and consented request preview only; no authorised agency API or submission. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Government gateway readiness and consented request preview only; no authorised agency API or submission. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No authorised agency API, agency registry, consented gateway, request/receipt tracking or provider sandbox is implemented.",
         "Government provider eligibility and legal authorisation remain unverified.",
@@ -2608,7 +2783,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -2616,7 +2797,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -2630,7 +2815,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -2702,7 +2893,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. DigiLocker readiness and import preview only; no OAuth, token lifecycle, document retrieval or provider access. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No DigiLocker API client, OAuth/consent flow, document metadata retrieval or token lifecycle found.",
         "Provider eligibility and API terms are unverified.",
@@ -2731,7 +2922,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -2739,7 +2936,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -2753,7 +2954,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -2825,7 +3032,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. UPI readiness and payment preview only; no payment intent, merchant onboarding, signed webhook or money movement. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No UPI gateway adapter, merchant onboarding, signed callback, idempotent payment execution, refund or settlement reconciliation found.",
         "Payment provider eligibility and approval remain unverified.",
@@ -2854,7 +3061,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -2862,7 +3075,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -2876,7 +3093,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -2948,7 +3171,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Notification readiness and message preview only; no push/SMS/email delivery, scheduler, receipt or retry. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No shared push/SMS/email delivery router, scheduler, provider adapter, receipt tracking, retry policy or channel opt-out service found.",
         "Remote notification provider is unidentified and disabled.",
@@ -2977,7 +3200,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -2985,7 +3214,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -2999,7 +3232,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -3071,7 +3310,7 @@
           "scope": "Draft specification describes user-controlled emergency contacts and alert states; no alert engine source or executable tests are present."
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Family emergency readiness and preview only; no emergency dispatch, verified recipients, receipt or escalation. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No emergency alert engine, trigger evaluation, recipient consent workflow, dispatch, delivery receipt or escalation implementation found.",
         "No reliable emergency response provider is approved; the specification explicitly disclaims guaranteed dispatch.",
@@ -3100,7 +3339,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -3108,7 +3353,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -3122,7 +3371,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -3204,7 +3459,7 @@
           "scope": "Proposes voice interaction, intent confirmation and guided workflows; it is a UX specification, not an executable workflow engine."
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Text-command intent resolution and navigation proposal only; no audio capture, authenticated action execution or workflow engine. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No voice intent classifier/router, typed action contract, permission re-check, preview/confirmation, cancellation or execution receipt found.",
         "Speech transcript collection and local reminder proposals are adjacent primitives, not a command workflow engine.",
@@ -3233,7 +3488,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -3241,7 +3502,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -3255,7 +3520,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -3322,7 +3593,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Transparent keyword-match suggestions only; no consented personalisation, fairness evaluation or feedback loop. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No recommendation service, user preference/signal model, opt-out, explanation, fairness evaluation or recommendation-specific tests found.",
         "Catalogue query ranking is search relevance only and must not be counted as recommendation implementation.",
@@ -3351,7 +3622,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -3359,7 +3636,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -3373,7 +3654,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -3424,7 +3711,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Feedback schema validation only; no persistence, moderation, owner response or publication. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Feedback schema validation only; no persistence, moderation, owner response or publication. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No in-product feedback/rating API, submission UI, consent model, moderation, abuse handling, retention policy or feedback-specific tests found.",
         "No feedback ownership, response state or rating publication controls are implemented.",
@@ -3453,7 +3740,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -3461,7 +3754,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -3475,7 +3772,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -3532,7 +3835,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Redacted support-request preview only; no ticket creation, contact intake, delivery or support operations. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No in-product support intake, case ID/state model, staff access controls, consented diagnostic attachments, escalation or closure workflow found.",
         "Repository-level issue guidance is not an operational helpdesk engine; no helpdesk-specific source or tests were found.",
@@ -3561,7 +3864,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -3569,7 +3878,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -3583,7 +3896,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -3887,7 +4206,7 @@
           "scope": "authoritative capability identity and governance; no separately approved capability-level detailed specification located"
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Rule-based risk signals only; no fraud finding, model governance, enforcement or appeals. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No fraud/risk signal collection, feature/provenance model, anomaly scoring, explainability, human review queue, appeal workflow or dedicated risk tests found.",
         "Audit metadata sanitisation and access control are security foundations, not an advanced fraud/risk detector.",
@@ -3916,7 +4235,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -3924,7 +4249,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -3938,7 +4267,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -4010,7 +4345,7 @@
           "scope": "Defines future evidence discipline and planned security tests; does not evidence backup execution or a restore drill."
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Backup manifest validation only; no backup bytes, encryption/storage orchestration, restore or recovery drill. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No automated backup orchestration, encrypted snapshot job, immutable backup store, key recovery mechanism, restore validator or disaster-recovery drill implementation found.",
         "RPO/RTO, retention, cadence, recovery region and provider choices remain open; no execution evidence.",
@@ -4039,7 +4374,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -4047,7 +4388,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -4061,7 +4406,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -4128,7 +4479,7 @@
           "scope": "Describes future security/release evidence requirements, not monitoring/availability acceptance or executed monitoring tests."
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Caller-supplied aggregate quality summary only; no telemetry collection, SLO measurement, alerting or availability verification. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "Only basic liveness and database-readiness endpoints are present; no service-level indicators/objectives, error taxonomy, metrics export, alert routing, trace redaction or incident management found.",
         "No dedicated health/monitoring tests or operational SLO evidence found.",
@@ -4157,7 +4508,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -4165,7 +4522,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -4179,7 +4540,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -4261,7 +4628,7 @@
           "scope": "Explicitly states the admin profile is inactive and no admin login, admin API, RBAC or privileged operations exist."
         }
       ],
-      "mapping_note": "Direct source/test paths reconciled against current main. Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console. Formal implementation, runtime, security/privacy and acceptance gates remain open.",
+      "mapping_note": "Direct source/test paths reconciled against current main. Admin policy preview only; no authentication, MFA verification, privileged authorisation enforcement or admin console. Formal implementation, runtime, security/privacy and acceptance gates remain open. UI mapping added at the shared capability-directory level only; this is catalogue visibility, not capability workflow implementation or acceptance.",
       "missing_requirements": [
         "No active admin console, administrator authentication/MFA, privileged RBAC, approval separation, break-glass process, audited admin actions or dedicated admin tests found.",
         "Admin profile is expressly inactive; identity and resource-authorization primitives must not be represented as admin-console implementation.",
@@ -4290,7 +4657,13 @@
               "scope": "Dedicated test source exists; execution not independently confirmed by this evidence inventory."
             }
           ],
-          "ui_paths": [],
+          "ui_paths": [
+            {
+              "path": "apps/web/src/ModuleDirectory.tsx",
+              "exists_on_baseline": true,
+              "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+            }
+          ],
           "paths_verified_against_repository_tree": true,
           "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit"
         },
@@ -4298,7 +4671,11 @@
           "main_router_registered": true,
           "main_router_path": "apps/api/src/dainik_sahayak_api/main.py",
           "full_end_to_end_integration": "not_verified",
-          "runtime_device_validation": "not_verified"
+          "runtime_device_validation": "not_verified",
+          "ui_components": [
+            "apps/web/src/ModuleDirectory.tsx"
+          ],
+          "ui_scope": "catalogue_only_except_capability_05_leave_application_draft"
         },
         "dependency_evidence": {
           "status": "no_verified_cross_module_edges_in_current_dependency_audit; related conceptual dependencies require owner validation",
@@ -4312,7 +4689,13 @@
         ],
         "repository_audit_commit": "905a2177ab5f1fdca842dd0a4e8b2ea459b02656"
       },
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/ModuleDirectory.tsx",
+          "exists_on_baseline": true,
+          "scope": "Capability catalogue UI only: the shared directory fetches and displays the capability record; it does not implement this capability's workflow."
+        }
+      ],
       "integration_paths": [
         {
           "path": "apps/api/src/dainik_sahayak_api/main.py",
