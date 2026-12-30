@@ -32,6 +32,23 @@ The Android Actions workflow installs Node 24, Java 21, Android platform API 36 
 
 A successful CI build proves only that the configured build pipeline produced the debug artifact. It does not prove physical-device compatibility, accessibility, offline reliability, backend integration, production security or release acceptance.
 
+## Android 12+ physical-device testing requirement
+
+Android 12 (API 31) is the minimum supported OS for physical testing. Devices running Android 11/API 30 or lower are outside the supported test and installation baseline. Test on real devices running API 31 or newer; include at least one Android 12/API 31 device and, where available, representative newer Android versions and device manufacturers. Do not treat an emulator-only run or a successful APK build as physical-device acceptance.
+
+Before installation, record the device manufacturer/model, Android version, API level, build fingerprint, APK filename, source commit and APK SHA-256. Confirm the device reports API 31 or higher with `adb shell getprop ro.build.version.sdk`. Install the exact CI-produced APK and record install/first-launch results. Run module navigation and preview flows, network-offline/online transitions, keyboard and screen-size checks, locale rendering, microphone permission grant/deny/regrant behaviour, background/foreground recovery and crash/relaunch checks. Record each result, defect and evidence link against the exact APK checksum. Never use real payment credentials, production personal data or unapproved provider accounts during this physical test.
+
+Example install commands (after downloading the verified CI artifact):
+
+```bash
+adb devices
+adb shell getprop ro.build.version.sdk
+adb install -r app-debug.apk
+adb shell monkey -p in.dainiksahayak.supremeultra 1
+```
+
+A device below API 31 must be marked unsupported, not counted as a failed supported-device test. An API 31+ device test is still pending until a human tester records the actual hardware run and evidence; the CI workflow does not execute physical-device tests.
+
 ## Release boundary
 
 The current workflow builds an unsigned debug APK. It does not configure or verify a signed Stable Release package, production signing-key custody, Play distribution, production backend secrets, real-user data handling or production integrations. Physical-device acceptance (including Redmi 13C 5G, if retained as the target device) remains outstanding and must be recorded with device/OS details, install and upgrade results, permission-denial/regrant behaviour, voice-service availability, offline/online transitions, multilingual rendering, navigation, crash recovery and APK checksum. CI success is not a substitute for this evidence. Device availability and test execution are external prerequisites.
