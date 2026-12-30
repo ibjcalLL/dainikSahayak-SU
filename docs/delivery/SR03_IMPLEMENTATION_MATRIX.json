@@ -485,7 +485,8 @@
         {
           "path": "apps/web/src/offlineAssistant.ts",
           "exists_on_baseline": true
-        }
+        },
+        "apps/web/src/assistantFailure.ts"
       ],
       "test_paths": [
         {
@@ -503,7 +504,8 @@
         {
           "path": "apps/web/scripts/offline-assistant-test.mjs",
           "exists_on_baseline": true
-        }
+        },
+        "apps/web/scripts/assistant-failure-test.mjs"
       ],
       "tests_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
@@ -1111,7 +1113,7 @@
     {
       "capability_id": "11",
       "name": "Verified UPI payment integration",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "acceptance_criteria_status": "pending_capability_specification_review",
       "technical_design_status": "pending",
       "source_paths": [
@@ -1132,7 +1134,7 @@
         "Payment intent/session adapter, signed webhook verification, idempotency, reconciliation, refunds/disputes and operational support are not implemented.",
         "Explicit user confirmation, transaction audit, UPI security review and provider-specific integration tests are required."
       ],
-      "notes": "Command 1/2 re-audit: confirmed the existing INT-01 registry is intentionally fail-closed (provider=null; external_calls_enabled=false) and its tests cover defensive copies, exact lookup and non-cacheable status endpoints. This is governance/readiness evidence only, not payment execution. No provider-specific payment adapter or authorization can be truthfully implemented until the programme owner selects an eligible provider and access is formally granted.",
+      "notes": "Command 1/2 re-audit: confirmed the existing INT-01 registry is intentionally fail-closed (provider=null; external_calls_enabled=false) and its tests cover defensive copies, exact lookup and non-cacheable status endpoints. This is governance/readiness evidence only, not payment execution. No provider-specific payment adapter or authorization can be truthfully implemented until the programme owner selects an eligible provider and access is formally granted. Evidence classification updated: source/test artifacts are mapped and present; fail-closed provider registry/test only. Payment execution remains not implemented and unverified.",
       "related_artifacts": [
         {
           "path": "apps/api/src/dainik_sahayak_api/integration_registry.py",
@@ -4360,23 +4362,22 @@
     },
     "status_policy": "Implementation status records bounded evidence only. CI success and route mounting do not prove full capability behaviour, domain approval, independent review or formal acceptance.",
     "implementation_status_counts": {
-      "partial_evidence_only": 20,
-      "not_verified": 18
+      "partial_evidence_only": 38
     },
     "refresh_note": "Path-presence reconciliation against exact main tree; no implementation, test execution or acceptance status promoted.",
-    "latest_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-    "full_tree_audit_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+    "latest_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "full_tree_audit_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
     "full_tree_revalidation": "complete_path_presence_only",
     "current_tree_audit": {
-      "audited_at_utc": "2026-12-30T07:00:00.000Z",
-      "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-      "unique_mapped_paths": 105,
-      "present_paths": 105,
+      "audited_at_utc": "2026-12-30T10:00:00.000Z",
+      "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+      "unique_mapped_paths": 106,
+      "present_paths": 106,
       "missing_paths": [],
       "scope": "Mapped artifact path presence only; not functional verification or acceptance."
     }
   },
-  "current_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+  "current_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
   "evidence_reconciliation": {
     "audit_date": "2026-12-29",
     "audited_main_commit": "5bc4862316ca2cd5f7de771338a3bbea4bc3fdad",
@@ -4385,6 +4386,11 @@
     "still_not_verified": 1,
     "reason": "Direct source/test evidence was present in the current Git tree but missing from or not reconciled into the previous item mapping. All reclassifications are partial evidence only; integration and acceptance remain separate.",
     "capability_11_blocker_refresh": "Provider/merchant onboarding and authorised credentials remain prerequisites; no payment adapter or money movement implemented.",
-    "capability_11_evidence_refresh": "PR #421 merged at 5bc4862316ca2cd5f7de771338a3bbea4bc3fdad. Dedicated fail-closed assertion passed in the post-merge FastAPI/PostgreSQL verification workflow. Provider authorization, payment adapter, money movement, runtime and acceptance remain absent."
+    "capability_11_evidence_refresh": "PR #421 merged at 5bc4862316ca2cd5f7de771338a3bbea4bc3fdad. Dedicated fail-closed assertion passed in the post-merge FastAPI/PostgreSQL verification workflow. Provider authorization, payment adapter, money movement, runtime and acceptance remain absent.",
+    "source_test_path_pairs": 38,
+    "partial_evidence_only": 38,
+    "not_verified": 0,
+    "formally_accepted": 0,
+    "interpretation": "All 38 capability records have mapped source and test paths present on the audited main tree. This is artifact inventory only; provider/runtime/integration and formal acceptance remain separate."
   }
 }
