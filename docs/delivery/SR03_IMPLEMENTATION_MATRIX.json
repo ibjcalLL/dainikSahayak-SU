@@ -4362,7 +4362,8 @@
     },
     "status_policy": "Implementation status records bounded evidence only. CI success and route mounting do not prove full capability behaviour, domain approval, independent review or formal acceptance.",
     "implementation_status_counts": {
-      "partial_evidence_only": 38
+      "partial_evidence_only": 38,
+      "not_verified": 0
     },
     "refresh_note": "Reconciled against current main after SR-05 AI Mitra network-failure fix; capability source/test mappings include assistant failure resolver and regression coverage. Path presence only; no implementation or acceptance promotion beyond partial evidence.",
     "latest_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
