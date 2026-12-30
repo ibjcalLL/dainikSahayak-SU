@@ -5,6 +5,17 @@ import { getModuleWorkflowTarget, getMountedModuleWorkflowCount } from "../src/m
 // are silently overwritten before assertions can detect them.
 const expectedEntries = [
   ["mod_01", "#leave-title"],
+  ["mod_03", "#mod-03-title"],
+  ["mod_04", "#mod-04-title"],
+  ["mod_05", "#mod-05-title"],
+  ["mod_07", "#mod-07-title"],
+  ["mod_08", "#mod-08-title"],
+  ["mod_09", "#mod-09-title"],
+  ["mod_35", "#mod-35-title"],
+  ["mod_36", "#mod-36-title"],
+  ["mod_37", "#mod-37-title"],
+  ["mod_38", "#mod-38-title"],
+  ["mod_42", "#mod-42-title"],
   ["mod_02", "#bank-kyc-title"],
   ["mod_06", "#resume-title"],
   ["mod_10", "#loan-title"],
@@ -100,7 +111,7 @@ const expectedEntries = [
 const moduleCodes = expectedEntries.map(([moduleCode]) => moduleCode);
 assert.equal(new Set(moduleCodes).size, moduleCodes.length,
   "expected workflow fixture must not contain duplicate module codes");
-assert.equal(expectedEntries.length, 91);
+assert.equal(expectedEntries.length, 102);
 assert.equal(getMountedModuleWorkflowCount(), expectedEntries.length,
   "mounted workflow count must match the explicit fixture");
 
@@ -108,8 +119,8 @@ for (const [moduleCode, target] of expectedEntries) {
   assert.equal(getModuleWorkflowTarget(moduleCode), target, `wrong target for ${moduleCode}`);
   assert.match(target, /^#[a-z][a-z0-9_-]*$/);
 }
-for (const moduleCode of ["mod_03", "mod_05", "mod_35", "unknown"]) {
+for (const moduleCode of ["unknown"]) {
   assert.equal(getModuleWorkflowTarget(moduleCode), null,
     `unmounted workflow must not be exposed: ${moduleCode}`);
 }
-console.log("PASS: 91 unique mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
+console.log("PASS: 102 unique mounted workflows have explicit targets; unmounted catalogue entries remain non-actionable");
