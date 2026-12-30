@@ -4,22 +4,22 @@
   "matrix": "SR03_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "eab2ce45cb9142ebffb5337244f11f44735ab90d",
+    "commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
     "audit_date": "2026-12-30",
     "source_register": "docs/platform/01-shared-platform-capability-register.md",
-    "main_commit": "eab2ce45cb9142ebffb5337244f11f44735ab90d",
+    "main_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
     "path_revalidation": {
-      "audited_main_commit": "eab2ce45cb9142ebffb5337244f11f44735ab90d",
-      "method": "Exact recursive Git tree blob-path existence check across all path-valued fields in all SR-03 capability records, including UI evidence.",
-      "unique_referenced_paths": 105,
+      "audited_main_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
+      "method": "Exact recursive Git tree audit of every repository-relative string in path/file-named fields and every nested path object in all item records.",
+      "unique_referenced_paths": 106,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path presence and evidence mapping only; no test execution, runtime behaviour, functional completeness, integration, security/privacy or formal acceptance is inferred."
+      "limitation": "Path existence is repository evidence mapping only; it does not prove test execution, functional completeness, runtime behaviour, security/privacy, integration or formal acceptance."
     },
     "ui_mapping_audit": {
-      "audited_main_commit": "eab2ce45cb9142ebffb5337244f11f44735ab90d",
+      "audited_main_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
       "capability_total": 38,
       "previously_ui_mapped": 13,
       "newly_ui_mapped": 25,
@@ -4761,20 +4761,14 @@
       "scope": "Mapped artifact path presence only; not functional verification or acceptance."
     }
   },
-  "current_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+  "current_main_sha": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
   "evidence_reconciliation": {
     "audit_date": "2026-12-30",
-    "audited_main_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
-    "previously_not_verified": 1,
-    "reclassified_partial_evidence": 1,
-    "still_not_verified": 0,
-    "reason": "Capability 11 had mapped source/test paths for the fail-closed UPI provider-readiness registry and test; it was reclassified as partial evidence only. No UPI payment execution or provider integration is verified.",
-    "capability_11_blocker_refresh": "Provider/merchant onboarding and authorised credentials remain prerequisites; no payment adapter or money movement implemented.",
-    "capability_11_evidence_refresh": "Capability 11 source/test mappings are present and the fail-closed registry test passed in the earlier FastAPI/PostgreSQL verification. This is readiness/safety evidence only; provider authorization, payment adapter, money movement, runtime and acceptance remain absent.",
+    "audited_main_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
     "source_test_path_pairs": 38,
     "partial_evidence_only": 38,
     "not_verified": 0,
     "formally_accepted": 0,
-    "interpretation": "All 38 capability records have mapped source and test paths present on the audited main tree. This is artifact inventory only; provider/runtime/integration and formal acceptance remain separate."
+    "interpretation": "All 38 capability rows remain partial_evidence_only. Source/test/UI path mapping and path existence do not establish execution, provider authorisation, runtime/device validation, end-to-end integration or formal acceptance. Capability 11 remains fail-closed readiness evidence only; no UPI payment execution is verified."
   }
 }
