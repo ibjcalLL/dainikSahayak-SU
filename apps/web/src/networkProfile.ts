@@ -78,3 +78,44 @@ export function lowDataRequestInit(profile: NetworkProfile): RequestInit {
     priority: profile.constrained ? "low" : "auto",
   } as RequestInit & { priority: "low" | "auto" };
 }
+
+
+export type NetworkChangeSource = Pick<EventTarget, "addEventListener" | "removeEventListener">;
+
+export type NetworkSubscriptionEnvironment = {
+  window?: NetworkChangeSource;
+  navigator?: NavigatorWithConnection;
+};
+
+/**
+ * Subscribe to online/offline and optional Network Information API changes.
+ * Emits an initial snapshot and returns an idempotent cleanup function.
+ * Missing browser APIs degrade to a one-time snapshot rather than throwing.
+ */
+export function subscribeNetworkProfile(
+  onChange: (profile: NetworkProfile) => void,
+  environment: NetworkSubscriptionEnvironment = {},
+): () => void {
+  const windowLike = environment.window
+    ?? (typeof window === "undefined" ? undefined : window);
+  const navigatorLike = environment.navigator
+    ?? (typeof navigator === "undefined" ? { onLine: true } : navigator);
+  let active = true;
+  const update = () => {
+    if (active) onChange(getNetworkProfile(navigatorLike));
+  };
+  update();
+  if (!windowLike) return () => { active = false; };
+
+  const connection = navigatorLike.connection;
+  windowLike.addEventListener("online", update);
+  windowLike.addEventListener("offline", update);
+  connection?.addEventListener("change", update);
+  return () => {
+    if (!active) return;
+    active = false;
+    windowLike.removeEventListener("online", update);
+    windowLike.removeEventListener("offline", update);
+    connection?.removeEventListener("change", update);
+  };
+}
