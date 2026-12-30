@@ -370,6 +370,27 @@ export default function App() {
         </div>
       </section>
 
+      <section className="reviewer-registration-section" aria-labelledby="reviewer-registration-title">
+        <div className="account-access-heading">
+          <p className="eyebrow">FORMAL ACCEPTANCE · INDEPENDENT REVIEW</p>
+          <h2 id="reviewer-registration-title">Independent reviewer registration</h2>
+          <p>Qualified users may request reviewer consideration for SR-03 capability and SR-04 module acceptance. Registration is a request only; it does not grant reviewer authority or mark any item accepted.</p>
+        </div>
+        <article className="account-access-card reviewer-registration-card">
+          <span className="account-card-kicker">REVIEWER APPLICATION · INACTIVE</span>
+          <h3>Apply to become an independent reviewer</h3>
+          <label>Full name<input type="text" disabled placeholder="Registration awaiting owner approval" /></label>
+          <label>Verified email<input type="email" disabled placeholder="Unavailable until activation" /></label>
+          <label>GitHub username or professional identity<input type="text" disabled placeholder="Unavailable until activation" /></label>
+          <label>Relevant technical or domain expertise<input type="text" disabled placeholder="Describe expertise after activation" /></label>
+          <label>Relevant experience and credentials<textarea disabled rows={3} placeholder="Evidence and credentials upload will be available after activation" /></label>
+          <label>Conflict-of-interest declaration<textarea disabled rows={2} placeholder="Declare implementation, ownership or other conflicts after activation" /></label>
+          <label>Review scope requested<input type="text" disabled placeholder="SR-03 / SR-04 items and specialist domains" /></label>
+          <button type="button" className="account-disabled-button" disabled aria-disabled="true">Reviewer registration inactive · Owner approval required</button>
+          <p className="account-safety-note">Applicants must be identifiable, competent for the assigned scope, independent of the implementation and accountable for evidence-backed decisions. The owner/governance process must verify qualifications, conflicts and authorization. Dr. Patitpaban Pal remains the accountable programme owner; the owner cannot independently review their own delivery decisions. No application is currently collected or transmitted.</p>
+        </article>
+      </section>
+
       <section className="plan-comparison-section" aria-labelledby="plan-comparison-title">
         <div className="account-access-heading">
           <p className="eyebrow">SUBSCRIPTION OPTIONS</p>
