@@ -337,6 +337,21 @@ export default function App() {
         <div><span className="trust-symbol">文</span><span><strong>Language friendly</strong><small>English, বাংলা, हिन्दी and more</small></span></div>
       </section>
 
+      <section className="reference-category-section" aria-labelledby="reference-category-title">
+        <div className="reference-section-heading">
+          <div><p className="eyebrow">FIND THE RIGHT HELP</p><h2 id="reference-category-title">Service Categories</h2></div>
+          <a href="#module-directory-title">View all 102 services <span aria-hidden="true">→</span></a>
+        </div>
+        <div className="reference-category-grid">
+          <a className="reference-category category-documents" href="#module-directory-title"><span className="category-art" aria-hidden="true">📄</span><strong>Documents &amp; Certificates</strong><small>Get and manage your documents</small></a>
+          <a className="reference-category category-family" href="#module-directory-title"><span className="category-art" aria-hidden="true">👨‍👩‍👧</span><strong>Family &amp; Daily Life</strong><small>Support for your family and home</small></a>
+          <a className="reference-category category-money" href="#module-directory-title"><span className="category-art" aria-hidden="true">💰</span><strong>Money &amp; Business</strong><small>Manage finances and grow business</small></a>
+          <a className="reference-category category-farming" href="#module-directory-title"><span className="category-art" aria-hidden="true">🚜</span><strong>Farming &amp; Rural</strong><small>Support for farmers and rural life</small></a>
+          <a className="reference-category category-education" href="#module-directory-title"><span className="category-art" aria-hidden="true">🎓</span><strong>Education &amp; Career</strong><small>Learn, prepare and advance</small></a>
+          <a className="reference-category category-travel" href="#module-directory-title"><span className="category-art" aria-hidden="true">✈️</span><strong>Travel &amp; Public Services</strong><small>Travel and public services made easy</small></a>
+        </div>
+      </section>
+
       <section className="welcome">
         <div>
           <p className="eyebrow">{text.prototype}</p>
