@@ -1,5 +1,7 @@
 import pytest
 
+from dainik_sahayak_api.modules.lost_cheque_atm_incident import router
+
 
 def test_lost_card_preparation_uses_masked_reference_and_disclaims_bank_action(client):
     response = client.post("/api/v1/modules/mod_03/prepare", json={
