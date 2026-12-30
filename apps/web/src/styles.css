@@ -83,7 +83,7 @@ h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spa
 .leave-description { margin: -6px 0 18px; color: #64766d; font-size: 13px; line-height: 1.6; }
 .leave-form { display: grid; gap: 13px; }
 .leave-form label { display: grid; gap: 6px; color: #52665d; font-size: 12px; font-weight: 700; }
-.leave-form input, .leave-form textarea { width: 100%; min-width: 0; border: 1px solid #dce5e0; border-radius: 10px; padding: 10px 12px; background: #fff; color: #203b33; font: inherit; font-weight: 400; }
+.leave-form input, .leave-form textarea, .leave-form select { width: 100%; min-width: 0; border: 1px solid #dce5e0; border-radius: 10px; padding: 10px 12px; background: #fff; color: #203b33; font: inherit; font-weight: 400; }
 .leave-form textarea { resize: vertical; line-height: 1.5; }
 .leave-date-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .leave-form button, .copy-draft { justify-self: start; border: 0; border-radius: 11px; padding: 0 16px; background: #176b55; color: #fff; font-weight: 700; cursor: pointer; }
