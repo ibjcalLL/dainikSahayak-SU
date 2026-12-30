@@ -289,7 +289,10 @@ export default function App() {
           <span className="hero-kicker">ONE PLATFORM · INDIA ROOTED · GLOBALLY WELCOMING</span>
           <h1 id="hero-title">Everyday life.<br /><em>Made simpler.</em></h1>
           <p>Meet Dainik Sahayak AI Mitra — your digital companion for discovering services, organising everyday tasks and finding guided support.</p>
-          <a className="hero-cta" href="#ai-mitra">✦ Meet AI Mitra <span aria-hidden="true">→</span></a>
+          <div className="hero-actions">
+            <a className="hero-cta hero-cta-primary" href="#services">◈ Explore services <span aria-hidden="true">→</span></a>
+            <a className="hero-cta hero-cta-secondary" href="#ai-mitra">✦ Meet AI Mitra <span aria-hidden="true">→</span></a>
+          </div>
           <div className="hero-trust"><span>✓ Multilingual interface</span><span>✓ Privacy controls</span><span>✓ Designed for local and global needs</span></div>
         </div>
         <div className="hero-art" aria-hidden="true">
