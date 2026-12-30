@@ -8,7 +8,6 @@ const exists = (path) => Boolean(path && existsSync(join(root, path)));
 const matrix = JSON.parse(read("docs/delivery/27-stable-release-audit-matrix.json"));
 const fail = [];
 const capabilityMatrix = JSON.parse(read("docs/delivery/SR03_IMPLEMENTATION_MATRIX.json"));
-const capabilityMatrix = JSON.parse(read("docs/delivery/SR03_IMPLEMENTATION_MATRIX.json"));
 const capabilityEvidence = capabilityMatrix.capabilities.map((item) => ({
   capability_id: item.capability_id,
   name: item.name,
