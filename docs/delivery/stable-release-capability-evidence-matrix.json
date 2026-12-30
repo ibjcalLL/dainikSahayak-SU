@@ -6,7 +6,7 @@
     "service_modules": 102,
     "total_release_items": 140
   },
-  "source_of_mapping": "apps/web/scripts/repository-evidence-audit.mjs capabilityEvidence map on main; reconciled with docs/platform/01-shared-platform-capability-register.md and docs/delivery/28-repository-evidence-audit.json",
+  "source_of_mapping": "Authoritative docs/delivery/SR03_IMPLEMENTATION_MATRIX.json; repository evidence audit derives mapped source/test paths from this matrix.",
   "interpretation": "This inventory is synchronized from the authoritative SR-03 matrix. Mapped paths and status fields are evidence pointers, not proof of working end-to-end capability. Partial evidence and not_verified remain distinct. No formal acceptance is inferred.",
   "counts": {
     "capabilities_with_source_and_test_paths": 38,
@@ -1520,11 +1520,11 @@
   "generated_from_ref": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
   "generated_at_utc": "2026-12-30T10:00:00.000Z",
   "audit_summary": {
-    "partial_evidence_only": 37,
-    "not_verified": 1,
+    "partial_evidence_only": 38,
+    "not_verified": 0,
     "formally_accepted": 0,
     "source_and_test_paths_present": 38,
     "missing_mapped_paths": 0,
-    "tree_audit_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0"
+    "tree_audit_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62"
   }
 }
