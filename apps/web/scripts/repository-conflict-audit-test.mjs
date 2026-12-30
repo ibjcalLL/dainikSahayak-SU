@@ -44,7 +44,7 @@ try {
   runFixture("distinct-route-methods", { "src/api.py": "@app.get(\"/health\")\n@app.post(\"/health\")\n" }, 0, /PASS no exact duplicate route registrations/);
   runFixture("duplicate-files-fail", { "src/one.ts": "export const same = true;\n", "src/two.ts": "export const same = true;\n" }, 1, /FAIL byte-identical UTF-8 text files/);
   runFixture("intentional-android-launcher-resource-aliases", { "apps/web/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": "<adaptive-icon />\\n", "apps/web/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": "<adaptive-icon />\\n" }, 0, /preserved the two distinct Android adaptive-icon resource names/);
-  runFixture("duplicate-extensionless-text-files-are-review-only", { "docs/NOTICE": "same notice\\n", "docs/NOTICE.copy": "same notice\\n" }, 0, /byte-identical UTF-8 text files/);
+  runFixture("duplicate-extensionless-text-files-fail", { "docs/NOTICE": "same notice\\n", "docs/NOTICE.copy": "same notice\\n" }, 1, /FAIL byte-identical UTF-8 text files/);
   console.log("PASS repository conflict audit fixtures: 21/21");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
