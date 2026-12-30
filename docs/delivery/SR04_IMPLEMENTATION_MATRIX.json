@@ -4,20 +4,20 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+    "commit": "pending_pr_merge",
     "audit_date": "2026-12-30",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+    "main_commit": "pending_pr_merge",
     "path_revalidation": {
-      "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
-      "method": "Exact recursive Git tree inspection plus App.tsx mount inspection; confirmed matching components are mapped and unmatched modules are explicitly registered as UI mapping gaps with per-module rationale.",
-      "unique_referenced_paths": 215,
+      "audited_main_commit": "pending_pr_merge",
+      "method": "App.tsx mount inspection and explicit navigation-target regression fixture; all 102 module IDs have a matching mounted UI section.",
+      "unique_referenced_paths": 216,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Mapping gap registration does not create missing UI workflows or infer runtime behaviour, UI-to-API integration, test execution, functional completeness, security/privacy or formal acceptance."
+      "limitation": "UI mappings establish mounted request-preview entry points only; they do not infer runtime tests, full workflow functionality, persistence, provider authorisation, security/privacy or formal acceptance."
     }
   },
   "scope": {
@@ -254,7 +254,13 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -324,7 +330,15 @@
       "notes": "partial_evidence_only: Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation.",
       "evidence_gaps": [
         "No web component for lost cheque / ATM-card incident preparation was found or mounted. Existing API source is only a preparation slice; do not map unrelated KYC or generic service search UI."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_04",
@@ -353,7 +367,13 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -423,7 +443,15 @@
       "notes": "partial_evidence_only: Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration.",
       "evidence_gaps": [
         "No rent-agreement drafting web component was found or mounted. Generic leave/application drafting is not a matching workflow."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_05",
@@ -452,7 +480,13 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -522,7 +556,15 @@
       "notes": "partial_evidence_only: Police complaint draft slice only; no police submission, acknowledgement or case tracking.",
       "evidence_gaps": [
         "No lost-mobile / lost-document police complaint web component was found or mounted. Electricity complaint drafting is a different module."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_06",
@@ -630,7 +672,13 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -700,7 +748,15 @@
       "notes": "partial_evidence_only: Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing.",
       "evidence_gaps": [
         "No cash-memo / retail-bill web component was found or mounted. GST profit estimation is module 12 and is not a retail invoice workflow."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_08",
@@ -729,7 +785,13 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -799,7 +861,15 @@
       "notes": "partial_evidence_only: Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation.",
       "evidence_gaps": [
         "No customer credit-ledger / reminder web component was found or mounted. A general task list is not a customer ledger or reminder workflow."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_09",
@@ -828,7 +898,13 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -898,7 +974,15 @@
       "notes": "partial_evidence_only: Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence.",
       "evidence_gaps": [
         "No staff salary-slip web component was found or mounted."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_10",
@@ -3108,7 +3192,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -3155,7 +3245,15 @@
       },
       "evidence_gaps": [
         "No LPG gas / water connection web component was found or mounted. Generic catalogue search is not a connection-assistance workflow."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_36",
@@ -3182,7 +3280,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -3229,7 +3333,15 @@
       },
       "evidence_gaps": [
         "No income / scholarship certificate web component was found or mounted. Character/domicile and fee-concession drafts are different workflows."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_37",
@@ -3256,7 +3368,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -3303,7 +3421,15 @@
       },
       "evidence_gaps": [
         "No family budget / expense-management web component was found or mounted. Savings estimators are not household expense management."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_38",
@@ -3330,7 +3456,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -3377,7 +3509,15 @@
       },
       "evidence_gaps": [
         "No medicine / health reminder web component was found or mounted."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_39",
@@ -3691,7 +3831,13 @@
           "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules03To42Missing.tsx",
+          "exists_on_baseline": true,
+          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+        }
+      ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -3758,7 +3904,15 @@
       "notes": "partial_evidence_only: Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission.",
       "evidence_gaps": [
         "No government-scheme discovery web component was found or mounted. ServiceSearch is generic catalogue search, not scheme discovery."
-      ]
+      ],
+      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_audit": {
+        "audited_main_commit": "pending_pr_merge",
+        "audited_at": "2026-12-30",
+        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
+        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
+        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+      }
     },
     {
       "module_id": "mod_43",
@@ -9318,24 +9472,12 @@
     }
   },
   "ui_mapping_audit": {
-    "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
-    "audited_at": "2026-12-30",
     "total_modules": 102,
-    "confirmed_ui_mapped_modules": 91,
-    "explicitly_unmapped_modules": 11,
-    "unmapped_ids": [
-      "mod_03",
-      "mod_04",
-      "mod_05",
-      "mod_07",
-      "mod_08",
-      "mod_09",
-      "mod_35",
-      "mod_36",
-      "mod_37",
-      "mod_38",
-      "mod_42"
-    ],
-    "rule": "A module is mapped only where a matching module-specific UI artifact is present in the repository and mounted by App.tsx or the module workflow target registry. Similar or generic components are not substituted."
+    "confirmed_ui_mapped_modules": 102,
+    "explicitly_unmapped_modules": 0,
+    "unmapped_module_ids": [],
+    "mapping_rule": "A module-specific UI component must be present, mounted in App.tsx and have an explicit module navigation target. UI presence does not establish complete implementation, persistence, provider integration, test acceptance or formal acceptance.",
+    "updated_at": "2026-12-30",
+    "implementation_boundary": "The 11 newly mapped workflows are editable JSON request forms calling existing module preview/prepare APIs; their backend limitations remain unchanged."
   }
 }

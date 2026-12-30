@@ -4,6 +4,17 @@
  */
 const MODULE_WORKFLOW_TARGETS: Readonly<Record<string, string>> = Object.freeze({
   mod_01: "#leave-title",
+  mod_03: "#mod-03-title",
+  mod_04: "#mod-04-title",
+  mod_05: "#mod-05-title",
+  mod_07: "#mod-07-title",
+  mod_08: "#mod-08-title",
+  mod_09: "#mod-09-title",
+  mod_35: "#mod-35-title",
+  mod_36: "#mod-36-title",
+  mod_37: "#mod-37-title",
+  mod_38: "#mod-38-title",
+  mod_42: "#mod-42-title",
   mod_02: "#bank-kyc-title",
   mod_06: "#resume-title",
   mod_10: "#loan-title",
