@@ -218,6 +218,6 @@ if (duplicateTopLevelPythonDeclarationFindings.length) {
   console.log("PASS no repeated top-level Python declarations detected.");
 }
 
-if (conflictFindings.length || duplicateImportFindings.length || duplicateRouteFindings.length) {
+if (conflictFindings.length || unexpectedExactDuplicates.length || duplicateImportFindings.length || duplicateRouteFindings.length) {
   process.exitCode = 1;
 }
