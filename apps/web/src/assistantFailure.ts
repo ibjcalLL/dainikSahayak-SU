@@ -1,4 +1,4 @@
-import { resolveOfflineAssistantReply, type OfflineAssistantLanguage } from "./offlineAssistant";
+import { resolveOfflineAssistantReply, type OfflineAssistantLanguage } from "./offlineAssistant.ts";
 
 export function resolveAssistantFailureReply(
   caught: unknown,
