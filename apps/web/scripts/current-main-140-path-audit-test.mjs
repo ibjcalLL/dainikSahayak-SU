@@ -9,11 +9,11 @@ const capPaths=[...new Set(cap.capabilities.flatMap(item=>[...item.source_files,
 const modulePaths=[...new Set(mod.modules.flatMap(item=>[item.specification_path,...(item.repository_evidence?.implementation_evidence??[]),item.repository_evidence?.api_domain_source_file,item.repository_evidence?.dedicated_api_test_file,item.repository_evidence?.ui_component_file].filter(Boolean)))];
 assert.equal(cap.capabilities.length,38); assert.equal(mod.modules.length,102); assert.equal(tracker.scope.total,140); assert.equal(tracker.scope.formally_accepted,0);
 assert.equal(audit.audited_main_commit,cap.source_commit); assert.equal(audit.audited_main_commit,mod.source_commit); assert.equal(audit.audited_main_commit,tracker.source_of_truth.reconciled_main_commit);
-assert.equal(capPaths.length,78); assert.equal(modulePaths.length,182); assert.ok(capPaths.every(present)); assert.ok(modulePaths.every(present));
+assert.equal(capPaths.length,80); assert.equal(modulePaths.length,221); assert.ok(capPaths.every(present)); assert.ok(modulePaths.every(present));
 assert.equal(cap.counts.formally_accepted,0); assert.equal(mod.audit_summary.formal_module_acceptance_count,0);
-assert.deepEqual(audit.status_counts,{sr03:{partial_evidence_only:37,not_verified:1},sr04:{partial_evidence_only:32,not_verified:70},formally_accepted:0});
-assert.equal(cap.capabilities.filter(item=>item.evidence_assessment==="partial_evidence_only").length,37);
-assert.equal(cap.capabilities.filter(item=>item.evidence_assessment==="not_verified").length,1);
-assert.equal(mod.modules.filter(item=>item.implementation_status==="partial_evidence_only").length,32);
-assert.equal(mod.modules.filter(item=>item.implementation_status==="not_verified").length,70);
+assert.deepEqual(audit.status_counts,{sr03:{partial_evidence_only:38,not_verified:0},sr04:{partial_evidence_only:102,not_verified:0},formally_accepted:0});
+assert.equal(cap.capabilities.filter(item=>item.evidence_assessment==="partial_evidence_only").length,38);
+assert.equal(cap.capabilities.filter(item=>item.evidence_assessment==="not_verified").length,0);
+assert.equal(mod.modules.filter(item=>item.implementation_status==="partial_evidence_only").length,102);
+assert.equal(mod.modules.filter(item=>item.implementation_status==="not_verified").length,0);
 console.log("current-main 140-item mapped-path audit: passed");
