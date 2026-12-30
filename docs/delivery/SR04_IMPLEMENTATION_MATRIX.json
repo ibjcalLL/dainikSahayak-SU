@@ -4,20 +4,20 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "pending_pr_merge",
+    "commit": "37bf6132ab140b4d04cf4136e34da6765e4599f5",
     "audit_date": "2026-12-30",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "pending_pr_merge",
+    "main_commit": "37bf6132ab140b4d04cf4136e34da6765e4599f5",
     "path_revalidation": {
-      "audited_main_commit": "pending_pr_merge",
-      "method": "App.tsx mount inspection and explicit navigation-target regression fixture; all 102 module IDs have a matching mounted UI section.",
-      "unique_referenced_paths": 216,
+      "audited_main_commit": "37bf6132ab140b4d04cf4136e34da6765e4599f5",
+      "method": "Re-audited the matrix's 230 unique repository-relative path references against the exact recursive Git tree at main commit 37bf6132ab140b4d04cf4136e34da6765e4599f5.",
+      "unique_referenced_paths": 230,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "UI mappings establish mounted request-preview entry points only; they do not infer runtime tests, full workflow functionality, persistence, provider authorisation, security/privacy or formal acceptance."
+      "limitation": "Path presence and evidence mapping only; no test execution, runtime behaviour, functional completeness, integration, security/privacy or formal acceptance is inferred. All 102 module records remain partial_evidence_only."
     }
   },
   "scope": {
