@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_from_ref": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
-  "source_commit": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "generated_from_ref": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+  "source_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
   "generated_at_utc": "2026-12-30T10:00:00.000Z",
   "scope": {
     "service_modules": 102,
@@ -3615,10 +3615,10 @@
     "effect": "Application/programme owner sign-off only. This does not constitute formal technical acceptance, waive evidence gates, change implementation or integration status, or authorise provider access or release."
   },
   "path_audit": {
-    "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
-    "recursive_tree_blobs": 821,
-    "unique_mapped_paths": 229,
-    "present_paths": 229,
+    "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+    "recursive_tree_blobs": 822,
+    "unique_mapped_paths": 230,
+    "present_paths": 230,
     "missing_paths": [],
     "scope": "Mapped specification/source/test/UI evidence path presence only; not functional verification or formal acceptance."
   }
