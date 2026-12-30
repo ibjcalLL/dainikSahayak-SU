@@ -354,12 +354,18 @@ export default function App() {
           <article className="account-access-card admin-login-card" aria-labelledby="admin-login-title">
             <span className="account-card-kicker">RESTRICTED ACCESS</span>
             <h3 id="admin-login-title">Administrator login</h3>
-            <p>For explicitly authorised administrators only. Admin accounts must be provisioned and role-verified server-side.</p>
-            <label>Admin identity<input type="text" autoComplete="username" disabled placeholder="Provisioned identity required" /></label>
-            <label>Password or approved sign-in method<input type="password" autoComplete="current-password" disabled placeholder="Secure authentication not connected" /></label>
-            <label>Multi-factor verification<input type="text" disabled placeholder="MFA provider not connected" /></label>
-            <button type="button" className="account-disabled-button" disabled aria-disabled="true">Admin login not activated</button>
-            <p className="account-safety-note">No default admin credentials, client-side role checks or privileged demo access are provided.</p>
+            <p>Primary administrator account reserved for the product owner. This panel is intentionally inactive until the stable release is verified and the owner explicitly requests activation.</p>
+            <label>Administrator username<input type="text" autoComplete="username" value="DainikSahayak-SU_DrPPal" readOnly /></label>
+            <div className="admin-otp-destinations" aria-label="Configured OTP destination plan">
+              <strong>Email OTP · primary</strong><span>p***@gmail.com</span>
+              <strong>Mobile OTP · optional fallback order</strong>
+              <ol><li>+91 9749****51 · first choice</li><li>+91 9477****66 · second choice</li><li>+91 9477****95 · third choice</li></ol>
+            </div>
+            <label>Password<input type="password" autoComplete="current-password" disabled placeholder="Authentication inactive" /></label>
+            <label>Email OTP<input type="text" inputMode="numeric" disabled placeholder="Email OTP delivery inactive" /></label>
+            <label>Optional mobile OTP<input type="text" inputMode="numeric" disabled placeholder="Mobile OTP fallback inactive" /></label>
+            <button type="button" className="account-disabled-button" disabled aria-disabled="true">INACTIVE · Awaiting owner activation instruction</button>
+            <p className="account-safety-note">No password or OTP is configured here. Contact destinations are masked in the UI and must be stored in secure server-side configuration, never in source code. All administrator privileges must be enforced server-side, protected by MFA and recorded in an audit log. No access is granted by this preview.</p>
           </article>
         </div>
       </section>
