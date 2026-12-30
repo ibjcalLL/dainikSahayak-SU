@@ -797,3 +797,32 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .category-art svg { transition:none; }
 }
+
+
+/* Account access and proposed subscription comparison */
+.account-access-section,.plan-comparison-section { margin:24px 0; }
+.account-access-heading { max-width:850px; margin-bottom:16px; }
+.account-access-heading h2 { margin:5px 0 8px; color:#102d68; font-size:clamp(24px,3vw,34px); letter-spacing:-.035em; }
+.account-access-heading p:not(.eyebrow) { color:#647796; font-size:14px; line-height:1.65; }
+.account-access-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.account-access-card { display:grid; align-content:start; gap:12px; padding:22px; border:1px solid #dce7f7; border-radius:20px; background:#fff; box-shadow:0 10px 28px #173b7410; }
+.account-access-card h3 { margin:0; color:#142e5e; font-size:21px; }
+.account-access-card p { margin:0; color:#657796; font-size:13px; line-height:1.6; }
+.account-card-kicker { color:#1769d2; font-size:10px; font-weight:850; letter-spacing:.14em; }
+.account-access-card label { display:grid; gap:6px; color:#526987; font-size:12px; font-weight:750; }
+.account-access-card input { width:100%; min-height:43px; border:1px solid #dce5f0; border-radius:10px; padding:10px 12px; background:#f5f7fa; color:#657796; font:inherit; }
+.default-plan-banner { display:grid; gap:4px; padding:13px; border:1px solid #b9dfce; border-radius:12px; background:#f0faf5; color:#175c43; }
+.default-plan-banner span { font-size:12px; }
+.account-disabled-button { min-height:44px; border:1px solid #d9e2ef; border-radius:11px; padding:0 14px; background:#edf1f7; color:#78869a; font-weight:750; cursor:not-allowed; }
+.account-disabled-button:disabled { opacity:1; }
+.account-safety-note,.plan-disclaimer { color:#71809a; font-size:11px; line-height:1.6; }
+.plan-comparison-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:12px; }
+.plan-card { display:flex; flex-direction:column; gap:12px; min-width:0; padding:19px; border:1px solid #dce7f7; border-radius:17px; background:#fff; }
+.plan-card-free { border-color:#9acdb4; background:linear-gradient(155deg,#f2fbf6,#fff 65%); }
+.plan-card h3 { min-height:44px; margin:0; color:#173568; font-size:17px; }
+.plan-card > strong { color:#102d68; font-size:24px; letter-spacing:-.03em; }
+.plan-card > strong small { color:#687b99; font-size:11px; font-weight:650; letter-spacing:0; }
+.plan-card ul { display:grid; gap:8px; margin:0; padding-left:18px; color:#526987; font-size:12px; line-height:1.5; }
+.plan-label { align-self:flex-start; padding:5px 9px; border-radius:999px; background:#dff3e8; color:#176344; font-size:9px; font-weight:850; letter-spacing:.1em; }
+.plan-status { margin-top:auto; padding-top:10px; border-top:1px solid #e6edf7; color:#71809a; font-size:11px; font-weight:750; }
+@media (max-width:680px) { .account-access-grid { grid-template-columns:1fr; } .account-access-card { padding:18px; } }
