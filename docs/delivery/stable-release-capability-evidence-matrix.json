@@ -60,7 +60,7 @@
       "acceptance_criteria_status": "draft_specification_pending_owner_and_specialist_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -98,7 +98,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -142,7 +142,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 5,
         "test_paths": 5,
         "missing_paths": 0
@@ -166,13 +166,15 @@
         "apps/web/src/AiMitra.tsx",
         "apps/web/src/assistantQuery.ts",
         "apps/web/src/boundedResponse.ts",
-        "apps/web/src/offlineAssistant.ts"
+        "apps/web/src/offlineAssistant.ts",
+        "apps/web/src/assistantFailure.ts"
       ],
       "test_files": [
         "apps/web/scripts/assistant-query-test.mjs",
         "apps/web/scripts/bounded-response-test.mjs",
         "apps/web/scripts/assistant-privacy-test.mjs",
-        "apps/web/scripts/offline-assistant-test.mjs"
+        "apps/web/scripts/offline-assistant-test.mjs",
+        "apps/web/scripts/assistant-failure-test.mjs"
       ],
       "evidence_assessment": "partial_evidence_only",
       "source_and_test_execution": "not_individually_verified_by_inventory",
@@ -184,9 +186,9 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-        "source_paths": 4,
-        "test_paths": 4,
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+        "source_paths": 5,
+        "test_paths": 5,
         "missing_paths": 0
       },
       "implementation_status": "partial_evidence_only",
@@ -224,7 +226,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -261,7 +263,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -303,7 +305,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -339,7 +341,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -380,7 +382,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -423,7 +425,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -444,12 +446,12 @@
       "capability_id": "11",
       "name": "Verified UPI payment integration",
       "source_files": [
-        null
+        "apps/api/src/dainik_sahayak_api/integration_registry.py"
       ],
       "test_files": [
-        null
+        "apps/api/tests/test_integration_registry.py"
       ],
-      "evidence_assessment": "not_verified",
+      "evidence_assessment": "partial_evidence_only",
       "source_and_test_execution": "passed_in_pr_421_fastapi_postgresql_verification",
       "runtime_or_device_verification": "not_verified",
       "provider_or_authorisation_status": "not_verified",
@@ -459,13 +461,13 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
-        "missing_paths": 2
+        "missing_paths": 0
       },
       "evidence_note": "PR #421 merged; fail-closed provider readiness assertion passed post-merge FastAPI/PostgreSQL CI. No provider selected, external calls disabled, payment execution absent.",
-      "implementation_status": "not_verified",
+      "implementation_status": "partial_evidence_only",
       "test_execution_status": "passed_in_pr_421_fastapi_postgresql_verification",
       "integration_status": "not_verified",
       "mapping_status": "mapped_fail_closed_readiness_only_payment_adapter_absent",
@@ -501,7 +503,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -545,7 +547,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 4,
         "test_paths": 3,
         "missing_paths": 0
@@ -581,7 +583,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -620,7 +622,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -660,7 +662,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 1,
         "missing_paths": 0
@@ -700,7 +702,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -740,7 +742,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 3,
         "test_paths": 3,
         "missing_paths": 0
@@ -778,7 +780,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -814,7 +816,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -848,7 +850,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -884,7 +886,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -920,7 +922,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -956,7 +958,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -993,7 +995,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1030,7 +1032,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1067,7 +1069,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1104,7 +1106,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1141,7 +1143,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1178,7 +1180,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1215,7 +1217,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1252,7 +1254,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1289,7 +1291,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1327,7 +1329,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 2,
         "test_paths": 2,
         "missing_paths": 0
@@ -1363,7 +1365,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1400,7 +1402,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1437,7 +1439,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1474,7 +1476,7 @@
       "acceptance_criteria_status": "pending_capability_specification_review",
       "security_privacy_status": "not_verified",
       "mapping_path_audit": {
-        "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+        "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
         "source_paths": 1,
         "test_paths": 1,
         "missing_paths": 0
@@ -1493,7 +1495,7 @@
       ]
     }
   ],
-  "source_commit": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+  "source_commit": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
   "application_owner_sign_off": {
     "status": "approved",
     "owner": "Dr. Patitpaban Pal",
@@ -1506,17 +1508,17 @@
     "effect": "Application/programme owner sign-off only. This does not constitute formal technical acceptance, waive evidence gates, change implementation or integration status, or authorise provider access or release."
   },
   "path_audit": {
-    "audited_main_sha": "15dd108ac5753051f44c1a7977ae74c0290518c9",
-    "method": "Exact recursive Git tree blob-path membership check against the 809-blob main tree at audited_main_sha for every source_files and test_files entry in the authoritative SR-03 capability matrix.",
-    "source_path_references": 64,
-    "test_path_references": 62,
-    "unique_mapped_paths": 78,
-    "present_paths": 78,
+    "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "method": "Exact recursive Git tree blob-path membership check against the current main tree for every source_files and test_files entry in the authoritative SR-03 capability matrix.",
+    "source_path_references": 65,
+    "test_path_references": 63,
+    "unique_mapped_paths": 80,
+    "present_paths": 80,
     "missing_paths": [],
     "interpretation": "Repository path presence only; it does not prove implementation completeness, focused test execution, runtime/device operation, provider authorization, end-to-end integration or formal acceptance."
   },
-  "generated_from_ref": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-  "generated_at_utc": "2026-12-30T07:00:00.000Z",
+  "generated_from_ref": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "generated_at_utc": "2026-12-30T10:00:00.000Z",
   "audit_summary": {
     "partial_evidence_only": 37,
     "not_verified": 1,
