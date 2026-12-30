@@ -4,20 +4,20 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
+    "commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
     "audit_date": "2026-12-30",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
+    "main_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
     "path_revalidation": {
-      "audited_main_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
-      "method": "Exact recursive Git tree blob-path existence check across all nested path references in every module record and evidence object.",
+      "audited_main_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
+      "method": "Exact recursive Git tree inspection of all module UI artifacts and mounted application components; only confirmed existing components are mapped.",
       "unique_referenced_paths": 215,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path presence and evidence mapping only; no test execution, runtime behaviour, functional completeness, UI-to-API integration, security/privacy or formal acceptance is inferred."
+      "limitation": "UI artifact presence and mount evidence only; does not infer runtime behaviour, UI-to-API integration, test execution, functional completeness, security/privacy or formal acceptance."
     }
   },
   "scope": {
@@ -1978,7 +1978,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/FeeConcessionApplication.tsx",
+          "exists_on_baseline": true,
+          "scope": "Mounted UI workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -1988,9 +1994,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_23-school-college-fee-concession-application.md",
@@ -2002,7 +2008,13 @@
         "test_paths": [
           "apps/api/tests/test_module_23_fee_concession_application.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/FeeConcessionApplication.tsx",
+            "exists_on_baseline": true,
+            "scope": "Mounted UI workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2031,7 +2043,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2059,7 +2071,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/MedicalLeaveApplication.tsx",
+          "exists_on_baseline": true,
+          "scope": "Mounted UI workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2069,9 +2087,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_24-medical-leave-application.md",
@@ -2083,7 +2101,13 @@
         "test_paths": [
           "apps/api/tests/test_module_24_medical_leave_application.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/MedicalLeaveApplication.tsx",
+            "exists_on_baseline": true,
+            "scope": "Mounted UI workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2112,7 +2136,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2140,7 +2164,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules25To29.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_25 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2150,9 +2180,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_25-employer-no-objection-certificate-noc.md",
@@ -2164,7 +2194,13 @@
         "test_paths": [
           "apps/api/tests/test_module_25_employer_noc_draft.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules25To29.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_25 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2193,7 +2229,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2221,7 +2257,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules25To29.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_26 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2231,9 +2273,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_26-job-resignation-letter.md",
@@ -2245,7 +2287,13 @@
         "test_paths": [
           "apps/api/tests/test_module_26_resignation_letter.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules25To29.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_26 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2274,7 +2322,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2302,7 +2350,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules25To29.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_27 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2312,9 +2366,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_27-traditional-marriage-biodata-formatter.md",
@@ -2326,7 +2380,13 @@
         "test_paths": [
           "apps/api/tests/test_module_27_marriage_biodata_formatter.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules25To29.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_27 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2355,7 +2415,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2383,7 +2443,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules25To29.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_28 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2393,9 +2459,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_28-money-recovery-cheque-bounce-reminder.md",
@@ -2407,7 +2473,13 @@
         "test_paths": [
           "apps/api/tests/test_module_28_payment_reminder.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules25To29.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_28 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2436,7 +2508,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2464,7 +2536,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules25To29.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_29 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2474,9 +2552,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_29-aadhaar-pan-voter-id-helper.md",
@@ -2488,7 +2566,13 @@
         "test_paths": [
           "apps/api/tests/test_module_29_identity_document_helper.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules25To29.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_29 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2517,7 +2601,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2545,7 +2629,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules30To34.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_30 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2555,9 +2645,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_30-land-unit-converter-mutation-draft.md",
@@ -2569,7 +2659,13 @@
         "test_paths": [
           "apps/api/tests/test_module_30_land_unit_converter.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules30To34.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_30 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2598,7 +2694,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2626,7 +2722,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules30To34.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_31 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2636,9 +2738,9 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
-        "repository_audit_commit": "5b1d8c587f592f4e3da557740f1617b86afde48b",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_31-vehicle-sale-noc-rc-helper.md",
@@ -2650,7 +2752,13 @@
         "test_paths": [
           "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules30To34.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_31 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2679,7 +2787,7 @@
           "No explicit cross-module reference was found in dependency-audit sections 10 and 16; this bounded absence does not prove there are no conceptual dependencies elsewhere.",
           "Specification acceptance criteria have not been independently reviewed or executed; tests are inventoried, not represented as passed."
         ],
-        "mapping_note": "Evidence mapping only. Existing implementation_status, test_execution_status, integration_status, security/privacy/domain/provider approval and formal_acceptance are preserved. Mapping does not imply implementation completeness, test execution, integration verification or acceptance."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance."
       }
     },
     {
@@ -2707,7 +2815,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules30To34.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_32 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2717,8 +2831,8 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_32-old-age-widow-pension-application.md",
@@ -2729,7 +2843,13 @@
         "test_paths": [
           "apps/api/tests/test_module_32_pension_application_preparation.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules30To34.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_32 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2742,7 +2862,8 @@
           "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
           "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance.",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a"
       }
     },
     {
@@ -2770,7 +2891,13 @@
           "exists_on_baseline": true
         }
       ],
-      "ui_paths": [],
+      "ui_paths": [
+        {
+          "path": "apps/web/src/Modules30To34.tsx",
+          "exists_on_baseline": true,
+          "scope": "Grouped component includes mod_33 workflow; API behaviour and runtime execution are not inferred."
+        }
+      ],
       "test_execution_status": "not_individually_verified_by_inventory",
       "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
@@ -2780,8 +2907,8 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_33-small-shop-udyam-msme-helper.md",
@@ -2792,7 +2919,13 @@
         "test_paths": [
           "apps/api/tests/test_module_33_udyam_msme_helper.py"
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/Modules30To34.tsx",
+            "exists_on_baseline": true,
+            "scope": "Grouped component includes mod_33 workflow; API behaviour and runtime execution are not inferred."
+          }
+        ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
         ],
@@ -2805,7 +2938,8 @@
           "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
           "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance.",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a"
       }
     },
     {
@@ -2836,7 +2970,8 @@
       "ui_paths": [
         {
           "path": "apps/web/src/ShopOfferBanner.tsx",
-          "exists_on_baseline": true
+          "exists_on_baseline": true,
+          "scope": "Mounted shop-offer UI; this is not evidence of an API-backed module workflow."
         }
       ],
       "test_execution_status": "not_individually_verified_by_inventory",
@@ -2848,8 +2983,8 @@
       "blockers": [],
       "evidence_assessment": "partial_evidence_only",
       "mapping_evidence": {
-        "reviewed_at": "2026-12-28",
-        "mapping_status": "mapped_with_gaps",
+        "reviewed_at": "2026-12-30",
+        "mapping_status": "mapped_partial_implementation",
         "catalogue_path": "docs/modules/01-master-service-module-catalogue.md",
         "tracker_path": "docs/modules/module-specification-tracker.md",
         "specification_path": "docs/modules/specifications/mod_34-shop-offer-festival-whatsapp-banner.md",
@@ -2861,7 +2996,11 @@
           "apps/api/tests/test_module_34_shop_offer_banner.py"
         ],
         "ui_paths": [
-          "apps/web/src/ShopOfferBanner.tsx"
+          {
+            "path": "apps/web/src/ShopOfferBanner.tsx",
+            "exists_on_baseline": true,
+            "scope": "Mounted shop-offer UI; this is not evidence of an API-backed module workflow."
+          }
         ],
         "integration_paths": [
           "apps/api/src/dainik_sahayak_api/main.py"
@@ -2874,7 +3013,8 @@
           "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
           "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
+        "mapping_note": "UI artifact mapping reconciled against exact main tree at 927b3dc20fbd9c4be12c02b2c0f7657912ebb87a. Mapping records component presence only; does not establish full workflow, UI-to-API runtime integration, tests, security/privacy or acceptance.",
+        "repository_audit_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a"
       }
     },
     {
