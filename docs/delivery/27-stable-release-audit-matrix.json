@@ -14,9 +14,9 @@
     "catalogue_module_ids": 102,
     "tracker_module_rows": 102,
     "specification_files": 102,
-    "api_domain_source_files": 31,
-    "dedicated_module_api_test_files": 31,
-    "imported_module_ui_components": 16,
+    "api_domain_source_files": 102,
+    "dedicated_module_api_test_files": 102,
+    "imported_module_ui_components": 102,
     "capability_register_rows": 38,
     "capability_lifecycle": {
       "in_development": 9,
@@ -79,11 +79,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 01 first-pass semantic review complete; independent owner/security/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/bank_kyc_update.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_02_bank_kyc_update.py",
+      "ui_component_file": "apps/web/src/BankKycUpdate.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/bank_kyc_update.py",
+        "apps/api/tests/test_module_02_bank_kyc_update.py",
+        "apps/web/src/BankKycUpdate.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -98,11 +102,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 01 first-pass semantic review complete; independent owner/security/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/lost_cheque_atm_incident.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_03_service_slice.py",
+      "ui_component_file": "apps/web/src/LostChequeAtmIncident.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/lost_cheque_atm_incident.py",
+        "apps/api/tests/test_module_03_service_slice.py",
+        "apps/web/src/LostChequeAtmIncident.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -117,11 +125,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave B first-pass semantic review complete; independent legal/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/rent_agreement_draft.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_04_service_slice.py",
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/rent_agreement_draft.py",
+        "apps/api/tests/test_module_04_service_slice.py",
+        "apps/web/src/Modules03To42Missing.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -136,11 +148,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave B first-pass semantic review complete; independent public-safety/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/lost_property_complaint_draft.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_05_service_slice.py",
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/lost_property_complaint_draft.py",
+        "apps/api/tests/test_module_05_service_slice.py",
+        "apps/web/src/Modules03To42Missing.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -178,11 +194,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave B first-pass semantic review complete; independent tax/accounting/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/cash_memo_draft.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_07_service_slice.py",
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/cash_memo_draft.py",
+        "apps/api/tests/test_module_07_service_slice.py",
+        "apps/web/src/Modules03To42Missing.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -197,11 +217,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave B first-pass semantic review complete; independent accounting/consumer-rights/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/customer_credit_ledger_preview.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_08_service_slice.py",
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/customer_credit_ledger_preview.py",
+        "apps/api/tests/test_module_08_service_slice.py",
+        "apps/web/src/Modules03To42Missing.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -216,11 +240,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave B first-pass semantic review complete; independent payroll/accounting/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/salary_slip_preview.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_09_salary_slip_preview.py",
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/salary_slip_preview.py",
+        "apps/api/tests/test_module_09_salary_slip_preview.py",
+        "apps/web/src/Modules03To42Missing.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -536,10 +564,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/fee_concession_application.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_23_fee_concession_application.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/FeeConcessionApplication.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/fee_concession_application.py",
-        "apps/api/tests/test_module_23_fee_concession_application.py"
+        "apps/api/tests/test_module_23_fee_concession_application.py",
+        "apps/web/src/FeeConcessionApplication.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -558,10 +587,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/medical_leave_application.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_24_medical_leave_application.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/MedicalLeaveApplication.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/medical_leave_application.py",
-        "apps/api/tests/test_module_24_medical_leave_application.py"
+        "apps/api/tests/test_module_24_medical_leave_application.py",
+        "apps/web/src/MedicalLeaveApplication.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -580,10 +610,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/employer_noc_draft.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_25_employer_noc_draft.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules25To29.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/employer_noc_draft.py",
-        "apps/api/tests/test_module_25_employer_noc_draft.py"
+        "apps/api/tests/test_module_25_employer_noc_draft.py",
+        "apps/web/src/Modules25To29.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -602,10 +633,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/resignation_letter.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_26_resignation_letter.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules25To29.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/resignation_letter.py",
-        "apps/api/tests/test_module_26_resignation_letter.py"
+        "apps/api/tests/test_module_26_resignation_letter.py",
+        "apps/web/src/Modules25To29.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -624,10 +656,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/marriage_biodata_formatter.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_27_marriage_biodata_formatter.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules25To29.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/marriage_biodata_formatter.py",
-        "apps/api/tests/test_module_27_marriage_biodata_formatter.py"
+        "apps/api/tests/test_module_27_marriage_biodata_formatter.py",
+        "apps/web/src/Modules25To29.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -646,10 +679,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_28_payment_reminder.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules25To29.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/payment_reminder_draft.py",
-        "apps/api/tests/test_module_28_payment_reminder.py"
+        "apps/api/tests/test_module_28_payment_reminder.py",
+        "apps/web/src/Modules25To29.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -668,10 +702,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_29_identity_document_helper.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules25To29.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/identity_document_helper.py",
-        "apps/api/tests/test_module_29_identity_document_helper.py"
+        "apps/api/tests/test_module_29_identity_document_helper.py",
+        "apps/web/src/Modules25To29.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -690,10 +725,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/land_unit_converter.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_30_land_unit_converter.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules30To34.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/land_unit_converter.py",
-        "apps/api/tests/test_module_30_land_unit_converter.py"
+        "apps/api/tests/test_module_30_land_unit_converter.py",
+        "apps/web/src/Modules30To34.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -712,10 +748,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/vehicle_sale_noc_helper.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules30To34.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/vehicle_sale_noc_helper.py",
-        "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py"
+        "apps/api/tests/test_module_31_vehicle_sale_noc_helper.py",
+        "apps/web/src/Modules30To34.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -734,10 +771,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/pension_application_preparation.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_32_pension_application_preparation.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules30To34.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/pension_application_preparation.py",
-        "apps/api/tests/test_module_32_pension_application_preparation.py"
+        "apps/api/tests/test_module_32_pension_application_preparation.py",
+        "apps/web/src/Modules30To34.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -756,10 +794,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/udyam_msme_helper.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_33_udyam_msme_helper.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules30To34.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/udyam_msme_helper.py",
-        "apps/api/tests/test_module_33_udyam_msme_helper.py"
+        "apps/api/tests/test_module_33_udyam_msme_helper.py",
+        "apps/web/src/Modules30To34.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -801,10 +840,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/utility_connection_helper.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_35_utility_connection_helper.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/utility_connection_helper.py",
-        "apps/api/tests/test_module_35_utility_connection_helper.py"
+        "apps/api/tests/test_module_35_utility_connection_helper.py",
+        "apps/web/src/Modules03To42Missing.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -823,10 +863,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/income_scholarship_certificate.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_36_income_scholarship_certificate.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/income_scholarship_certificate.py",
-        "apps/api/tests/test_module_36_income_scholarship_certificate.py"
+        "apps/api/tests/test_module_36_income_scholarship_certificate.py",
+        "apps/web/src/Modules03To42Missing.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -845,10 +886,11 @@
       "release_decision": "02, 03, 08, 09, 10, 17; 33 conditional for supported import/export; 35 optional",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/family_budget_expense_manager.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_37_family_budget_expense_manager.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/family_budget_expense_manager.py",
-        "apps/api/tests/test_module_37_family_budget_expense_manager.py"
+        "apps/api/tests/test_module_37_family_budget_expense_manager.py",
+        "apps/web/src/Modules03To42Missing.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -867,10 +909,11 @@
       "release_decision": "02, 03, 07, 08 optional, 09, 10, 16, 17; 27 conditional for approved remote channel delivery",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py",
       "dedicated_api_test_file": "apps/api/tests/test_module_38_medicine_health_reminder.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/medicine_health_reminder.py",
-        "apps/api/tests/test_module_38_medicine_health_reminder.py"
+        "apps/api/tests/test_module_38_medicine_health_reminder.py",
+        "apps/web/src/Modules03To42Missing.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -887,11 +930,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/grocery_shopping_manager.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_39_shopping_manager.py",
+      "ui_component_file": "apps/web/src/Modules39To41.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/grocery_shopping_manager.py",
+        "apps/api/tests/test_module_39_shopping_manager.py",
+        "apps/web/src/Modules39To41.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -906,11 +953,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 04 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/family_calendar.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_40_family_calendar.py",
+      "ui_component_file": "apps/web/src/Modules39To41.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/family_calendar.py",
+        "apps/api/tests/test_module_40_family_calendar.py",
+        "apps/web/src/Modules39To41.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -925,11 +976,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/bill_reminder.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_41_bill_reminder.py",
+      "ui_component_file": "apps/web/src/Modules39To41.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/bill_reminder.py",
+        "apps/api/tests/test_module_41_bill_reminder.py",
+        "apps/web/src/Modules39To41.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -944,11 +999,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave E first-pass semantic review complete; independent public-policy/legal/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/scheme_discovery.py",
+      "dedicated_api_test_file": "apps/api/tests/test_module_42_scheme_discovery.py",
+      "ui_component_file": "apps/web/src/Modules03To42Missing.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/scheme_discovery.py",
+        "apps/api/tests/test_module_42_scheme_discovery.py",
+        "apps/web/src/Modules03To42Missing.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -963,11 +1022,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules43To46.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules43To46.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -982,11 +1045,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave E first-pass semantic review complete; independent public-service/legal/security/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules43To46.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules43To46.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1001,11 +1068,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave F first-pass semantic review complete; independent ageing/accessibility/safeguarding/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules43To46.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules43To46.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1020,11 +1091,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave F first-pass semantic review complete; independent employment/fairness/security/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules43To46.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules43To46.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1039,11 +1114,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1058,11 +1137,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave F first-pass semantic review complete; independent education/child-safety/security/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1077,11 +1160,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "02, 03, 04, 06, 17, 21; 22 and 24 conditional on authorised provider/agency approval",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1096,11 +1183,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 05 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1115,11 +1206,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave G first-pass semantic review complete; independent OCR/document-security/privacy/accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1134,11 +1229,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave G first-pass semantic review complete; independent speech/privacy/security/accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1153,11 +1252,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave G first-pass semantic review complete; independent digital-safety/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1172,11 +1275,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1191,11 +1298,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave B first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1210,11 +1321,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave G first-pass semantic review complete; independent meteorology/source-quality/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_43_56.py",
+      "ui_component_file": "apps/web/src/Modules47To56.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_43_56.py",
+        "apps/api/tests/test_sr04_modules_43_56.py",
+        "apps/web/src/Modules47To56.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1231,10 +1346,11 @@
       "release_decision": "Open",
       "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
       "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
-      "ui_component_file": null,
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
       "implementation_evidence": [
         "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
-        "apps/api/tests/test_sr04_modules_57_71.py"
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
       ],
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
@@ -1251,11 +1367,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 06 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1270,11 +1390,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave H first-pass semantic review complete; independent veterinary/agriculture, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1289,11 +1413,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave H first-pass semantic review complete; independent marketplace, payment/fraud, legal, security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1308,11 +1436,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave H first-pass semantic review complete; independent fisheries/veterinary, agriculture, security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1327,11 +1459,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave H first-pass semantic review complete; independent emergency-operations, safeguarding, security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1346,11 +1482,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave B first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "02, 03, 04 conditional, 06 conditional, 08, 10, 13, 17, 18, 36",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1365,11 +1505,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1384,11 +1528,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1403,11 +1551,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1422,11 +1574,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave H first-pass semantic review complete; independent travel/source-quality, accessibility, security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1441,11 +1597,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1460,11 +1620,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 07 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1479,11 +1643,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1498,11 +1666,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "02, 03, 06 conditional, 10, 13, 17, 33, 35 optional",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_57_71.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_57_71.py",
+        "apps/api/tests/test_sr04_modules_57_71.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1517,11 +1689,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1536,11 +1712,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1555,11 +1735,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1574,11 +1758,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1593,11 +1781,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1612,11 +1804,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1631,11 +1827,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave I first-pass semantic review complete; independent domain-specific, security/privacy and accessibility approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1650,11 +1850,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1669,11 +1873,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 08 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1688,11 +1896,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1707,11 +1919,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1726,11 +1942,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1745,11 +1965,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1764,11 +1988,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1783,11 +2011,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_72_86.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+        "apps/api/tests/test_sr04_modules_72_86.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1802,11 +2034,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave A first-pass semantic review complete; independent agronomy/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1821,11 +2057,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1840,11 +2080,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave J first-pass semantic review complete; independent domain, security/privacy and specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1859,11 +2103,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1878,11 +2126,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave A first-pass semantic review complete; independent cooperative-governance/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1897,11 +2149,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave A first-pass semantic review complete; independent public-service/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1916,11 +2172,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 Wave K final R3 High first-pass semantic review complete; independent specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1935,11 +2195,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave A first-pass semantic review complete; independent consumer/legal/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1954,11 +2218,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 R3 High Wave A first-pass semantic review complete; independent qualified legal/security/privacy approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1973,11 +2241,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 Wave K final R3 High first-pass semantic review complete; independent specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -1992,11 +2264,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -2011,11 +2287,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 Wave K final R3 High first-pass semantic review complete; independent specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -2030,11 +2310,15 @@
       "provisional_risk_tier": "R2 — Elevated (provisional)",
       "shared_capability_mapping_review": "WP-07 Batch 10 proposed R/O/C/N mapping complete; formal review pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -2049,11 +2333,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -2068,11 +2356,15 @@
       "provisional_risk_tier": "R3 — High (provisional)",
       "shared_capability_mapping_review": "WP-07 Wave K final R3 High first-pass semantic review complete; independent specialist approval pending",
       "release_decision": "Open",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     },
@@ -2087,11 +2379,15 @@
       "provisional_risk_tier": "R4 — Critical (provisional)",
       "shared_capability_mapping_review": "WP-07 R4 Critical Wave C first-pass semantic review complete; independent domain/security/privacy/specialist approval pending",
       "release_decision": "02, 03, 12, 13, 17, 27, 31, 32, 35, 36, 38; 11 and 26 conditional",
-      "api_domain_source_file": null,
-      "dedicated_api_test_file": null,
-      "ui_component_file": null,
-      "implementation_evidence": [],
-      "implementation_assessment": "not_verified",
+      "api_domain_source_file": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+      "dedicated_api_test_file": "apps/api/tests/test_sr04_modules_87_102.py",
+      "ui_component_file": "apps/web/src/Modules57To102.tsx",
+      "implementation_evidence": [
+        "apps/api/src/dainik_sahayak_api/modules/sr04_modules_87_102.py",
+        "apps/api/tests/test_sr04_modules_87_102.py",
+        "apps/web/src/Modules57To102.tsx"
+      ],
+      "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted",
       "stable_release_status": "not_released"
     }
