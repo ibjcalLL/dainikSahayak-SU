@@ -27,10 +27,10 @@
       "open": 0
     },
     "latest_main_push_workflows": {
-      "completed_success": 2,
-      "failed": 1,
-      "pending": 1,
-      "status": "At audit time, two of four main-commit workflows had completed successfully; Web verification failed on stale acceptance-audit expectations and CodeQL remained in progress. Corrective test/provenance alignment is proposed in the follow-up."
+      "completed_success": 5,
+      "failed": 0,
+      "pending": 0,
+      "status": "PR #504 exact-head required CI checks passed; current-main reconciliation records repository evidence only."
     },
     "android_reconciliation": {
       "passed": 9,
