@@ -3277,28 +3277,32 @@
         "apps/web/src/AiMitra.tsx",
         "apps/web/src/assistantQuery.ts",
         "apps/web/src/boundedResponse.ts",
-        "apps/web/src/offlineAssistant.ts"
+        "apps/web/src/offlineAssistant.ts",
+        "apps/web/src/assistantFailure.ts"
       ],
       "test_files": [
         "apps/web/scripts/assistant-query-test.mjs",
         "apps/web/scripts/bounded-response-test.mjs",
         "apps/web/scripts/assistant-privacy-test.mjs",
-        "apps/web/scripts/offline-assistant-test.mjs"
+        "apps/web/scripts/offline-assistant-test.mjs",
+        "apps/web/scripts/assistant-failure-test.mjs"
       ],
       "source_files_present": [
         "apps/web/src/AiMitra.tsx",
         "apps/web/src/assistantQuery.ts",
         "apps/web/src/boundedResponse.ts",
-        "apps/web/src/offlineAssistant.ts"
+        "apps/web/src/offlineAssistant.ts",
+        "apps/web/src/assistantFailure.ts"
       ],
       "test_files_present": [
         "apps/web/scripts/assistant-query-test.mjs",
         "apps/web/scripts/bounded-response-test.mjs",
         "apps/web/scripts/assistant-privacy-test.mjs",
-        "apps/web/scripts/offline-assistant-test.mjs"
+        "apps/web/scripts/offline-assistant-test.mjs",
+        "apps/web/scripts/assistant-failure-test.mjs"
       ],
-      "source_evidence_count": 4,
-      "test_evidence_count": 4,
+      "source_evidence_count": 5,
+      "test_evidence_count": 5,
       "implementation_assessment": "partial_evidence_only",
       "acceptance_status": "not_accepted"
     },
