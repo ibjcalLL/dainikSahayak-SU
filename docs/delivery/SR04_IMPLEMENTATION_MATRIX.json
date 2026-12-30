@@ -256,9 +256,9 @@
       ],
       "ui_paths": [
         {
-          "path": "apps/web/src/Modules03To42Missing.tsx",
-          "exists_on_baseline": true,
-          "scope": "Dedicated module-specific editable request JSON form with API-backed preview submission and explicit non-persistence/provider boundary; see module-specific section ID."
+          "path": "apps/web/src/LostChequeAtmIncident.tsx",
+          "exists_on_baseline": false,
+          "scope": "Dedicated structured incident-preparation UI mounted from apps/web/src/App.tsx; submits only to the existing mod_03 preparation endpoint; displays checklist/draft and explicit no-persistence/no-provider boundary. PR #499 pending CI and merge."
         }
       ],
       "test_execution_status": "test_source_present_execution_not_individually_verified_in_this_audit",
@@ -292,7 +292,13 @@
             "scope": "Dedicated module test source exists; execution not independently confirmed by this evidence inventory."
           }
         ],
-        "ui_paths": [],
+        "ui_paths": [
+          {
+            "path": "apps/web/src/LostChequeAtmIncident.tsx",
+            "exists_on_baseline": false,
+            "scope": "Dedicated structured incident-preparation UI mounted from apps/web/src/App.tsx; submits only to the existing mod_03 preparation endpoint; displays checklist/draft and explicit no-persistence/no-provider boundary. PR #499 pending CI and merge."
+          }
+        ],
         "integration_paths": [
           {
             "path": "apps/api/src/dainik_sahayak_api/main.py",
@@ -312,32 +318,35 @@
           "verified_dependency_edges": 0
         },
         "evidence_gaps": [
-          "Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation.",
-          "No dedicated module-specific web UI component was identified in the current repository tree audit.",
-          "Test source exists but its execution and pass result were not individually confirmed in this audit.",
-          "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
+          "No issuer card-block action, cheque stop-payment, official bank contact lookup, provider confirmation, durable incident record, reminder or bank integration.",
+          "PR #499 adds a dedicated structured UI and focused safety tests; exact-head CI and merge are pending.",
+          "Test execution, end-to-end runtime behaviour, persistence, provider operations, accessibility/localisation and physical-device behaviour remain unverified.",
+          "Independent domain, security, privacy and legal/compliance reviews remain pending."
         ],
-        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
-        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "mapping_note": "API source, dedicated test source, API-router registration and a dedicated structured web UI are mapped. The UI is pending PR #499 CI/merge. Classification remains partial evidence only and does not establish full module completion or formal acceptance.",
+        "ui_mapping_status": "mapped_dedicated_structured_ui_pending_ci",
         "ui_mapping_audit": {
-          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_main_commit": "pending_pr_merge",
           "audited_at": "2026-12-30",
-          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
-          "rationale": "No web component for lost cheque / ATM-card incident preparation was found or mounted. Existing API source is only a preparation slice; do not map unrelated KYC or generic service search UI.",
-          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+          "result": "Dedicated structured module-03 UI implemented on PR #499 branch and mounted in App.tsx; not yet present on main.",
+          "rationale": "The dedicated form removes the generic JSON editor for module 03, restricts input to incident type, optional bank/date, masked reference and bounded notes, and submits to the existing preparation API. It does not add bank/provider operations or persistence.",
+          "next_action": "Complete PR #499 CI and merge; then verify runtime/browser/device behaviour and refresh the authoritative matrix against the merged main SHA."
         }
       },
       "notes": "partial_evidence_only: Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation.",
       "evidence_gaps": [
-        "No web component for lost cheque / ATM-card incident preparation was found or mounted. Existing API source is only a preparation slice; do not map unrelated KYC or generic service search UI."
+        "No issuer card-block action, cheque stop-payment, official bank contact lookup, provider confirmation, durable incident record, reminder or bank integration.",
+        "PR #499 adds a dedicated structured UI and focused safety tests; exact-head CI and merge are pending.",
+        "Test execution, end-to-end runtime behaviour, persistence, provider operations, accessibility/localisation and physical-device behaviour remain unverified.",
+        "Independent domain, security, privacy and legal/compliance reviews remain pending."
       ],
-      "ui_mapping_status": "mapped_dedicated_ui_api_preview_workflow",
+      "ui_mapping_status": "mapped_dedicated_structured_ui_pending_ci",
       "ui_mapping_audit": {
         "audited_main_commit": "pending_pr_merge",
         "audited_at": "2026-12-30",
-        "result": "Dedicated UI component implemented and mounted in App.tsx; explicit navigation target registered.",
-        "rationale": "Module-specific UI submits editable request payloads to the existing module API endpoint and displays the API response; the UI does not extend backend capabilities.",
-        "next_action": "Run web build and workflow-target regression in PR CI; verify runtime behaviour and revise audit commit after merge."
+        "result": "Dedicated structured module-03 UI implemented on PR #499 branch and mounted in App.tsx; not yet present on main.",
+        "rationale": "The dedicated form removes the generic JSON editor for module 03, restricts input to incident type, optional bank/date, masked reference and bounded notes, and submits to the existing preparation API. It does not add bank/provider operations or persistence.",
+        "next_action": "Complete PR #499 CI and merge; then verify runtime/browser/device behaviour and refresh the authoritative matrix against the merged main SHA."
       }
     },
     {
