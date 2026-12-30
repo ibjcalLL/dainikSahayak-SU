@@ -7,6 +7,8 @@ const network = readFileSync("src/networkProfile.ts", "utf8");
 const serviceSearch = readFileSync("src/ServiceSearch.tsx", "utf8");
 const aiMitra = readFileSync("src/AiMitra.tsx", "utf8");
 const assistantQuery = readFileSync("src/assistantQuery.ts", "utf8");
+const assistantFailure = readFileSync("src/assistantFailure.ts", "utf8");
+const assistantFailureTest = readFileSync("scripts/assistant-failure-test.mjs", "utf8");
 const boundedResponse = readFileSync("src/boundedResponse.ts", "utf8");
 const schoolTransfer = readFileSync("src/SchoolTransferRequest.tsx", "utf8");
 const cataloguePayload = readFileSync("src/cataloguePayload.ts", "utf8");
@@ -48,11 +50,11 @@ const checks = [
   ["AI Mitra validates catalogue responses before rendering", aiMitra.includes("parseServiceSearchPayload(payload)")],
   ["AI Mitra bounds response bytes and handles malformed JSON safely", aiMitra.includes("readBoundedResponseText(response, 65536)") && boundedResponse.includes("bytesRead > maxBytes") && aiMitra.includes("JSON.parse(responseBody)") && aiMitra.includes("Catalogue response was not valid JSON")],
   ["AI Mitra cancels previous catalogue requests and on unmount", aiMitra.includes("activeRequest.current?.abort()") && aiMitra.includes("useEffect(() => () =>")],
-  ["AI Mitra suppresses stale and aborted request results", aiMitra.includes("sequence !== requestSequence.current") && aiMitra.includes('caught.name === "AbortError"')],
+  ["AI Mitra suppresses stale and aborted request results", aiMitra.includes("sequence !== requestSequence.current") && assistantFailure.includes('caught.name === "AbortError"') && assistantFailureTest.includes("user cancellation must remain silent")],
   ["AI Mitra query edits cancel pending requests and clear stale state", aiMitra.includes("function updateQuery(value: string)") && aiMitra.includes("setResults([])") && aiMitra.includes("onChange={event => updateQuery(event.target.value)}")],
   ["AI Mitra query input is bounded by grapheme-aware validation and has accessible guidance", aiMitra.includes("maxLength={1200} minLength={2} required") && aiMitra.includes('aria-describedby="ai-mitra-boundary"') && aiMitra.includes("aria-busy={busy}") && (aiMitra.includes("normalizeAssistantQuery(query)") || aiMitra.includes("normalizeAssistantQuery(commandOverride ?? query)")) && assistantQuery.includes("MAX_ASSISTANT_QUERY_LENGTH = 100") && assistantQuery.includes("segmentGraphemes(normalized).length")],
   ["AI Mitra catalogue requests have a bounded timeout", aiMitra.includes("AbortSignal.timeout(15000)") && aiMitra.includes("AbortSignal.any([controller.signal")],
-  ["AI Mitra distinguishes cancellation and uses bounded offline guidance for timeout or network failure", aiMitra.includes('caught.name === "AbortError"') && aiMitra.includes('caught.name === "TimeoutError" || caught instanceof TypeError') && aiMitra.includes("resolveOfflineAssistantReply(term, language)") && aiMitra.includes("sequence !== requestSequence.current")],
+  ["AI Mitra delegates cancellation, timeout and network failure handling to a tested failure resolver", aiMitra.includes("resolveAssistantFailureReply(caught, term, language, copy.unavailable)") && assistantFailure.includes('caught.name === "AbortError"') && assistantFailure.includes('caught.name === "TimeoutError"') && assistantFailure.includes("caught instanceof TypeError") && assistantFailureTest.includes("AbortError") && assistantFailureTest.includes("TimeoutError") && assistantFailureTest.includes("TypeError") && assistantFailureTest.includes("HTTP/API errors")],
   ["AI Mitra resets localized conversation status and aborts work on language change", aiMitra.includes("}, [language]);") && aiMitra.includes("setReply(messages[language].intro)") && aiMitra.includes('setResults([]);\n    setReply(messages[language].intro)') && aiMitra.includes("activeRequest.current?.abort()")],
   ["local task reads validate stored records before returning them", taskStore.includes("isValidLocalTaskCollection(saved)") && taskStore.includes("Saved local tasks are invalid or damaged")],
   ["local task writes enforce record and payload limits", taskStore.includes("MAX_TASKS = 500") && taskStore.includes("MAX_TITLE_LENGTH = 240") && taskStore.includes("validateTasks(tasks)")],

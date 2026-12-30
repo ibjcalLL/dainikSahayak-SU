@@ -6,6 +6,7 @@ import { readBoundedResponseText } from "./boundedResponse";
 import { detectSensitiveDisclosure, normalizeAssistantQuery } from "./assistantQuery";
 import { getNetworkProfile, lowDataRequestInit } from "./networkProfile";
 import { resolveOfflineAssistantReply } from "./offlineAssistant";
+import { resolveAssistantFailureReply } from "./assistantFailure";
 import { hasNativeSystemSpeech, nativeListen, nativeSpeak, nativeStopListening, nativeStopSpeaking } from "./systemSpeech";
 import { getInterfaceLocale, getSpeechRecognitionLocale } from "./languageContract";
 
@@ -192,16 +193,9 @@ export default function AiMitra({ language, mode }: { language: Language; mode: 
       setResults(matches);
       setReply(matches.length ? copy.matched : copy.noMatch);
     } catch (caught) {
-      if (caught instanceof Error && caught.name === "AbortError") return;
       if (sequence !== requestSequence.current) return;
-      // A dropped connection or timed-out catalogue request should degrade to
-      // the same bounded, multilingual offline guidance as an explicit offline
-      // network profile. Never imply that live catalogue data was retrieved.
-      if (caught instanceof Error && (caught.name === "TimeoutError" || caught instanceof TypeError)) {
-        setReply(resolveOfflineAssistantReply(term, language));
-        return;
-      }
-      setReply(copy.unavailable);
+      const failureReply = resolveAssistantFailureReply(caught, term, language, copy.unavailable);
+      if (failureReply !== null) setReply(failureReply);
     } finally {
       if (sequence === requestSequence.current) { activeRequest.current = null; setBusy(false); }
     }
