@@ -9428,19 +9428,19 @@
     },
     "status_policy": "Recent engineering evidence is not full module completion. Provider integrations, persistence, end-to-end workflows, domain/security/privacy/accessibility reviews and formal acceptance remain separate gates.",
     "refresh_note": "Refreshed against exact main tree 838fbb614fdc89f6cd842fa0f8c400cfa0c8124b. Corrected mod_02 UI mapping and recorded its client-only/no-API-call limitation. No implementation, test execution, integration or acceptance status promoted.",
-    "latest_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-    "full_tree_audit_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+    "latest_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "full_tree_audit_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
     "full_tree_revalidation": "complete_path_presence_only",
     "current_tree_audit": {
-      "audited_at_utc": "2026-12-30T07:00:00.000Z",
-      "audited_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
-      "unique_mapped_paths": 227,
-      "present_paths": 227,
+      "audited_at_utc": "2026-12-30T10:00:00.000Z",
+      "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+      "unique_mapped_paths": 229,
+      "present_paths": 229,
       "missing_paths": [],
       "scope": "Mapped specification/source/test/UI path presence only; not functional verification or acceptance."
     }
   },
-  "current_main_sha": "b8c6a78c2a982f65ea56f10ac9b2c32e7ae7a8e0",
+  "current_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
   "evidence_reconciliation": {
     "audit_date": "2026-12-30",
     "audited_main_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
