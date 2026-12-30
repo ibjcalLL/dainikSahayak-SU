@@ -69,6 +69,19 @@ All paid prices and candidate facilities remain proposed, not approved or live. 
 - Preserve user data during downgrade/cancellation and disclose effective dates.
 - Maintain audit records for subscription and entitlement transitions.
 
-## 6. Release gates
+
+## 7. Owner administrator panel — reserved and inactive
+
+The visible administrator panel reserves the owner username `DainikSahayak-SU_DrPPal`. The interface displays a masked email OTP destination and three masked optional mobile fallback destinations in the owner's specified priority order. Full contact details must be supplied through an authenticated secret-management process at activation time; they must not be committed to source, client bundles, logs or public documentation.
+
+The panel remains disabled and non-functional until all stable-release checks are complete and the owner explicitly instructs the team to activate it. Until then:
+- no admin sign-in, password validation, OTP sending or OTP verification is enabled;
+- no admin session, role, permission or privileged operation is granted;
+- no password, OTP, API key or recovery secret is embedded in the repository;
+- admin full-control permissions remain a planned server-side role, subject to least privilege, MFA, audit logging, recovery controls and security verification.
+
+The owner activation instruction is a release gate, not an assumption. A later explicit activation request is required even after stable release verification.
+
+## 8. Release gates
 
 Do not mark signup, admin login, payment, subscription upgrades or paid entitlements as implemented until dedicated backend endpoints, security controls, automated tests and end-to-end browser/device tests pass. Current UI status is preview-only; no production account or billing service is connected.
