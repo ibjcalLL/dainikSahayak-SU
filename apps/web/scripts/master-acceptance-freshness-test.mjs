@@ -34,6 +34,9 @@ assert.equal(master.baseline.capability_inventory.capabilities_with_source_and_t
 assert.equal(capability.capabilities.filter(item=>item.evidence_assessment==="partial_evidence_only").length,38);
 assert.equal(capability.capabilities.filter(item=>item.evidence_assessment==="not_verified").length,0);
 for (const item of capability.capabilities) { assert.ok(item.source_files.length>0,item.capability_id+" source mapping"); assert.ok(item.test_files.length>0,item.capability_id+" test mapping"); assert.ok(item.source_files.every(path=>typeof path==="string"&&path.length>0),item.capability_id+" source paths"); assert.ok(item.test_files.every(path=>typeof path==="string"&&path.length>0),item.capability_id+" test paths"); }
+assert.equal(capability.capabilities.filter(item=>item.evidence_assessment==="partial_evidence_only").length,38);
+assert.equal(capability.capabilities.filter(item=>item.evidence_assessment==="not_verified").length,0);
+for (const item of capability.capabilities) { assert.ok(item.source_files.length>0,item.capability_id+" source mapping"); assert.ok(item.test_files.length>0,item.capability_id+" test mapping"); assert.ok(item.source_files.every(path=>typeof path==="string"&&path.length>0),item.capability_id+" source paths"); assert.ok(item.test_files.every(path=>typeof path==="string"&&path.length>0),item.capability_id+" test paths"); }
 assert.deepEqual(master.baseline.android.manifest_permissions,["android.permission.INTERNET","android.permission.RECORD_AUDIO"]);
 assert.equal(master.baseline.android.allow_backup, false);
 assert.equal(master.baseline.module_inventory.module_artifact_evidence.modules_without_mapped_module_source_test_or_ui_artifacts,0);
