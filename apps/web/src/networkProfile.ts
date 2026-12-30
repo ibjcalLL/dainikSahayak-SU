@@ -99,7 +99,7 @@ export function subscribeNetworkProfile(
   const windowLike = environment.window
     ?? (typeof window === "undefined" ? undefined : window);
   const navigatorLike = environment.navigator
-    ?? (typeof navigator === "undefined" ? { onLine: true } : navigator);
+    ?? (typeof navigator === "undefined" ? { onLine: true } : navigator as NavigatorWithConnection);
   let active = true;
   const update = () => {
     if (active) onChange(getNetworkProfile(navigatorLike));
