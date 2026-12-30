@@ -85,3 +85,24 @@ The owner activation instruction is a release gate, not an assumption. A later e
 ## 8. Release gates
 
 Do not mark signup, admin login, payment, subscription upgrades or paid entitlements as implemented until dedicated backend endpoints, security controls, automated tests and end-to-end browser/device tests pass. Current UI status is preview-only; no production account or billing service is connected.
+
+## 9. Normal-user registration — owner approval gate
+
+The normal-user registration panel must remain visible but inactive until the product owner explicitly approves activation. Free / Freemium remains the default plan shown in the panel. Until approval and release gates are satisfied:
+- all registration inputs and submit controls remain disabled;
+- no personal information, credentials or OTPs are collected or transmitted;
+- no account is created and no session is issued;
+- no paid plan is selected by default and no payment is requested.
+
+A future activation requires the owner's explicit instruction after stable-release verification, plus secure backend registration, verification, session, privacy and abuse-control tests. A merged UI panel is not activation.
+
+## 10. Independent reviewer registration — inactive request panel
+
+A separate reviewer registration panel is displayed for potential independent reviewers supporting the 140-item formal acceptance process (38 SR-03 capabilities and 102 SR-04 modules). It is currently inactive and non-submitting. The future application process should collect only what is necessary to assess:
+- verified identity and professional/GitHub identity;
+- technical or domain expertise, experience and supporting credentials;
+- requested capability/module scope and relevant specialist domains;
+- implementation, ownership, financial or other conflicts of interest;
+- agreement to evidence-based review, confidentiality and accountable decisions.
+
+Registration does not automatically authorize a reviewer. Governance must verify competence, independence and conflicts, then explicitly authorize the reviewer for defined scope. A reviewer must not independently accept work they implemented or own. Dr. Patitpaban Pal is the accountable programme owner; independent review must be performed by a separately authorized and suitably qualified person. Specialist review is required where an item involves regulated or high-risk domains. No reviewer application is currently collected, and no formal acceptance status changes as a result of this panel.
