@@ -4,20 +4,20 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "37bf6132ab140b4d04cf4136e34da6765e4599f5",
+    "commit": "cd83924a0c003ad00a3f75e2783c28e62b155355",
     "audit_date": "2026-12-30",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "37bf6132ab140b4d04cf4136e34da6765e4599f5",
+    "main_commit": "cd83924a0c003ad00a3f75e2783c28e62b155355",
     "path_revalidation": {
-      "audited_main_commit": "37bf6132ab140b4d04cf4136e34da6765e4599f5",
+      "audited_main_commit": "cd83924a0c003ad00a3f75e2783c28e62b155355",
       "method": "Re-audited the matrix's 230 unique repository-relative path references against the exact recursive Git tree at main commit 37bf6132ab140b4d04cf4136e34da6765e4599f5.",
       "unique_referenced_paths": 230,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "Path presence and evidence mapping only; no test execution, runtime behaviour, functional completeness, integration, security/privacy or formal acceptance is inferred. All 102 module records remain partial_evidence_only."
+      "limitation": "Path presence and evidence mapping only; source-level input-boundary protections are documented for modules 72–86, but test execution, runtime behaviour, full functional completeness, integration, security/privacy or formal acceptance is not inferred. All 102 module records remain partial_evidence_only."
     }
   },
   "scope": {
@@ -6735,7 +6735,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6791,7 +6791,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6830,7 +6846,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6884,7 +6900,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -6923,7 +6955,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -6977,7 +7009,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7016,7 +7064,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7070,7 +7118,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7109,7 +7173,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7163,7 +7227,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7202,7 +7282,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7247,7 +7327,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7286,7 +7382,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7331,7 +7427,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7370,7 +7482,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7415,7 +7527,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7454,7 +7582,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7499,7 +7627,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7538,7 +7682,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7583,7 +7727,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7622,7 +7782,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7667,7 +7827,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7706,7 +7882,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7751,7 +7927,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7790,7 +7982,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7835,7 +8027,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7874,7 +8082,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -7919,7 +8127,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
@@ -7958,7 +8182,7 @@
         }
       ],
       "test_execution_status": "existing_tests_extended_ci_execution_pending",
-      "integration_status": "existing_router_registration_ci_verification_pending",
+      "integration_status": "not_verified",
       "security_privacy_status": "not_verified",
       "domain_review_status": "pending",
       "provider_authorisation_status": "not_verified",
@@ -8003,7 +8227,23 @@
           "Draft specifications and preview endpoints do not establish full implementation or formal acceptance.",
           "Mounted UI is a bounded preview only; accessible end-to-end service behaviour, persistence, lifecycle, integration and device coverage remain unverified."
         ],
-        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance."
+        "mapping_note": "API source/test mapping and mounted preview UI are recorded; preview presentation does not establish full service implementation, operational integration or formal acceptance. Additional source-level inventory: shared SR-04 modules 72–86 API/test artifacts include finite-number rejection, strict ISO calendar-date validation and rejection of uncontracted PAN/diagnosis fields. The dedicated test cases are present; this inventory update does not claim their execution or promote module status.",
+        "input_boundary_validation": {
+          "source_path": "apps/api/src/dainik_sahayak_api/modules/sr04_modules_72_86.py",
+          "test_path": "apps/api/tests/test_sr04_modules_72_86.py",
+          "verified_source_behaviours": [
+            "Non-finite numeric values are rejected for bounded numeric fields; Decimal-backed amount/metric/score values must be finite and within the configured range.",
+            "Date fields require exact YYYY-MM-DD syntax and a valid ISO calendar date.",
+            "Unknown fields are rejected by the strict input contract; PAN and diagnosis keys are covered by negative regression cases."
+          ],
+          "test_cases_present": [
+            "test_non_finite_measurements_and_quantities_are_rejected",
+            "test_date_fields_require_exact_iso_calendar_format",
+            "test_sensitive_tax_and_health_payloads_are_not_accepted"
+          ],
+          "test_execution_status": "test_source_present_execution_not_individually_verified_by_inventory",
+          "scope_limit": "These are input-boundary protections in a metadata-preview API. They do not establish full module workflows, persistence, provider integration, UPI integration, runtime/device verification or formal acceptance."
+        }
       },
       "integration_paths": [
         "apps/api/src/dainik_sahayak_api/main.py"
