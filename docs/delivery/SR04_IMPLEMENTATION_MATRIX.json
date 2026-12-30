@@ -4,20 +4,20 @@
   "matrix": "SR04_IMPLEMENTATION_MATRIX",
   "baseline": {
     "branch": "main",
-    "commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
+    "commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
     "audit_date": "2026-12-30",
     "source_catalogue": "docs/modules/01-master-service-module-catalogue.md",
     "source_tracker": "docs/modules/module-specification-tracker.md",
-    "main_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
+    "main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
     "path_revalidation": {
-      "audited_main_commit": "927b3dc20fbd9c4be12c02b2c0f7657912ebb87a",
-      "method": "Exact recursive Git tree inspection of all module UI artifacts and mounted application components; only confirmed existing components are mapped.",
+      "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+      "method": "Exact recursive Git tree inspection plus App.tsx mount inspection; confirmed matching components are mapped and unmatched modules are explicitly registered as UI mapping gaps with per-module rationale.",
       "unique_referenced_paths": 215,
       "missing_paths": 0,
       "missing_path_list": [],
       "implementation_statuses_changed": 0,
       "formal_acceptance_statuses_changed": 0,
-      "limitation": "UI artifact presence and mount evidence only; does not infer runtime behaviour, UI-to-API integration, test execution, functional completeness, security/privacy or formal acceptance."
+      "limitation": "Mapping gap registration does not create missing UI workflows or infer runtime behaviour, UI-to-API integration, test execution, functional completeness, security/privacy or formal acceptance."
     }
   },
   "scope": {
@@ -311,9 +311,20 @@
           "Test source exists but its execution and pass result were not individually confirmed in this audit.",
           "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No web component for lost cheque / ATM-card incident preparation was found or mounted. Existing API source is only a preparation slice; do not map unrelated KYC or generic service search UI.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
       },
-      "notes": "partial_evidence_only: Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation."
+      "notes": "partial_evidence_only: Lost-cheque/card incident preparation slice only; no issuer block request or provider confirmation.",
+      "evidence_gaps": [
+        "No web component for lost cheque / ATM-card incident preparation was found or mounted. Existing API source is only a preparation slice; do not map unrelated KYC or generic service search UI."
+      ]
     },
     {
       "module_id": "mod_04",
@@ -399,9 +410,20 @@
           "Test source exists but its execution and pass result were not individually confirmed in this audit.",
           "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No rent-agreement drafting web component was found or mounted. Generic leave/application drafting is not a matching workflow.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
       },
-      "notes": "partial_evidence_only: Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration."
+      "notes": "partial_evidence_only: Editable rent-agreement draft slice only; no legal review, execution, e-signature or registration.",
+      "evidence_gaps": [
+        "No rent-agreement drafting web component was found or mounted. Generic leave/application drafting is not a matching workflow."
+      ]
     },
     {
       "module_id": "mod_05",
@@ -487,9 +509,20 @@
           "Test source exists but its execution and pass result were not individually confirmed in this audit.",
           "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No lost-mobile / lost-document police complaint web component was found or mounted. Electricity complaint drafting is a different module.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
       },
-      "notes": "partial_evidence_only: Police complaint draft slice only; no police submission, acknowledgement or case tracking."
+      "notes": "partial_evidence_only: Police complaint draft slice only; no police submission, acknowledgement or case tracking.",
+      "evidence_gaps": [
+        "No lost-mobile / lost-document police complaint web component was found or mounted. Electricity complaint drafting is a different module."
+      ]
     },
     {
       "module_id": "mod_06",
@@ -654,9 +687,20 @@
           "Test source exists but its execution and pass result were not individually confirmed in this audit.",
           "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No cash-memo / retail-bill web component was found or mounted. GST profit estimation is module 12 and is not a retail invoice workflow.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
       },
-      "notes": "partial_evidence_only: Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing."
+      "notes": "partial_evidence_only: Cash-memo preview/draft slice only; no verified GST/tax determination, durable invoice ledger or tax filing.",
+      "evidence_gaps": [
+        "No cash-memo / retail-bill web component was found or mounted. GST profit estimation is module 12 and is not a retail invoice workflow."
+      ]
     },
     {
       "module_id": "mod_08",
@@ -742,9 +786,20 @@
           "Test source exists but its execution and pass result were not individually confirmed in this audit.",
           "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No customer credit-ledger / reminder web component was found or mounted. A general task list is not a customer ledger or reminder workflow.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
       },
-      "notes": "partial_evidence_only: Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation."
+      "notes": "partial_evidence_only: Customer credit-ledger preview slice only; no durable ledger, reminder delivery or reconciliation.",
+      "evidence_gaps": [
+        "No customer credit-ledger / reminder web component was found or mounted. A general task list is not a customer ledger or reminder workflow."
+      ]
     },
     {
       "module_id": "mod_09",
@@ -830,9 +885,20 @@
           "Test source exists but its execution and pass result were not individually confirmed in this audit.",
           "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
-        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance."
+        "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No staff salary-slip web component was found or mounted.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
       },
-      "notes": "partial_evidence_only: Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence."
+      "notes": "partial_evidence_only: Salary-slip calculation preview only; no payroll payment, statutory compliance determination or persistence.",
+      "evidence_gaps": [
+        "No staff salary-slip web component was found or mounted."
+      ]
     },
     {
       "module_id": "mod_10",
@@ -3077,8 +3143,19 @@
           "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
           "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
-      }
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No LPG gas / water connection web component was found or mounted. Generic catalogue search is not a connection-assistance workflow.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
+      },
+      "evidence_gaps": [
+        "No LPG gas / water connection web component was found or mounted. Generic catalogue search is not a connection-assistance workflow."
+      ]
     },
     {
       "module_id": "mod_36",
@@ -3140,8 +3217,19 @@
           "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
           "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
-      }
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No income / scholarship certificate web component was found or mounted. Character/domicile and fee-concession drafts are different workflows.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
+      },
+      "evidence_gaps": [
+        "No income / scholarship certificate web component was found or mounted. Character/domicile and fee-concession drafts are different workflows."
+      ]
     },
     {
       "module_id": "mod_37",
@@ -3203,8 +3291,19 @@
           "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
           "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
-      }
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No family budget / expense-management web component was found or mounted. Savings estimators are not household expense management.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
+      },
+      "evidence_gaps": [
+        "No family budget / expense-management web component was found or mounted. Savings estimators are not household expense management."
+      ]
     },
     {
       "module_id": "mod_38",
@@ -3266,8 +3365,19 @@
           "Dependency audit reports zero verified cross-module dependency edges for this module or candidate references that still require owner review.",
           "Dedicated test execution, end-to-end workflow, provider authorisation, security/privacy review and formal acceptance remain unverified."
         ],
-        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status."
-      }
+        "mapping_note": "This is an evidence map and gap register only; it does not upgrade implementation, integration, test execution or acceptance status.",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No medicine / health reminder web component was found or mounted.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
+      },
+      "evidence_gaps": [
+        "No medicine / health reminder web component was found or mounted."
+      ]
     },
     {
       "module_id": "mod_39",
@@ -3635,9 +3745,20 @@
           "End-to-end persistence, operational/provider integration, runtime/device behaviour and independent domain/security/privacy review remain unverified."
         ],
         "mapping_note": "Source, test and API-router registration evidence is now recorded. Classification is partial evidence only; this does not establish full module completion or formal acceptance.",
-        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b"
+        "repository_audit_commit": "838fbb614fdc89f6cd842fa0f8c400cfa0c8124b",
+        "ui_mapping_status": "not_mapped_no_matching_ui_artifact_found",
+        "ui_mapping_audit": {
+          "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+          "audited_at": "2026-12-30",
+          "result": "No module-specific matching UI component or mounted workflow found in apps/web/src at the audited commit.",
+          "rationale": "No government-scheme discovery web component was found or mounted. ServiceSearch is generic catalogue search, not scheme discovery.",
+          "next_action": "Implement and mount a dedicated module UI, connect it to the existing module API contract, add focused UI/API integration tests, then update ui_paths with exact source paths and verified scope."
+        }
       },
-      "notes": "partial_evidence_only: Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission."
+      "notes": "partial_evidence_only: Filters user-supplied scheme listings only; no independently verified live data, eligibility decision or application submission.",
+      "evidence_gaps": [
+        "No government-scheme discovery web component was found or mounted. ServiceSearch is generic catalogue search, not scheme discovery."
+      ]
     },
     {
       "module_id": "mod_43",
@@ -9195,5 +9316,26 @@
       "not_verified": 0,
       "accepted": 0
     }
+  },
+  "ui_mapping_audit": {
+    "audited_main_commit": "35fab415f2057fb8b16f089fb28ce5d8ab2a04ac",
+    "audited_at": "2026-12-30",
+    "total_modules": 102,
+    "confirmed_ui_mapped_modules": 91,
+    "explicitly_unmapped_modules": 11,
+    "unmapped_ids": [
+      "mod_03",
+      "mod_04",
+      "mod_05",
+      "mod_07",
+      "mod_08",
+      "mod_09",
+      "mod_35",
+      "mod_36",
+      "mod_37",
+      "mod_38",
+      "mod_42"
+    ],
+    "rule": "A module is mapped only where a matching module-specific UI artifact is present in the repository and mounted by App.tsx or the module workflow target registry. Similar or generic components are not substituted."
   }
 }
