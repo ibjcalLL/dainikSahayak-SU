@@ -4334,7 +4334,7 @@
     "reconciliation_note": "All 38 capability records now have mapping status, mapping note and explicit requirements/gaps. The 14 mapped_with_gaps records (23–32, 35–38) have now been enriched with related-artifact inventory, negative implementation evidence, integration/provider boundaries and explicit missing requirements. The other 24 records retain their earlier mapping details; the 14 originally unmapped capabilities were mapped across the two commands."
   },
   "reconciliation": {
-    "audited_against_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "audited_against_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
     "audited_at_utc": "2026-12-30T10:05:00.000Z",
     "inventory_items": 38,
     "formal_acceptance_count": 0,
@@ -4365,22 +4365,22 @@
       "partial_evidence_only": 38
     },
     "refresh_note": "Reconciled against current main after SR-05 AI Mitra network-failure fix; capability source/test mappings include assistant failure resolver and regression coverage. Path presence only; no implementation or acceptance promotion beyond partial evidence.",
-    "latest_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
-    "full_tree_audit_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "latest_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+    "full_tree_audit_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
     "full_tree_revalidation": "complete_path_presence_only",
     "current_tree_audit": {
-      "audited_at_utc": "2026-12-30T10:00:00.000Z",
-      "audited_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+      "audited_at_utc": "2026-12-30T10:20:00.000Z",
+      "audited_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
       "unique_mapped_paths": 106,
       "present_paths": 106,
       "missing_paths": [],
       "scope": "Mapped artifact path presence only; not functional verification or acceptance."
     }
   },
-  "current_main_sha": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+  "current_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
   "evidence_reconciliation": {
     "audit_date": "2026-12-30",
-    "audited_main_commit": "921dd37b6ea6b52878a6ed1a24230789b1523b62",
+    "audited_main_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
     "previously_not_verified": 1,
     "reclassified_partial_evidence": 1,
     "still_not_verified": 0,
