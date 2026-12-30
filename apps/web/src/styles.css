@@ -826,3 +826,8 @@ body {
 .plan-label { align-self:flex-start; padding:5px 9px; border-radius:999px; background:#dff3e8; color:#176344; font-size:9px; font-weight:850; letter-spacing:.1em; }
 .plan-status { margin-top:auto; padding-top:10px; border-top:1px solid #e6edf7; color:#71809a; font-size:11px; font-weight:750; }
 @media (max-width:680px) { .account-access-grid { grid-template-columns:1fr; } .account-access-card { padding:18px; } }
+
+
+.admin-otp-destinations { display:grid; gap:7px; padding:13px; border:1px solid #dce5f0; border-radius:12px; background:#f6f8fc; color:#304969; font-size:12px; }
+.admin-otp-destinations strong { color:#173568; font-size:11px; }
+.admin-otp-destinations ol { display:grid; gap:5px; margin:0; padding-left:20px; color:#526987; }
