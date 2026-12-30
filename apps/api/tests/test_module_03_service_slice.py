@@ -75,4 +75,4 @@ def test_incident_notes_are_not_echoed_when_secret_or_full_identifier_is_rejecte
     assert response.status_code == 422
     assert "123456" not in response.text
     assert "4111111111111111" not in response.text
-    assert "Do not enter banking credentials or secrets." in response.text
+    assert "Do not enter full card or account numbers." in response.text
