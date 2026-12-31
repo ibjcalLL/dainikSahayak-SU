@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
+const exists = (path) => existsSync(resolve(root, path));
 const ledgerPath = resolve(root, "docs/delivery/33-sr03-sr04-implementation-dependency-roadmap.json");
 const sr03Path = resolve(root, "docs/delivery/SR03_IMPLEMENTATION_MATRIX.json");
 const sr03 = JSON.parse(readFileSync(sr03Path, "utf8"));
@@ -24,8 +25,6 @@ for (const module of sr04.modules) {
 }
 assert.equal(sr04.modules.filter((x) => x.ui_paths.length > 0).length, 102);
 assert.equal(sr04.scope.formally_accepted, 0, "SR-04 UI mapping must not alter formal acceptance");
-
-const exists = (path) => existsSync(resolve(root, path));
 
 assert.equal(ledger.capability_mapping.length, 38, "SR-03 must contain exactly 38 capability rows");
 assert.equal(sr03.capabilities.length, 38, "SR-03 implementation matrix must contain 38 capabilities");
