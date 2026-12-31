@@ -54,3 +54,25 @@ def test_critical_external_actions_are_not_claimed():
     assert redaction.status_code == 422
     marketplace = client.post("/api/v1/modules/mod_102/prepare", json={"fields": {**CASES["mod_102"], "price_amount":100,"currency":"USD"}})
     assert marketplace.status_code == 422
+
+
+def test_date_fields_require_exact_iso_calendar_dates():
+    compact_date = client.post(
+        "/api/v1/modules/mod_92/prepare",
+        json={"fields": {**CASES["mod_92"], "observation_date": "20261229"}},
+    )
+    impossible_date = client.post(
+        "/api/v1/modules/mod_92/prepare",
+        json={"fields": {**CASES["mod_92"], "observation_date": "2026-02-30"}},
+    )
+    assert compact_date.status_code == 422
+    assert impossible_date.status_code == 422
+
+
+def test_non_finite_measurements_are_rejected():
+    for invalid in (float("nan"), float("inf"), float("-inf")):
+        response = client.post(
+            "/api/v1/modules/mod_87/prepare",
+            json={"fields": {**CASES["mod_87"], "area_value": invalid}},
+        )
+        assert response.status_code == 422
