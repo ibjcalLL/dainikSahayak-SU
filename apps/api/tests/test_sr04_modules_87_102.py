@@ -70,7 +70,7 @@ def test_date_fields_require_exact_iso_calendar_dates():
 
 
 def test_non_finite_measurements_are_rejected():
-    for invalid in (float("nan"), float("inf"), float("-inf")):
+    for invalid in ("NaN", "Infinity", "-Infinity"):
         response = client.post(
             "/api/v1/modules/mod_87/prepare",
             json={"fields": {**CASES["mod_87"], "area_value": invalid}},
