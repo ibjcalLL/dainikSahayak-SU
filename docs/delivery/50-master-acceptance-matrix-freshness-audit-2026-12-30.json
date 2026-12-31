@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "audited_main_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+  "audited_main_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
   "matrix_path": "docs/delivery/29-stable-release-master-acceptance-matrix.json",
-  "matrix_source_commit": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
-  "matrix_baseline_main_sha": "fd1df02bbe7aea53442a6200a2659f0c2f8b4e84",
+  "matrix_source_commit": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
+  "matrix_baseline_main_sha": "6d9dabc058612f355a1456f50eb63f1c64b8664a",
   "matrix_scope": {
     "service_modules": 102,
     "shared_platform_capabilities": 38,
@@ -38,7 +38,7 @@
     },
     "formally_accepted": 0
   },
-  "required_action": "No freshness remediation remains at this exact audited main commit. Re-run reconciliation whenever main advances.",
+  "required_action": "No freshness remediation remains at audited main commit 6d9dabc058612f355a1456f50eb63f1c64b8664a. Re-run reconciliation whenever main advances.",
   "interpretation": "Path and evidence-inventory reconciliation only. Does not infer runtime behaviour, test execution, complete integration, security/domain approval or formal acceptance.",
   "current_tree_audit": {
     "recursive_tree_blobs": 822,
