@@ -5,6 +5,8 @@ persist records, access external providers, execute transactions, submit legal
 or government filings, store credentials/secrets, edit files, or publish listings.
 """
 from datetime import date
+from math import isfinite
+from re import fullmatch
 from typing import Any
 import unicodedata
 
@@ -83,15 +85,18 @@ def prepare(module: str, payload: PreparationInput) -> dict[str, Any]:
         raise ValueError("Missing required fields: " + ", ".join(missing))
     for key, value in fields.items():
         if key in DATE_FIELDS and value is not None:
+            text_value = str(value)
+            if not fullmatch(r"\\d{4}-\\d{2}-\\d{2}", text_value):
+                raise ValueError(f"{key} must use exact YYYY-MM-DD format.")
             try:
-                date.fromisoformat(str(value))
+                date.fromisoformat(text_value)
             except (ValueError, TypeError):
-                raise ValueError(f"{key} must be an ISO date (YYYY-MM-DD).")
+                raise ValueError(f"{key} must be a valid ISO calendar date (YYYY-MM-DD).")
     for key in {"area_value", "water_reading", "hours", "price_amount", "estimated_size_bytes", "page_or_frame_count"}:
         if key in fields:
             value = fields[key]
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0 or value > 1000000000000:
-                raise ValueError(f"{key} must be a bounded non-negative number.")
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value < 0 or value > 1000000000000:
+                raise ValueError(f"{key} must be a finite, bounded non-negative number.")
     if module == "mod_89" and fields.get("attendance_status") not in {"present", "absent", "excused", "unknown"}:
         raise ValueError("attendance_status is not supported.")
     if module == "mod_91" and "membership_status" in fields and fields["membership_status"] not in {"invited", "active", "suspended", "exited"}:
